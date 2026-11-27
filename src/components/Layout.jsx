@@ -25,6 +25,9 @@ const Layout = () => {
                 <LinkContainer to="/projects/clue">
                   <NavDropdown.Item>Clue Investigator</NavDropdown.Item>
                 </LinkContainer>
+                <LinkContainer to="/projects/murdoku">
+                  <NavDropdown.Item>Murdoku 🧩</NavDropdown.Item>
+                </LinkContainer>
                 <LinkContainer to="/projects/kids-corner">
                   <NavDropdown.Item>Kids Corner 🎈</NavDropdown.Item>
                 </LinkContainer>

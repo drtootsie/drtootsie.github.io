@@ -2,7 +2,7 @@
   "basics": {
     "name": "Pepper Pancoast",
     "label": "Senior Director of Engineering",
-    "email": "pepper.pancoast@example.com",
+    "email": "peptz7@gmail.com",
     "phone": "",
     "url": "https://www.pepperpancoast.com",
     "summary": "Engineering leader with 12+ years of experience building and scaling enterprise cloud platforms and healthcare interoperability networks. At Netsmart, I lead a global organization of ~30 engineers, architects, and managers across the US and India—building and running CareFabric and CareConnect, the core cloud backbone and interoperability engines powering clinical data exchange across Netsmart's EHR ecosystem and national healthcare networks.",
@@ -16,9 +16,36 @@
         "network": "LinkedIn",
         "username": "pepper-pancoast-a3527963",
         "url": "https://www.linkedin.com/in/pepper-pancoast-a3527963/"
+      },
+      {
+        "network": "GitHub",
+        "username": "drtootsie",
+        "url": "https://github.com/drtootsie"
       }
     ]
   },
+  "impactMetrics": [
+    {
+      "value": "12+ Years",
+      "label": "Enterprise Cloud & HealthTech",
+      "detail": "Scaling clinical platforms & interoperability"
+    },
+    {
+      "value": "~30 Engineers",
+      "label": "Global US & India Org",
+      "detail": "Architects, managers & platform teams"
+    },
+    {
+      "value": "6.5B+ / Yr",
+      "label": "Clinical Queries Powered",
+      "detail": "1st AWS-native Designated QHIN"
+    },
+    {
+      "value": ">90% Less Toil",
+      "label": "AI-Native Engineering",
+      "detail": "Multi-agent MCP triage & spec workflows"
+    }
+  ],
   "work": [
     {
       "name": "Netsmart",
@@ -37,7 +64,7 @@
       "name": "Netsmart",
       "position": "Director of Engineering",
       "startDate": "Mar 2022",
-      "endDate": "Apr 2026",
+      "endDate": "Mar 2026",
       "summary": "Led multi-disciplinary engineering teams across the CareFabric and CareConnect platforms, driving cloud modernization, regulatory compliance, and national network scale.",
       "highlights": [
         "Scaled US and India engineering teams owning core platform services, API gateways, clinical data pipelines, and interoperability hubs serving thousands of provider organizations.",
@@ -120,6 +147,7 @@
       "keywords": [
         "Global Engineering Leadership",
         "Agentic AI & MCP Workflows",
+        "Context Engineering & Model Routing",
         "Cloud FinOps Optimization",
         "Multi-Region BCDR",
         "DevSecOps Governance",
@@ -130,8 +158,8 @@
   "projects": [
     {
       "name": "AI-Augmented Engineering & Multi-Agent Workflows",
-      "description": "Designed and rolled out custom multi-agent AI engineering workflows and MCP integrations for automated PR triage, rapid architecture spec discovery, and structured incident-to-coaching handoffs.",
-      "keywords": ["Agentic AI", "MCP", "Python", "AWS", "Developer Velocity"],
+      "description": "Designed and rolled out custom multi-agent AI engineering harnesses, on-demand MCP tool loading, context firewalls, and model-routing playbooks for automated PR triage, architecture spec discovery, and incident-to-coaching handoffs.",
+      "keywords": ["Agentic AI", "MCP", "Context Hygiene", "Python", "Developer Velocity"],
       "url": "#"
     },
     {
@@ -141,22 +169,48 @@
       "url": "#"
     },
     {
+      "name": "GlutenShield — Celiac Safety Mobile App",
+      "description": "Native Android utility designed for fast, real-world Celiac living—combining CameraX barcode scanning, on-device OCR, and AI-assisted menu/ingredient auditing for instant gluten safety checks.",
+      "keywords": ["Android", "Kotlin", "CameraX", "On-Device OCR", "HealthTech"],
+      "url": "./glutenshield/privacy.html",
+      "linkLabel": "Privacy Policy"
+    },
+    {
+      "name": "Personal AI Cloud Hub & Companion App Suite",
+      "description": "An always-on personal AI command hub running on a lightweight cloud micro VM, wired via an asynchronous task bus to decoupled native Android apps for fitness telemetry, daily briefings, and household automation.",
+      "keywords": ["Cloud Agents", "GCP", "Android", "Python", "Automation"],
+      "url": "/#/blog",
+      "linkLabel": "Read Architecture"
+    },
+    {
       "name": "Quakers Track Coaches Corner",
       "description": "Collaborating with Coach Matty Bennett on a dedicated analytics and fantasy draft dashboard for Moses Brown Track & XC, utilizing React, Python/Playwright automation, and GitHub Actions.",
       "keywords": ["React", "Analytics", "Athletics", "Playwright", "GitHub Actions"],
       "url": "/#/projects/quakers-track"
     },
     {
-      "name": "Personal Portfolio & Interactive Hub",
-      "description": "A modern, responsive portfolio and family web application suite built with React and Vite, featuring automated CI/CD pipelines via GitHub Actions.",
-      "keywords": ["React", "Vite", "GitHub Actions", "Bootstrap"],
-      "url": "https://github.com/drtootsie/drtootsie.github.io"
+      "name": "Murdoku — Logic Deduction Puzzle",
+      "description": "Interactive murder-mystery logic grid puzzle game built in React with instant constraint validation, multiple difficulty templates, and automatic LocalStorage state persistence.",
+      "keywords": ["React", "Logic Puzzle", "LocalStorage", "Game Design"],
+      "url": "/#/projects/murdoku"
+    },
+    {
+      "name": "AI Story Studio",
+      "description": "Interactive family storytelling studio built for sparking creative kids' adventures with customizable characters, themes, and animated visual scenes.",
+      "keywords": ["React", "Creative AI", "Family Tech", "Interactive UI"],
+      "url": "/#/projects/story-time"
     },
     {
       "name": "Clue Investigator Tool",
       "description": "An advanced logic-based tracking tool for the board game Clue, featuring a custom deduction engine and real-time strategic probability analysis.",
       "keywords": ["React", "Logic Engine", "Game Strategy", "Bootstrap"],
       "url": "/#/projects/clue"
+    },
+    {
+      "name": "Personal Portfolio & Interactive Hub",
+      "description": "A modern, responsive portfolio and family web application suite built with React and Vite, featuring automated CI/CD pipelines via GitHub Actions.",
+      "keywords": ["React", "Vite", "GitHub Actions", "Bootstrap"],
+      "url": "https://github.com/drtootsie/drtootsie.github.io"
     }
   ]
 }

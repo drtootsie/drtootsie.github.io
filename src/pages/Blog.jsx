@@ -21,7 +21,7 @@ const Blog = () => {
             <Card className="h-100 shadow-sm hover-shadow transition-all">
               <Card.Body className="d-flex flex-column">
                 <div className="mb-2">
-                  <small className="text-muted">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</small>
+                  <small className="text-muted">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</small>
                 </div>
                 <Card.Title className="fw-bold mb-3">{post.title}</Card.Title>
                 <Card.Text className="flex-grow-1 text-secondary">
@@ -55,7 +55,7 @@ const Blog = () => {
             </Modal.Header>
             <Modal.Body>
               <p className="text-muted mb-4">
-                {new Date(selectedPost.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                {new Date(selectedPost.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
               </p>
               <div style={{ whiteSpace: 'pre-line' }}>
                 {selectedPost.content}
