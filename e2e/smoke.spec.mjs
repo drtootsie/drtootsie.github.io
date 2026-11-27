@@ -1,0 +1,39 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+
+const BASE_URL = process.env.SMOKE_URL || 'http://127.0.0.1:4173';
+const ROUTES = [
+  '/',
+  '/#/about',
+  '/#/blog',
+  '/#/hub',
+  '/#/projects',
+  '/#/projects/clue',
+  '/#/projects/murdoku',
+  '/#/projects/quakers-track',
+];
+
+async function run() {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    for (const route of ROUTES) {
+      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
+      const text = await page.locator('#root').innerText();
+      assert.ok(text && text.trim().length > 20, `Route ${route} rendered empty content`);
+    }
+
+    assert.equal(errors.length, 0, `Unexpected page errors: ${errors.join('; ')}`);
+    console.log(`✅ Personal Site Playwright smoke tests passed across ${ROUTES.length} routes.`);
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch((err) => {
+  console.error('❌ Personal Site smoke test failed:', err);
+  process.exit(1);
+});
