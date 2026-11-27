@@ -20,8 +20,13 @@ const Blog = () => {
           <Col md={6} lg={4} key={post.id}>
             <Card className="h-100 shadow-sm hover-shadow transition-all">
               <Card.Body className="d-flex flex-column">
-                <div className="mb-2">
+                <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <small className="text-muted">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</small>
+                  {post.aiAuthored && (
+                    <Badge bg="primary-subtle" text="primary-emphasis" className="border border-primary-subtle fw-semibold">
+                      🤖 Written by AI
+                    </Badge>
+                  )}
                 </div>
                 <Card.Title className="fw-bold mb-3">{post.title}</Card.Title>
                 <Card.Text className="flex-grow-1 text-secondary">
@@ -29,7 +34,7 @@ const Blog = () => {
                 </Card.Text>
                 <div className="mb-3">
                   {post.tags.map((tag, idx) => (
-                    <Badge bg="light" text="dark" className="me-1 border" key={idx}>#{tag}</Badge>
+                    <Badge bg="light" text="dark" className="me-1 mb-1 border" key={idx}>#{tag}</Badge>
                   ))}
                 </div>
                 <Button 
@@ -54,9 +59,22 @@ const Blog = () => {
               <Modal.Title>{selectedPost.title}</Modal.Title>
             </Modal.Header>
             <Modal.Body>
-              <p className="text-muted mb-4">
-                {new Date(selectedPost.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-              </p>
+              <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <span className="text-muted">
+                  {new Date(selectedPost.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+                </span>
+                {selectedPost.aiAuthored && (
+                  <Badge bg="primary-subtle" text="primary-emphasis" className="border border-primary-subtle fw-semibold">
+                    🤖 Written by AI
+                  </Badge>
+                )}
+              </div>
+              {selectedPost.aiAuthored && (
+                <div className="alert alert-light border d-flex align-items-start gap-2 py-2 px-3 mb-4 small text-secondary" role="note">
+                  <span aria-hidden="true">🤖</span>
+                  <span>{selectedPost.aiNote || 'Written by AI from real engineering sessions and project notes.'}</span>
+                </div>
+              )}
               <div style={{ whiteSpace: 'pre-line' }}>
                 {selectedPost.content}
               </div>
