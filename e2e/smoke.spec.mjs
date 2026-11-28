@@ -35,7 +35,8 @@ async function run() {
   const a11yFailures = [];
 
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
     const errors = [];
     let currentRoute = '/';
     page.on('pageerror', (err) => errors.push(`${currentRoute}: ${err.message}`));
