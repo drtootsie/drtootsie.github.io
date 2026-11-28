@@ -22,10 +22,19 @@ async function run() {
   try {
     const page = await browser.newPage();
     const errors = [];
-    page.on('pageerror', (err) => errors.push(err.message));
+    let currentRoute = '/';
+    page.on('pageerror', (err) => errors.push(`${currentRoute}: ${err.message}`));
 
     for (const route of ROUTES) {
-      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
+      currentRoute = route;
+      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(
+        () => {
+          const root = document.querySelector('#root');
+          return root && root.innerText.trim().length > 20;
+        },
+        { timeout: 10000 }
+      );
       const text = await page.locator('#root').innerText();
       assert.ok(text && text.trim().length > 20, `Route ${route} rendered empty content`);
     }

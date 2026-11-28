@@ -1,8 +1,24 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { solveClueKnowledge } from '../hooks/useClueEngine';
 import { CHARACTERS, FURNITURE_ICONS, TEMPLATES } from '../pages/projects/murdokuTemplates';
+import Layout from '../components/Layout';
+import Home from '../pages/Home';
+import About from '../pages/About';
+import Blog from '../pages/Blog';
+import InteractiveHub from '../pages/InteractiveHub';
+import ClueTracker from '../pages/projects/ClueTracker';
+import KidsCorner from '../pages/projects/KidsCorner';
+import MosesBrownTrack from '../pages/projects/MosesBrownTrack';
+import PlaylistConverter from '../pages/projects/PlaylistConverter';
+import StoryTime from '../pages/projects/StoryTime';
+import MocktailRecipes from '../pages/projects/MocktailRecipes';
+import GitHubProjects from '../pages/projects/GitHubProjects';
+import Murdoku from '../pages/projects/Murdoku';
 import resume from '../data/resume.json';
 import posts from '../data/posts.json';
 import trackStats from '../data/track_stats.json';
@@ -176,5 +192,55 @@ describe('Resume & Blog Data Integrity', () => {
       'utf-8'
     );
     expect(privacyHtml.toLowerCase()).toContain('privacy');
+  });
+});
+
+describe('Route Render Smoke Checks (SSR)', () => {
+  const routes = [
+    ['/', Home],
+    ['/about', About],
+    ['/blog', Blog],
+    ['/hub', InteractiveHub],
+    ['/projects', GitHubProjects],
+    ['/projects/clue', ClueTracker],
+    ['/projects/murdoku', Murdoku],
+    ['/projects/quakers-track', MosesBrownTrack],
+    ['/projects/kids-corner', KidsCorner],
+    ['/projects/convert', PlaylistConverter],
+    ['/projects/story-time', StoryTime],
+    ['/projects/mocktail-recipes', MocktailRecipes],
+  ];
+
+  it('renders every site route cleanly without runtime ReferenceErrors', () => {
+    const prevStorage = globalThis.localStorage;
+    const prevWindow = globalThis.window;
+    globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+    globalThis.window = globalThis;
+    try {
+      for (const [routePath, Component] of routes) {
+        const html = renderToString(
+          React.createElement(
+            MemoryRouter,
+            { initialEntries: [routePath] },
+            React.createElement(
+              Routes,
+              null,
+              React.createElement(
+                Route,
+                { path: '/', element: React.createElement(Layout) },
+                React.createElement(Route, {
+                  path: routePath === '/' ? '' : routePath.slice(1),
+                  element: React.createElement(Component),
+                })
+              )
+            )
+          )
+        );
+        expect(html.length, `Route ${routePath} rendered empty markup`).toBeGreaterThan(200);
+      }
+    } finally {
+      globalThis.localStorage = prevStorage;
+      globalThis.window = prevWindow;
+    }
   });
 });

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Container, Row, Col, Card, Button, Modal, ListGroup } from 'react-bootstrap';
+import { Container, Row, Col, Card, Button, Modal, ListGroup, Badge } from 'react-bootstrap';
 import { CHARACTERS, FURNITURE_ICONS, TEMPLATES } from './murdokuTemplates';
 import './Murdoku.css';
 
