@@ -79,7 +79,7 @@ async function run() {
 
       await assertCleanA11y(page, 'Blog post modal open');
 
-      await modal.getByRole('button', { name: /^Close$/i }).click();
+      await modal.locator('.modal-footer').getByRole('button', { name: /^Close$/i }).click();
       await modal.waitFor({ state: 'hidden' });
     });
 
@@ -106,6 +106,7 @@ async function run() {
 
       // Open Benchmarks protocol standards drawer
       await page.getByRole('tab', { name: /Benchmarks/i }).click();
+      await page.waitForTimeout(250);
       await page.getByRole('button', { name: /Show reference/i }).click();
       await page.getByText(/Efficiency Factor \(EF\)/i).waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'Endurance Lab Benchmarks + Protocol Standards');
