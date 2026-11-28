@@ -580,6 +580,52 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </span>
               </div>
               <div class="fw-bold mb-3 card-title h5">
+                From Polyrepo Drift to a Selective-Release Reactor: Migrating AWS Fargate Services into One Monorepo
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                A work-ready engineering playbook for unifying a primary monorepo and 10 satellite AWS Fargate repos into one reactor—covering in-place vs. greenfield repo strategy, history-preserving Git imports, selective GitHub Actions releases, zero-downtime CloudFormation cutovers, and a 1-app POC.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Monorepo
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AWS
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #CloudFormation
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Fargate
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #CI/CD
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Architecture
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 28, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
                 Unifying Wearable Health Data: Multi-Device Analytics Architecture and Real-World Gotchas
               </div>
               <p class="flex-grow-1 text-secondary card-text">
