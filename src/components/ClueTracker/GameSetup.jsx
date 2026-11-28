@@ -33,8 +33,8 @@ const GameSetup = ({ onSetupComplete }) => {
       <Card className="mb-4 border-0 bg-light">
         <Card.Body>
           <Card.Title className="h5 mb-3">Card Configuration</Card.Title>
-          <Form.Group className="mb-3">
-            <Form.Label fw-bold>Suspects (comma separated)</Form.Label>
+          <Form.Group className="mb-3" controlId="clue-suspects">
+            <Form.Label className="fw-bold">Suspects (comma separated)</Form.Label>
             <Form.Control 
               as="textarea" 
               rows={2} 
@@ -42,8 +42,8 @@ const GameSetup = ({ onSetupComplete }) => {
               onChange={(e) => setSuspects(e.target.value)}
             />
           </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label fw-bold>Weapons (comma separated)</Form.Label>
+          <Form.Group className="mb-3" controlId="clue-weapons">
+            <Form.Label className="fw-bold">Weapons (comma separated)</Form.Label>
             <Form.Control 
               as="textarea" 
               rows={2} 
@@ -51,8 +51,8 @@ const GameSetup = ({ onSetupComplete }) => {
               onChange={(e) => setWeapons(e.target.value)}
             />
           </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label fw-bold>Rooms (comma separated)</Form.Label>
+          <Form.Group className="mb-3" controlId="clue-rooms">
+            <Form.Label className="fw-bold">Rooms (comma separated)</Form.Label>
             <Form.Control 
               as="textarea" 
               rows={2} 
@@ -71,16 +71,16 @@ const GameSetup = ({ onSetupComplete }) => {
       <Card className="mb-4 border-0 bg-light">
         <Card.Body>
           <Card.Title className="h5 mb-3">Players & Turn Order</Card.Title>
-          <Form.Group className="mb-3">
-            <Form.Label fw-bold>Player Names (in turn order, comma separated)</Form.Label>
+          <Form.Group className="mb-3" controlId="clue-players">
+            <Form.Label className="fw-bold">Player Names (in turn order, comma separated)</Form.Label>
             <Form.Control 
               value={players} 
               onChange={(e) => setPlayers(e.target.value)}
               placeholder="e.g. Mustard, Plum, Scarlet"
             />
           </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label fw-bold>Which player are you?</Form.Label>
+          <Form.Group className="mb-3" controlId="clue-user-index">
+            <Form.Label className="fw-bold">Which player are you?</Form.Label>
             <Form.Select value={userIndex} onChange={(e) => setUserIndex(e.target.value)}>
               {players.split(',').map((p, i) => (
                 <option key={i} value={i}>{p.trim() || `Player ${i+1}`}</option>

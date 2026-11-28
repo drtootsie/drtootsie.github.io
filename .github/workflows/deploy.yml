@@ -46,13 +46,22 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Run Playwright route smoke tests
+      - name: Run Playwright route smoke & axe-core a11y tests
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 &
           SERVER_PID=$!
           npx --yes wait-on http://127.0.0.1:4173
           SMOKE_URL=http://127.0.0.1:4173 node e2e/smoke.spec.mjs
           kill $SERVER_PID || true
+
+      - name: Upload ephemeral a11y failure report (zero repo bloat)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-a11y-report
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
 
   build-and-deploy:
     needs: test

@@ -38,16 +38,28 @@ const PugglePatrol = () => {
         <Row className="align-items-center mb-4">
           <Col xs={4} className="text-center">
             <div className="display-1">🐶</div>
-            <Badge bg="info" className="mt-2">{status}</Badge>
+            <Badge bg="info" text="dark" className="mt-2">{status}</Badge>
           </Col>
           <Col xs={8}>
             <div className="mb-3">
               <small className="fw-bold">Energy Level</small>
-              <ProgressBar now={energy} variant={energy < 30 ? 'danger' : 'success'} />
+              <ProgressBar>
+                <ProgressBar
+                  now={energy}
+                  variant={energy < 30 ? 'danger' : 'success'}
+                  aria-label="Puggle energy level"
+                />
+              </ProgressBar>
             </div>
             <div>
               <small className="fw-bold">Hunger Level</small>
-              <ProgressBar now={hunger} variant={hunger > 70 ? 'danger' : 'warning'} />
+              <ProgressBar>
+                <ProgressBar
+                  now={hunger}
+                  variant={hunger > 70 ? 'danger' : 'warning'}
+                  aria-label="Puggle hunger level"
+                />
+              </ProgressBar>
             </div>
           </Col>
         </Row>

@@ -25,8 +25,8 @@ const TurnLogger = ({ config, onAddTurn }) => {
     <Form onSubmit={handleSubmit}>
       <Row className="mb-3">
         <Col md={6}>
-          <Form.Group>
-            <Form.Label fw-bold>Who made the suggestion?</Form.Label>
+          <Form.Group controlId="clue-suggester">
+            <Form.Label className="fw-bold">Who made the suggestion?</Form.Label>
             <Form.Select value={suggesterIndex} onChange={(e) => setSuggesterIndex(e.target.value)}>
               {config.players.map((p, i) => (
                 <option key={i} value={i}>{p}</option>
@@ -41,17 +41,17 @@ const TurnLogger = ({ config, onAddTurn }) => {
           <Card.Title className="h6">The Suggestion</Card.Title>
           <Row>
             <Col md={4}>
-              <Form.Select value={suspect} onChange={(e) => setSuspect(e.target.value)}>
+              <Form.Select aria-label="Suggested suspect" value={suspect} onChange={(e) => setSuspect(e.target.value)}>
                 {config.cards.suspects.map((s, i) => <option key={i} value={s}>{s}</option>)}
               </Form.Select>
             </Col>
             <Col md={4}>
-              <Form.Select value={weapon} onChange={(e) => setWeapon(e.target.value)}>
+              <Form.Select aria-label="Suggested weapon" value={weapon} onChange={(e) => setWeapon(e.target.value)}>
                 {config.cards.weapons.map((w, i) => <option key={i} value={w}>{w}</option>)}
               </Form.Select>
             </Col>
             <Col md={4}>
-              <Form.Select value={room} onChange={(e) => setRoom(e.target.value)}>
+              <Form.Select aria-label="Suggested room" value={room} onChange={(e) => setRoom(e.target.value)}>
                 {config.cards.rooms.map((r, i) => <option key={i} value={r}>{r}</option>)}
               </Form.Select>
             </Col>
@@ -61,8 +61,8 @@ const TurnLogger = ({ config, onAddTurn }) => {
 
       <Row className="mb-3">
         <Col md={6}>
-          <Form.Group>
-            <Form.Label fw-bold>Who disproved it?</Form.Label>
+          <Form.Group controlId="clue-disprover">
+            <Form.Label className="fw-bold">Who disproved it?</Form.Label>
             <Form.Select value={disproverIndex} onChange={(e) => setDisproverIndex(e.target.value)}>
               <option value="-1">No one (Solution!)</option>
               {config.players.map((p, i) => (
@@ -73,8 +73,8 @@ const TurnLogger = ({ config, onAddTurn }) => {
         </Col>
         {parseInt(disproverIndex) === config.userIndex && (
            <Col md={6}>
-            <Form.Group>
-              <Form.Label fw-bold>Which card did you show?</Form.Label>
+            <Form.Group controlId="clue-shown-card">
+              <Form.Label className="fw-bold">Which card did you show?</Form.Label>
               <Form.Select value={shownCard} onChange={(e) => setShownCard(e.target.value)}>
                 <option value="">Select a card...</option>
                 <option value={suspect}>{suspect}</option>

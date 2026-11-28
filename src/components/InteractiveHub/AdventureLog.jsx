@@ -32,7 +32,13 @@ const AdventureLog = () => {
             <span className="fw-bold">KC Scavenger Hunt</span>
             <Badge bg="success">{progress}% Complete</Badge>
           </div>
-          <ProgressBar now={progress} variant="success" />
+          <ProgressBar>
+            <ProgressBar
+              now={progress}
+              variant="success"
+              aria-label="KC Scavenger Hunt completion progress"
+            />
+          </ProgressBar>
           <p className="small text-muted mt-2">Check off the places you've visited together!</p>
         </div>
 
@@ -44,7 +50,7 @@ const AdventureLog = () => {
               style={{ backgroundColor: 'transparent' }}
             >
               <div className="d-flex align-items-center">
-                <div className="fs-3 me-3">{adv.icon}</div>
+                <div className="fs-3 me-3" aria-hidden="true">{adv.icon}</div>
                 <div>
                   <div className={`fw-bold ${visited.includes(adv.id) ? 'text-decoration-line-through text-muted' : ''}`}>
                     {adv.name}
@@ -53,9 +59,11 @@ const AdventureLog = () => {
                 </div>
               </div>
               <Form.Check 
+                id={`adventure-${adv.id}`}
                 type="checkbox"
                 checked={visited.includes(adv.id)}
                 onChange={() => toggleVisit(adv.id)}
+                aria-label={`Mark ${adv.name} as visited`}
                 className="fs-4"
               />
             </ListGroup.Item>

@@ -187,12 +187,13 @@ const EnduranceLab = () => {
                     7d: <strong>{activeGoal.actual_7d_miles} mi</strong> / {activeGoal.weekly_target_miles} mi plan
                   </div>
                 </div>
-                <ProgressBar
-                  now={activeGoal.block_progress_pct}
-                  variant="primary"
-                  style={{ height: '8px' }}
-                  className="mb-3"
-                />
+                <ProgressBar style={{ height: '8px' }} className="mb-3">
+                  <ProgressBar
+                    now={activeGoal.block_progress_pct}
+                    variant="primary"
+                    aria-label={`Training block progress: week ${activeGoal.current_week} of ${activeGoal.total_weeks}`}
+                  />
+                </ProgressBar>
 
                 {/* Pillars: Compact Chips in Simple Mode, Full Cards in Deep Mode */}
                 <div className="d-flex justify-content-between align-items-center mb-2">
@@ -258,7 +259,13 @@ const EnduranceLab = () => {
                               <span className="fw-semibold text-primary">{p.current}</span>
                               <span className="text-muted">Target: {p.target}</span>
                             </div>
-                            <ProgressBar now={p.progress_pct} variant={variant} style={{ height: '6px' }} className="mb-2" />
+                            <ProgressBar style={{ height: '6px' }} className="mb-2">
+                              <ProgressBar
+                                now={p.progress_pct}
+                                variant={variant}
+                                aria-label={`${p.label} readiness progress`}
+                              />
+                            </ProgressBar>
                             <div className="text-muted" style={{ fontSize: '0.8rem' }}>{p.detail}</div>
                           </div>
                         </Col>
@@ -440,11 +447,13 @@ const EnduranceLab = () => {
                       <span>{shoe.miles} / {shoe.max_miles} mi</span>
                       <strong>{shoe.wear_pct}%</strong>
                     </div>
-                    <ProgressBar
-                      now={shoe.wear_pct}
-                      variant={shoe.wear_pct > 80 ? 'danger' : (shoe.wear_pct > 50 ? 'warning' : 'success')}
-                      style={{ height: '8px' }}
-                    />
+                    <ProgressBar style={{ height: '8px' }}>
+                      <ProgressBar
+                        now={shoe.wear_pct}
+                        variant={shoe.wear_pct > 80 ? 'danger' : (shoe.wear_pct > 50 ? 'warning' : 'success')}
+                        aria-label={`${shoe.name} wear progress (${shoe.wear_pct}%)`}
+                      />
+                    </ProgressBar>
                     <div className="d-flex justify-content-between small text-muted mt-2">
                       <span>Tendon: <strong>{shoe.tendon_multiplier}x</strong></span>
                       <span className="text-success fw-bold">{shoe.status}</span>

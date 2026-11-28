@@ -124,7 +124,7 @@ const ClueTracker = () => {
                   <Tab.Pane eventKey="log">
                     <div className="d-flex justify-content-between align-items-center mb-3">
                       <h3>Turn Logger</h3>
-                      <Badge bg="info">{engine.turns.length} turns logged</Badge>
+                      <Badge bg="info" text="dark">{engine.turns.length} turns logged</Badge>
                     </div>
                     {engine.config ? (
                       <TurnLogger config={engine.config} onAddTurn={engine.addTurn} />
