@@ -285,6 +285,14 @@ describe('Route Render Smoke Checks (SSR)', () => {
           )
         );
         expect(html.length, `Route ${routePath} rendered empty markup`).toBeGreaterThan(200);
+        if (routePath === '/') {
+          expect(html).toContain('Career Timeline');
+          expect(html).toContain('Expand All');
+        }
+        if (routePath === '/projects/endurance-lab') {
+          expect(html).toContain('At-a-Glance');
+          expect(html).toContain('Full Telemetry');
+        }
       }
     } finally {
       globalThis.localStorage = prevStorage;

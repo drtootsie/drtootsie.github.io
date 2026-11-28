@@ -1,4 +1,12 @@
-body, #root {
+html,
+body {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+#root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -10,4 +18,191 @@ main {
 
 .footer {
   flex-shrink: 0;
+}
+
+/* Guard against oversized media/canvases causing horizontal scroll on narrow screens */
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+/* Hero avatar sizing */
+.hero-avatar {
+  width: 176px;
+  height: 176px;
+  overflow: hidden;
+}
+
+.hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Interactive chips & expandable rows */
+.status-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: #212529;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  cursor: pointer;
+}
+
+.status-chip-btn:hover,
+.status-chip-btn.is-selected {
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.16);
+  border-color: #0d6efd;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.risk-row-btn {
+  width: 100%;
+  text-align: left;
+  background: #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.risk-row-btn:hover {
+  background: #f1f3f5;
+}
+
+.timeline-card-btn {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.timeline-card-btn:hover {
+  border-color: rgba(13, 110, 253, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Segmented view toggle */
+.view-mode-toggle {
+  display: inline-flex;
+  background: #e9ecef;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.view-mode-toggle button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  color: #495057;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.view-mode-toggle button.active {
+  background: #0d6efd;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(13, 110, 253, 0.3);
+}
+
+/* Mobile-first responsive refinements */
+@media (max-width: 767.98px) {
+  .display-1 {
+    font-size: 2.5rem !important;
+  }
+
+  .display-4 {
+    font-size: 1.9rem !important;
+    line-height: 1.18;
+  }
+
+  .display-5 {
+    font-size: 1.65rem !important;
+    line-height: 1.2;
+  }
+
+  .display-6 {
+    font-size: 1.55rem !important;
+  }
+
+  .lead {
+    font-size: 1rem !important;
+  }
+
+  .hero-avatar {
+    width: 112px;
+    height: 112px;
+  }
+
+  /* Tighten generous desktop section spacing on phones */
+  .py-5 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Make multi-tab pill bars swipeable horizontally on mobile */
+  .nav-pills,
+  .nav-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    padding-bottom: 4px;
+  }
+
+  .nav-pills::-webkit-scrollbar,
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-pills .nav-item,
+  .nav-tabs .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .nav-pills .nav-link,
+  .nav-tabs .nav-link {
+    white-space: nowrap;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  /* Comfortable tap targets in collapsed mobile nav */
+  .navbar-collapse .nav-link,
+  .navbar-collapse .dropdown-item {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  /* Prevent fixed-width Kid Corner / puzzle containers from overflowing 360px phones */
+  .home-page .btn-lg {
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+  }
 }

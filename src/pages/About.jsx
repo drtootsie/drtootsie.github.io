@@ -60,10 +60,10 @@ const personalInterests = [
 
 const About = () => {
   return (
-    <Container className="py-5">
-      <Row className="align-items-center mb-5">
-        <Col md={5} className="text-center mb-4 mb-md-0">
-          <Image src="./images/bio-photo.jpg" roundedCircle fluid style={{ maxHeight: '300px', width: 'auto' }} className="shadow" alt="Pepper Pancoast" />
+    <Container className="py-3 py-md-5 px-0 px-md-2">
+      <Row className="align-items-center mb-4 mb-md-5">
+        <Col md={5} className="text-center mb-3 mb-md-0">
+          <Image src="./images/bio-photo.jpg" roundedCircle fluid style={{ maxHeight: '240px', width: 'auto' }} className="shadow" alt="Pepper Pancoast" />
         </Col>
         <Col md={7}>
           <h2 className="display-5 fw-bold mb-3">Hello, I&apos;m Pepper.</h2>

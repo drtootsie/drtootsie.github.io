@@ -6,32 +6,30 @@ const MosesBrownTrack = () => {
   const [selectedMeet, setSelectedMeet] = useState(Object.keys(trackData.full_meet_archive)[0]);
 
   return (
-    <Container className="py-5">
-      <Row className="mb-4 align-items-center">
-        <Col md={8}>
-          <h1 className="display-4 fw-bold text-primary">Quakers Performance Hub 🏃‍♂️</h1>
-          <p className="lead text-muted">Moses Brown Track & XC - Season Stats & Meet Archive</p>
+    <Container className="py-3 py-md-5 px-0 px-md-2">
+      <Row className="mb-3 mb-md-4 align-items-center g-2">
+        <Col md={7}>
+          <h1 className="display-4 fw-bold text-primary mb-1">Quakers Performance Hub 🏃‍♂️</h1>
+          <p className="lead text-muted mb-0">Moses Brown Track &amp; XC - Season Stats &amp; Meet Archive</p>
         </Col>
-        <Col md={4} className="text-md-end">
-          <Button 
-            variant="outline-primary" 
-            size="sm" 
-            className="me-2"
-            href="https://ri.milesplit.com/teams/14717-moses-brown-school" 
+        <Col md={5} className="d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+          <Button
+            variant="outline-primary"
+            size="sm"
+            href="https://ri.milesplit.com/teams/14717-moses-brown-school"
             target="_blank"
           >
             📊 MileSplit
           </Button>
-          <Button 
-            variant="outline-secondary" 
-            size="sm" 
-            className="me-2"
-            href="https://github.com/drtootsie/drtootsie.github.io/actions/workflows/sync_stats.yml" 
+          <Button
+            variant="outline-secondary"
+            size="sm"
+            href="https://github.com/drtootsie/drtootsie.github.io/actions/workflows/sync_stats.yml"
             target="_blank"
           >
             🔄 Sync Dashboard
           </Button>
-          <Badge bg="dark" className="fs-5 p-2 px-3 shadow-sm">MB Athletics</Badge>
+          <Badge bg="dark" className="p-2 px-3 shadow-sm">MB Athletics</Badge>
         </Col>
       </Row>
 

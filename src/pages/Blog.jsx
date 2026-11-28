@@ -52,7 +52,7 @@ const Blog = () => {
       </Row>
 
       {/* Post Modal */}
-      <Modal show={!!selectedPost} onHide={handleClose} size="lg" centered>
+      <Modal show={!!selectedPost} onHide={handleClose} size="lg" fullscreen="sm-down" scrollable centered>
         {selectedPost && (
           <>
             <Modal.Header closeButton>

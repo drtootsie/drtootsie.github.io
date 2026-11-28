@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Card, Table, Badge, ProgressBar, Tabs, Tab, Alert } from 'react-bootstrap';
+import { Container, Row, Col, Card, Table, Badge, ProgressBar, Tabs, Tab, Alert, Button } from 'react-bootstrap';
 import fitnessData from '../../data/fitness_stats.json';
 
 const STATUS_VARIANT = {
@@ -11,15 +11,46 @@ const STATUS_VARIANT = {
   danger: 'danger',
 };
 
+const STATUS_DOT_COLOR = {
+  on_track: '#198754',
+  watch: '#f59e0b',
+  at_risk: '#dc3545',
+};
+
 const SEVERITY_META = {
-  high: { bg: 'danger', border: 'border-danger', label: 'HIGH RISK' },
+  high: { bg: 'danger', border: 'border-danger', label: 'HIGH', text: 'white' },
   medium: { bg: 'warning', border: 'border-warning', label: 'WATCH', text: 'dark' },
   low: { bg: 'info', border: 'border-info', label: 'INFO', text: 'dark' },
 };
 
+const PILLAR_SHORT_LABELS = {
+  vo2_max: 'VO2',
+  aerobic_ef: 'EF',
+  decoupling: 'Drift',
+  tendon_acwr: 'ACWR',
+  weekly_volume: 'Vol',
+  tendon_armor: 'Armor',
+  hard_leg_sep: '48h Sep',
+};
+
+const shortPillarValue = (pillar) => {
+  const val = String(pillar.current || '');
+  if (pillar.id === 'vo2_max') return val.replace(' ml/kg/min', '');
+  if (pillar.id === 'tendon_acwr') return val.replace(' ratio', '');
+  if (pillar.id === 'weekly_volume') return val.replace(' (7d)', '');
+  if (pillar.id === 'tendon_armor') return val.split(' ')[0];
+  if (pillar.id === 'hard_leg_sep') return pillar.status === 'on_track' ? 'Clear' : 'Conflict';
+  return val;
+};
+
 const EnduranceLab = () => {
-  const [activeTab, setActiveTab] = useState('roadmap');
-  const { scorecard, goal_tracking, roadmap_2027, shoe_rotation, benchmarks, recent_activities, athlete } = fitnessData;
+  const [activeTab, setActiveTab] = useState('overview');
+  const [viewMode, setViewMode] = useState('simple'); // 'simple' (default) | 'deep'
+  const [selectedPillarId, setSelectedPillarId] = useState(null);
+  const [expandedRisks, setExpandedRisks] = useState({});
+  const [showProtocols, setShowProtocols] = useState(false);
+
+  const { scorecard, goal_tracking, roadmap_2027, shoe_rotation, benchmarks, recent_activities } = fitnessData;
 
   const activeGoal = goal_tracking?.active_goal || {};
   const pillars = goal_tracking?.pillars || [];
@@ -30,14 +61,19 @@ const EnduranceLab = () => {
   const onTrackCount = goal_tracking?.pillar_counts?.on_track ?? 0;
   const totalPillars = goal_tracking?.pillar_counts?.total ?? pillars.length;
 
+  const selectedPillar = pillars.find((p) => p.id === selectedPillarId) || null;
+  const isSimple = viewMode === 'simple';
+
+  const toggleRisk = (id) => {
+    setExpandedRisks((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
-    <Container className="py-5">
-      {/* Header Banner */}
-      <Row className="mb-4 align-items-center">
-        <Col md={8}>
-          <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-            <Badge bg="success" className="px-2 py-1">Quantified Self</Badge>
-            <Badge bg="dark" className="px-2 py-1 border border-secondary">Minimalist Athletics</Badge>
+    <Container className="py-3 py-md-4 px-0 px-md-2">
+      {/* Compact Header + Simple/Deep Toggle */}
+      <Row className="mb-3 align-items-center g-2">
+        <Col xs={12} md={7}>
+          <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
             {goal_tracking?.overall_status && (
               <Badge
                 bg={verdictVariant}
@@ -47,51 +83,65 @@ const EnduranceLab = () => {
                 {goal_tracking.overall_status}
               </Badge>
             )}
+            <span className="text-muted small">
+              Synced {fitnessData.exported_at ? new Date(fitnessData.exported_at).toLocaleDateString() : 'Active'}
+            </span>
           </div>
-          <h1 className="display-4 fw-bold text-primary">Endurance & Telemetry Lab 👟</h1>
-          <p className="lead text-muted mb-0">
-            {athlete?.philosophy || 'Zero-Drop Minimalist Running & Hybrid Cycling Engine'}
-          </p>
+          <h1 className="display-5 fw-bold text-primary mb-0">Endurance Lab 👟</h1>
         </Col>
-        <Col md={4} className="text-md-end mt-3 mt-md-0">
-          <Badge bg="info" text="dark" className="p-2 px-3 fs-6 shadow-sm mb-2 d-inline-block text-wrap">
-            {scorecard?.current_status || 'Spring 2027 Half Marathon Base'}
-          </Badge>
-          <div className="text-muted small">
-            Last Synced: {fitnessData.exported_at ? new Date(fitnessData.exported_at).toLocaleDateString() : 'Active'}
+        <Col xs={12} md={5} className="d-flex flex-wrap align-items-center justify-content-md-end gap-2">
+          <div className="view-mode-toggle" role="group" aria-label="View density toggle">
+            <button
+              type="button"
+              className={isSimple ? 'active' : ''}
+              onClick={() => setViewMode('simple')}
+            >
+              At-a-Glance
+            </button>
+            <button
+              type="button"
+              className={!isSimple ? 'active' : ''}
+              onClick={() => setViewMode('deep')}
+            >
+              Full Telemetry
+            </button>
           </div>
         </Col>
       </Row>
 
-      {/* Primary Telemetry Scorecard */}
-      <Row className="g-3 mb-4">
+      {/* Primary Telemetry Scorecard (2x2 on mobile) */}
+      <Row className="g-2 g-md-3 mb-3">
         <Col xs={6} lg={3}>
           <Card className="h-100 shadow-sm border-0 border-top border-4 border-primary">
-            <Card.Body className="p-3 text-center">
-              <div className="text-muted small fw-semibold text-uppercase">Current VO2 Max</div>
+            <Card.Body className="p-2 p-md-3 text-center">
+              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>VO2 Max</div>
               <div className="display-6 fw-bold text-primary my-1">{scorecard?.vo2_max || 45.1}</div>
-              <div className="text-success small fw-medium">ml/kg/min • RHR {scorecard?.resting_heart_rate_bpm || 63} bpm</div>
+              <div className="text-success fw-medium" style={{ fontSize: '0.75rem' }}>
+                RHR {scorecard?.resting_heart_rate_bpm || 63} bpm
+              </div>
             </Card.Body>
           </Card>
         </Col>
 
         <Col xs={6} lg={3}>
           <Card className="h-100 shadow-sm border-0 border-top border-4 border-success">
-            <Card.Body className="p-3 text-center">
-              <div className="text-muted small fw-semibold text-uppercase">Aerobic Efficiency (EF)</div>
+            <Card.Body className="p-2 p-md-3 text-center">
+              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>Aerobic EF</div>
               <div className="display-6 fw-bold text-success my-1">{scorecard?.aerobic_efficiency_factor || 1.01}</div>
-              <div className="text-muted small fw-medium">{scorecard?.ef_trend_4wk || '+2.4%'} 4-wk trend</div>
+              <div className="text-muted fw-medium" style={{ fontSize: '0.75rem' }}>
+                {scorecard?.ef_trend_4wk || '+2.4%'} (4 wk)
+              </div>
             </Card.Body>
           </Card>
         </Col>
 
         <Col xs={6} lg={3}>
           <Card className="h-100 shadow-sm border-0 border-top border-4 border-warning">
-            <Card.Body className="p-3 text-center">
-              <div className="text-muted small fw-semibold text-uppercase">2026 Run Mileage</div>
+            <Card.Body className="p-2 p-md-3 text-center">
+              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>2026 Miles</div>
               <div className="display-6 fw-bold text-dark my-1">{scorecard?.logged_run_miles_2026 || 95.7}</div>
-              <div className="text-muted small fw-medium">
-                {scorecard?.total_runs_2026 || 23} runs • {scorecard?.outdoor_cycling_base_miles || '~9,200 mi'} bike
+              <div className="text-muted fw-medium" style={{ fontSize: '0.75rem' }}>
+                {scorecard?.total_runs_2026 || 23} runs
               </div>
             </Card.Body>
           </Card>
@@ -99,116 +149,180 @@ const EnduranceLab = () => {
 
         <Col xs={6} lg={3}>
           <Card className="h-100 shadow-sm border-0 border-top border-4 border-danger">
-            <Card.Body className="p-3 text-center">
-              <div className="text-muted small fw-semibold text-uppercase">Tendon Armor Streak</div>
+            <Card.Body className="p-2 p-md-3 text-center">
+              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>Tendon Armor</div>
               <div className="display-6 fw-bold text-danger my-1">{scorecard?.tendon_armor_streak_days || 9}d</div>
-              <div className="text-muted small fw-medium">{scorecard?.tendon_armor_reps_per_leg || 15} heel drops/leg daily</div>
+              <div className="text-muted fw-medium" style={{ fontSize: '0.75rem' }}>
+                {scorecard?.tendon_armor_reps_per_leg || 15}/leg daily
+              </div>
             </Card.Body>
           </Card>
         </Col>
       </Row>
 
-      {/* At-a-Glance On-Track & Risk Strip */}
-      {goal_tracking && (
-        <Alert variant={verdictVariant} className="shadow-sm border-0 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-          <div>
-            <div className="fw-bold fs-6">
-              🎯 Training Goal Status: {goal_tracking.overall_status}
-            </div>
-            <div className="small mb-0">{goal_tracking.summary}</div>
-          </div>
-          <div className="d-flex flex-wrap gap-2 flex-shrink-0">
-            <Badge bg="dark" className="px-2 py-2">
-              {onTrackCount}/{totalPillars} Pillars On Track
-            </Badge>
-            <Badge bg={highRiskCount > 0 ? 'danger' : (totalRiskCount > 0 ? 'warning' : 'success')} text={highRiskCount === 0 && totalRiskCount > 0 ? 'dark' : 'white'} className="px-2 py-2">
-              {totalRiskCount === 0 ? '0 Active Risks' : `${totalRiskCount} Risk${totalRiskCount === 1 ? '' : 's'} (${highRiskCount} High)`}
-            </Badge>
-          </div>
-        </Alert>
-      )}
-
-      {/* Tabs Section */}
-      <Tabs activeKey={activeTab} onSelect={(k) => setActiveTab(k)} id="endurance-lab-tabs" className="mb-4 nav-pills">
-        {/* Tab 1: Training Goals, On-Track Check & Risk Radar */}
-        <Tab eventKey="roadmap" title="🎯 Goals, Track & Risks">
-          {/* Active Goal Hero Card */}
+      {/* Swipeable Mobile Tabs */}
+      <Tabs
+        activeKey={activeTab}
+        onSelect={(k) => setActiveTab(k)}
+        id="endurance-lab-tabs"
+        className="mb-3 nav-pills"
+      >
+        {/* Tab 1: Overview (Simple Default vs Deep Toggle) */}
+        <Tab eventKey="overview" title="🎯 Overview">
           {goal_tracking && (
-            <Card className="shadow-sm border-0 mb-4">
-              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <span className="fw-bold">Active Block: {activeGoal.name || 'Spring 2027 Half Marathon'}</span>
-                <div className="d-flex gap-2">
-                  <Badge bg="primary">{activeGoal.goal_time || 'Sub-2:00:00'} ({activeGoal.goal_pace || '9:09 /mi'})</Badge>
-                  <Badge bg="success">{activeGoal.days_remaining ?? 140}d to Race</Badge>
-                </div>
+            <Card className="shadow-sm border-0 mb-3">
+              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                <span className="fw-bold small">
+                  {activeGoal.goal_time || 'Sub-2:00:00'} Half Marathon ({activeGoal.goal_pace || '9:09 /mi'})
+                </span>
+                <Badge bg="success">{activeGoal.days_remaining ?? 140}d to Race</Badge>
               </Card.Header>
-              <Card.Body>
-                <Row className="g-3 align-items-center mb-3">
-                  <Col md={7}>
-                    <div className="small text-muted text-uppercase fw-semibold">Current Phase</div>
-                    <div className="fw-bold text-dark">{activeGoal.week_label}</div>
-                    <div className="small text-muted mt-1">
-                      Target Race: <strong>{activeGoal.target_date}</strong> • Primary Shoe: <strong>{activeGoal.primary_shoe}</strong>
-                    </div>
-                  </Col>
-                  <Col md={5}>
-                    <div className="d-flex justify-content-between small text-muted mb-1">
-                      <span>Block Progress (Week {activeGoal.current_week} of {activeGoal.total_weeks})</span>
-                      <strong>{activeGoal.block_progress_pct}%</strong>
-                    </div>
-                    <ProgressBar now={activeGoal.block_progress_pct} variant="primary" style={{ height: '10px' }} />
-                    <div className="d-flex justify-content-between small text-muted mt-2">
-                      <span>7-Day Volume: <strong>{activeGoal.actual_7d_miles} mi</strong></span>
-                      <span>Wk {activeGoal.current_week} Plan: <strong>{activeGoal.weekly_target_miles} mi</strong></span>
-                    </div>
-                  </Col>
-                </Row>
+              <Card.Body className="p-3">
+                {/* Block Progress Row */}
+                <div className="d-flex justify-content-between align-items-baseline flex-wrap gap-1 mb-1">
+                  <div className="fw-semibold small text-dark">
+                    Week {activeGoal.current_week} of {activeGoal.total_weeks} • {activeGoal.target_date}
+                  </div>
+                  <div className="small text-muted">
+                    7d: <strong>{activeGoal.actual_7d_miles} mi</strong> / {activeGoal.weekly_target_miles} mi plan
+                  </div>
+                </div>
+                <ProgressBar
+                  now={activeGoal.block_progress_pct}
+                  variant="primary"
+                  style={{ height: '8px' }}
+                  className="mb-3"
+                />
 
-                {/* Pillar Readiness Grid */}
-                <h6 className="fw-bold text-uppercase text-muted small mb-3 border-top pt-3">
-                  On-Track Readiness Pillars ({onTrackCount}/{totalPillars} On Track)
-                </h6>
-                <Row className="g-3">
-                  {pillars.map((p) => {
-                    const variant = STATUS_VARIANT[p.status] || 'secondary';
-                    return (
-                      <Col md={6} key={p.id}>
-                        <div className="p-3 bg-light rounded-3 h-100 border">
-                          <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                            <span className="fw-bold text-dark small">{p.label}</span>
-                            <Badge bg={variant} text={variant === 'warning' ? 'dark' : 'white'}>
-                              {p.status_label}
-                            </Badge>
-                          </div>
-                          <div className="d-flex justify-content-between small mb-1">
-                            <span className="fw-semibold text-primary">{p.current}</span>
-                            <span className="text-muted">Target: {p.target}</span>
-                          </div>
-                          <ProgressBar now={p.progress_pct} variant={variant} style={{ height: '6px' }} className="mb-2" />
-                          <div className="text-muted" style={{ fontSize: '0.8rem' }}>{p.detail}</div>
+                {/* Pillars: Compact Chips in Simple Mode, Full Cards in Deep Mode */}
+                <div className="d-flex justify-content-between align-items-center mb-2">
+                  <span className="fw-bold text-uppercase text-muted" style={{ fontSize: '0.72rem' }}>
+                    Readiness ({onTrackCount}/{totalPillars} On Track)
+                  </span>
+                  {isSimple && (
+                    <span className="text-muted" style={{ fontSize: '0.72rem' }}>Tap chip for details</span>
+                  )}
+                </div>
+
+                {isSimple ? (
+                  <>
+                    <div className="d-flex flex-wrap gap-2">
+                      {pillars.map((p) => {
+                        const dotColor = STATUS_DOT_COLOR[p.status] || '#6c757d';
+                        const isSelected = selectedPillarId === p.id;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            className={`status-chip-btn ${isSelected ? 'is-selected' : ''}`}
+                            onClick={() => setSelectedPillarId(isSelected ? null : p.id)}
+                          >
+                            <span className="status-dot" style={{ backgroundColor: dotColor }} />
+                            <span className="text-muted fw-normal">{PILLAR_SHORT_LABELS[p.id] || p.label}</span>
+                            <span>{shortPillarValue(p)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {selectedPillar && (
+                      <div className="mt-3 p-2 px-3 bg-light rounded-3 border small">
+                        <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
+                          <strong className="text-dark">{selectedPillar.label}</strong>
+                          <Badge
+                            bg={STATUS_VARIANT[selectedPillar.status] || 'secondary'}
+                            text={selectedPillar.status === 'watch' ? 'dark' : 'white'}
+                          >
+                            {selectedPillar.status_label}
+                          </Badge>
                         </div>
-                      </Col>
-                    );
-                  })}
-                </Row>
+                        <div className="text-muted">
+                          <strong>{selectedPillar.current}</strong> vs Target {selectedPillar.target} — {selectedPillar.detail}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Row className="g-2 g-md-3">
+                    {pillars.map((p) => {
+                      const variant = STATUS_VARIANT[p.status] || 'secondary';
+                      return (
+                        <Col md={6} key={p.id}>
+                          <div className="p-3 bg-light rounded-3 h-100 border">
+                            <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
+                              <span className="fw-bold text-dark small">{p.label}</span>
+                              <Badge bg={variant} text={variant === 'warning' ? 'dark' : 'white'}>
+                                {p.status_label}
+                              </Badge>
+                            </div>
+                            <div className="d-flex justify-content-between small mb-1">
+                              <span className="fw-semibold text-primary">{p.current}</span>
+                              <span className="text-muted">Target: {p.target}</span>
+                            </div>
+                            <ProgressBar now={p.progress_pct} variant={variant} style={{ height: '6px' }} className="mb-2" />
+                            <div className="text-muted" style={{ fontSize: '0.8rem' }}>{p.detail}</div>
+                          </div>
+                        </Col>
+                      );
+                    })}
+                  </Row>
+                )}
               </Card.Body>
             </Card>
           )}
 
-          {/* Active Risk Radar */}
+          {/* Risk Guardrails: 1-Line Expandable Headlines in Simple Mode, Full Cards in Deep Mode */}
           {goal_tracking && (
-            <Card className="shadow-sm border-0 mb-4">
-              <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center">
-                <span className="fw-bold">🛡️ Training Risk Radar & Guardrails</span>
-                <Badge bg={highRiskCount > 0 ? 'danger' : (totalRiskCount > 0 ? 'warning' : 'success')} text={highRiskCount === 0 && totalRiskCount > 0 ? 'dark' : 'white'}>
+            <Card className="shadow-sm border-0 mb-3">
+              <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
+                <span className="fw-bold small">🛡️ Guardrails &amp; Risks</span>
+                <Badge
+                  bg={highRiskCount > 0 ? 'danger' : (totalRiskCount > 0 ? 'warning' : 'success')}
+                  text={highRiskCount === 0 && totalRiskCount > 0 ? 'dark' : 'white'}
+                >
                   {totalRiskCount === 0 ? 'All Clear' : `${totalRiskCount} Active`}
                 </Badge>
               </Card.Header>
-              <Card.Body>
+              <Card.Body className="p-3">
                 {risks.length === 0 ? (
-                  <Alert variant="success" className="mb-0">
-                    <strong>All Green:</strong> Zero active injury, load, or aerobic durability risks detected.
+                  <Alert variant="success" className="mb-0 py-2 small">
+                    <strong>All Green:</strong> Zero active load or durability flags.
                   </Alert>
+                ) : isSimple ? (
+                  <div className="d-flex flex-column gap-2">
+                    {risks.map((risk) => {
+                      const meta = SEVERITY_META[risk.severity] || SEVERITY_META.low;
+                      const isOpen = Boolean(expandedRisks[risk.id]);
+                      return (
+                        <button
+                          key={risk.id}
+                          type="button"
+                          className={`risk-row-btn ${meta.border}`}
+                          onClick={() => toggleRisk(risk.id)}
+                          aria-expanded={isOpen}
+                        >
+                          <div className="d-flex justify-content-between align-items-center gap-2">
+                            <div className="d-flex align-items-center gap-2 min-w-0">
+                              <Badge bg={meta.bg} text={meta.text} className="flex-shrink-0">
+                                {meta.label}
+                              </Badge>
+                              <span className="fw-semibold text-dark small">{risk.title}</span>
+                            </div>
+                            <span className="text-muted small flex-shrink-0">{isOpen ? '▴' : '▾'}</span>
+                          </div>
+                          {isOpen && (
+                            <div className="mt-2 pt-2 border-top small">
+                              <div className="text-secondary mb-1">
+                                <strong>Signal:</strong> {risk.metric}
+                              </div>
+                              <div className="text-dark">
+                                <strong>Action:</strong> {risk.mitigation}
+                              </div>
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
                 ) : (
                   <Row className="g-3">
                     {risks.map((risk) => {
@@ -218,7 +332,7 @@ const EnduranceLab = () => {
                           <Card className={`h-100 border-0 border-start border-4 ${meta.border} bg-light`}>
                             <Card.Body className="p-3">
                               <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-                                <Badge bg={meta.bg} text={meta.text || 'white'}>{meta.label}</Badge>
+                                <Badge bg={meta.bg} text={meta.text}>{meta.label}</Badge>
                                 <span className="text-muted small fw-semibold">{risk.category}</span>
                               </div>
                               <div className="fw-bold text-dark mb-1">{risk.title}</div>
@@ -238,9 +352,37 @@ const EnduranceLab = () => {
               </Card.Body>
             </Card>
           )}
+        </Tab>
 
-          {/* 2027 Macrocycle Roadmap */}
-          <Card className="shadow-sm border-0">
+        {/* Tab 2: 2027 Race Roadmap (Mobile Cards + Desktop Table) */}
+        <Tab eventKey="roadmap" title="🗺️ Roadmap">
+          {/* Mobile Cards */}
+          <div className="d-md-none d-flex flex-column gap-2">
+            {roadmap_2027?.map((m, idx) => (
+              <Card key={idx} className={`shadow-sm border-0 ${idx === 0 ? 'border-start border-4 border-success' : ''}`}>
+                <Card.Body className="p-3">
+                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <div>
+                      <div className="fw-bold text-primary">{m.event}</div>
+                      <div className="small text-muted">{m.target_date}</div>
+                    </div>
+                    <Badge bg="dark" className="px-2 py-1">{m.goal_time}</Badge>
+                  </div>
+                  <div className="d-flex flex-wrap gap-2 small mt-2">
+                    <span className="text-success fw-semibold">{m.goal_pace}</span>
+                    {m.target_vo2 && <span className="text-muted">• VO2 {m.target_vo2}+</span>}
+                    <span className="badge bg-light text-dark border">{m.footwear}</span>
+                  </div>
+                  {!isSimple && m.strategy && (
+                    <div className="small text-muted mt-2 pt-2 border-top">{m.strategy}</div>
+                  )}
+                </Card.Body>
+              </Card>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <Card className="d-none d-md-block shadow-sm border-0">
             <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center">
               <span className="fw-bold">2027 Macrocycle Race Roadmap</span>
               <Badge bg="success">Next: {roadmap_2027?.[0]?.target_date || 'April 17, 2027'}</Badge>
@@ -252,16 +394,16 @@ const EnduranceLab = () => {
                     <th className="ps-4">Target Date</th>
                     <th>Event</th>
                     <th>Goal Time</th>
-                    <th>Target Pace</th>
-                    <th>Target VO2</th>
+                    <th>Pace</th>
+                    <th>VO2</th>
                     <th>Footwear</th>
-                    <th className="pe-4">Strategic Execution</th>
+                    <th className="pe-4">Execution</th>
                   </tr>
                 </thead>
                 <tbody>
                   {roadmap_2027?.map((m, idx) => (
                     <tr key={idx} className={idx === 0 ? 'table-success bg-opacity-25' : ''}>
-                      <td className="ps-4 fw-bold">{m.target_date}</td>
+                      <td className="ps-4 fw-bold text-nowrap">{m.target_date}</td>
                       <td>
                         <span className="fw-semibold text-primary">{m.event}</span>
                         {m.status && (
@@ -270,8 +412,8 @@ const EnduranceLab = () => {
                           </Badge>
                         )}
                       </td>
-                      <td><Badge bg="dark" className="fs-6 px-2">{m.goal_time}</Badge></td>
-                      <td className="fw-medium text-success">{m.goal_pace}</td>
+                      <td><Badge bg="dark" className="px-2">{m.goal_time}</Badge></td>
+                      <td className="fw-medium text-success text-nowrap">{m.goal_pace}</td>
                       <td className="fw-medium">{m.target_vo2 ? `${m.target_vo2}+` : '—'}</td>
                       <td><span className="badge bg-light text-dark border">{m.footwear}</span></td>
                       <td className="pe-4 text-muted small">{m.strategy}</td>
@@ -283,34 +425,33 @@ const EnduranceLab = () => {
           </Card>
         </Tab>
 
-        {/* Tab 2: Minimalist Shoe Rotation */}
-        <Tab eventKey="shoes" title="👟 Minimalist Shoe Rotation">
-          <Row className="g-3">
+        {/* Tab 3: Minimalist Shoe Rotation */}
+        <Tab eventKey="shoes" title="👟 Shoes">
+          <Row className="g-2 g-md-3">
             {shoe_rotation?.map((shoe, idx) => (
-              <Col md={4} key={idx}>
+              <Col xs={12} md={4} key={idx}>
                 <Card className="h-100 shadow-sm border-0">
-                  <Card.Header className="bg-light d-flex justify-content-between align-items-center">
-                    <span className="fw-bold">{shoe.name}</span>
+                  <Card.Header className="bg-light d-flex justify-content-between align-items-center py-2 px-3">
+                    <span className="fw-bold small">{shoe.name}</span>
                     <Badge bg={shoe.role.includes('Primary') ? 'primary' : 'secondary'}>{shoe.role}</Badge>
                   </Card.Header>
-                  <Card.Body>
-                    <div className="mb-2">
-                      <div className="d-flex justify-content-between small text-muted mb-1">
-                        <span>Odometer</span>
-                        <span><strong>{shoe.miles}</strong> / {shoe.max_miles} mi ({shoe.wear_pct}%)</span>
-                      </div>
-                      <ProgressBar
-                        now={shoe.wear_pct}
-                        variant={shoe.wear_pct > 80 ? 'danger' : (shoe.wear_pct > 50 ? 'warning' : 'success')}
-                        style={{ height: '8px' }}
-                      />
+                  <Card.Body className="p-3">
+                    <div className="d-flex justify-content-between small text-muted mb-1">
+                      <span>{shoe.miles} / {shoe.max_miles} mi</span>
+                      <strong>{shoe.wear_pct}%</strong>
                     </div>
-                    <div className="small text-muted mt-3">
-                      <div><strong>Model:</strong> {shoe.model}</div>
-                      <div><strong>Tendon Multiplier:</strong> {shoe.tendon_multiplier}x load</div>
-                      <div><strong>Status:</strong> <span className="text-success fw-bold">{shoe.status}</span></div>
-                      {shoe.notes && <div className="mt-2 text-secondary">{shoe.notes}</div>}
+                    <ProgressBar
+                      now={shoe.wear_pct}
+                      variant={shoe.wear_pct > 80 ? 'danger' : (shoe.wear_pct > 50 ? 'warning' : 'success')}
+                      style={{ height: '8px' }}
+                    />
+                    <div className="d-flex justify-content-between small text-muted mt-2">
+                      <span>Tendon: <strong>{shoe.tendon_multiplier}x</strong></span>
+                      <span className="text-success fw-bold">{shoe.status}</span>
                     </div>
+                    {!isSimple && shoe.notes && (
+                      <div className="small text-secondary mt-2 pt-2 border-top">{shoe.notes}</div>
+                    )}
                   </Card.Body>
                 </Card>
               </Col>
@@ -318,11 +459,42 @@ const EnduranceLab = () => {
           </Row>
         </Tab>
 
-        {/* Tab 3: Decoupling Benchmarks */}
-        <Tab eventKey="benchmarks" title="🔬 Cardiac Decoupling & Benchmarks">
-          <Card className="shadow-sm border-0 mb-4">
+        {/* Tab 4: Decoupling Benchmarks (Mobile Cards + Collapsible Protocol) */}
+        <Tab eventKey="benchmarks" title="🔬 Benchmarks">
+          {/* Mobile Cards */}
+          <div className="d-md-none d-flex flex-column gap-2 mb-3">
+            {benchmarks?.map((b, idx) => (
+              <Card key={idx} className="shadow-sm border-0">
+                <Card.Body className="p-3">
+                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <div>
+                      <div className="fw-bold text-primary small">{b.title}</div>
+                      <div className="text-muted" style={{ fontSize: '0.78rem' }}>{b.date}</div>
+                    </div>
+                    <Badge
+                      bg={b.decoupling_pct < 5.0 ? 'success' : (b.decoupling_pct <= 8.0 ? 'warning' : 'danger')}
+                      text={b.decoupling_pct >= 5.0 && b.decoupling_pct <= 8.0 ? 'dark' : 'white'}
+                    >
+                      {b.decoupling_pct}% drift
+                    </Badge>
+                  </div>
+                  <div className="d-flex flex-wrap gap-2 small mt-1">
+                    <span>{b.distance_miles} mi @ {b.pace}</span>
+                    {b.avg_hr && <span className="text-muted">• {b.avg_hr} bpm</span>}
+                    <span className="fw-bold">• {b.grade}</span>
+                  </div>
+                  {!isSimple && b.notes && (
+                    <div className="text-muted small mt-2 pt-2 border-top">{b.notes}</div>
+                  )}
+                </Card.Body>
+              </Card>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <Card className="d-none d-md-block shadow-sm border-0 mb-3">
             <Card.Header className="bg-dark text-white">
-              <span className="fw-bold">Aerobic Decoupling (Pa:HR) & Baseline Tests</span>
+              <span className="fw-bold">Aerobic Decoupling (Pa:HR) &amp; Baseline Tests</span>
             </Card.Header>
             <Card.Body className="p-0">
               <Table responsive hover className="mb-0 align-middle">
@@ -334,7 +506,7 @@ const EnduranceLab = () => {
                     <th>Avg HR</th>
                     <th>Decoupling</th>
                     <th>Grade</th>
-                    <th className="pe-4">Telemetry Notes</th>
+                    <th className="pe-4">Notes</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -361,29 +533,63 @@ const EnduranceLab = () => {
             </Card.Body>
           </Card>
 
+          {/* Collapsible Protocol Reference */}
           <Card className="bg-light border-0 shadow-sm">
-            <Card.Body className="p-4">
-              <h5 className="fw-bold text-primary mb-2">Physiological Protocol Standards</h5>
-              <Row className="g-3 text-muted small">
-                <Col md={6}>
-                  <p className="mb-1"><strong>• Efficiency Factor (EF):</strong> <code>Speed (m/min) / Average Heart Rate (bpm)</code>. Tracks cardiac output efficiency per heartbeat without pace distortion.</p>
-                  <p className="mb-0"><strong>• Aerobic Decoupling:</strong> Target is &lt; 5.0% over 45–60 min steady running to confirm robust capillary density before advancing race volume.</p>
-                </Col>
-                <Col md={6}>
-                  <p className="mb-1"><strong>• 48-Hour Hard-Leg Separation:</strong> Strict rule separating high-intensity Peloton rides from running quality sessions.</p>
-                  <p className="mb-0"><strong>• Dual-Option Training:</strong> Paired outdoor GPS distance with indoor treadmill duration at 1.0–1.5% incline to avoid accelerometer drift.</p>
-                </Col>
-              </Row>
+            <Card.Body className="p-3">
+              <div className="d-flex justify-content-between align-items-center">
+                <span className="fw-bold text-primary small">Physiological Protocol Standards</span>
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="p-0 text-decoration-none fw-semibold"
+                  onClick={() => setShowProtocols((prev) => !prev)}
+                >
+                  {showProtocols ? 'Hide ▴' : 'Show reference ▾'}
+                </Button>
+              </div>
+              {showProtocols && (
+                <Row className="g-2 text-muted small mt-2 pt-2 border-top">
+                  <Col md={6}>
+                    <p className="mb-1"><strong>Efficiency Factor (EF):</strong> <code>Speed / Avg HR</code>. Tracks aerobic output per heartbeat.</p>
+                    <p className="mb-0"><strong>Decoupling:</strong> Target &lt; 5.0% over 45–60 min steady runs.</p>
+                  </Col>
+                  <Col md={6}>
+                    <p className="mb-1"><strong>48h Hard-Leg Separation:</strong> Keeps hard Peloton rides off the day before key runs.</p>
+                    <p className="mb-0"><strong>Dual-Option Runs:</strong> Outdoor GPS distance paired with indoor time @ 1.0–1.5% incline.</p>
+                  </Col>
+                </Row>
+              )}
             </Card.Body>
           </Card>
         </Tab>
 
-        {/* Tab 4: Recent Activities */}
-        <Tab eventKey="activities" title="📋 Recent Training Ledger">
-          <Card className="shadow-sm border-0">
+        {/* Tab 5: Recent Activities (Mobile Cards + Desktop Table) */}
+        <Tab eventKey="activities" title="📋 Log">
+          {/* Mobile Cards */}
+          <div className="d-md-none d-flex flex-column gap-2">
+            {recent_activities?.map((act, idx) => (
+              <Card key={idx} className="shadow-sm border-0">
+                <Card.Body className="p-3">
+                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <div className="fw-semibold text-primary small">{act.title}</div>
+                    <Badge bg="secondary" className="flex-shrink-0">{act.sport}</Badge>
+                  </div>
+                  <div className="d-flex flex-wrap gap-2 small text-muted">
+                    <span>{act.date}</span>
+                    {act.distance_miles && <span>• <strong>{act.distance_miles} mi</strong></span>}
+                    <span>• {act.duration}</span>
+                    {act.avg_hr && <span>• {act.avg_hr} bpm</span>}
+                  </div>
+                </Card.Body>
+              </Card>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <Card className="d-none d-md-block shadow-sm border-0">
             <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center">
-              <span className="fw-bold">Sanitized Quantified-Self Activities (Zero GPS / Private Exclusions)</span>
-              <Badge bg="secondary">{recent_activities?.length || 0} Sessions Logged</Badge>
+              <span className="fw-bold">Recent Training Sessions</span>
+              <Badge bg="secondary">{recent_activities?.length || 0} Logged</Badge>
             </Card.Header>
             <Card.Body className="p-0">
               <Table responsive hover className="mb-0 align-middle">

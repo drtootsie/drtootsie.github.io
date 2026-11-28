@@ -41,7 +41,21 @@ async function run() {
     }
 
     assert.equal(errors.length, 0, `Unexpected page errors: ${errors.join('; ')}`);
-    console.log(`✅ Personal Site Playwright smoke tests passed across ${ROUTES.length} routes.`);
+
+    // Mobile viewport (375x812) horizontal-overflow smoke check on core routes
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const route of ['/', '/#/projects/endurance-lab', '/#/about', '/#/blog', '/#/hub']) {
+      currentRoute = `mobile:${route}`;
+      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(200);
+      const overflow = await page.evaluate(() => {
+        return document.documentElement.scrollWidth - window.innerWidth;
+      });
+      assert.ok(overflow <= 2, `Mobile horizontal overflow (${overflow}px) on ${route}`);
+    }
+
+    assert.equal(errors.length, 0, `Unexpected mobile page errors: ${errors.join('; ')}`);
+    console.log(`✅ Personal Site Playwright smoke + mobile viewport tests passed across ${ROUTES.length} routes.`);
   } finally {
     await browser.close();
   }
