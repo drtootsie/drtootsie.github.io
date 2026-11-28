@@ -5,8 +5,8 @@ const PicturePuzzle = () => {
   const [pieces, setPieces] = useState([]);
   const [solved, setSolved] = useState(false);
   
-  // Use a nice dog image from Unsplash
-  const imageUrl = "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=400&q=80";
+  // Local bundled puppy illustration (zero external CDN dependency)
+  const imageUrl = `${import.meta.env.BASE_URL}images/puppy-puzzle.svg`;
 
   useEffect(() => {
     initializePuzzle();

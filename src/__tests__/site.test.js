@@ -192,6 +192,35 @@ describe('Resume & Blog Data Integrity', () => {
       'utf-8'
     );
     expect(privacyHtml.toLowerCase()).toContain('privacy');
+
+    // Local favicon & Puppy Puzzle SVG assets (no brittle third-party image CDNs)
+    const indexHtml = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf-8');
+    expect(indexHtml).toContain('/favicon.svg');
+    expect(indexHtml).not.toContain('raw.githubusercontent.com');
+    expect(fs.existsSync(path.join(REPO_ROOT, 'public/favicon.svg'))).toBe(true);
+    expect(fs.existsSync(path.join(REPO_ROOT, 'public/images/puppy-puzzle.svg'))).toBe(true);
+
+    const puzzleSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'src/components/KidsCorner/PicturePuzzle.jsx'),
+      'utf-8'
+    );
+    expect(puzzleSrc).toContain('puppy-puzzle.svg');
+    expect(puzzleSrc).not.toContain('unsplash.com');
+
+    // GitHub Projects points to real org repo & Mocktail Recipes is fully stocked
+    const ghSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'src/pages/projects/GitHubProjects.jsx'),
+      'utf-8'
+    );
+    expect(ghSrc).toContain('https://github.com/turnbasedbesties/turn-based-besties');
+    expect(ghSrc).not.toContain('https://github.com/drtootsie/turn-based-besties');
+
+    const mocktailSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'src/pages/projects/MocktailRecipes.jsx'),
+      'utf-8'
+    );
+    expect(mocktailSrc).not.toContain('Coming Soon');
+    expect(mocktailSrc).toContain('100% Gluten-Free');
   });
 });
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#sky)"/>
+  <!-- Sun in top-left quadrant -->
+  <circle cx="66" cy="66" r="34" fill="#fde047"/>
+  <!-- Cloud in top-right quadrant -->
+  <g fill="#ffffff" opacity="0.95">
+    <circle cx="315" cy="68" r="22"/>
+    <circle cx="340" cy="62" r="26"/>
+    <circle cx="362" cy="72" r="18"/>
+  </g>
+  <!-- Grass hills at bottom -->
+  <ellipse cx="100" cy="395" rx="150" ry="60" fill="#4ade80"/>
+  <ellipse cx="320" cy="395" rx="150" ry="65" fill="#22c55e"/>
+  <!-- Floppy Ears -->
+  <ellipse cx="96" cy="195" rx="44" ry="82" transform="rotate(14 96 195)" fill="#92400e"/>
+  <ellipse cx="304" cy="195" rx="44" ry="82" transform="rotate(-14 304 195)" fill="#92400e"/>
+  <!-- Body & Paws -->
+  <ellipse cx="200" cy="335" rx="95" ry="75" fill="url(#fur)"/>
+  <ellipse cx="200" cy="340" rx="52" ry="52" fill="#fef3c7"/>
+  <ellipse cx="145" cy="378" rx="28" ry="18" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+  <ellipse cx="255" cy="378" rx="28" ry="18" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+  <!-- Red Collar + Gold Tag -->
+  <path d="M132 278 Q200 306 268 278" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="200" cy="300" r="14" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+  <text x="200" y="305" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="bold" fill="#78350f">★</text>
+  <!-- Head -->
+  <circle cx="200" cy="182" r="98" fill="url(#fur)"/>
+  <!-- Forehead Spot -->
+  <ellipse cx="152" cy="148" rx="34" ry="28" fill="#92400e" opacity="0.65"/>
+  <!-- Snout / Muzzle -->
+  <ellipse cx="200" cy="218" rx="54" ry="40" fill="#fef3c7"/>
+  <!-- Eyes -->
+  <circle cx="158" cy="168" r="15" fill="#1e293b"/>
+  <circle cx="163" cy="163" r="5" fill="#ffffff"/>
+  <circle cx="242" cy="168" r="15" fill="#1e293b"/>
+  <circle cx="247" cy="163" r="5" fill="#ffffff"/>
+  <!-- Nose -->
+  <ellipse cx="200" cy="202" rx="20" ry="14" fill="#1e293b"/>
+  <ellipse cx="195" cy="198" rx="5" ry="3" fill="#94a3b8"/>
+  <!-- Happy Smile & Tongue -->
+  <path d="M174 226 Q187 242 200 228 Q213 242 226 226" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M190 234 Q200 264 210 234 Z" fill="#fb7185" stroke="#e11d48" stroke-width="2"/>
+  <!-- Flowers -->
+  <circle cx="52" cy="356" r="10" fill="#f472b6"/>
+  <circle cx="52" cy="356" r="4" fill="#fde047"/>
+  <circle cx="348" cy="352" r="10" fill="#a78bfa"/>
+  <circle cx="348" cy="352" r="4" fill="#fde047"/>
+</svg>
