@@ -9,6 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run src/__tests__",
+    "test:snapshots": "vitest run src/__tests__/snapshots.test.js",
+    "test:snapshots:update": "vitest run src/__tests__/snapshots.test.js -u",
+    "test:e2e:snapshots": "node e2e/snapshots.spec.mjs",
+    "test:e2e:snapshots:update": "node e2e/snapshots.spec.mjs --update",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },

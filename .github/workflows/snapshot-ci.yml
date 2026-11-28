@@ -1,0 +1,76 @@
+name: Browser Snapshot Testing (ARIA & Visual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: 'Record & commit refreshed Linux Chromium snapshot baselines'
+        required: false
+        default: false
+        type: boolean
+      include_visual:
+        description: 'Also run PNG visual pixel snapshots alongside ARIA snapshots'
+        required: false
+        default: false
+        type: boolean
+  pull_request:
+    branches:
+      - develop
+
+permissions:
+  contents: write
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest Structural & Cross-Framework Snapshots
+        run: npm run test:snapshots
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright ARIA (& optional Visual) Snapshots
+        env:
+          UPDATE_SNAPSHOTS: ${{ inputs.update_baselines == true && '1' || '0' }}
+          VISUAL_SNAPSHOTS: ${{ inputs.include_visual == true && '1' || '0' }}
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          SERVER_PID=$!
+          npx --yes wait-on http://127.0.0.1:4173
+          if [ "$UPDATE_SNAPSHOTS" = "1" ] || [ -d "e2e/__snapshots__/aria" ]; then
+            SMOKE_URL=http://127.0.0.1:4173 node e2e/snapshots.spec.mjs
+          else
+            echo "ℹ️ No committed ARIA baselines yet. Trigger workflow_dispatch with update_baselines=true to record initial Linux Chromium baselines."
+          fi
+          kill $SERVER_PID || true
+
+      - name: Commit updated Linux Chromium baselines (manual update mode only)
+        if: github.event_name == 'workflow_dispatch' && inputs.update_baselines == true
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add e2e/__snapshots__
+          if git diff --staged --quiet; then
+            echo "No snapshot baseline changes."
+          else
+            git commit -m "test(snapshots): update Linux Chromium ARIA/visual baselines"
+            git push
+          fi
