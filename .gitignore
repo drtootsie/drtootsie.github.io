@@ -11,3 +11,4 @@ test-results/
 playwright-report/
 screenshots/
 .visual-baselines/
+*.actual.png

@@ -1,0 +1,3703 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Cross-Framework Snapshot Portability (React vs Angular vs Vue) > extracts identical structural skeletons across React, Angular, and Vue 1`] = `
+"<section>
+  <header>
+    <h2> CareFabric Status
+  </header>
+  <main>
+    [button] View Telemetry
+    [link] Open Dashboard -> /dashboard
+  </main>
+  <footer>
+  </footer>
+</section>"
+`;
+
+exports[`Cross-Framework Snapshot Portability (React vs Angular vs Vue) > normalizes equivalent React, Angular, and Vue DOM outputs to the exact same canonical HTML snapshot 1`] = `
+"<section class="card shadow-sm">
+  <header>
+    <h2 id="snapshot-id-1">
+      CareFabric Status
+    </h2>
+  </header>
+  <main>
+    <button aria-labelledby="snapshot-id-1" class="btn btn-primary">
+      View Telemetry
+    </button>
+    <a href="/dashboard">
+      Open Dashboard
+    </a>
+  </main>
+  <footer>
+    &copy; [YEAR] Engineering Platform
+  </footer>
+</section>"
+`;
+
+exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Endurance Lab (/projects/endurance-lab) 1`] = `
+"<nav>
+  [link] Pancoast Adventures -> /
+  [link] Home -> /
+  [link] Endurance Lab 👟 -> /projects/endurance-lab
+  [link] Family Hub 🚀 -> /hub
+  [link] Projects & Tools 🛠️ -> #
+  [link] Blog -> /blog
+  [link] About -> /about
+</nav>
+<main>
+  <h1> Endurance Lab 👟
+  [button] At-a-Glance
+  [button] Full Telemetry
+  [tab] 🎯 Overview
+  [tab] 🗺️ Roadmap
+  [tab] 👟 Shoes
+  [tab] 🔬 Benchmarks
+  [tab] 📋 Log
+  [button] VO2 <NUM>
+  [button] EF <NUM> (+<NUM>%)
+  [button] Drift <NUM>%
+  [button] ACWR <NUM>
+  [button] Vol <METRIC>
+  [button] Armor <METRIC>
+  [button] 48h Sep Clear
+  [button] HIGH Zero-Drop Tendon Load Spike (ACWR <NUM>) ▾
+  [button] HIGH High Late-Run Cardiac Drift (<NUM>% Pa:HR) ▾
+  [button] WATCH Autonomic Recovery Priority (Readiness <NUM>/<NUM>) ▾
+  [button] INFO Sleep Recovery Sync Stale (Health Connect) ▾
+  [col] Target Date
+  [col] Event
+  [col] Goal Time
+  [col] Pace
+  [col] VO2
+  [col] Footwear
+  [col] Execution
+  [col] Date
+  [col] Test Name
+  [col] Volume / Pace
+  [col] Avg HR
+  [col] Decoupling
+  [col] Grade
+  [col] Notes
+  [button] Show reference ▾
+  [col] Date
+  [col] Activity
+  [col] Sport
+  [col] Distance
+  [col] Duration
+  [col] Avg HR
+  [col] Focus
+</main>
+<footer>
+</footer>"
+`;
+
+exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Quakers Track (/projects/quakers-track) 1`] = `
+"<nav>
+  [link] Pancoast Adventures -> /
+  [link] Home -> /
+  [link] Endurance Lab 👟 -> /projects/endurance-lab
+  [link] Family Hub 🚀 -> /hub
+  [link] Projects & Tools 🛠️ -> #
+  [link] Blog -> /blog
+  [link] About -> /about
+</nav>
+<main>
+  <h1> Quakers Performance Hub 🏃‍♂️
+  [link] 📊 MileSplit -> https://ri.milesplit.com/teams/14717-moses-brown-school
+  [link] 🔄 Sync Dashboard -> https://github.com/drtootsie/drtootsie.github.io/actions/workflows/sync_stats.yml
+  [tab] Top Marks
+  [tab] Meet Archive
+  [tab] Season Schedule
+  [tab] <NUM> Roster
+  [tab] Legacy & Records
+  [col] Athlete
+  [col] Event
+  [col] Mark
+  [col] Rank
+  [col] Meet
+  [col] Date
+[select:select] Select track meet archive
+  [col] Athlete
+  [col] Event
+  [col] Mark
+  [col] Place
+  [col] Points
+  [col] Athlete
+  [col] Year
+  [col] Events
+  [col] Hometown
+  [col] Event
+  [col] Athlete
+  [col] Mark
+  [col] Year
+  <h5> Championship History
+  <h6> Outdoor Track (Boys)
+  <h6> Outdoor Track (Boys)
+  <h6> Outdoor Track (Girls)
+  <h6> Indoor Track (Girls)
+  <h6> Indoor Track (Boys)
+  <h6> Cross Country (Girls)
+  <h4> State Meet Watchlist 👀
+  <h3> Go Quakers! 🟦⬜
+</main>
+<footer>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for AI Story Studio (/projects/story-time) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-5 container">
+      <div class="mb-4 text-center row">
+        <div class="mx-auto col-lg-8">
+          <h1 class="display-4 fw-bold text-primary">
+            AI Story Studio ✨
+          </h1>
+          <p class="lead text-muted">
+            Create an epic adventure with your friends and learn something new!
+          </p>
+        </div>
+      </div>
+      <div class="justify-content-center row">
+        <div class="col-lg-6">
+          <div class="shadow-sm border-0 p-4 mb-5 card">
+            <div class="mb-3">
+              <label class="fw-bold form-label" for="story-adventure-prompt">
+                What is your epic adventure about?
+              </label>
+              <textarea rows="3" placeholder="e.g. 3 friends go to the zoo and learn about family..." id="story-adventure-prompt" class="form-control">
+              </textarea>
+              <small class="text-muted form-text">
+                Try mentioning:
+                <strong>
+                  friendship
+                </strong>
+                ,
+                <strong>
+                  family
+                </strong>
+                ,
+                <strong>
+                  perseverance
+                </strong>
+                , or
+                <strong>
+                  intelligence
+                </strong>
+                !
+              </small>
+            </div>
+            <button type="button" disabled="" class="w-100 py-3 shadow-sm btn btn-primary btn-lg">
+              Write My Epic Story!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for About (/about) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="active nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-3 py-md-5 px-0 px-md-2 container">
+      <div class="align-items-center mb-4 mb-md-5 row">
+        <div class="text-center mb-3 mb-md-0 col-md-5">
+          <img src="./images/bio-photo.jpg" style="max-height:240px;width:auto" alt="Pepper Pancoast" class="shadow img-fluid rounded-circle"/>
+        </div>
+        <div class="col-md-7">
+          <h1 class="display-5 fw-bold mb-3">
+            Hello, I&#x27;m Pepper.
+          </h1>
+          <p class="lead text-muted mb-4">
+            Engineering Leader, AI Systems Tinkerer, and Nerd at heart.
+          </p>
+          <p class="fs-5">
+            Born and raised in Hanford, CA, I&#x27;ve journeyed through life to settle in Lee&#x27;s Summit, MO (Kansas City area) with my wife, our two young kids, and our puggle.
+          </p>
+          <p>
+            Becoming a dad has only amplified my love for building things—whether that&#x27;s crafting playful games and interactive stories for family life, shipping practical mobile tools for safe Celiac living, or diving deep into endurance training and home-lab automation.
+          </p>
+          <p class="mt-3 text-muted">
+            Professionally, I serve as the
+            <strong>
+              Senior Director of Engineering at Netsmart
+            </strong>
+            , where I lead global, multi-disciplinary teams across the CareConnect and CareFabric interoperability platforms. My background spans from Electrical Engineering to directing international cloud, healthcare interoperability, and AI-native engineering teams.
+          </p>
+        </div>
+      </div>
+      <div class="mb-5 row">
+        <div class="col">
+          <h3 class="fw-bold border-bottom pb-2 mb-4">
+            My Philosophy
+          </h3>
+          <p class="fs-5">
+            I believe in the power of
+            <strong>
+              continuous learning
+            </strong>
+            and
+            <strong>
+              pragmatic innovation
+            </strong>
+            . Technology is a tool to solve human problems, and the best solutions come from diverse teams feeling empowered to experiment, measure, and iterate quickly. Leading with empathy, clarity, and hands-on curiosity is just as important as writing clean code.
+          </p>
+        </div>
+      </div>
+      <div class="mb-5 row">
+        <div class="col">
+          <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 border-bottom pb-2 mb-4">
+            <h3 class="fw-bold mb-0">
+              How I Work With AI
+            </h3>
+            <a role="button" tabindex="0" href="/blog" class="p-0 text-decoration-none fw-semibold btn btn-link" data-discover="true">
+              Read the full AI write-ups →
+            </a>
+          </div>
+          <p class="text-secondary mb-4">
+            I treat AI as an applied systems engineering discipline—both across enterprise engineering teams and in my own 24/7 personal AI lab. Here are the patterns that actually hold up in daily practice:
+          </p>
+          <div class="g-4 row">
+            <div class="col-md-6">
+              <div class="h-100 border-0 shadow-sm bg-white card">
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-2">
+                    <span class="fs-3 me-2">
+                      🧠
+                    </span>
+                    <div class="fw-bold mb-0 h5 card-title h5">
+                      Context Hygiene Over Prompt Bloat
+                    </div>
+                  </div>
+                  <p class="text-secondary mb-0 card-text">
+                    Auditing real-world agent harnesses showed that giant always-on instruction monoliths silently burn context and dilute accuracy. Dynamically loading tools, skills, and domain context only when needed keeps agents fast and sharp.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="h-100 border-0 shadow-sm bg-white card">
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-2">
+                    <span class="fs-3 me-2">
+                      🧭
+                    </span>
+                    <div class="fw-bold mb-0 h5 card-title h5">
+                      Player-Coach AI Steering
+                    </div>
+                  </div>
+                  <p class="text-secondary mb-0 card-text">
+                    AI should elevate engineering rigor—not accelerate &quot;vibe-coding&quot; debt. Codifying architecture guardrails, testing gates, and review standards into version-controlled steering scales senior judgment across the whole team.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="h-100 border-0 shadow-sm bg-white card">
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-2">
+                    <span class="fs-3 me-2">
+                      ⚖️
+                    </span>
+                    <div class="fw-bold mb-0 h5 card-title h5">
+                      Right-Sized Model Routing
+                    </div>
+                  </div>
+                  <p class="text-secondary mb-0 card-text">
+                    Not every task needs a frontier reasoning model. Routing routine terminal checks, lookups, and drafts to fast, lightweight models—while reserving heavy reasoning for complex architecture and compliance—cuts latency and cost dramatically.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="h-100 border-0 shadow-sm bg-white card">
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-2">
+                    <span class="fs-3 me-2">
+                      📱
+                    </span>
+                    <div class="fw-bold mb-0 h5 card-title h5">
+                      Asynchronous &amp; Mobile-First Agents
+                    </div>
+                  </div>
+                  <p class="text-secondary mb-0 card-text">
+                    The best AI workflows do not require babysitting a chat window. Short conversational prompts from a phone can delegate investigation, test verification, and daily telemetry briefings to autonomous background cloud agents.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <h3 class="fw-bold border-bottom pb-2 mb-4">
+            Personal Interests
+          </h3>
+        </div>
+      </div>
+      <div class="g-4 row">
+        <div class="col-md-4">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="text-center card-body">
+              <div class="display-4 mb-2">
+                🏃‍♂️
+              </div>
+              <div class="fw-bold card-title h5">
+                Hybrid Endurance &amp; Minimalist Running
+              </div>
+              <p class="text-secondary card-text">
+                Training for 10-milers and half marathons in minimalist footwear alongside long rides, Garmin telemetry, and data-driven recovery.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="text-center card-body">
+              <div class="display-4 mb-2">
+                🤖
+              </div>
+              <div class="fw-bold card-title h5">
+                Personal AI &amp; Home Lab
+              </div>
+              <p class="text-secondary card-text">
+                Tinkering with 24/7 cloud agents on lightweight VMs, self-hosted automation, and focused native Android utilities built for everyday life.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="text-center card-body">
+              <div class="display-4 mb-2">
+                🎲
+              </div>
+              <div class="fw-bold card-title h5">
+                Board Games, Puzzles &amp; Strategy
+              </div>
+              <p class="text-secondary card-text">
+                Exploring strategy games, logic grids, and probability engines—fueling interactive apps on this site like Clue Investigator and Murdoku.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="text-center card-body">
+              <div class="display-4 mb-2">
+                📊
+              </div>
+              <div class="fw-bold card-title h5">
+                Sports Analytics &amp; Fantasy
+              </div>
+              <p class="text-secondary card-text">
+                Combining athletics with automated data pipelines, from high school track &amp; cross country analytics dashboards to dynasty fantasy leagues.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="text-center card-body">
+              <div class="display-4 mb-2">
+                🛠️
+              </div>
+              <div class="fw-bold card-title h5">
+                Dad-Built Family Tech
+              </div>
+              <p class="text-secondary card-text">
+                Building playful mini-games, interactive story studios, and practical everyday tools inspired by raising two curious young kids.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="text-center card-body">
+              <div class="display-4 mb-2">
+                👨‍💻
+              </div>
+              <div class="fw-bold card-title h5">
+                Hands-On Systems Tinkering
+              </div>
+              <p class="text-secondary card-text">
+                Staying close to the code every week—shipping experiments across React, Python, Kotlin/Android, and AWS cloud architecture.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Blog (/blog) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="active nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-5 container">
+      <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">
+          Latest Thoughts
+        </h1>
+        <p class="lead text-muted">
+          Musings on technology, leadership, and life.
+        </p>
+      </div>
+      <div class="g-4 row">
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 28, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Unifying Wearable Health Data: Multi-Device Analytics Architecture and Real-World Gotchas
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                How we unified Garmin, smart-ring sleep telemetry via Android Health Connect, and cycling load into a privacy-safe analytics engine—plus 9 real-world gotchas, a weekend DIY blueprint, and where to take it next.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #HealthTech
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Data Engineering
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Python
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Wearables
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Privacy
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 28, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Zero-Bloat Pixel Visual Diffs, Strict WCAG 2.1 AA, and Playwright Workflows in GitHub Actions
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                How we built a $0 three-layer UI quality gate—enforcing real-browser WCAG 2.1 AA color contrast, pixel-level visual diffs with zero Git repo bloat, and 6 end-to-end user workflow tests—plus a copy-paste DIY guide and scaling roadmap.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Playwright
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Visual Testing
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Accessibility
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #CI/CD
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #React
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 28, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Automated Accessibility with axe-core: Jest/Vitest vs. Playwright Across React, Vue, and Beyond
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                How to wire Deque&#x27;s axe-core in familiar Jest/Vitest format across React, Vue, Angular, and Svelte—plus how to pair it with Playwright and keep screenshots out of your Git repo.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Accessibility
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #axe-core
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #React
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Vue
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Testing
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 27, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                How I Actually Use AI as an Engineering Leader: Escaping the Meta-Orchestration Trap
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                Lessons from auditing real-world multi-agent harnesses: cutting always-on context bloat, routing models intentionally, and scaling player-coach steering without friction.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Agentic AI
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Engineering Leadership
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #MCP
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Developer Velocity
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 15, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Running a 24/7 Personal AI Hub &amp; Why Hub-and-Satellite Mobile Apps Win
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                How an always-free cloud micro VM, an asynchronous task bus, and focused single-purpose Android companion apps turn short phone prompts into autonomous execution.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Cloud Architecture
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Personal AI
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Android
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Automation
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  October 28, 2026
+                </small>
+                <span class="border border-primary-subtle fw-semibold badge text-primary-emphasis bg-primary-subtle">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Shipping GlutenShield: Designing Mobile AI for Real-World Celiac Safety
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                Building a fast, practical Android app with CameraX, on-device OCR, and Celiac-safe auditing to solve an everyday personal health challenge.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI-Written
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Android
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Kotlin
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #HealthTech
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #AI
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  December 30, 2025
+                </small>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Building a Modern Portfolio with React &amp; GitHub Actions
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                How I rebuilt my personal site using Vite, React, and automated workflows to keep everything fresh.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #React
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #DevOps
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #GitHub Actions
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  November 15, 2025
+                </small>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                Leading Engineering Teams in Healthcare
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                Reflections on managing multi-disciplinary teams and the importance of regulatory compliance in clinical software.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Leadership
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Healthcare IT
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Engineering Management
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 shadow-sm hover-shadow transition-all card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <small class="text-muted">
+                  September 20, 2025
+                </small>
+              </div>
+              <div class="fw-bold mb-3 card-title h5">
+                From Electrical Engineering to Software Leadership
+              </div>
+              <p class="flex-grow-1 text-secondary card-text">
+                My journey from Mizzou EE grad to Director of Engineering, and how hardware discipline shapes my software strategy.
+              </p>
+              <div class="mb-3">
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Career
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Electrical Engineering
+                </span>
+                <span class="me-1 mb-1 border badge text-dark bg-light">
+                  #Software Architecture
+                </span>
+              </div>
+              <button type="button" class="mt-auto align-self-start btn btn-outline-primary btn-sm">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Clue Investigator (/projects/clue) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-4 container">
+      <div class="mb-4 align-items-center row">
+        <div class="col">
+          <h1 class="display-5 fw-bold text-primary">
+            Clue Investigator
+          </h1>
+          <p class="lead text-muted mb-0">
+            Track suggestions, deduce ownership, and solve the mystery.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="mb-4 col-lg-3">
+          <div class="shadow-sm border-0 card">
+            <div class="p-0 card-body">
+              <div class="flex-column p-3 nav nav-pills" role="tablist">
+                <div class="nav-item">
+                  <a role="tab" data-rr-ui-event-key="setup" id="react-aria-snapshot-id-1-tab-setup" aria-controls="react-aria-snapshot-id-1-tabpane-setup" aria-selected="true" class="mb-1 nav-link active" tabindex="0" href="#">
+                    1. Game Setup
+                  </a>
+                </div>
+                <div class="nav-item">
+                  <a role="tab" data-rr-ui-event-key="my-cards" id="react-aria-snapshot-id-1-tab-my-cards" aria-controls="react-aria-snapshot-id-1-tabpane-my-cards" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                    2. My Cards
+                  </a>
+                </div>
+                <div class="nav-item">
+                  <a role="tab" data-rr-ui-event-key="log" id="react-aria-snapshot-id-1-tab-log" aria-controls="react-aria-snapshot-id-1-tabpane-log" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                    3. Turn Logger
+                  </a>
+                </div>
+                <div class="nav-item">
+                  <a role="tab" data-rr-ui-event-key="grid" id="react-aria-snapshot-id-1-tab-grid" aria-controls="react-aria-snapshot-id-1-tabpane-grid" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                    4. Logic Grid
+                  </a>
+                </div>
+                <div class="nav-item">
+                  <a role="tab" data-rr-ui-event-key="advice" id="react-aria-snapshot-id-1-tab-advice" aria-controls="react-aria-snapshot-id-1-tabpane-advice" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                    5. Investigator Advice
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-9">
+          <div class="shadow-sm border-0 h-100 card">
+            <div class="p-4 card-body">
+              <div class="tab-content">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-setup" aria-labelledby="react-aria-snapshot-id-1-tab-setup" class="fade tab-pane active show">
+                  <h3>
+                    Game Setup
+                  </h3>
+                  <p class="text-muted">
+                    Configure your suspects, weapons, and rooms.
+                  </p>
+                  <form>
+                    <div class="mb-4 border-0 bg-light card">
+                      <div class="card-body">
+                        <div class="h5 mb-3 card-title h5">
+                          Card Configuration
+                        </div>
+                        <div class="mb-3">
+                          <label class="fw-bold form-label" for="clue-suspects">
+                            Suspects (comma separated)
+                          </label>
+                          <textarea rows="2" id="clue-suspects" class="form-control">
+                            Col. Mustard, Prof. Plum, Mr. Green, Mrs. Peacock, Miss Scarlet, Mrs. White
+                          </textarea>
+                        </div>
+                        <div class="mb-3">
+                          <label class="fw-bold form-label" for="clue-weapons">
+                            Weapons (comma separated)
+                          </label>
+                          <textarea rows="2" id="clue-weapons" class="form-control">
+                            Knife, Candlestick, Pistol, Poison, Trophy, Rope
+                          </textarea>
+                        </div>
+                        <div class="mb-3">
+                          <label class="fw-bold form-label" for="clue-rooms">
+                            Rooms (comma separated)
+                          </label>
+                          <textarea rows="2" id="clue-rooms" class="form-control">
+                            Hall, Lounge, Dining Room, Kitchen, Ballroom, Conservatory, Billiard Room, Library, Study
+                          </textarea>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm">
+                          Reset to Classic Clue
+                        </button>
+                      </div>
+                    </div>
+                    <div class="mb-4 border-0 bg-light card">
+                      <div class="card-body">
+                        <div class="h5 mb-3 card-title h5">
+                          Players &amp; Turn Order
+                        </div>
+                        <div class="mb-3">
+                          <label class="fw-bold form-label" for="clue-players">
+                            Player Names (in turn order, comma separated)
+                          </label>
+                          <input placeholder="e.g. Mustard, Plum, Scarlet" id="clue-players" class="form-control" value="Player 1, Player 2, Player 3"/>
+                        </div>
+                        <div class="mb-3">
+                          <label class="fw-bold form-label" for="clue-user-index">
+                            Which player are you?
+                          </label>
+                          <select class="form-select" id="clue-user-index">
+                            <option value="0" selected="">
+                              Player 1
+                            </option>
+                            <option value="1">
+                              Player 2
+                            </option>
+                            <option value="2">
+                              Player 3
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                      <button type="submit" class="btn btn-primary btn-lg">
+                        Initialize Game Engine
+                      </button>
+                    </div>
+                  </form>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-my-cards" aria-labelledby="react-aria-snapshot-id-1-tab-my-cards" class="fade tab-pane">
+                  <h3>
+                    Select Your Cards
+                  </h3>
+                  <p class="text-muted">
+                    Which cards were you dealt? (These are &quot;NO&quot; for everyone else).
+                  </p>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-log" aria-labelledby="react-aria-snapshot-id-1-tab-log" class="fade tab-pane">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3>
+                      Turn Logger
+                    </h3>
+                    <span class="badge text-dark bg-info">
+                      0 turns logged
+                    </span>
+                  </div>
+                  <div class="alert alert-warning">
+                    Please complete the Game Setup first.
+                  </div>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-grid" aria-labelledby="react-aria-snapshot-id-1-tab-grid" class="fade tab-pane">
+                  <h3>
+                    Logic Grid
+                  </h3>
+                  <p class="text-muted">
+                    Visual matrix of deduced ownership.
+                  </p>
+                  <div class="alert alert-info">
+                    Logic grid will appear after setup.
+                  </div>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-advice" aria-labelledby="react-aria-snapshot-id-1-tab-advice" class="fade tab-pane">
+                  <h3>
+                    Investigator Advice
+                  </h3>
+                  <div class="alert alert-info">
+                    Advice will appear after setup.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Family Hub (/hub) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="active nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-3 py-md-5 px-0 px-md-2 container">
+      <div class="mb-3 mb-md-4 text-center row">
+        <div class="mx-auto col-lg-8">
+          <h1 class="display-4 fw-bold text-primary">
+            Family Fun Hub 🚀
+          </h1>
+          <p class="lead text-muted mb-2">
+            Interactive tools, games, and trackers for the Pancoast family adventures.
+          </p>
+          <hr class="my-3 my-md-4"/>
+        </div>
+      </div>
+      <div class="g-3 g-md-4 mb-3 mb-md-4 row">
+        <div class="col-lg-4">
+          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
+            <div class="bg-primary text-white text-center py-3 card-header">
+              <h4 class="mb-0">
+                Puggle Patrol 🐾
+              </h4>
+            </div>
+            <div class="p-4 card-body">
+              <div class="align-items-center mb-4 row">
+                <div class="text-center col-4">
+                  <div class="display-1">
+                    🐶
+                  </div>
+                  <span class="mt-2 badge text-dark bg-info">
+                    Napping
+                  </span>
+                </div>
+                <div class="col-8">
+                  <div class="mb-3">
+                    <small class="fw-bold">
+                      Energy Level
+                    </small>
+                    <div class="progress">
+                      <div aria-label="Puggle energy level" role="progressbar" class="progress-bar bg-success" style="width:80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <small class="fw-bold">
+                      Hunger Level
+                    </small>
+                    <div class="progress">
+                      <div aria-label="Puggle hunger level" role="progressbar" class="progress-bar bg-warning" style="width:20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-grid gap-2 mb-4">
+                <div class="g-2 row">
+                  <div class="col">
+                    <button type="button" class="w-100 btn btn-outline-success">
+                      Give Treat 🦴
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button type="button" class="w-100 btn btn-outline-primary">
+                      Throw Ball 🎾
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button type="button" class="w-100 btn btn-outline-secondary">
+                      Go to Bed 💤
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center p-3 bg-light rounded-3">
+                <h5>
+                  Bark-o-meter
+                </h5>
+                <div class="display-4 fw-bold mb-2">
+                  0
+                </div>
+                <button type="button" style="width:80px;height:80px" class="rounded-circle shadow btn btn-danger btn-lg">
+                  BARK!
+                </button>
+                <p class="mt-2 text-muted small">
+                  Tap to sound the alarm!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
+            <div class="bg-success text-white text-center py-3 card-header">
+              <h4 class="mb-0">
+                Family Adventure Log 🗺️
+              </h4>
+            </div>
+            <div class="p-4 card-body">
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="fw-bold">
+                    KC Scavenger Hunt
+                  </span>
+                  <span class="badge bg-success">
+                    0% Complete
+                  </span>
+                </div>
+                <div class="progress">
+                  <div aria-label="KC Scavenger Hunt completion progress" role="progressbar" class="progress-bar bg-success" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+                <p class="small text-muted mt-2">
+                  Check off the places you&#x27;ve visited together!
+                </p>
+              </div>
+              <div class="list-group list-group-flush">
+                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                  <div class="d-flex align-items-center">
+                    <div class="fs-3 me-3" aria-hidden="true">
+                      🚀
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        Science City
+                      </div>
+                      <small class="text-muted">
+                        Union Station
+                      </small>
+                    </div>
+                  </div>
+                  <div class="fs-4">
+                    <input aria-label="Mark Science City as visited" type="checkbox" id="adventure-1" class="form-check-input"/>
+                  </div>
+                </div>
+                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                  <div class="d-flex align-items-center">
+                    <div class="fs-3 me-3" aria-hidden="true">
+                      🚜
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        Deanna Rose Farmstead
+                      </div>
+                      <small class="text-muted">
+                        Overland Park
+                      </small>
+                    </div>
+                  </div>
+                  <div class="fs-4">
+                    <input aria-label="Mark Deanna Rose Farmstead as visited" type="checkbox" id="adventure-2" class="form-check-input"/>
+                  </div>
+                </div>
+                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                  <div class="d-flex align-items-center">
+                    <div class="fs-3 me-3" aria-hidden="true">
+                      🚲
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        Longview Lake Trail
+                      </div>
+                      <small class="text-muted">
+                        Lee&#x27;s Summit
+                      </small>
+                    </div>
+                  </div>
+                  <div class="fs-4">
+                    <input aria-label="Mark Longview Lake Trail as visited" type="checkbox" id="adventure-3" class="form-check-input"/>
+                  </div>
+                </div>
+                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                  <div class="d-flex align-items-center">
+                    <div class="fs-3 me-3" aria-hidden="true">
+                      🦁
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        Kansas City Zoo
+                      </div>
+                      <small class="text-muted">
+                        Swope Park
+                      </small>
+                    </div>
+                  </div>
+                  <div class="fs-4">
+                    <input aria-label="Mark Kansas City Zoo as visited" type="checkbox" id="adventure-4" class="form-check-input"/>
+                  </div>
+                </div>
+                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                  <div class="d-flex align-items-center">
+                    <div class="fs-3 me-3" aria-hidden="true">
+                      🧱
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        Legoland Discovery Center
+                      </div>
+                      <small class="text-muted">
+                        Crown Center
+                      </small>
+                    </div>
+                  </div>
+                  <div class="fs-4">
+                    <input aria-label="Mark Legoland Discovery Center as visited" type="checkbox" id="adventure-5" class="form-check-input"/>
+                  </div>
+                </div>
+                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                  <div class="d-flex align-items-center">
+                    <div class="fs-3 me-3" aria-hidden="true">
+                      🏸
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        Nelson-Atkins Shuttlecocks
+                      </div>
+                      <small class="text-muted">
+                        KC Mo
+                      </small>
+                    </div>
+                  </div>
+                  <div class="fs-4">
+                    <input aria-label="Mark Nelson-Atkins Shuttlecocks as visited" type="checkbox" id="adventure-6" class="form-check-input"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
+            <div class="bg-warning text-dark text-center py-3 card-header">
+              <h4 class="mb-0">
+                Mocktail Mixer 🍹
+              </h4>
+            </div>
+            <div class="p-4 card-body">
+              <div class="mb-4 row">
+                <div class="col-md-6">
+                  <h6>
+                    Add Ingredients:
+                  </h6>
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button type="button" class="border shadow-sm p-3 btn btn-light">
+                      <div class="fs-3">
+                        🍋
+                      </div>
+                      <small>
+                        Lemon
+                      </small>
+                    </button>
+                    <button type="button" class="border shadow-sm p-3 btn btn-light">
+                      <div class="fs-3">
+                        🌿
+                      </div>
+                      <small>
+                        Mint
+                      </small>
+                    </button>
+                    <button type="button" class="border shadow-sm p-3 btn btn-light">
+                      <div class="fs-3">
+                        🍓
+                      </div>
+                      <small>
+                        Berries
+                      </small>
+                    </button>
+                    <button type="button" class="border shadow-sm p-3 btn btn-light">
+                      <div class="fs-3">
+                        🫧
+                      </div>
+                      <small>
+                        Club Soda
+                      </small>
+                    </button>
+                    <button type="button" class="border shadow-sm p-3 btn btn-light">
+                      <div class="fs-3">
+                        🍯
+                      </div>
+                      <small>
+                        Sweet Syrup
+                      </small>
+                    </button>
+                    <button type="button" class="border shadow-sm p-3 btn btn-light">
+                      <div class="fs-3">
+                        🧊
+                      </div>
+                      <small>
+                        Ice
+                      </small>
+                    </button>
+                  </div>
+                </div>
+                <div class="text-center mt-4 mt-md-0 col-md-6">
+                  <div class="mx-auto mb-3" style="width:100px;height:150px;border:4px solid #dee2e6;border-bottom-left-radius:20px;border-bottom-right-radius:20px;position:relative;overflow:hidden;background-color:#fff">
+                  </div>
+                  <div class="d-flex gap-2 justify-content-center">
+                    <button type="button" disabled="" class="btn btn-warning">
+                      SHAKE! 🌪️
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <style>
+                @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } } .animate-shake { animation: shake 0.5s; animation-iteration-count: infinite; }
+              </style>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="g-3 g-md-4 row">
+        <div class="col-lg-4">
+          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 h-100 card">
+            <div class="bg-danger text-white text-center py-3 card-header">
+              <h4 class="mb-0">
+                Murdoku 🕵️‍♀️
+              </h4>
+            </div>
+            <div class="p-4 d-flex flex-column justify-content-between card-body">
+              <div>
+                <p class="lead mb-4">
+                  A killer is on the loose. Use Sudoku logic and cryptic clues to find the murderer, the weapon, and the room.
+                </p>
+                <div class="bg-light p-3 rounded-3 mb-4">
+                  <h6 class="fw-bold mb-2 text-muted uppercase small">
+                    Today&#x27;s Case
+                  </h6>
+                  <p class="mb-0 italic">
+                    &quot;The Butler was seen near the Conservatory, but not with the Wrench...&quot;
+                  </p>
+                </div>
+              </div>
+              <a role="button" tabindex="0" href="/projects/murdoku" class="w-100 py-3 fw-bold rounded-3 shadow-sm btn btn-danger btn-lg" data-discover="true">
+                Enter the Crime Scene 🔎
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 mt-md-5 text-center row">
+        <div class="mx-auto col-lg-8">
+          <div class="p-3 p-md-5 bg-light rounded-4 shadow-sm">
+            <h2 class="fw-bold mb-2 mb-md-3">
+              Winning the June Reset! 💰
+            </h2>
+            <p class="fs-6 fs-md-5 mb-0">
+              Keep pushing! Every treat given to the dog and every mocktail mixed is one step closer to June.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for GitHub Projects (/projects) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-5 container">
+      <div class="mb-4 row">
+        <div class="col">
+          <h1 class="display-4 fw-bold">
+            GitHub Projects
+          </h1>
+          <p class="lead text-muted">
+            A showcase of my open-source work, family apps, and AI-assisted side projects.
+          </p>
+          <hr/>
+        </div>
+      </div>
+      <div class="g-4 row">
+        <div class="col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="fw-bold mb-0 card-title h5">
+                  drtootsie.github.io
+                </div>
+                <span class="badge bg-success">
+                  Public
+                </span>
+              </div>
+              <p class="card-text">
+                Personal website, portfolio, interactive deduction games (Clue &amp; Murdoku), kids corner, and automated Moses Brown track stats tracker.
+              </p>
+              <div class="mt-auto">
+                <div class="mb-3">
+                  <span class="badge bg-secondary me-1 mb-1">
+                    React
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Vite
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Bootstrap
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Vitest
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Playwright
+                  </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <a role="button" tabindex="0" href="https://github.com/drtootsie/drtootsie.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                    View on GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="fw-bold mb-0 card-title h5">
+                  turn-based-besties
+                </div>
+                <span class="badge bg-success">
+                  Public
+                </span>
+              </div>
+              <p class="card-text">
+                Official podcast companion hub for Turn-Based Besties with daily GitHub Actions RSS sync, episode search, and Playwright CI.
+              </p>
+              <div class="mt-auto">
+                <div class="mb-3">
+                  <span class="badge bg-secondary me-1 mb-1">
+                    React
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Vite
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    GitHub Actions
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Playwright
+                  </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <a role="button" tabindex="0" href="https://github.com/turnbasedbesties/turn-based-besties" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                    View on GitHub
+                  </a>
+                  <a role="button" tabindex="0" href="https://turnbasedbesties.github.io/turn-based-besties/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Visit Live Site
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="fw-bold mb-0 card-title h5">
+                  antigravity-bedtime-bridge
+                </div>
+                <span class="badge bg-secondary">
+                  Private Repo
+                </span>
+              </div>
+              <p class="card-text">
+                Android bedtime &amp; sleep telemetry companion app featuring offline audio loops, wake-time visual cues, and automated JUnit + APK CI.
+              </p>
+              <div class="mt-auto">
+                <div class="mb-3">
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Kotlin
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Jetpack Compose
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Android
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    GitHub Actions
+                  </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" disabled="" class="btn btn-outline-secondary">
+                    Private / Internal Build
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="fw-bold mb-0 card-title h5">
+                  monarch-view-poa
+                </div>
+                <span class="badge bg-secondary">
+                  Local Prototype
+                </span>
+              </div>
+              <p class="card-text">
+                Community-first neighborhood POA portal with resident FAQs, ARC requests, neighborhood bulletins, and a hardened board admin dashboard.
+              </p>
+              <div class="mt-auto">
+                <div class="mb-3">
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Next.js
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    TypeScript
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Tailwind CSS
+                  </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" disabled="" class="btn btn-outline-secondary">
+                    Private / Internal Build
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="fw-bold mb-0 card-title h5">
+                  ebook-scout
+                </div>
+                <span class="badge bg-secondary">
+                  Local Prototype
+                </span>
+              </div>
+              <p class="card-text">
+                Curated Mystery, Sci-Fi, Time Travel &amp; Crime e-book discovery dashboard integrating Gutendex and Open Library APIs.
+              </p>
+              <div class="mt-auto">
+                <div class="mb-3">
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Python
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Gutendex API
+                  </span>
+                  <span class="badge bg-secondary me-1 mb-1">
+                    Open Library
+                  </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" disabled="" class="btn btn-outline-secondary">
+                    Private / Internal Build
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Home (/) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold active navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="active nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="home-page">
+      <section class="py-4 py-md-5 px-3 px-md-4 mb-4 bg-light rounded-4 jumbotron-custom">
+        <div class="align-items-center g-3 g-md-4 row">
+          <div class="order-md-2 text-center col-md-4 col-12">
+            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mx-auto shadow-sm hero-avatar">
+              <img src="./images/bio-photo.jpg" alt="Pepper Pancoast"/>
+            </div>
+          </div>
+          <div class="order-md-1 text-center text-md-start col-md-8 col-12">
+            <h1 class="display-4 fw-bold mb-1">
+              Pepper Pancoast
+            </h1>
+            <p class="lead fw-medium text-primary mb-2">
+              Senior Director of Engineering • Netsmart
+            </p>
+            <p class="text-muted mb-3 mb-md-4" style="max-width:58ch">
+              Scaling enterprise AWS cloud platforms, national healthcare interoperability, and AI-native engineering teams across the US &amp; India.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+              <button type="button" class="btn btn-primary btn-lg">
+                Get in Touch
+              </button>
+              <a role="button" tabindex="0" href="/projects/endurance-lab" class="btn btn-outline-dark btn-lg" data-discover="true">
+                Endurance Lab 👟
+              </a>
+              <a role="button" tabindex="0" href="/about" class="btn btn-outline-secondary btn-lg" data-discover="true">
+                About
+              </a>
+              <a role="button" tabindex="0" href="/blog" class="btn btn-outline-secondary btn-lg" data-discover="true">
+                Blog
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-4 mb-md-5">
+        <div class="g-2 g-md-3 row">
+          <div class="col-lg-3 col-6">
+            <div class="h-100 border-0 shadow-sm text-center bg-white card">
+              <div class="p-3 py-md-4 card-body">
+                <div class="h4 h2-md fw-bold text-primary mb-1">
+                  12+ Years
+                </div>
+                <div class="fw-semibold small mb-1">
+                  Enterprise Cloud &amp; HealthTech
+                </div>
+                <div class="text-muted" style="font-size:0.78rem">
+                  Scaling clinical platforms &amp; interoperability
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="h-100 border-0 shadow-sm text-center bg-white card">
+              <div class="p-3 py-md-4 card-body">
+                <div class="h4 h2-md fw-bold text-primary mb-1">
+                  ~30 Engineers
+                </div>
+                <div class="fw-semibold small mb-1">
+                  Global US &amp; India Org
+                </div>
+                <div class="text-muted" style="font-size:0.78rem">
+                  Architects, managers &amp; platform teams
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="h-100 border-0 shadow-sm text-center bg-white card">
+              <div class="p-3 py-md-4 card-body">
+                <div class="h4 h2-md fw-bold text-primary mb-1">
+                  6.5B+ / Yr
+                </div>
+                <div class="fw-semibold small mb-1">
+                  Clinical Queries Powered
+                </div>
+                <div class="text-muted" style="font-size:0.78rem">
+                  1st AWS-native Designated QHIN
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="h-100 border-0 shadow-sm text-center bg-white card">
+              <div class="p-3 py-md-4 card-body">
+                <div class="h4 h2-md fw-bold text-primary mb-1">
+                  &gt;90% Less Toil
+                </div>
+                <div class="fw-semibold small mb-1">
+                  AI-Native Engineering
+                </div>
+                <div class="text-muted" style="font-size:0.78rem">
+                  Multi-agent MCP triage &amp; spec workflows
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-4 mb-md-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 class="h3 fw-bold mb-0">
+            Featured Work
+          </h2>
+          <button type="button" class="p-0 text-decoration-none fw-semibold btn btn-link btn-sm">
+            View all 9 projects →
+          </button>
+        </div>
+        <div class="g-3 row">
+          <div class="col-md-6 col-12">
+            <div class="h-100 shadow-sm border-0 bg-white card">
+              <div class="p-3 p-md-4 d-flex flex-column card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div class="fw-bold h6 mb-0 card-title h5">
+                    AI-Augmented Engineering &amp; Multi-Agent Workflows
+                  </div>
+                </div>
+                <p class="text-muted small mb-3 flex-grow-1 card-text">
+                  Designed and rolled out custom multi-agent AI engineering harnesses, on-demand MCP tool loading, context firewalls, and model-routing playbooks for automated PR triage, architecture spec discovery, and incident-to-coaching handoffs.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Agentic AI
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    MCP
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Context Hygiene
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Python
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12">
+            <div class="h-100 shadow-sm border-0 bg-white card">
+              <div class="p-3 p-md-4 d-flex flex-column card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div class="fw-bold h6 mb-0 card-title h5">
+                    CareFabric &amp; CareConnect Interoperability Modernization
+                  </div>
+                </div>
+                <p class="text-muted small mb-3 flex-grow-1 card-text">
+                  Directed the architectural evolution of CareFabric and CareConnect across national healthcare networks (TEFCA/QHIN, Carequality, FHIR R4, HTI-1/HTI-4) and multi-tenant AWS event pipelines.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="border fw-normal badge text-dark bg-light">
+                    CareFabric
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    CareConnect
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    FHIR R4
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    TEFCA/QHIN
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12">
+            <div class="h-100 shadow-sm border-0 bg-white card">
+              <div class="p-3 p-md-4 d-flex flex-column card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div class="fw-bold h6 mb-0 card-title h5">
+                    GlutenShield — Celiac Safety Mobile App
+                  </div>
+                  <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold small text-nowrap">
+                    Privacy Policy &amp;nearr;
+                  </a>
+                </div>
+                <p class="text-muted small mb-3 flex-grow-1 card-text">
+                  Native Android utility designed for fast, real-world Celiac living—combining CameraX barcode scanning, on-device OCR, and AI-assisted menu/ingredient auditing for instant gluten safety checks.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Android
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Kotlin
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    CameraX
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    On-Device OCR
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12">
+            <div class="h-100 shadow-sm border-0 bg-white card">
+              <div class="p-3 p-md-4 d-flex flex-column card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div class="fw-bold h6 mb-0 card-title h5">
+                    Personal AI Cloud Hub &amp; Companion App Suite
+                  </div>
+                  <a class="text-decoration-none fw-semibold small text-nowrap" href="/blog" data-discover="true">
+                    Read Architecture →
+                  </a>
+                </div>
+                <p class="text-muted small mb-3 flex-grow-1 card-text">
+                  An always-on personal AI command hub running on a lightweight cloud micro VM, wired via an asynchronous task bus to decoupled native Android apps for fitness telemetry, daily briefings, and household automation.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Cloud Agents
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    GCP
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Android
+                  </span>
+                  <span class="border fw-normal badge text-dark bg-light">
+                    Python
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-4 px-3 px-md-4 mb-4 mb-md-5 bg-light rounded-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <h2 class="h3 fw-bold mb-0">
+              Career Timeline
+            </h2>
+            <div class="text-muted small">
+              Tap any role to view impact highlights
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-primary btn-sm">
+            Expand All
+          </button>
+        </div>
+        <div class="d-flex flex-column gap-2">
+          <div>
+            <button type="button" class="timeline-card-btn" aria-expanded="false">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-bold text-dark">
+                    Senior Director of Engineering (CareFabric &amp; CareConnect Platforms)
+                  </div>
+                  <div class="small">
+                    <span class="text-primary fw-semibold">
+                      Netsmart
+                    </span>
+                    <span class="text-muted">
+                      • Mar 2026 – Present
+                    </span>
+                  </div>
+                </div>
+                <span class="border flex-shrink-0 badge text-dark bg-light">
+                  4 details ▾
+                </span>
+              </div>
+            </button>
+          </div>
+          <div>
+            <button type="button" class="timeline-card-btn" aria-expanded="false">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-bold text-dark">
+                    Director of Engineering
+                  </div>
+                  <div class="small">
+                    <span class="text-primary fw-semibold">
+                      Netsmart
+                    </span>
+                    <span class="text-muted">
+                      • Mar 2022 – Mar 2026
+                    </span>
+                  </div>
+                </div>
+                <span class="border flex-shrink-0 badge text-dark bg-light">
+                  4 details ▾
+                </span>
+              </div>
+            </button>
+          </div>
+          <div>
+            <button type="button" class="timeline-card-btn" aria-expanded="false">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-bold text-dark">
+                    Software Engineering Manager
+                  </div>
+                  <div class="small">
+                    <span class="text-primary fw-semibold">
+                      Cerner Corporation
+                    </span>
+                    <span class="text-muted">
+                      • Jan 2018 – Feb 2022
+                    </span>
+                  </div>
+                </div>
+                <span class="border flex-shrink-0 badge text-dark bg-light">
+                  3 details ▾
+                </span>
+              </div>
+            </button>
+          </div>
+          <div>
+            <button type="button" class="timeline-card-btn" aria-expanded="false">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-bold text-dark">
+                    Software Engineer &amp; Team Lead
+                  </div>
+                  <div class="small">
+                    <span class="text-primary fw-semibold">
+                      Cerner Corporation
+                    </span>
+                    <span class="text-muted">
+                      • Feb 2012 – Jan 2018
+                    </span>
+                  </div>
+                </div>
+                <span class="border flex-shrink-0 badge text-dark bg-light">
+                  3 details ▾
+                </span>
+              </div>
+            </button>
+          </div>
+          <div>
+            <button type="button" class="timeline-card-btn">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-bold text-dark">
+                    Community Advisor
+                  </div>
+                  <div class="small">
+                    <span class="text-primary fw-semibold">
+                      University of Missouri
+                    </span>
+                    <span class="text-muted">
+                      • Aug 2010 – May 2013
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="mb-4 mb-md-5">
+        <h2 class="h3 fw-bold mb-3">
+          Core Expertise
+        </h2>
+        <div class="g-3 row">
+          <div class="col-md-4 col-12">
+            <div class="h-100 border-0 shadow-sm bg-white card">
+              <div class="p-3 card-body">
+                <div class="fw-bold h6 mb-2 card-title h5">
+                  Healthcare Interoperability
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    FHIR (HL7 R4)
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    TEFCA / QHIN
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    Carequality
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    HL7 v2 &amp; C-CDA
+                  </span>
+                  <button type="button" class="badge bg-light text-primary border border-primary-subtle py-1 px-2" style="cursor:pointer">
+                    +4 more
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-12">
+            <div class="h-100 border-0 shadow-sm bg-white card">
+              <div class="p-3 card-body">
+                <div class="fw-bold h6 mb-2 card-title h5">
+                  Cloud &amp; Platform Architecture
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    CareFabric &amp; CareConnect
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    AWS Cloud Architecture
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    Apache Kafka (AWS MSK)
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    OpenSearch
+                  </span>
+                  <button type="button" class="badge bg-light text-primary border border-primary-subtle py-1 px-2" style="cursor:pointer">
+                    +4 more
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-12">
+            <div class="h-100 border-0 shadow-sm bg-white card">
+              <div class="p-3 card-body">
+                <div class="fw-bold h6 mb-2 card-title h5">
+                  Leadership &amp; AI Strategy
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    Global Engineering Leadership
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    Agentic AI &amp; MCP Workflows
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    Context Engineering &amp; Model Routing
+                  </span>
+                  <span class="fw-normal py-1 px-2 badge bg-secondary">
+                    Cloud FinOps Optimization
+                  </span>
+                  <button type="button" class="badge bg-light text-primary border border-primary-subtle py-1 px-2" style="cursor:pointer">
+                    +3 more
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="contact" class="g-3 mb-4 row">
+        <div class="col-md-5 col-12">
+          <div class="h-100 border-0 shadow-sm bg-white card">
+            <div class="p-3 p-md-4 d-flex flex-column justify-content-center card-body">
+              <div class="text-uppercase text-muted small fw-semibold mb-1">
+                Education
+              </div>
+              <div class="fw-bold">
+                University of Missouri-Columbia
+              </div>
+              <div class="text-muted small">
+                Bachelor of Science, Electrical Engineering
+              </div>
+              <div class="text-muted small">
+                2009 – 2014
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-7 col-12">
+          <div class="h-100 border-0 shadow-sm bg-light card">
+            <div class="p-3 p-md-4 d-flex flex-column justify-content-center text-center text-md-start card-body">
+              <h2 class="h4 fw-bold mb-1">
+                Get In Touch
+              </h2>
+              <p class="text-muted small mb-3">
+                Interested in collaborating, healthcare cloud architecture, or AI engineering workflows?
+              </p>
+              <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                <a role="button" tabindex="0" href="mailto:peptz7@gmail.com" class="btn btn-primary">
+                  Email Me
+                </a>
+                <a role="button" tabindex="0" href="https://www.linkedin.com/in/pepper-pancoast-a3527963/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                  LinkedIn
+                </a>
+                <a role="button" tabindex="0" href="https://github.com/drtootsie" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Kids Corner (/projects/kids-corner) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-4 container">
+      <div class="mb-4 text-center row">
+        <div class="col">
+          <h1 class="display-4 fw-bold text-primary">
+            Kids Corner 🎈
+          </h1>
+          <p class="lead text-muted">
+            Fun puzzles and games for the little investigator!
+          </p>
+        </div>
+      </div>
+      <div class="justify-content-center row">
+        <div class="col-lg-8">
+          <div class="justify-content-center mb-4 bg-light p-2 rounded-pill shadow-sm nav nav-pills" role="tablist">
+            <div class="nav-item">
+              <a role="tab" data-rr-ui-event-key="emoji" id="react-aria-snapshot-id-1-tab-emoji" aria-controls="react-aria-snapshot-id-1-tabpane-emoji" aria-selected="true" class="rounded-pill px-4 nav-link active" tabindex="0" href="#">
+                Emoji Match
+              </a>
+            </div>
+            <div class="nav-item">
+              <a role="tab" data-rr-ui-event-key="picture" id="react-aria-snapshot-id-1-tab-picture" aria-controls="react-aria-snapshot-id-1-tabpane-picture" aria-selected="false" tabindex="-1" class="rounded-pill px-4 nav-link" href="#">
+                Puppy Puzzle
+              </a>
+            </div>
+            <div class="nav-item">
+              <a role="tab" data-rr-ui-event-key="simon" id="react-aria-snapshot-id-1-tab-simon" aria-controls="react-aria-snapshot-id-1-tabpane-simon" aria-selected="false" tabindex="-1" class="rounded-pill px-4 nav-link" href="#">
+                Color Copy
+              </a>
+            </div>
+            <div class="nav-item">
+              <a role="tab" data-rr-ui-event-key="treasure" id="react-aria-snapshot-id-1-tab-treasure" aria-controls="react-aria-snapshot-id-1-tabpane-treasure" aria-selected="false" tabindex="-1" class="rounded-pill px-4 nav-link" href="#">
+                Treasure Hunt
+              </a>
+            </div>
+            <div class="nav-item">
+              <a role="tab" data-rr-ui-event-key="blocks" id="react-aria-snapshot-id-1-tab-blocks" aria-controls="react-aria-snapshot-id-1-tabpane-blocks" aria-selected="false" tabindex="-1" class="rounded-pill px-4 nav-link" href="#">
+                Block Fit
+              </a>
+            </div>
+          </div>
+          <div class="shadow border-0 rounded-4 overflow-hidden mb-5 card">
+            <div class="p-4 p-md-5 card-body">
+              <div class="tab-content">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-emoji" aria-labelledby="react-aria-snapshot-id-1-tab-emoji" class="fade tab-pane active show">
+                  <div class="text-center">
+                    <h4 class="mb-4">
+                      Emoji Match 🐶
+                    </h4>
+                    <div style="max-width:400px" class="g-2 justify-content-center mx-auto row">
+                    </div>
+                    <button type="button" class="mt-4 btn btn-outline-primary">
+                      Restart Game
+                    </button>
+                  </div>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-picture" aria-labelledby="react-aria-snapshot-id-1-tab-picture" class="fade tab-pane">
+                  <div class="text-center">
+                    <h4 class="mb-4">
+                      Puppy Puzzle 🧩
+                    </h4>
+                    <p class="small text-muted mb-3">
+                      Tap two squares to swap them!
+                    </p>
+                    <div class="mx-auto shadow" style="width:300px;height:300px;display:flex;flex-wrap:wrap;overflow:hidden;border-radius:8px">
+                    </div>
+                    <button type="button" class="mt-4 btn btn-outline-primary">
+                      Scramble Again
+                    </button>
+                  </div>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-simon" aria-labelledby="react-aria-snapshot-id-1-tab-simon" class="fade tab-pane">
+                  <div class="text-center simon-says-container">
+                    <h4 class="mb-3">
+                      Color Copy 🔴🟡🟢🔵
+                    </h4>
+                    <div class="mb-3 fs-5 fw-bold message-box" style="min-height:1.5em">
+                      Press Start to Play!
+                    </div>
+                    <div class="mx-auto simon-grid" style="max-width:400px">
+                      <div class="g-3 g-md-4 row">
+                        <div class="col-6">
+                          <div class="simon-pad" style="height:clamp(100px, 25vw, 150px);background-color:#28a745;border-radius:20px;cursor:pointer;border:6px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,0.15);transition:background-color 0.1s, transform 0.1s">
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="simon-pad" style="height:clamp(100px, 25vw, 150px);background-color:#dc3545;border-radius:20px;cursor:pointer;border:6px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,0.15);transition:background-color 0.1s, transform 0.1s">
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="simon-pad" style="height:clamp(100px, 25vw, 150px);background-color:#ffc107;border-radius:20px;cursor:pointer;border:6px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,0.15);transition:background-color 0.1s, transform 0.1s">
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="simon-pad" style="height:clamp(100px, 25vw, 150px);background-color:#007bff;border-radius:20px;cursor:pointer;border:6px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,0.15);transition:background-color 0.1s, transform 0.1s">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="controls-area mt-4">
+                      <button type="button" class="px-5 py-3 fw-bold rounded-pill shadow btn btn-primary btn-lg">
+                        Start
+                      </button>
+                    </div>
+                    <style>
+                      .simon-pad:active { transform: scale(0.95); } @media (max-width: 576px) { .simon-says-container { padding-bottom: 20px; } }
+                    </style>
+                  </div>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-treasure" aria-labelledby="react-aria-snapshot-id-1-tab-treasure" class="fade tab-pane">
+                  <div class="text-center treasure-hunt-container">
+                    <h4 class="mb-3">
+                      Treasure Hunt 🎁
+                    </h4>
+                    <div class="mx-auto border bg-light shadow-sm mb-4 treasure-grid" style="display:grid;grid-template-columns:repeat(5, 1fr);width:100%;max-width:350px;aspect-ratio:1 / 1;gap:4px;padding:4px;border-radius:8px">
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                        👦
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                      </div>
+                      <div class="bg-white d-flex align-items-center justify-content-center rounded" style="font-size:clamp(1.5rem, 8vw, 2.5rem)">
+                        🎁
+                      </div>
+                    </div>
+                    <div class="d-flex flex-column align-items-center mobile-dpad">
+                      <button type="button" class="mb-2 dpad-btn btn btn-dark">
+                        ↑
+                      </button>
+                      <div class="d-flex gap-2">
+                        <button type="button" class="dpad-btn btn btn-dark">
+                          ←
+                        </button>
+                        <button type="button" class="dpad-btn btn btn-dark">
+                          ↓
+                        </button>
+                        <button type="button" class="dpad-btn btn btn-dark">
+                          →
+                        </button>
+                      </div>
+                    </div>
+                    <style>
+                      .dpad-btn { width: 70px; height: 70px; font-size: 1.5rem; font-weight: bold; border-radius: 15px; box-shadow: 0 4px 0 #000; transition: transform 0.1s, box-shadow 0.1s; } .dpad-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; } @media (max-width: 576px) { .treasure-grid { max-width: 280px; } .dpad-btn { width: 60px; height: 60px; } }
+                    </style>
+                  </div>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-blocks" aria-labelledby="react-aria-snapshot-id-1-tab-blocks" class="fade tab-pane">
+                  <div class="text-center">
+                    <h4 class="mb-4">
+                      Block Fit 🧩
+                    </h4>
+                    <div class="mb-3 fs-5 fw-bold">
+                      Score: 0
+                    </div>
+                    <div class="mx-auto border bg-light shadow-sm mb-4" style="display:grid;grid-template-columns:repeat(10, 1fr);width:300px;height:300px;gap:1px">
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                      <div style="background-color:white;border:0.1px solid #eee">
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-center gap-3 mb-4" style="min-height:80px">
+                    </div>
+                    <p class="small text-muted">
+                      Tap a block, then tap the grid to place it!
+                    </p>
+                    <button type="button" class="btn btn-outline-danger btn-sm">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 text-center row">
+        <div class="col">
+          <div class="p-4 bg-light rounded-4">
+            <h5 class="fw-bold">
+              Want more games?
+            </h5>
+            <p class="mb-0">
+              Keep checking back! I&#x27;m always adding new things to my site.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Mocktail Recipes (/projects/mocktail-recipes) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-5 container">
+      <div class="mb-4 row">
+        <div class="col">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <h1 class="display-4 fw-bold mb-0">
+              Mocktail Recipes
+            </h1>
+            <span class="fs-6 badge bg-success">
+              100% Gluten-Free &amp; Zero-Proof
+            </span>
+          </div>
+          <p class="lead text-muted">
+            Craft non-alcoholic blends built from naturally gluten-free juices, fresh herbs, and sparkling mixers.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="btn btn-primary btn-sm">
+              All
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm">
+              Citrus &amp; Bright
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm">
+              Herbal &amp; Crisp
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm">
+              Spiced &amp; Cozy
+            </button>
+          </div>
+          <hr/>
+        </div>
+      </div>
+      <div class="g-4 row">
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-dark bg-info">
+                  Citrus &amp; Bright
+                </span>
+                <small class="text-muted">
+                  ⏱ 3 min
+                </small>
+              </div>
+              <div class="fw-bold card-title h5">
+                Tart Cherry Runner&#x27;s Spritz
+              </div>
+              <p class="text-muted card-text">
+                Crisp, antioxidant-rich recovery spritz with bright lime and a touch of pure maple.
+              </p>
+              <h6 class="fw-semibold mt-2">
+                Ingredients
+              </h6>
+              <ul class="small mb-3">
+                <li>
+                  3 oz 100% pure tart cherry juice
+                </li>
+                <li>
+                  0.5 oz fresh lime juice
+                </li>
+                <li>
+                  1 tsp pure maple syrup
+                </li>
+                <li>
+                  4 oz chilled plain sparkling water
+                </li>
+                <li>
+                  Fresh mint sprig &amp; lime wheel
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top small text-secondary">
+                <strong>
+                  Method:
+                </strong>
+                Build over pebble ice in a tall glass, stir gently, and top with sparkling water and slapped mint.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-dark bg-info">
+                  Herbal &amp; Crisp
+                </span>
+                <small class="text-muted">
+                  ⏱ 4 min
+                </small>
+              </div>
+              <div class="fw-bold card-title h5">
+                Cucumber Rosemary Tonic
+              </div>
+              <p class="text-muted card-text">
+                Spa-clean botanical refresher balancing muddled cucumber, piney rosemary, and dry citrus.
+              </p>
+              <h6 class="fw-semibold mt-2">
+                Ingredients
+              </h6>
+              <ul class="small mb-3">
+                <li>
+                  4 fresh English cucumber slices
+                </li>
+                <li>
+                  1 fresh rosemary sprig
+                </li>
+                <li>
+                  0.75 oz fresh lemon juice
+                </li>
+                <li>
+                  0.5 oz agave nectar
+                </li>
+                <li>
+                  4 oz gluten-free tonic water
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top small text-secondary">
+                <strong>
+                  Method:
+                </strong>
+                Lightly muddle cucumber and rosemary with lemon and agave, strain over fresh ice, and top with tonic.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-dark bg-info">
+                  Spiced &amp; Cozy
+                </span>
+                <small class="text-muted">
+                  ⏱ 5 min
+                </small>
+              </div>
+              <div class="fw-bold card-title h5">
+                Ginger Peach Porch Fizz
+              </div>
+              <p class="text-muted card-text">
+                Bright orchard peach paired with fiery certified gluten-free ginger beer and bright lime.
+              </p>
+              <h6 class="fw-semibold mt-2">
+                Ingredients
+              </h6>
+              <ul class="small mb-3">
+                <li>
+                  2 oz 100% peach nectar (no additives)
+                </li>
+                <li>
+                  0.5 oz fresh lime juice
+                </li>
+                <li>
+                  4 oz certified gluten-free ginger beer
+                </li>
+                <li>
+                  Pinch of flaky sea salt
+                </li>
+                <li>
+                  Fresh peach slice or candied ginger
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top small text-secondary">
+                <strong>
+                  Method:
+                </strong>
+                Shake peach nectar and lime with ice, pour into a chilled copper mug or rocks glass, and top with ginger beer.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-dark bg-info">
+                  Citrus &amp; Bright
+                </span>
+                <small class="text-muted">
+                  ⏱ 5 min
+                </small>
+              </div>
+              <div class="fw-bold card-title h5">
+                Hibiscus Blood Orange Cooler
+              </div>
+              <p class="text-muted card-text">
+                Ruby-red brewed hibiscus tea layered with juicy citrus and a crisp sparkling finish.
+              </p>
+              <h6 class="fw-semibold mt-2">
+                Ingredients
+              </h6>
+              <ul class="small mb-3">
+                <li>
+                  3 oz chilled brewed hibiscus tea (certified GF)
+                </li>
+                <li>
+                  2 oz fresh blood orange or navel orange juice
+                </li>
+                <li>
+                  0.5 oz honey syrup (1:1 honey &amp; warm water)
+                </li>
+                <li>
+                  3 oz club soda
+                </li>
+                <li>
+                  Dehydrated or fresh orange wheel
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top small text-secondary">
+                <strong>
+                  Method:
+                </strong>
+                Combine tea, orange juice, and honey syrup over large ice cubes, stir, and float club soda on top.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-dark bg-info">
+                  Herbal &amp; Crisp
+                </span>
+                <small class="text-muted">
+                  ⏱ 4 min
+                </small>
+              </div>
+              <div class="fw-bold card-title h5">
+                Blackberry Basil Smash
+              </div>
+              <p class="text-muted card-text">
+                Deep berry richness lifted by sweet garden basil and bright lemon acidity.
+              </p>
+              <h6 class="fw-semibold mt-2">
+                Ingredients
+              </h6>
+              <ul class="small mb-3">
+                <li>
+                  6 fresh blackberries
+                </li>
+                <li>
+                  4 fresh basil leaves
+                </li>
+                <li>
+                  0.75 oz fresh lemon juice
+                </li>
+                <li>
+                  0.5 oz simple syrup (sugar &amp; water)
+                </li>
+                <li>
+                  3 oz sparkling mineral water
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top small text-secondary">
+                <strong>
+                  Method:
+                </strong>
+                Muddle blackberries, basil, lemon, and simple syrup, double-strain over ice, and lengthen with sparkling water.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="h-100 border-0 shadow-sm card">
+            <div class="d-flex flex-column card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-dark bg-info">
+                  Spiced &amp; Cozy
+                </span>
+                <small class="text-muted">
+                  ⏱ 3 min
+                </small>
+              </div>
+              <div class="fw-bold card-title h5">
+                Spiced Apple Cinnamon Mule
+              </div>
+              <p class="text-muted card-text">
+                Crisp Midwest orchard cider brightened with fresh lemon and warm cinnamon aroma.
+              </p>
+              <h6 class="fw-semibold mt-2">
+                Ingredients
+              </h6>
+              <ul class="small mb-3">
+                <li>
+                  3 oz 100% pressed apple cider
+                </li>
+                <li>
+                  0.5 oz fresh lemon juice
+                </li>
+                <li>
+                  3 oz certified gluten-free ginger beer
+                </li>
+                <li>
+                  1 whole cinnamon stick
+                </li>
+                <li>
+                  Thin Honeycrisp apple fan
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top small text-secondary">
+                <strong>
+                  Method:
+                </strong>
+                Stir apple cider and lemon over ice, top with ginger beer, and garnish with a cinnamon stick and apple slices.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Murdoku (/projects/murdoku) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="p-0 murdoku-game mobile-friendly container-fluid">
+      <div class="game-header text-center py-3 bg-white border-bottom sticky-top">
+        <h1 class="h2 mb-0 fw-bold">
+          Murdoku 🔎
+        </h1>
+        <div class="small text-muted">
+          The Manor Mystery
+        </div>
+      </div>
+      <div class="py-3 pb-5-mobile container">
+        <div class="g-4 row">
+          <div class="d-flex justify-content-center align-items-center col-lg-7">
+            <div class="murdoku-grid shadow">
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+                <span class="furniture-icon">
+                  🎹
+                </span>
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+                <span class="furniture-icon">
+                  📚
+                </span>
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell furniture" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+                <span class="furniture-icon">
+                  🪴
+                </span>
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+                <span class="furniture-icon">
+                  🔥
+                </span>
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell furniture" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+                <span class="furniture-icon">
+                  🗿
+                </span>
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+                <span class="furniture-icon">
+                  🕰️
+                </span>
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </div>
+              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
+              </div>
+            </div>
+          </div>
+          <div class="d-none d-lg-block col-lg-5">
+            <div class="border-0 shadow-sm rounded-4 mb-4 card">
+              <div class="bg-dark text-white py-3 rounded-top-4 card-header">
+                <h5 class="mb-0">
+                  Case File &amp; Clues
+                </h5>
+              </div>
+              <div class="p-0 card-body">
+                <div class="list-group list-group-flush">
+                  <div class="border-0 d-flex align-items-center py-2 list-group-item">
+                    <span class="me-3 clue-bullet undefined">
+                      📌
+                    </span>
+                    <span>
+                      The Butler (🤵) was in the same room as the Piano (🎹).
+                    </span>
+                  </div>
+                  <div class="border-0 d-flex align-items-center py-2 list-group-item">
+                    <span class="me-3 clue-bullet undefined">
+                      📌
+                    </span>
+                    <span>
+                      The Heiress (💎) was in the top-most row.
+                    </span>
+                  </div>
+                  <div class="border-0 d-flex align-items-center py-2 list-group-item">
+                    <span class="me-3 clue-bullet undefined">
+                      📌
+                    </span>
+                    <span>
+                      The Chef (👨‍🍳) was in the last column.
+                    </span>
+                  </div>
+                  <div class="border-0 d-flex align-items-center py-2 list-group-item">
+                    <span class="me-3 clue-bullet undefined">
+                      📌
+                    </span>
+                    <span>
+                      The Victim (💀) was beside the Fireplace (🔥).
+                    </span>
+                  </div>
+                  <div class="border-0 d-flex align-items-center py-2 list-group-item">
+                    <span class="me-3 clue-bullet undefined">
+                      📌
+                    </span>
+                    <span>
+                      The Professor (🎓) was in the bottom-right room.
+                    </span>
+                  </div>
+                  <div class="border-0 d-flex align-items-center py-2 list-group-item">
+                    <span class="me-3 clue-bullet undefined">
+                      📌
+                    </span>
+                    <span>
+                      The Doctor (🩺) was exactly two rows below the Heiress.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="button" class="fw-bold py-3 btn btn-danger btn-lg">
+                Accuse Murderer! 👨‍⚖️
+              </button>
+              <div class="g-2 row">
+                <div class="col">
+                  <button type="button" class="w-100 btn btn-outline-secondary">
+                    Reset Scene
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="w-100 btn btn-outline-primary">
+                    Next Mystery
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-clue-trigger d-lg-none">
+        <span class="p-3 rounded-circle shadow-lg badge bg-primary">
+          <div class="fs-3">
+            📋
+          </div>
+          0/6
+        </span>
+      </div>
+      <div class="mobile-bottom-controls d-lg-none">
+        <div class="suspect-scroller">
+          <div class="mobile-suspect-item active bg-dark">
+            <div class="icon">
+              💀
+            </div>
+            <div class="name">
+              Victim
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              🤵
+            </div>
+            <div class="name">
+              Butler
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              💎
+            </div>
+            <div class="name">
+              Heiress
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              👨‍🍳
+            </div>
+            <div class="name">
+              Chef
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              🎓
+            </div>
+            <div class="name">
+              Professor
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              🩺
+            </div>
+            <div class="name">
+              Doctor
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              👨‍🌾
+            </div>
+            <div class="name">
+              Gardener
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              🧹
+            </div>
+            <div class="name">
+              Maid
+            </div>
+          </div>
+          <div class="mobile-suspect-item">
+            <div class="icon">
+              💼
+            </div>
+            <div class="name">
+              Lawyer
+            </div>
+          </div>
+        </div>
+        <div class="action-row px-2 pb-2 d-flex gap-2">
+          <button type="button" class="flex-grow-1 fw-bold btn btn-danger">
+            ACCUSE 👨‍⚖️
+          </button>
+          <button type="button" aria-label="Reset scene" class="btn btn-outline-secondary">
+            🔄
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;
+
+exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Playlist Converter (/projects/convert) 1`] = `
+"<nav class="flex-shrink-0 shadow-sm navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a href="/" class="fw-bold navbar-brand">
+      Pancoast Adventures
+    </a>
+    <button aria-controls="basic-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
+      <span class="navbar-toggler-icon">
+      </span>
+    </button>
+    <div class="navbar-collapse collapse" id="basic-navbar-nav">
+      <div class="me-auto navbar-nav">
+        <a href="/" data-rr-ui-event-key="/" class="nav-link">
+          Home
+        </a>
+        <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
+          Endurance Lab 👟
+        </a>
+        <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
+          Family Hub 🚀
+        </a>
+        <div class="nav-item dropdown">
+          <a id="projects-dropdown" aria-expanded="false" role="button" class="dropdown-toggle nav-link" tabindex="0" href="#">
+            Projects &amp; Tools 🛠️
+          </a>
+        </div>
+        <a href="/blog" data-rr-ui-event-key="/blog" class="nav-link">
+          Blog
+        </a>
+        <a href="/about" data-rr-ui-event-key="/about" class="nav-link">
+          About
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow-1">
+  <div class="mt-3 mt-md-4 px-3 container">
+    <div class="py-5 container">
+      <div class="mb-4 text-center row">
+        <div class="mx-auto col-lg-8">
+          <h1 class="display-4 fw-bold text-primary">
+            Playlist Converter 🎵
+          </h1>
+          <p class="lead text-muted">
+            Move your music from Apple Music to YouTube Music.
+          </p>
+        </div>
+      </div>
+      <div class="justify-content-center row">
+        <div class="col-lg-10">
+          <div class="shadow-sm border-0 mb-4 card">
+            <div class="p-4 card-body">
+              <ul class="mb-4 nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button type="button" id="react-aria-snapshot-id-1-tab-manual" role="tab" data-rr-ui-event-key="manual" aria-controls="react-aria-snapshot-id-1-tabpane-manual" aria-selected="true" class="nav-link active">
+                    Manual Paste (Recommended)
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button type="button" id="react-aria-snapshot-id-1-tab-link" role="tab" data-rr-ui-event-key="link" aria-controls="react-aria-snapshot-id-1-tabpane-link" aria-selected="false" tabindex="-1" class="nav-link">
+                    Playlist Link
+                  </button>
+                </li>
+              </ul>
+              <div class="tab-content">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-manual" aria-labelledby="react-aria-snapshot-id-1-tab-manual" class="fade tab-pane active show">
+                  <div role="alert" class="fade small alert alert-info show">
+                    <strong>
+                      Best Method:
+                    </strong>
+                    In Apple Music, select songs, press
+                    <strong>
+                      Cmd+C
+                    </strong>
+                    , then paste below.
+                  </div>
+                  <div class="mb-3">
+                    <label class="visually-hidden form-label" for="playlist-manual-input">
+                      Paste songs list
+                    </label>
+                    <textarea rows="6" placeholder="Paste songs here (Title [tab] Artist)..." id="playlist-manual-input" class="form-control">
+                    </textarea>
+                  </div>
+                  <button type="button" disabled="" class="btn btn-primary">
+                    Parse Playlist
+                  </button>
+                </div>
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-link" aria-labelledby="react-aria-snapshot-id-1-tab-link" class="fade tab-pane">
+                  <form>
+                    <div class="mb-3">
+                      <label class="form-label" for="playlist-apple-link">
+                        Apple Music Playlist URL
+                      </label>
+                      <input placeholder="https://music.apple.com/us/playlist/..." type="url" id="playlist-apple-link" class="form-control" value=""/>
+                    </div>
+                    <button type="submit" class="btn btn-danger">
+                      Import from Link
+                    </button>
+                  </form>
+                  <div class="mt-3 small text-muted">
+                    * Browser security (CORS) may require you to use the Manual Paste method if the link info is private.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer mt-auto py-3 bg-dark text-white">
+  <div class="text-center small container">
+    <span>
+      © [YEAR] Pepper Pancoast
+    </span>
+  </div>
+</footer>"
+`;

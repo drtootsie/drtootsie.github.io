@@ -1,0 +1,35 @@
+{
+  "appName": "pepperpancoast-personal-site",
+  "framework": "react-vite",
+  "baseUrl": "http://127.0.0.1:4173",
+  "readySelector": "#root",
+  "disableAnimations": true,
+  "viewports": {
+    "desktop": { "width": 1280, "height": 800 },
+    "mobile": { "width": 375, "height": 812 }
+  },
+  "globalMasks": [
+    "[data-snapshot-mask]"
+  ],
+  "routes": [
+    { "name": "home", "path": "/", "viewports": ["desktop", "mobile"] },
+    { "name": "about", "path": "/#/about", "viewports": ["desktop", "mobile"] },
+    { "name": "blog", "path": "/#/blog", "viewports": ["desktop"] },
+    { "name": "family-hub", "path": "/#/hub", "viewports": ["desktop", "mobile"] },
+    { "name": "projects", "path": "/#/projects", "viewports": ["desktop"] },
+    {
+      "name": "endurance-lab",
+      "path": "/#/projects/endurance-lab",
+      "viewports": ["desktop", "mobile"],
+      "scrubDynamicNumbers": true
+    },
+    {
+      "name": "quakers-track",
+      "path": "/#/projects/quakers-track",
+      "viewports": ["desktop"],
+      "scrubDynamicNumbers": true
+    },
+    { "name": "clue", "path": "/#/projects/clue", "viewports": ["desktop"] },
+    { "name": "murdoku", "path": "/#/projects/murdoku", "viewports": ["desktop"] }
+  ]
+}
