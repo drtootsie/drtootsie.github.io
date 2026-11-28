@@ -58,7 +58,7 @@ const Blog = () => {
             <Modal.Header closeButton>
               <Modal.Title>{selectedPost.title}</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
+            <Modal.Body tabIndex={0}>
               <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <span className="text-muted">
                   {new Date(selectedPost.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}

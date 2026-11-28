@@ -69,6 +69,11 @@ async function run() {
       await page.getByRole('button', { name: /Read More/i }).first().click();
       const modal = page.locator('.modal.show');
       await modal.waitFor({ state: 'visible' });
+      // Wait for Bootstrap modal fade transition (opacity -> 1) before computed contrast audit
+      await page.waitForFunction(() => {
+        const el = document.querySelector('.modal.show');
+        return el && parseFloat(getComputedStyle(el).opacity) >= 0.99;
+      });
       const modalText = await modal.innerText();
       assert.ok(modalText.length > 200, 'Expected full blog post content inside modal');
 
