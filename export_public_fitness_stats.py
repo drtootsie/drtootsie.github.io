@@ -1,1 +1,0 @@
-/home/pepper-pancoast/scripts/export_public_fitness_stats.py

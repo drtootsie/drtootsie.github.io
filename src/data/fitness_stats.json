@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-11-28T20:05:45.026269Z",
+  "exported_at": "2026-11-28T20:17:09.457550Z",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -14,8 +14,8 @@
     "ef_trend_4wk": "+2.43%",
     "total_runs_2026": 23,
     "logged_run_miles_2026": 95.71,
-    "outdoor_cycling_base_miles": "~9,200 mi",
-    "tendon_armor_streak_days": 10,
+    "outdoor_cycling_base_miles": "~9,199 mi",
+    "tendon_armor_streak_days": 9,
     "tendon_armor_reps_per_leg": 15,
     "primary_shoe": "Whitin Barefoot",
     "current_status": "Deloading Post-Race & Launching Spring 2027 Half Marathon Base"
@@ -35,7 +35,7 @@
       "goal_time": "Sub-59:00",
       "goal_pace": "8:11 /mi",
       "footwear": "Vibram FiveFingers / Whitin",
-      "strategy": "Continuous lactate threshold test on Rock Island Rail Trail (180+ spm)."
+      "strategy": "Continuous lactate threshold test on flat rail-trail course (180+ spm)."
     },
     {
       "target_date": "Fall 2027",
@@ -77,17 +77,6 @@
       "max_miles": 400.0,
       "remaining_miles": 400.0,
       "wear_pct": 0.0,
-      "status": "Healthy",
-      "tendon_multiplier": 1.25
-    },
-    {
-      "name": "Allez",
-      "model": "Specialized Allez",
-      "role": "Gear",
-      "miles": 9198.6,
-      "max_miles": 850.0,
-      "remaining_miles": -8348.6,
-      "wear_pct": 100.0,
       "status": "Healthy",
       "tendon_multiplier": 1.25
     }
@@ -168,7 +157,7 @@
     },
     {
       "date": "2026-11-22",
-      "title": "Overland Park Running",
+      "title": "Outdoor Aerobic Run",
       "sport": "Running",
       "distance_miles": 6.1,
       "duration": "1h 10m 36s",

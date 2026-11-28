@@ -11,6 +11,7 @@ const ROUTES = [
   '/#/projects/clue',
   '/#/projects/murdoku',
   '/#/projects/quakers-track',
+  '/#/projects/endurance-lab',
   '/#/projects/kids-corner',
   '/#/projects/convert',
   '/#/projects/story-time',
