@@ -37,6 +37,20 @@ async function run() {
   try {
     const context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
+      reducedMotion: 'reduce',
+    });
+    // Freeze CSS transitions/animations so computed color-contrast audits never race mid-transition
+    await context.addInitScript(() => {
+      const style = document.createElement('style');
+      style.textContent = `
+        *, *::before, *::after {
+          transition-duration: 0s !important;
+          transition-delay: 0s !important;
+          animation-duration: 0s !important;
+          animation-delay: 0s !important;
+        }
+      `;
+      document.addEventListener('DOMContentLoaded', () => document.head.appendChild(style));
     });
     const page = await context.newPage();
     page.on('pageerror', (err) => pageErrors.push(err.message));
