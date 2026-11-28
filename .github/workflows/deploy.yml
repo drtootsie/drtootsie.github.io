@@ -28,6 +28,16 @@ jobs:
       - name: Run unit tests (Vitest)
         run: npm test
 
+      - name: Set up Python for track-stats sync tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python track-stats regression tests
+        run: |
+          pip install requests beautifulsoup4
+          python3 -m unittest discover -s tests -v
+
       - name: Build production bundle
         run: npm run build
 

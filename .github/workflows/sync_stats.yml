@@ -22,8 +22,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
+      - name: Run Sync Script Regression Tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Run Sync Script
         run: python sync_track_stats.py
+
+      - name: Validate Updated track_stats.json Schema
+        run: python3 -c "import json; d=json.load(open('src/data/track_stats.json')); assert isinstance(d.get('recent_performances'), list) and len(d['recent_performances']) > 0"
 
       - name: Commit and Push Changes
         run: |

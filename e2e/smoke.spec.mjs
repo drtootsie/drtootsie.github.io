@@ -11,6 +11,10 @@ const ROUTES = [
   '/#/projects/clue',
   '/#/projects/murdoku',
   '/#/projects/quakers-track',
+  '/#/projects/kids-corner',
+  '/#/projects/convert',
+  '/#/projects/story-time',
+  '/#/projects/mocktail-recipes',
 ];
 
 async function run() {
