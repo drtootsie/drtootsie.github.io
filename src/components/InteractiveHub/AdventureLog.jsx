@@ -71,7 +71,7 @@ const AdventureLog = () => {
         </ListGroup>
 
         {progress === 100 && (
-          <div className="mt-4 p-3 bg-warning rounded-3 text-center fw-bold animate-bounce">
+          <div className="mt-4 p-3 bg-warning text-dark rounded-3 text-center fw-bold animate-bounce">
             🏆 KC EXPLORERS MASTERED! 🏆
           </div>
         )}

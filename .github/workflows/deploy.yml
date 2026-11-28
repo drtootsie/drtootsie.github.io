@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests (Vitest)
+      - name: Run unit, a11y & pixel-diff engine tests (Vitest)
         run: npm test
 
       - name: Set up Python for track-stats sync tests
@@ -46,19 +46,30 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Run Playwright route smoke & axe-core a11y tests
+      - name: Restore visual diff baselines from CI cache (zero Git repo bloat)
+        uses: actions/cache@v6
+        with:
+          path: .visual-baselines
+          key: visual-baselines-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            visual-baselines-${{ runner.os }}-${{ github.ref_name }}-
+            visual-baselines-${{ runner.os }}-develop-
+
+      - name: Run Playwright smoke, strict WCAG 2.1 AA, user workflows & visual diff
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 &
           SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
           npx --yes wait-on http://127.0.0.1:4173
           SMOKE_URL=http://127.0.0.1:4173 node e2e/smoke.spec.mjs
-          kill $SERVER_PID || true
+          SMOKE_URL=http://127.0.0.1:4173 node e2e/workflows.spec.mjs
+          SMOKE_URL=http://127.0.0.1:4173 VISUAL_REFRESH_CACHE=1 node e2e/visual-diff.mjs --bootstrap-if-missing
 
-      - name: Upload ephemeral a11y failure report (zero repo bloat)
-        if: failure()
-        uses: actions/upload-artifact@v4
+      - name: Upload ephemeral a11y & visual diff report artifact (7-day retention)
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
-          name: axe-a11y-report
+          name: e2e-a11y-and-visual-diff-report
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore

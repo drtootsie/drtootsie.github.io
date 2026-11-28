@@ -77,7 +77,7 @@ const EnduranceLab = () => {
             {goal_tracking?.overall_status && (
               <Badge
                 bg={verdictVariant}
-                text={verdictVariant === 'warning' ? 'dark' : 'white'}
+                text={verdictVariant === 'warning' || verdictVariant === 'info' ? 'dark' : 'white'}
                 className="px-2 py-1"
               >
                 {goal_tracking.overall_status}

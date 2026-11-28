@@ -126,7 +126,7 @@ const StoryTime = () => {
       <Row className="justify-content-center">
         <Col lg={6}>
           <Card className="shadow-sm border-0 p-4 mb-5">
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="story-adventure-prompt">
               <Form.Label className="fw-bold">What is your epic adventure about?</Form.Label>
               <Form.Control 
                 as="textarea" 

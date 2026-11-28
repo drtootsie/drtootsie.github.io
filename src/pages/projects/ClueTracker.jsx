@@ -75,7 +75,7 @@ const ClueTracker = () => {
             {engine.config && (
                <Card className="mt-3 shadow-sm border-0 bg-primary text-white">
                  <Card.Body className="py-2 px-3">
-                   <small className="d-block opacity-75">Active Game</small>
+                   <small className="d-block text-white">Active Game</small>
                    <strong>{engine.config.players.length} Players</strong>
                  </Card.Body>
                </Card>

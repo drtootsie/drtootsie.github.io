@@ -73,7 +73,8 @@ const PlaylistConverter = () => {
                   <Alert variant="info" className="small">
                     <strong>Best Method:</strong> In Apple Music, select songs, press <strong>Cmd+C</strong>, then paste below.
                   </Alert>
-                  <Form.Group className="mb-3">
+                  <Form.Group className="mb-3" controlId="playlist-manual-input">
+                    <Form.Label className="visually-hidden">Paste songs list</Form.Label>
                     <Form.Control 
                       as="textarea" 
                       rows={6} 
@@ -88,7 +89,7 @@ const PlaylistConverter = () => {
                 </Tab>
                 <Tab eventKey="link" title="Playlist Link">
                   <Form onSubmit={handleLinkSubmit}>
-                    <Form.Group className="mb-3">
+                    <Form.Group className="mb-3" controlId="playlist-apple-link">
                       <Form.Label>Apple Music Playlist URL</Form.Label>
                       <Form.Control 
                         type="url" 

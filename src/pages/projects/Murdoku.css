@@ -135,6 +135,11 @@
   }
 }
 
+.mobile-suspect-item.active.bg-warning,
+.mobile-suspect-item.active.bg-info {
+  color: #212529;
+}
+
 .clue-bullet {
   font-size: 1.2rem;
   width: 24px;
@@ -142,9 +147,9 @@
 }
 
 .clue-bullet.valid {
-  color: #198754;
+  color: #146c43;
 }
 
 .clue-bullet.invalid {
-  color: #dc3545;
+  color: #bb2d3b;
 }

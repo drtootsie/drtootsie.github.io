@@ -66,7 +66,7 @@ const About = () => {
           <Image src="./images/bio-photo.jpg" roundedCircle fluid style={{ maxHeight: '240px', width: 'auto' }} className="shadow" alt="Pepper Pancoast" />
         </Col>
         <Col md={7}>
-          <h2 className="display-5 fw-bold mb-3">Hello, I&apos;m Pepper.</h2>
+          <h1 className="display-5 fw-bold mb-3">Hello, I&apos;m Pepper.</h1>
           <p className="lead text-muted mb-4">
             Engineering Leader, AI Systems Tinkerer, and Nerd at heart.
           </p>

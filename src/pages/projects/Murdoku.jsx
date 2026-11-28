@@ -186,7 +186,7 @@ const Murdoku = () => {
   return (
     <Container fluid className="p-0 murdoku-game mobile-friendly">
       <div className="game-header text-center py-3 bg-white border-bottom sticky-top">
-        <h2 className="mb-0 fw-bold">Murdoku 🔎</h2>
+        <h1 className="h2 mb-0 fw-bold">Murdoku 🔎</h1>
         <div className="small text-muted">{template.name}</div>
       </div>
 
@@ -256,7 +256,7 @@ const Murdoku = () => {
         </div>
         <div className="action-row px-2 pb-2 d-flex gap-2">
         <Button variant="danger" className="flex-grow-1 fw-bold" onClick={checkSolution}>ACCUSE 👨‍⚖️</Button>
-        <Button variant="outline-secondary" onClick={resetBoard}>🔄</Button>
+        <Button variant="outline-secondary" aria-label="Reset scene" onClick={resetBoard}>🔄</Button>
         </div>
         </div>
 

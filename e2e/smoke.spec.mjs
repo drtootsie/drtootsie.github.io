@@ -23,20 +23,26 @@ const ROUTES = [
 
 const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+function writeFailureReport(payload) {
+  const reportDir = path.resolve(process.cwd(), 'test-results');
+  fs.mkdirSync(reportDir, { recursive: true });
+  const reportPath = path.join(reportDir, 'axe-e2e-report.json');
+  fs.writeFileSync(reportPath, JSON.stringify(payload, null, 2));
+}
+
 async function run() {
   const browser = await chromium.launch();
   const a11yFailures = [];
-  const contrastWarnings = [];
 
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const errors = [];
     let currentRoute = '/';
     page.on('pageerror', (err) => errors.push(`${currentRoute}: ${err.message}`));
 
     for (const route of ROUTES) {
       currentRoute = route;
-      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
       await page.waitForFunction(
         () => {
           const root = document.querySelector('#root');
@@ -47,20 +53,11 @@ async function run() {
       const text = await page.locator('#root').innerText();
       assert.ok(text && text.trim().length > 20, `Route ${route} rendered empty content`);
 
-      // Real-browser axe-core audit (catches DOM, ARIA, landmarks, and computed CSS contrast)
+      // Strict real-browser axe-core audit: ALL critical/serious WCAG 2.1 AA issues
+      // (including color-contrast!) now block CI.
       const axeResults = await new AxeBuilder({ page }).withTags(A11Y_TAGS).analyze();
-      const contrast = axeResults.violations.filter((v) => v.id === 'color-contrast');
-      if (contrast.length > 0) {
-        contrastWarnings.push({
-          route,
-          nodes: contrast[0].nodes.slice(0, 5).map((n) => ({
-            target: n.target,
-            summary: n.failureSummary,
-          })),
-        });
-      }
-      const blocking = axeResults.violations.filter(
-        (v) => v.id !== 'color-contrast' && ['critical', 'serious'].includes(v.impact)
+      const blocking = axeResults.violations.filter((v) =>
+        ['critical', 'serious'].includes(v.impact)
       );
       if (blocking.length > 0) {
         a11yFailures.push({
@@ -71,7 +68,7 @@ async function run() {
             impact: v.impact,
             help: v.help,
             helpUrl: v.helpUrl,
-            nodes: v.nodes.slice(0, 5).map((n) => ({
+            nodes: v.nodes.slice(0, 10).map((n) => ({
               target: n.target,
               summary: n.failureSummary,
             })),
@@ -82,40 +79,49 @@ async function run() {
 
     assert.equal(errors.length, 0, `Unexpected page errors: ${errors.join('; ')}`);
 
-    // Mobile viewport (375x812) horizontal-overflow smoke check on core routes
+    // Mobile viewport (375x812) horizontal-overflow + WCAG 2.1 AA audit on core routes
     await page.setViewportSize({ width: 375, height: 812 });
     for (const route of ['/', '/#/projects/endurance-lab', '/#/about', '/#/blog', '/#/hub']) {
       currentRoute = `mobile:${route}`;
-      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(200);
       const overflow = await page.evaluate(() => {
         return document.documentElement.scrollWidth - window.innerWidth;
       });
       assert.ok(overflow <= 2, `Mobile horizontal overflow (${overflow}px) on ${route}`);
+
+      const axeResults = await new AxeBuilder({ page }).withTags(A11Y_TAGS).analyze();
+      const blocking = axeResults.violations.filter((v) =>
+        ['critical', 'serious'].includes(v.impact)
+      );
+      if (blocking.length > 0) {
+        a11yFailures.push({
+          route,
+          viewport: 'mobile',
+          violations: blocking.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            help: v.help,
+            helpUrl: v.helpUrl,
+            nodes: v.nodes.slice(0, 10).map((n) => ({
+              target: n.target,
+              summary: n.failureSummary,
+            })),
+          })),
+        });
+      }
     }
 
     assert.equal(errors.length, 0, `Unexpected mobile page errors: ${errors.join('; ')}`);
 
-    if (contrastWarnings.length > 0) {
-      console.warn(
-        `⚠️ axe-core color-contrast advisories on ${contrastWarnings.length} route(s): ${contrastWarnings
-          .map((w) => `${w.route} (${w.nodes.length})`)
-          .join(', ')}`
-      );
-    }
-
     if (a11yFailures.length > 0) {
-      const reportDir = path.resolve(process.cwd(), 'test-results');
-      fs.mkdirSync(reportDir, { recursive: true });
-      const reportPath = path.join(reportDir, 'axe-e2e-report.json');
-      fs.writeFileSync(
-        reportPath,
-        JSON.stringify({ blocking: a11yFailures, contrastWarnings }, null, 2)
-      );
+      writeFailureReport({ blocking: a11yFailures });
       const summary = a11yFailures
         .map(
           (f) =>
-            `${f.route}: ${f.violations.map((v) => `[${v.impact}] ${v.id} (${v.nodes.length})`).join(', ')}`
+            `[${f.viewport}] ${f.route}: ${f.violations
+              .map((v) => `[${v.impact}] ${v.id} (${v.nodes.length})`)
+              .join(', ')}`
         )
         .join('\n  ');
       assert.fail(
@@ -124,8 +130,13 @@ async function run() {
     }
 
     console.log(
-      `✅ Personal Site Playwright smoke + mobile viewport + axe-core WCAG 2.1 AA tests passed across ${ROUTES.length} routes.`
+      `✅ Personal Site Playwright smoke + mobile viewport + strict WCAG 2.1 AA (including color-contrast) passed across ${ROUTES.length} routes.`
     );
+  } catch (err) {
+    if (a11yFailures.length === 0) {
+      writeFailureReport({ error: String(err?.message || err), stack: err?.stack || '' });
+    }
+    throw err;
   } finally {
     await browser.close();
   }

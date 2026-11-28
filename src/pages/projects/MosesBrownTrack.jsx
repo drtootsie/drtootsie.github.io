@@ -138,7 +138,7 @@ const MosesBrownTrack = () => {
                         <small className="text-muted"><i className="bi bi-geo-alt"></i> {m.location}</small>
                       </div>
                     </div>
-                    <Badge bg={m.status === 'Completed' ? 'secondary' : (m.status === 'Upcoming' ? 'success' : 'light')} text={m.status === 'Pending' ? 'dark' : 'white'}>
+                    <Badge bg={m.status === 'Completed' ? 'secondary' : (m.status === 'Upcoming' ? 'success' : 'light')} text={m.status === 'Completed' || m.status === 'Upcoming' ? 'white' : 'dark'}>
                       {m.status}
                     </Badge>
                   </ListGroup.Item>
@@ -317,8 +317,8 @@ const MosesBrownTrack = () => {
         <Col>
           <div className="p-4 bg-primary text-white rounded-4 shadow">
             <h3>Go Quakers! 🟦⬜</h3>
-            <p className="mb-2 opacity-75">Moses Brown Athletics - Excellence in Providence</p>
-            <small className="opacity-50">Head Coach: Matty Bennett</small>
+            <p className="mb-2 text-white">Moses Brown Athletics - Excellence in Providence</p>
+            <small className="text-white">Head Coach: Matty Bennett</small>
           </div>
         </Col>
       </Row>
