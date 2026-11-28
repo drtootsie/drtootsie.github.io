@@ -208,6 +208,10 @@ async function run() {
 }
 
 run().catch((err) => {
+  const msg = String(err?.message || err).replace(/\r?\n/g, ' | ');
+  if (process.env.GITHUB_ACTIONS) {
+    console.log(`::error title=Playwright Workflow Test Failed::${msg}`);
+  }
   console.error('❌ Workflow test failed:', err);
   process.exit(1);
 });

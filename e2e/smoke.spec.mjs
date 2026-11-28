@@ -120,7 +120,13 @@ async function run() {
         .map(
           (f) =>
             `[${f.viewport}] ${f.route}: ${f.violations
-              .map((v) => `[${v.impact}] ${v.id} (${v.nodes.length})`)
+              .map(
+                (v) =>
+                  `[${v.impact}] ${v.id} (${v.nodes.length}: ${v.nodes
+                    .slice(0, 3)
+                    .map((n) => `${n.target.join(' ')} => ${String(n.summary || '').replace(/\s+/g, ' ').slice(0, 120)}`)
+                    .join('; ')})`
+              )
               .join(', ')}`
         )
         .join('\n  ');
@@ -143,6 +149,10 @@ async function run() {
 }
 
 run().catch((err) => {
+  const msg = String(err?.message || err).replace(/\r?\n/g, ' | ');
+  if (process.env.GITHUB_ACTIONS) {
+    console.log(`::error title=Smoke & WCAG 2.1 AA Gate Failed::${msg}`);
+  }
   console.error('❌ Personal Site smoke/a11y test failed:', err);
   process.exit(1);
 });
