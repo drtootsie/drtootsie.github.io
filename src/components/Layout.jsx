@@ -37,6 +37,9 @@ const Layout = () => {
                 <LinkContainer to="/projects/quakers-track">
                   <NavDropdown.Item>Quakers Track 🏃‍♂️</NavDropdown.Item>
                 </LinkContainer>
+                <LinkContainer to="/projects/endurance-lab">
+                  <NavDropdown.Item>Endurance Lab 👟</NavDropdown.Item>
+                </LinkContainer>
                 <LinkContainer to="/projects/convert">
                   <NavDropdown.Item>Playlist Converter 🎵</NavDropdown.Item>
                 </LinkContainer>

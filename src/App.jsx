@@ -12,6 +12,7 @@ import StoryTime from './pages/projects/StoryTime';
 import MocktailRecipes from './pages/projects/MocktailRecipes';
 import GitHubProjects from './pages/projects/GitHubProjects';
 import Murdoku from './pages/projects/Murdoku';
+import EnduranceLab from './pages/projects/EnduranceLab';
 import './App.css';
 
 function App() {
@@ -28,6 +29,8 @@ function App() {
             <Route path="clue" element={<ClueTracker />} />
             <Route path="kids-corner" element={<KidsCorner />} />
             <Route path="quakers-track" element={<MosesBrownTrack />} />
+            <Route path="endurance-lab" element={<EnduranceLab />} />
+            <Route path="fitness" element={<EnduranceLab />} />
             <Route path="convert" element={<PlaylistConverter />} />
             <Route path="story-time" element={<StoryTime />} />
             <Route path="mocktail-recipes" element={<MocktailRecipes />} />

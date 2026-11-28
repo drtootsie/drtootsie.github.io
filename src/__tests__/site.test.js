@@ -19,9 +19,11 @@ import StoryTime from '../pages/projects/StoryTime';
 import MocktailRecipes from '../pages/projects/MocktailRecipes';
 import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
+import EnduranceLab from '../pages/projects/EnduranceLab';
 import resume from '../data/resume.json';
 import posts from '../data/posts.json';
 import trackStats from '../data/track_stats.json';
+import fitnessStats from '../data/fitness_stats.json';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
@@ -184,6 +186,16 @@ describe('Resume & Blog Data Integrity', () => {
       expect(perf.mark).toBeTruthy();
     }
 
+    // Validates Endurance & Athletic Telemetry Lab sanitized fitness_stats.json
+    expect(fitnessStats.schema_version).toBe('1.0.0');
+    expect(fitnessStats.scorecard.vo2_max).toBeGreaterThan(40);
+    expect(fitnessStats.scorecard.aerobic_efficiency_factor).toBeGreaterThan(0.9);
+    expect(fitnessStats.scorecard.tendon_armor_streak_days).toBeGreaterThanOrEqual(9);
+    expect(Array.isArray(fitnessStats.roadmap_2027)).toBe(true);
+    expect(fitnessStats.roadmap_2027.length).toBeGreaterThanOrEqual(3);
+    expect(Array.isArray(fitnessStats.shoe_rotation)).toBe(true);
+    expect(fitnessStats.shoe_rotation.some((s) => s.name === 'Whitin Barefoot')).toBe(true);
+
     const cname = fs.readFileSync(path.join(REPO_ROOT, 'public/CNAME'), 'utf-8').trim();
     expect(cname.length).toBeGreaterThan(3);
 
@@ -234,6 +246,7 @@ describe('Route Render Smoke Checks (SSR)', () => {
     ['/projects/clue', ClueTracker],
     ['/projects/murdoku', Murdoku],
     ['/projects/quakers-track', MosesBrownTrack],
+    ['/projects/endurance-lab', EnduranceLab],
     ['/projects/kids-corner', KidsCorner],
     ['/projects/convert', PlaylistConverter],
     ['/projects/story-time', StoryTime],
