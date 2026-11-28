@@ -214,7 +214,7 @@ async function run() {
       await page.getByText(/Songs Found \(2\)/i).waitFor({ state: 'visible', timeout: 5000 });
       await page.getByRole('button', { name: /GENERATE YOUTUBE MUSIC LINKS/i }).click();
 
-      const ytLinks = page.getByRole('link', { name: /Find on YT Music/i });
+      const ytLinks = page.locator('a[href*="music.youtube.com"]');
       await ytLinks.first().waitFor({ state: 'visible', timeout: 5000 });
       assert.equal(await ytLinks.count(), 2, 'Expected 2 YouTube Music search links');
       await assertCleanA11y(page, 'Playlist Converter converted output');
