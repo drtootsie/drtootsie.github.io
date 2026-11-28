@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-11-28T20:17:09.457550Z",
+  "exported_at": "2026-11-28T20:37:33.282198Z",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -8,7 +8,7 @@
     "recovery_standard": "Strict Celiac-safe nutrition, RingConn sleep architecture protection, and 48-hour hard-leg separation."
   },
   "scorecard": {
-    "vo2_max": 45.1,
+    "vo2_max": 45.8,
     "resting_heart_rate_bpm": 63,
     "aerobic_efficiency_factor": 1.01,
     "ef_trend_4wk": "+2.43%",
@@ -18,7 +18,147 @@
     "tendon_armor_streak_days": 9,
     "tendon_armor_reps_per_leg": 15,
     "primary_shoe": "Whitin Barefoot",
-    "current_status": "Deloading Post-Race & Launching Spring 2027 Half Marathon Base"
+    "current_status": "HM Week 1 \u2022 Sub-2:00:00 Build (140d to race)",
+    "acwr_weighted": 1.55
+  },
+  "goal_tracking": {
+    "overall_status": "At Risk \u2014 Deload & Protect Recovery",
+    "status_level": "danger",
+    "summary": "3/7 goal pillars on track, with 2 high-priority load/durability risks active. Execute Week 1 easy Z1/Z2 reset before ramping pace.",
+    "pillar_counts": {
+      "on_track": 3,
+      "watch": 2,
+      "at_risk": 2,
+      "total": 7
+    },
+    "risk_counts": {
+      "high": 2,
+      "medium": 1,
+      "low": 1,
+      "total": 4
+    },
+    "active_goal": {
+      "block_id": "half_marathon_spring_2027",
+      "name": "Spring 2027 Sub-2:00 Half Marathon Block (Whitin Barefoot Primary)",
+      "goal_time": "Sub-2:00:00",
+      "goal_pace": "9:09 /mi",
+      "target_date_iso": "2027-04-17",
+      "target_date": "April 17, 2027",
+      "days_remaining": 140,
+      "current_week": 1,
+      "total_weeks": 12,
+      "block_progress_pct": 8,
+      "week_label": "HM Week 1 (Nov 30\u2013Dec 5): Post-10M Recovery & Zero-Drop Tissue Reset",
+      "primary_shoe": "Whitin Barefoot",
+      "weekly_target_miles": 13.5,
+      "actual_7d_miles": 24.67
+    },
+    "pillars": [
+      {
+        "id": "vo2_max",
+        "label": "VO2 Max Aerobic Ceiling",
+        "current": "45.8 ml/kg/min",
+        "target": "47.0+ ml/kg/min",
+        "progress_pct": 97,
+        "status": "watch",
+        "status_label": "Building",
+        "detail": "1.2 pts to Sub-2:00 HM aerobic ceiling (140d runway)."
+      },
+      {
+        "id": "aerobic_ef",
+        "label": "Aerobic Efficiency (4-Wk EF)",
+        "current": "1.01 (+2.43%)",
+        "target": "\u2265 1.05 & positive trend",
+        "progress_pct": 96,
+        "status": "on_track",
+        "status_label": "On Track",
+        "detail": "Improving speed-to-heart-rate ratio confirms aerobic base adaptation."
+      },
+      {
+        "id": "decoupling",
+        "label": "Aerobic Decoupling (Pa:HR)",
+        "current": "8.46%",
+        "target": "< 5.0% drift (45m+ run)",
+        "progress_pct": 40,
+        "status": "at_risk",
+        "status_label": "At Risk",
+        "detail": "Latest 7.28 mi test (2026-11-28) drifted 8.46%. Best recent: 1.98%."
+      },
+      {
+        "id": "tendon_acwr",
+        "label": "Zero-Drop Tendon Load (ACWR)",
+        "current": "1.55 ratio",
+        "target": "0.80 \u2013 1.30 safe zone",
+        "progress_pct": 30,
+        "status": "at_risk",
+        "status_label": "At Risk",
+        "detail": "Spike above 1.50 guardrail (24.67 mi 7d vs 17.1 mi/wk chronic). Deload easy Z1/Z2."
+      },
+      {
+        "id": "weekly_volume",
+        "label": "Weekly Run Volume (Wk 1)",
+        "current": "24.7 mi (7d)",
+        "target": "13.5 mi plan",
+        "progress_pct": 100,
+        "status": "watch",
+        "status_label": "High Load",
+        "detail": "7d volume (24.67 mi) exceeds Week 1 recovery target (13.5 mi); absorb & deload."
+      },
+      {
+        "id": "tendon_armor",
+        "label": "Achilles Tendon Armor Habit",
+        "current": "9d streak (7/7d)",
+        "target": "\u2265 6/7d (15 drops/leg)",
+        "progress_pct": 100,
+        "status": "on_track",
+        "status_label": "On Track",
+        "detail": "Daily single-leg slow eccentric heel drops protect zero-drop mileage expansion."
+      },
+      {
+        "id": "hard_leg_sep",
+        "label": "48h Hybrid Hard-Leg Separation",
+        "current": "Clear (Green)",
+        "target": "\u2265 48h before key runs",
+        "progress_pct": 100,
+        "status": "on_track",
+        "status_label": "On Track",
+        "detail": "Zero conflicting Peloton/Allez HIIT load ahead of quality runs."
+      }
+    ],
+    "risks": [
+      {
+        "id": "risk_acwr_spike",
+        "severity": "high",
+        "category": "Tendon & Injury Protection",
+        "title": "Zero-Drop Tendon Load Spike (ACWR 1.55)",
+        "metric": "ACWR 1.55 vs 0.80\u20131.30 safe zone",
+        "mitigation": "Trim volume to easy Z1/Z2 in Whitin Barefoot (<140 bpm) and keep 15 eccentric heel drops/leg daily until ACWR drops \u2264 1.30."
+      },
+      {
+        "id": "risk_cardiac_drift",
+        "severity": "high",
+        "category": "Aerobic Durability",
+        "title": "High Late-Run Cardiac Drift (8.46% Pa:HR)",
+        "metric": "8.46% decoupling vs < 5.0% target",
+        "mitigation": "Hold pace progression; build steady Zone 2 runs (<145 bpm) until 45\u201360 min runs stay < 5% decoupling."
+      },
+      {
+        "id": "risk_readiness_low",
+        "severity": "medium",
+        "category": "Recovery & Readiness",
+        "title": "Autonomic Recovery Priority (Readiness 51/100)",
+        "metric": "Readiness 51/100 (RHR +3 bpm vs 7d avg)",
+        "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
+      },
+      {
+        "id": "risk_sleep_sync_stale",
+        "severity": "low",
+        "category": "Telemetry Pipeline",
+        "title": "Sleep Recovery Sync Stale (Health Connect)",
+        "metric": "RingConn \u2192 Health Connect sync paused",
+        "mitigation": "Open RingConn app on mobile to refresh Health Connect sleep & RHR telemetry."
+      }
+    ]
   },
   "roadmap_2027": [
     {
@@ -27,6 +167,8 @@
       "goal_time": "Sub-2:00:00",
       "goal_pace": "9:09 /mi",
       "footwear": "Whitin Barefoot Minimalist",
+      "target_vo2": 47.0,
+      "status": "Active Block",
       "strategy": "Negative split: Mi 1-4 @ 9:15, Mi 5-10 @ 9:08, Mi 11-13.1 @ 8:55/mi."
     },
     {
@@ -35,6 +177,8 @@
       "goal_time": "Sub-59:00",
       "goal_pace": "8:11 /mi",
       "footwear": "Vibram FiveFingers / Whitin",
+      "target_vo2": 48.0,
+      "status": "Queued",
       "strategy": "Continuous lactate threshold test on flat rail-trail course (180+ spm)."
     },
     {
@@ -43,6 +187,8 @@
       "goal_time": "Sub-20:00",
       "goal_pace": "6:26 /mi",
       "footwear": "Vibram FiveFingers Ultralight",
+      "target_vo2": 49.5,
+      "status": "Queued",
       "strategy": "Speed-shift block with 400m/800m repeats and VO2 max expansion to 49+ ml/kg/min."
     }
   ],
@@ -56,7 +202,8 @@
       "remaining_miles": 486.0,
       "wear_pct": 2.8,
       "status": "Healthy",
-      "tendon_multiplier": 1.0
+      "tendon_multiplier": 1.0,
+      "notes": "Primary zero-drop minimalist shoe for base, tempo, and long runs."
     },
     {
       "name": "Vibram V-Run",
@@ -67,7 +214,8 @@
       "remaining_miles": 392.7,
       "wear_pct": 1.8,
       "status": "Healthy",
-      "tendon_multiplier": 1.15
+      "tendon_multiplier": 1.15,
+      "notes": "Secondary five-finger minimalist rotation; higher Achilles elastic recoil."
     },
     {
       "name": "Vibram Thin",
@@ -78,22 +226,36 @@
       "remaining_miles": 400.0,
       "wear_pct": 0.0,
       "status": "Healthy",
-      "tendon_multiplier": 1.25
+      "tendon_multiplier": 1.25,
+      "notes": "Ultra-thin minimalist rotation for short form/cadence work."
     }
   ],
   "benchmarks": [
     {
       "date": "2026-11-17",
-      "title": "Treadmill Aerobic Base Benchmark",
+      "title": "Treadmill Aerobic Base Session",
       "distance_miles": 5.33,
-      "duration": "1h 05m 08s",
+      "duration": "1h 5m 8s",
       "pace": "12:13 /mi",
       "avg_hr": 134,
       "efficiency_factor": 0.982,
       "decoupling_pct": 1.98,
-      "grade": "A+ (Fully Coupled < 5%)",
+      "grade": "A+ (Coupled < 5%)",
       "footwear": "Whitin Barefoot",
-      "notes": "Flawless aerobic discipline; 0% Zone 3+ cardiac strain."
+      "notes": "Strong aerobic durability; cardiac output stayed tightly coupled."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Outdoor: 3.0mi Taper Sharpening",
+      "distance_miles": 5.13,
+      "duration": "1h 11m 21s",
+      "pace": "13:54 /mi",
+      "avg_hr": 122,
+      "efficiency_factor": 0.949,
+      "decoupling_pct": 9.21,
+      "grade": "C (High Drift > 8%)",
+      "footwear": "Whitin Barefoot",
+      "notes": "Late aerobic drift detected (>8%); cap easy volume in Z1/Z2 before progressing pace."
     },
     {
       "date": "2026-11-28",
@@ -104,9 +266,9 @@
       "avg_hr": 149,
       "efficiency_factor": 1.088,
       "decoupling_pct": 8.46,
-      "grade": "Solid Speed / Late Drift (>8%)",
+      "grade": "C (High Drift > 8%)",
       "footwear": "Vibram V-Run",
-      "notes": "Fast early rhythm; validated transition to Whitin Barefoot for Spring Half Marathon volume."
+      "notes": "Late aerobic drift detected (>8%); cap easy volume in Z1/Z2 before progressing pace."
     }
   ],
   "recent_activities": [
@@ -202,7 +364,7 @@
     },
     {
       "date": "2026-11-18",
-      "title": "TM: 42m Tempo Rhythm",
+      "title": "Treadmill Aerobic Base Session",
       "sport": "Running",
       "distance_miles": 3.61,
       "duration": "42m 1s",

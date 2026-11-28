@@ -191,6 +191,12 @@ describe('Resume & Blog Data Integrity', () => {
     expect(fitnessStats.scorecard.vo2_max).toBeGreaterThan(40);
     expect(fitnessStats.scorecard.aerobic_efficiency_factor).toBeGreaterThan(0.9);
     expect(fitnessStats.scorecard.tendon_armor_streak_days).toBeGreaterThanOrEqual(9);
+    expect(fitnessStats.goal_tracking).toBeTruthy();
+    expect(fitnessStats.goal_tracking.overall_status).toBeTruthy();
+    expect(Array.isArray(fitnessStats.goal_tracking.pillars)).toBe(true);
+    expect(fitnessStats.goal_tracking.pillars.length).toBeGreaterThanOrEqual(5);
+    expect(Array.isArray(fitnessStats.goal_tracking.risks)).toBe(true);
+    expect(fitnessStats.goal_tracking.active_goal.goal_time).toBeTruthy();
     expect(Array.isArray(fitnessStats.roadmap_2027)).toBe(true);
     expect(fitnessStats.roadmap_2027.length).toBeGreaterThanOrEqual(3);
     expect(Array.isArray(fitnessStats.shoe_rotation)).toBe(true);
