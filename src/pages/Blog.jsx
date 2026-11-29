@@ -1,15 +1,10 @@
 import React, { useState } from 'react';
 import { Container, Badge, Button, Modal } from 'react-bootstrap';
 import blogPosts from '../data/posts.json';
-import { useMetroPreferences, useLiveTileCycle } from '../context/MetroThemeContext';
+import { useMetroPreferences } from '../context/MetroThemeContext';
 import LiveTile from '../components/Metro/LiveTile';
 
-const BLOG_TILE_COLORS = ['cobalt', 'teal', 'purple', 'orange', 'emerald', 'indigo', 'plum', 'slate'];
-
-const BLOG_CYCLE_CONFIG = blogPosts.map((post, idx) => ({
-  id: `post-${post.id}`,
-  ms: 7500 + (idx % 4) * 2000,
-}));
+const BLOG_ACCENTS = ['cobalt', 'teal', 'purple', 'orange', 'emerald', 'slate'];
 
 const estimateReadMinutes = (content) => {
   const words = String(content || '').trim().split(/\s+/).filter(Boolean).length;
@@ -18,8 +13,7 @@ const estimateReadMinutes = (content) => {
 
 const Blog = () => {
   const [selectedPost, setSelectedPost] = useState(null);
-  const { lightCanvas, isPaused, toggleLightCanvas, togglePaused } = useMetroPreferences();
-  const { flippedTiles, anyTileFlipped, toggleAllTiles } = useLiveTileCycle(BLOG_CYCLE_CONFIG, !selectedPost);
+  const { lightCanvas, toggleLightCanvas } = useMetroPreferences();
 
   const handleClose = () => setSelectedPost(null);
   const handleShow = (post) => setSelectedPost(post);
@@ -28,12 +22,12 @@ const Blog = () => {
     <Container className="py-4 py-md-5 px-0 px-md-2">
       <section
         className={`metro-shell ${lightCanvas ? 'is-light-canvas' : ''}`}
-        aria-label="Latest Thoughts Blog Live Tiles"
+        aria-label="Latest Thoughts Blog Tiles"
       >
         <div className="metro-header">
           <div>
             <div className="tile-kicker" style={{ color: 'var(--metro-canvas-subtext)' }}>
-              Metro News Reader • {blogPosts.length} Posts
+              Engineering Notes • {blogPosts.length} Posts
             </div>
             <h1 className="metro-title">
               Latest <strong>Thoughts</strong>
@@ -43,23 +37,7 @@ const Blog = () => {
             </p>
           </div>
 
-          <div className="metro-toolbar" role="group" aria-label="Blog live tile controls">
-            <button
-              type="button"
-              className={`metro-ctrl-btn ${isPaused ? 'is-active' : ''}`}
-              onClick={togglePaused}
-              aria-pressed={isPaused}
-            >
-              {isPaused ? '▶ Resume Live Tiles' : '⏸ Pause Live Tiles'}
-            </button>
-            <button
-              type="button"
-              className={`metro-ctrl-btn ${anyTileFlipped ? 'is-active' : ''}`}
-              onClick={toggleAllTiles}
-              aria-pressed={anyTileFlipped}
-            >
-              {anyTileFlipped ? '↺ Front Faces' : '↻ Peek Back Faces'}
-            </button>
+          <div className="metro-toolbar" role="group" aria-label="Blog theme toggle">
             <button
               type="button"
               className="metro-ctrl-btn"
@@ -81,66 +59,41 @@ const Blog = () => {
             });
             const readMins = estimateReadMinutes(post.content);
             const isLead = idx === 0;
-            const color = BLOG_TILE_COLORS[idx % BLOG_TILE_COLORS.length];
 
             return (
               <LiveTile
                 key={post.id}
                 as="button"
                 size={isLead ? 'wide' : 'small'}
-                color={color}
-                flipped={Boolean(flippedTiles[`post-${post.id}`])}
+                color={isLead ? 'cobalt' : 'surface'}
+                accent={isLead ? '' : BLOG_ACCENTS[idx % BLOG_ACCENTS.length]}
                 onClick={() => handleShow(post)}
-                ariaLabel={`Read More: ${post.title}`}
-                front={
-                  <>
-                    <div className="tile-top-row">
-                      <span className="tile-kicker">{dateLabel}</span>
-                      {post.aiAuthored ? (
-                        <span className="tile-badge-pill">🤖 Written by AI</span>
-                      ) : (
-                        <span className="tile-badge-pill">{readMins}m read</span>
-                      )}
-                    </div>
-                    <div className="tile-body">
-                      <div className="tile-kpi-sm" style={{ fontSize: isLead ? '1.3rem' : '1.08rem' }}>
-                        {post.title}
-                      </div>
-                      <div className="tile-detail">
-                        {post.summary.length > (isLead ? 170 : 110)
-                          ? `${post.summary.slice(0, isLead ? 170 : 110)}…`
-                          : post.summary}
-                      </div>
-                    </div>
-                    <div className="tile-footer">
-                      <span className="tile-label">
-                        {post.tags.slice(0, 2).map((t) => `#${t}`).join(' ')}
-                      </span>
-                      <span className="tile-tap-hint">Read More →</span>
-                    </div>
-                  </>
-                }
-                back={
-                  <>
-                    <div className="tile-top-row">
-                      <span className="tile-kicker">Article Tags</span>
-                      <span className="tile-badge-pill">{readMins} min read</span>
-                    </div>
-                    <div className="tile-body">
-                      <div className="tile-kpi-sm" style={{ fontSize: '1.02rem' }}>
-                        {post.title}
-                      </div>
-                      <div className="tile-detail">
-                        {post.tags.map((tag) => `#${tag}`).join(' • ')}
-                      </div>
-                    </div>
-                    <div className="tile-footer">
-                      <span className="tile-label">{dateLabel}</span>
-                      <span className="tile-tap-hint">Open Post →</span>
-                    </div>
-                  </>
-                }
-              />
+              >
+                <div className="tile-top-row">
+                  <span className="tile-kicker">{dateLabel}</span>
+                  {post.aiAuthored ? (
+                    <span className="tile-badge-pill">🤖 Written by AI</span>
+                  ) : (
+                    <span className="tile-badge-pill">{readMins}m read</span>
+                  )}
+                </div>
+                <div className="tile-body">
+                  <div className="tile-kpi-sm" style={{ fontSize: isLead ? '1.3rem' : '1.08rem' }}>
+                    {post.title}
+                  </div>
+                  <div className="tile-detail">
+                    {post.summary.length > (isLead ? 175 : 115)
+                      ? `${post.summary.slice(0, isLead ? 175 : 115)}…`
+                      : post.summary}
+                  </div>
+                </div>
+                <div className="tile-footer">
+                  <span className="tile-label">
+                    {post.tags.slice(0, 2).map((t) => `#${t}`).join(' ')}
+                  </span>
+                  <span className="tile-tap-hint">Read More →</span>
+                </div>
+              </LiveTile>
             );
           })}
         </div>

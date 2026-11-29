@@ -21,6 +21,7 @@ import EnduranceLab from '../pages/projects/EnduranceLab';
 
 afterEach(() => {
   cleanup();
+  window.localStorage.clear();
 });
 
 const ROUTES = [
@@ -73,6 +74,18 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
       expect(results).toHaveNoViolations();
     });
   }
+
+  it('has no axe-core violations on Home minimalist tiles in Light Canvas', async () => {
+    const { container, getByRole } = renderRoute('/', Home);
+    fireEvent.click(getByRole('button', { name: /Light Canvas/i }));
+    const results = await axe(container, {
+      runOnly: {
+        type: 'tag',
+        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+      },
+    });
+    expect(results).toHaveNoViolations();
+  });
 
   it('has no axe-core violations when flipping Endurance Lab Live Tiles and switching to Light Canvas', async () => {
     const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);

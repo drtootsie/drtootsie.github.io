@@ -276,11 +276,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 <main class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-3 py-md-5 px-0 px-md-2 container">
-      <section class="metro-shell" aria-label="About Pepper Pancoast Live Tiles">
+      <section class="metro-shell" aria-label="About Pepper Pancoast Tiles">
         <div class="metro-header">
           <div>
             <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
-              People Hub • Bio &amp; Principles
+              Bio &amp; Principles
             </div>
             <h1 class="metro-title">
               Hello, I&#x27;m
@@ -292,19 +292,13 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               Engineering Leader, AI Systems Tinkerer, and Nerd at heart.
             </p>
           </div>
-          <div class="metro-toolbar" role="group" aria-label="About live tile controls">
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ⏸ Pause Live Tiles
-            </button>
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ↻ Peek Back Faces
-            </button>
+          <div class="metro-toolbar" role="group" aria-label="About theme toggle">
             <button type="button" class="metro-ctrl-btn" aria-pressed="false">
               ☀️ Light Canvas
             </button>
           </div>
         </div>
-        <div class="metro-grid mb-3">
+        <div class="metro-grid is-minimal mb-3">
           <div class="metro-tile tile-large tile-cobalt metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
@@ -337,7 +331,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-slate metro-tile-container">
+          <div class="metro-tile tile-wide tile-surface tile-accent-slate metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -362,7 +356,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-teal metro-tile-container">
+          <div class="metro-tile tile-wide tile-surface tile-accent-teal metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -396,195 +390,87 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             Read the full AI write-ups →
           </a>
         </div>
-        <div class="metro-grid mb-3">
-          <button type="button" class="metro-tile tile-wide tile-cobalt">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Context Hygiene
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.35rem">
-                    🧠
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.2rem">
-                    Context Hygiene Over Prompt Bloat
-                  </div>
-                  <div class="tile-detail">
-                    Applied systems engineering pattern
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    AI Systems
-                  </span>
-                  <span class="tile-tap-hint">
-                    Tap to flip ↻
-                  </span>
-                </div>
+        <div class="metro-grid is-minimal mb-3">
+          <div class="metro-tile tile-wide tile-surface tile-accent-cobalt metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Context Hygiene
+                </span>
+                <span aria-hidden="true" style="font-size:1.25rem">
+                  🧠
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Context Hygiene Over Prompt Bloat
-                  </span>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
+                  Context Hygiene Over Prompt Bloat
                 </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Auditing real-world agent harnesses showed that giant always-on instruction monoliths silently burn context and dilute accuracy. Dynamically loading tools, skills, and domain context only when needed keeps agents fast and sharp.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Context Hygiene
-                  </span>
+                <div class="tile-detail">
+                  Auditing real-world agent harnesses showed that giant always-on instruction monoliths silently burn context and dilute accuracy. Dynamically loading tools, skills, and domain context only when needed keeps agents fast and sharp.
                 </div>
               </div>
             </div>
-          </button>
-          <button type="button" class="metro-tile tile-wide tile-teal">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Engineering Rigor
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.35rem">
-                    🧭
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.2rem">
-                    Player-Coach AI Steering
-                  </div>
-                  <div class="tile-detail">
-                    Applied systems engineering pattern
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    AI Systems
-                  </span>
-                  <span class="tile-tap-hint">
-                    Tap to flip ↻
-                  </span>
-                </div>
+          </div>
+          <div class="metro-tile tile-wide tile-surface tile-accent-teal metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Engineering Rigor
+                </span>
+                <span aria-hidden="true" style="font-size:1.25rem">
+                  🧭
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Player-Coach AI Steering
-                  </span>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
+                  Player-Coach AI Steering
                 </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    AI should elevate engineering rigor—not accelerate &quot;vibe-coding&quot; debt. Codifying architecture guardrails, testing gates, and review standards into version-controlled steering scales senior judgment across the whole team.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Engineering Rigor
-                  </span>
+                <div class="tile-detail">
+                  AI should elevate engineering rigor—not accelerate &quot;vibe-coding&quot; debt. Codifying architecture guardrails, testing gates, and review standards into version-controlled steering scales senior judgment across the whole team.
                 </div>
               </div>
             </div>
-          </button>
-          <button type="button" class="metro-tile tile-wide tile-purple">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Model Routing
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.35rem">
-                    ⚖️
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.2rem">
-                    Right-Sized Model Routing
-                  </div>
-                  <div class="tile-detail">
-                    Applied systems engineering pattern
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    AI Systems
-                  </span>
-                  <span class="tile-tap-hint">
-                    Tap to flip ↻
-                  </span>
-                </div>
+          </div>
+          <div class="metro-tile tile-wide tile-surface tile-accent-purple metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Model Routing
+                </span>
+                <span aria-hidden="true" style="font-size:1.25rem">
+                  ⚖️
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Right-Sized Model Routing
-                  </span>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
+                  Right-Sized Model Routing
                 </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Not every task needs a frontier reasoning model. Routing routine terminal checks, lookups, and drafts to fast, lightweight models—while reserving heavy reasoning for complex architecture and compliance—cuts latency and cost dramatically.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Model Routing
-                  </span>
+                <div class="tile-detail">
+                  Not every task needs a frontier reasoning model. Routing routine terminal checks, lookups, and drafts to fast, lightweight models—while reserving heavy reasoning for complex architecture and compliance—cuts latency and cost dramatically.
                 </div>
               </div>
             </div>
-          </button>
-          <button type="button" class="metro-tile tile-wide tile-indigo">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Autonomous Agents
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.35rem">
-                    📱
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.2rem">
-                    Asynchronous &amp; Mobile-First Agents
-                  </div>
-                  <div class="tile-detail">
-                    Applied systems engineering pattern
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    AI Systems
-                  </span>
-                  <span class="tile-tap-hint">
-                    Tap to flip ↻
-                  </span>
-                </div>
+          </div>
+          <div class="metro-tile tile-wide tile-surface tile-accent-orange metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Autonomous Agents
+                </span>
+                <span aria-hidden="true" style="font-size:1.25rem">
+                  📱
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Asynchronous &amp; Mobile-First Agents
-                  </span>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
+                  Asynchronous &amp; Mobile-First Agents
                 </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    The best AI workflows do not require babysitting a chat window. Short conversational prompts from a phone can delegate investigation, test verification, and daily telemetry briefings to autonomous background cloud agents.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Autonomous Agents
-                  </span>
+                <div class="tile-detail">
+                  The best AI workflows do not require babysitting a chat window. Short conversational prompts from a phone can delegate investigation, test verification, and daily telemetry briefings to autonomous background cloud agents.
                 </div>
               </div>
             </div>
-          </button>
+          </div>
         </div>
         <div class="metro-group-heading">
           <span>
@@ -592,267 +478,171 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </span>
         </div>
         <div class="metro-grid-3">
-          <a class="metro-tile tile-small tile-emerald metro-tile-link" href="/projects/endurance-lab" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Interest
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.6rem">
-                    🏃‍♂️
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-emerald metro-tile-link" href="/projects/endurance-lab" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Interest
+                </span>
+                <span aria-hidden="true" style="font-size:1.4rem">
+                  🏃‍♂️
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.1rem">
+                  Hybrid Endurance &amp; Minimalist Running
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Hybrid Endurance &amp; Minimalist Running
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Explore App
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open →
-                  </span>
+                <div class="tile-detail">
+                  Training for 10-milers and half marathons in minimalist footwear alongside long rides, Garmin telemetry, and data-driven recovery.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Hybrid Endurance &amp; Minimalist Running
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Training for 10-milers and half marathons in minimalist footwear alongside long rides, Garmin telemetry, and data-driven recovery.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Launch →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-slate metro-tile-link" href="/blog" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Interest
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.6rem">
-                    🤖
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-slate metro-tile-link" href="/blog" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Interest
+                </span>
+                <span aria-hidden="true" style="font-size:1.4rem">
+                  🤖
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.1rem">
+                  Personal AI &amp; Home Lab
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Personal AI &amp; Home Lab
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Explore App
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open →
-                  </span>
+                <div class="tile-detail">
+                  Tinkering with 24/7 cloud agents on lightweight VMs, self-hosted automation, and focused native Android utilities built for everyday life.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Personal AI &amp; Home Lab
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Tinkering with 24/7 cloud agents on lightweight VMs, self-hosted automation, and focused native Android utilities built for everyday life.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Launch →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Interest
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.6rem">
-                    🎲
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Interest
+                </span>
+                <span aria-hidden="true" style="font-size:1.4rem">
+                  🎲
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.1rem">
+                  Board Games, Puzzles &amp; Strategy
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Board Games, Puzzles &amp; Strategy
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Explore App
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open →
-                  </span>
+                <div class="tile-detail">
+                  Exploring strategy games, logic grids, and probability engines—fueling interactive apps on this site like Clue Investigator and Murdoku.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Board Games, Puzzles &amp; Strategy
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Exploring strategy games, logic grids, and probability engines—fueling interactive apps on this site like Clue Investigator and Murdoku.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Launch →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-cobalt metro-tile-link" href="/projects/quakers-track" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Interest
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.6rem">
-                    📊
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-cobalt metro-tile-link" href="/projects/quakers-track" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Interest
+                </span>
+                <span aria-hidden="true" style="font-size:1.4rem">
+                  📊
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.1rem">
+                  Sports Analytics &amp; Fantasy
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Sports Analytics &amp; Fantasy
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Explore App
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open →
-                  </span>
+                <div class="tile-detail">
+                  Combining athletics with automated data pipelines, from high school track &amp; cross country analytics dashboards to dynasty fantasy leagues.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Sports Analytics &amp; Fantasy
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Combining athletics with automated data pipelines, from high school track &amp; cross country analytics dashboards to dynasty fantasy leagues.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Launch →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-orange metro-tile-link" href="/hub" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Interest
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.6rem">
-                    🛠️
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-orange metro-tile-link" href="/hub" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Interest
+                </span>
+                <span aria-hidden="true" style="font-size:1.4rem">
+                  🛠️
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.1rem">
+                  Dad-Built Family Tech
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Dad-Built Family Tech
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Explore App
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open →
-                  </span>
+                <div class="tile-detail">
+                  Building playful mini-games, interactive story studios, and practical everyday tools inspired by raising two curious young kids.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Dad-Built Family Tech
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Building playful mini-games, interactive story studios, and practical everyday tools inspired by raising two curious young kids.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Launch →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-plum metro-tile-link" href="/projects" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Interest
-                  </span>
-                  <span aria-hidden="true" style="font-size:1.6rem">
-                    👨‍💻
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-purple metro-tile-link" href="/projects" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Interest
+                </span>
+                <span aria-hidden="true" style="font-size:1.4rem">
+                  👨‍💻
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.1rem">
+                  Hands-On Systems Tinkering
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Hands-On Systems Tinkering
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Explore App
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open →
-                  </span>
+                <div class="tile-detail">
+                  Staying close to the code every week—shipping experiments across React, Python, Kotlin/Android, and AWS cloud architecture.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Hands-On Systems Tinkering
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-detail" style="margin-top:0">
-                    Staying close to the code every week—shipping experiments across React, Python, Kotlin/Android, and AWS cloud architecture.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Launch →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
@@ -919,11 +709,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 <main class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-4 py-md-5 px-0 px-md-2 container">
-      <section class="metro-shell" aria-label="Latest Thoughts Blog Live Tiles">
+      <section class="metro-shell" aria-label="Latest Thoughts Blog Tiles">
         <div class="metro-header">
           <div>
             <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
-              Metro News Reader • 11 Posts
+              Engineering Notes • 11 Posts
             </div>
             <h1 class="metro-title">
               Latest
@@ -935,13 +725,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               Musings on technology, AI systems engineering, leadership, and life — tap any tile to read.
             </p>
           </div>
-          <div class="metro-toolbar" role="group" aria-label="Blog live tile controls">
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ⏸ Pause Live Tiles
-            </button>
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ↻ Peek Back Faces
-            </button>
+          <div class="metro-toolbar" role="group" aria-label="Blog theme toggle">
             <button type="button" class="metro-ctrl-btn" aria-pressed="false">
               ☀️ Light Canvas
             </button>
@@ -949,618 +733,310 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </div>
         <div class="metro-grid-3">
           <button type="button" class="metro-tile tile-wide tile-cobalt">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 29, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 29, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.3rem">
+                  Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.3rem">
-                    Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
-                  </div>
-                  <div class="tile-detail">
-                    Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek animations, &gt;= 6.3:1 WCAG 2.1 AA palette calibration, prefers-red…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #UI/UX
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek animations, &gt;= 6.3:1 WCAG 2.1 AA palette calibration, prefers-reduced-…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    3 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #UI/UX • #Metro • #Accessibility • #CSS • #React • #Telemetry
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 29, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #UI/UX
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-teal">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-teal">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 28, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  From Polyrepo Drift to a Selective-Release Reactor: Migrating AWS Fargate Services into One Monorepo
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    From Polyrepo Drift to a Selective-Release Reactor: Migrating AWS Fargate Services into One Monorepo
-                  </div>
-                  <div class="tile-detail">
-                    A work-ready engineering playbook for unifying a primary monorepo and 10 satellite AWS Fargate repos into one …
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #Monorepo
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  A work-ready engineering playbook for unifying a primary monorepo and 10 satellite AWS Fargate repos into one react…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    7 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    From Polyrepo Drift to a Selective-Release Reactor: Migrating AWS Fargate Services into One Monorepo
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #Monorepo • #AWS • #CloudFormation • #Fargate • #CI/CD • #Architecture
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #Monorepo
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-purple">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-purple">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 28, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Unifying Wearable Health Data: Multi-Device Analytics Architecture and Real-World Gotchas
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Unifying Wearable Health Data: Multi-Device Analytics Architecture and Real-World Gotchas
-                  </div>
-                  <div class="tile-detail">
-                    How we unified Garmin, smart-ring sleep telemetry via Android Health Connect, and cycling load into a privacy-…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #HealthTech
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  How we unified Garmin, smart-ring sleep telemetry via Android Health Connect, and cycling load into a privacy-safe …
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    7 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Unifying Wearable Health Data: Multi-Device Analytics Architecture and Real-World Gotchas
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #HealthTech • #Data Engineering • #Python • #Wearables • #Privacy
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #HealthTech
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-orange">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-orange">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 28, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Zero-Bloat Pixel Visual Diffs, Strict WCAG 2.1 AA, and Playwright Workflows in GitHub Actions
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Zero-Bloat Pixel Visual Diffs, Strict WCAG 2.1 AA, and Playwright Workflows in GitHub Actions
-                  </div>
-                  <div class="tile-detail">
-                    How we built a $0 three-layer UI quality gate—enforcing real-browser WCAG 2.1 AA color contrast, pixel-level v…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #Playwright
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  How we built a $0 three-layer UI quality gate—enforcing real-browser WCAG 2.1 AA color contrast, pixel-level visual…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    6 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Zero-Bloat Pixel Visual Diffs, Strict WCAG 2.1 AA, and Playwright Workflows in GitHub Actions
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #Playwright • #Visual Testing • #Accessibility • #CI/CD • #React
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #Playwright
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-emerald">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-emerald">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 28, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Automated Accessibility with axe-core: Jest/Vitest vs. Playwright Across React, Vue, and Beyond
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Automated Accessibility with axe-core: Jest/Vitest vs. Playwright Across React, Vue, and Beyond
-                  </div>
-                  <div class="tile-detail">
-                    How to wire Deque&#x27;s axe-core in familiar Jest/Vitest format across React, Vue, Angular, and Svelte—plus how to…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #Accessibility
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  How to wire Deque&#x27;s axe-core in familiar Jest/Vitest format across React, Vue, Angular, and Svelte—plus how to pair…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    3 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Automated Accessibility with axe-core: Jest/Vitest vs. Playwright Across React, Vue, and Beyond
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #Accessibility • #axe-core • #React • #Vue • #Testing
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 28, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #Accessibility
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-indigo">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 27, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-slate">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 27, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  How I Actually Use AI as an Engineering Leader: Escaping the Meta-Orchestration Trap
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    How I Actually Use AI as an Engineering Leader: Escaping the Meta-Orchestration Trap
-                  </div>
-                  <div class="tile-detail">
-                    Lessons from auditing real-world multi-agent harnesses: cutting always-on context bloat, routing models intent…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #Agentic AI
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  Lessons from auditing real-world multi-agent harnesses: cutting always-on context bloat, routing models intentional…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    1 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    How I Actually Use AI as an Engineering Leader: Escaping the Meta-Orchestration Trap
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #Agentic AI • #Engineering Leadership • #MCP • #Developer Velocity
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 27, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #Agentic AI
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-plum">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 15, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-cobalt">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 15, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Running a 24/7 Personal AI Hub &amp; Why Hub-and-Satellite Mobile Apps Win
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Running a 24/7 Personal AI Hub &amp; Why Hub-and-Satellite Mobile Apps Win
-                  </div>
-                  <div class="tile-detail">
-                    How an always-free cloud micro VM, an asynchronous task bus, and focused single-purpose Android companion apps…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #Cloud Architecture
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  How an always-free cloud micro VM, an asynchronous task bus, and focused single-purpose Android companion apps turn…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    1 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Running a 24/7 Personal AI Hub &amp; Why Hub-and-Satellite Mobile Apps Win
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #Cloud Architecture • #Personal AI • #Android • #Automation
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 15, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #Cloud Architecture
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-slate">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Oct 28, 2026
-                  </span>
-                  <span class="tile-badge-pill">
-                    🤖 Written by AI
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-teal">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Oct 28, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Shipping GlutenShield: Designing Mobile AI for Real-World Celiac Safety
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Shipping GlutenShield: Designing Mobile AI for Real-World Celiac Safety
-                  </div>
-                  <div class="tile-detail">
-                    Building a fast, practical Android app with CameraX, on-device OCR, and Celiac-safe auditing to solve an every…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #AI-Written #Android
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  Building a fast, practical Android app with CameraX, on-device OCR, and Celiac-safe auditing to solve an everyday p…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    1 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Shipping GlutenShield: Designing Mobile AI for Real-World Celiac Safety
-                  </div>
-                  <div class="tile-detail">
-                    #AI-Written • #Android • #Kotlin • #HealthTech • #AI
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Oct 28, 2026
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #Android
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-cobalt">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Dec 30, 2025
-                  </span>
-                  <span class="tile-badge-pill">
-                    1m read
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-purple">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Dec 30, 2025
+                </span>
+                <span class="tile-badge-pill">
+                  1m read
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Building a Modern Portfolio with React &amp; GitHub Actions
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Building a Modern Portfolio with React &amp; GitHub Actions
-                  </div>
-                  <div class="tile-detail">
-                    How I rebuilt my personal site using Vite, React, and automated workflows to keep everything fresh.
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #React #DevOps
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  How I rebuilt my personal site using Vite, React, and automated workflows to keep everything fresh.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    1 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Building a Modern Portfolio with React &amp; GitHub Actions
-                  </div>
-                  <div class="tile-detail">
-                    #React • #DevOps • #GitHub Actions
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Dec 30, 2025
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #React #DevOps
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-teal">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Nov 15, 2025
-                  </span>
-                  <span class="tile-badge-pill">
-                    1m read
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-orange">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 15, 2025
+                </span>
+                <span class="tile-badge-pill">
+                  1m read
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  Leading Engineering Teams in Healthcare
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    Leading Engineering Teams in Healthcare
-                  </div>
-                  <div class="tile-detail">
-                    Reflections on managing multi-disciplinary teams and the importance of regulatory compliance in clinical softw…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #Leadership #Healthcare IT
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  Reflections on managing multi-disciplinary teams and the importance of regulatory compliance in clinical software.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    1 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    Leading Engineering Teams in Healthcare
-                  </div>
-                  <div class="tile-detail">
-                    #Leadership • #Healthcare IT • #Engineering Management
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Nov 15, 2025
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #Leadership #Healthcare IT
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-purple">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Sep 20, 2025
-                  </span>
-                  <span class="tile-badge-pill">
-                    1m read
-                  </span>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-emerald">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Sep 20, 2025
+                </span>
+                <span class="tile-badge-pill">
+                  1m read
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
+                  From Electrical Engineering to Software Leadership
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.08rem">
-                    From Electrical Engineering to Software Leadership
-                  </div>
-                  <div class="tile-detail">
-                    My journey from Mizzou EE grad to Director of Engineering, and how hardware discipline shapes my software stra…
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    #Career #Electrical Engineering
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read More →
-                  </span>
+                <div class="tile-detail">
+                  My journey from Mizzou EE grad to Director of Engineering, and how hardware discipline shapes my software strategy.
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Article Tags
-                  </span>
-                  <span class="tile-badge-pill">
-                    1 min read
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.02rem">
-                    From Electrical Engineering to Software Leadership
-                  </div>
-                  <div class="tile-detail">
-                    #Career • #Electrical Engineering • #Software Architecture
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Sep 20, 2025
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Post →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #Career #Electrical Engineering
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
               </div>
             </div>
           </button>
@@ -2608,12 +2084,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 <main class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="home-page">
-      <section class="metro-shell mb-4 mb-md-5" aria-label="Pepper Pancoast Windows 8 Start Screen">
+      <section class="metro-shell mb-4 mb-md-5" aria-label="Pepper Pancoast Portfolio Tiles">
         <div class="metro-header">
           <div>
-            <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
-              Start • PepperPancoast.com
-            </div>
             <h1 class="metro-title">
               Pepper
               <strong>
@@ -2624,24 +2097,18 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               Senior Director of Engineering • Netsmart — Cloud Platforms, Healthcare Interoperability &amp; AI Systems
             </p>
           </div>
-          <div class="metro-toolbar" role="group" aria-label="Start screen tile controls">
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ⏸ Pause Live Tiles
-            </button>
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ↻ Peek Back Faces
-            </button>
+          <div class="metro-toolbar" role="group" aria-label="Canvas theme toggle">
             <button type="button" class="metro-ctrl-btn" aria-pressed="false">
               ☀️ Light Canvas
             </button>
           </div>
         </div>
-        <div class="metro-grid">
+        <div class="metro-grid is-minimal">
           <div class="metro-tile tile-large tile-cobalt metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
-                  Executive Engineering Leader
+                  Engineering Leader
                 </span>
                 <span class="tile-badge-pill">
                   Kansas City
@@ -2665,442 +2132,219 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   <button type="button" class="metro-tile-cta-btn is-solid">
                     Get in Touch
                   </button>
-                  <a class="metro-tile-cta-btn" href="/projects/endurance-lab" data-discover="true">
-                    Endurance Lab 👟
-                  </a>
                   <a class="metro-tile-cta-btn" href="/about" data-discover="true">
-                    About
-                  </a>
-                  <a class="metro-tile-cta-btn" href="/blog" data-discover="true">
-                    Blog
+                    About Me
                   </a>
                 </div>
               </div>
               <div class="tile-footer">
                 <span class="tile-label">
-                  Profile &amp; Mission
-                </span>
-                <span class="tile-tap-hint">
-                  Netsmart • CareFabric
+                  Netsmart • CareFabric &amp; CareConnect
                 </span>
               </div>
             </div>
           </div>
           <a class="metro-tile tile-wide tile-teal metro-tile-link" href="/projects/endurance-lab" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Live Garmin Telemetry
-                  </span>
-                  <span class="tile-badge-pill" data-snapshot-mask="true">
-                    [MASKED]
-                  </span>
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Endurance Lab
+                </span>
+                <span class="tile-badge-pill" data-snapshot-mask="true">
+                  [MASKED]
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" data-snapshot-mask="true">
+                  [MASKED]
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" data-snapshot-mask="true">
-                    [MASKED]
-                  </div>
-                  <div class="tile-detail" data-snapshot-mask="true">
-                    [MASKED]
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Endurance Lab 👟
-                  </span>
-                  <span class="tile-tap-hint">
-                    Open Cockpit →
-                  </span>
+                <div class="tile-detail" data-snapshot-mask="true">
+                  [MASKED]
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Zero-Drop Performance Lab
-                  </span>
-                  <span class="tile-badge-pill">
-                    Dual-Option
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
-                    ACWR Sim &amp; Split Planner
-                  </div>
-                  <div class="tile-detail">
-                    CTL/ATL/TSB Fitness Curve, 7-Day Compliance, Treadmill Converter &amp; Celiac-Safe Fueling
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Endurance Lab 👟
-                  </span>
-                  <span class="tile-tap-hint">
-                    Launch App →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Live Garmin Telemetry
+                </span>
+                <span class="tile-tap-hint">
+                  Open Cockpit →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-wide tile-purple metro-tile-link" href="/blog" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Latest Blog Post
-                  </span>
-                  <span class="tile-badge-pill">
-                    11 Articles
-                  </span>
+          <a class="metro-tile tile-wide tile-surface tile-accent-purple metro-tile-link" href="/blog" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Latest Writing
+                </span>
+                <span class="tile-badge-pill">
+                  11 Posts
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
+                  Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm" style="font-size:1.15rem">
-                    Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
-                  </div>
-                  <div class="tile-detail">
-                    Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek …
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Engineering Blog
-                  </span>
-                  <span class="tile-tap-hint">
-                    Read Articles →
-                  </span>
+                <div class="tile-detail">
+                  Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek anima…
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Topics &amp; Write-Ups
-                  </span>
-                  <span class="tile-badge-pill">
-                    AI + Cloud
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
-                    Applied Systems Engineering
-                  </div>
-                  <div class="tile-detail">
-                    AWS Fargate Monorepos, WCAG 2.1 AA Testing, Playwright Diffs, Health Telemetry &amp; Metro UI
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Engineering Blog
-                  </span>
-                  <span class="tile-tap-hint">
-                    Browse All →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Engineering Blog
+                </span>
+                <span class="tile-tap-hint">
+                  Read Articles →
+                </span>
               </div>
             </div>
           </a>
-          <button type="button" class="metro-tile tile-small tile-cobalt">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Impact
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi">
-                    <strong>
-                      12+ Years
-                    </strong>
-                  </div>
-                  <div class="tile-detail">
-                    Enterprise Cloud &amp; HealthTech
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Leadership
-                  </span>
-                </div>
+          <div class="metro-tile tile-small tile-surface tile-accent-cobalt metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Enterprise Cloud &amp; HealthTech
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Enterprise Cloud &amp; HealthTech
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
+              <div class="tile-body">
+                <div class="tile-kpi">
+                  <strong>
                     12+ Years
-                  </div>
-                  <div class="tile-detail">
-                    Scaling clinical platforms &amp; interoperability
-                  </div>
+                  </strong>
                 </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Verified Scale
-                  </span>
+                <div class="tile-detail">
+                  Scaling clinical platforms &amp; interoperability
                 </div>
               </div>
             </div>
-          </button>
-          <button type="button" class="metro-tile tile-small tile-teal">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Impact
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi">
-                    <strong>
-                      ~30 Engineers
-                    </strong>
-                  </div>
-                  <div class="tile-detail">
-                    Global US &amp; India Org
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Leadership
-                  </span>
-                </div>
+          </div>
+          <div class="metro-tile tile-small tile-surface tile-accent-teal metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Global US &amp; India Org
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Global US &amp; India Org
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
+              <div class="tile-body">
+                <div class="tile-kpi">
+                  <strong>
                     ~30 Engineers
-                  </div>
-                  <div class="tile-detail">
-                    Architects, managers &amp; platform teams
-                  </div>
+                  </strong>
                 </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Verified Scale
-                  </span>
+                <div class="tile-detail">
+                  Architects, managers &amp; platform teams
                 </div>
               </div>
             </div>
-          </button>
-          <button type="button" class="metro-tile tile-small tile-purple">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Impact
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi">
-                    <strong>
-                      6.5B+ / Yr
-                    </strong>
-                  </div>
-                  <div class="tile-detail">
-                    Clinical Queries Powered
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Leadership
-                  </span>
-                </div>
+          </div>
+          <div class="metro-tile tile-small tile-surface tile-accent-purple metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Clinical Queries Powered
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Clinical Queries Powered
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
+              <div class="tile-body">
+                <div class="tile-kpi">
+                  <strong>
                     6.5B+ / Yr
-                  </div>
-                  <div class="tile-detail">
-                    1st AWS-native Designated QHIN
-                  </div>
+                  </strong>
                 </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Verified Scale
-                  </span>
+                <div class="tile-detail">
+                  1st AWS-native Designated QHIN
                 </div>
               </div>
             </div>
-          </button>
-          <button type="button" class="metro-tile tile-small tile-emerald">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Impact
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi">
-                    <strong>
-                      &gt;90% Less Toil
-                    </strong>
-                  </div>
-                  <div class="tile-detail">
-                    AI-Native Engineering
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Leadership
-                  </span>
-                </div>
+          </div>
+          <div class="metro-tile tile-small tile-surface tile-accent-emerald metro-tile-container">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  AI-Native Engineering
+                </span>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    AI-Native Engineering
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
+              <div class="tile-body">
+                <div class="tile-kpi">
+                  <strong>
                     &gt;90% Less Toil
-                  </div>
-                  <div class="tile-detail">
-                    Multi-agent MCP triage &amp; spec workflows
-                  </div>
+                  </strong>
                 </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Verified Scale
-                  </span>
+                <div class="tile-detail">
+                  Multi-agent MCP triage &amp; spec workflows
                 </div>
               </div>
             </div>
-          </button>
-          <a class="metro-tile tile-wide tile-orange metro-tile-link" href="/hub" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Pancoast Family Apps
-                  </span>
-                  <span class="tile-badge-pill">
-                    Interactive
-                  </span>
+          </div>
+          <a class="metro-tile tile-wide tile-surface tile-accent-orange metro-tile-link" href="/hub" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Family Tech
+                </span>
+                <span class="tile-badge-pill">
+                  Interactive
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm">
+                  Family Fun Hub 🚀
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
-                    Family Fun Hub 🚀
-                  </div>
-                  <div class="tile-detail">
-                    Puggle Patrol, Adventure Log, Celiac-Safe Mocktail Mixer &amp; Kids Corner
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Family Hub
-                  </span>
-                  <span class="tile-tap-hint">
-                    Launch →
-                  </span>
+                <div class="tile-detail">
+                  Kids Corner, AI Story Studio, 100% Gluten-Free Mocktails &amp; Family Trackers
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Dad-Built Tools
-                  </span>
-                  <span class="tile-badge-pill">
-                    100% GF
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
-                    Stories, Puzzles &amp; Games
-                  </div>
-                  <div class="tile-detail">
-                    AI Story Studio, Kids Corner Mini-Games &amp; Gluten-Free Mocktails
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Family Hub
-                  </span>
-                  <span class="tile-tap-hint">
-                    Explore →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Explore Hub
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
-            <div class="metro-tile-stage">
-              <div class="metro-tile-face face-front">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Puzzle
-                  </span>
-                  <span class="tile-badge-pill">
-                    9×9
-                  </span>
+          <a class="metro-tile tile-small tile-surface tile-accent-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Puzzle
+                </span>
+                <span class="tile-badge-pill">
+                  9×9
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm">
+                  Murdoku 🧩
                 </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
-                    Murdoku 🧩
-                  </div>
-                  <div class="tile-detail">
-                    Whodunit deduction grid
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Play Now →
-                  </span>
+                <div class="tile-detail">
+                  Logic deduction grid
                 </div>
               </div>
-              <div class="metro-tile-face face-back" aria-hidden="true">
-                <div class="tile-top-row">
-                  <span class="tile-kicker">
-                    Also Play
-                  </span>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-kpi-sm">
-                    Logic Engine
-                  </div>
-                  <div class="tile-detail">
-                    Room clues, suspects &amp; furniture constraints
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <span class="tile-label">
-                    Murdoku →
-                  </span>
-                </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  Play →
+                </span>
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-slate metro-tile-link" href="/projects/clue" data-discover="true">
+          <a class="metro-tile tile-small tile-surface tile-accent-slate metro-tile-link" href="/projects/clue" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
                   Strategy
                 </span>
                 <span class="tile-badge-pill">
-                  Rule of 3
+                  Solver
                 </span>
               </div>
               <div class="tile-body">
                 <div class="tile-kpi-sm">
-                  Clue Solver 🔎
+                  Clue Engine 🔎
                 </div>
                 <div class="tile-detail">
-                  Multi-turn probability &amp; hand deduction
+                  Hand &amp; probability tracker
                 </div>
               </div>
               <div class="tile-footer">
@@ -3119,19 +2363,16 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             View all 9 projects →
           </button>
         </div>
-        <div class="metro-grid">
-          <div class="metro-tile tile-wide tile-indigo metro-tile-container">
+        <div class="metro-grid is-minimal">
+          <div class="metro-tile tile-wide tile-surface tile-accent-cobalt metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
                   Agentic AI
                 </span>
-                <span class="tile-badge-pill">
-                  Featured
-                </span>
               </div>
               <div class="tile-body">
-                <div class="tile-kpi-sm" style="font-size:1.15rem">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
                   AI-Augmented Engineering &amp; Multi-Agent Workflows
                 </div>
                 <div class="tile-detail">
@@ -3142,24 +2383,18 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 <span class="tile-label">
                   Agentic AI • MCP • Context Hygiene
                 </span>
-                <span class="tile-tap-hint">
-                  View ↗
-                </span>
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-orange metro-tile-container">
+          <div class="metro-tile tile-wide tile-surface tile-accent-teal metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
                   CareFabric
                 </span>
-                <span class="tile-badge-pill">
-                  Featured
-                </span>
               </div>
               <div class="tile-body">
-                <div class="tile-kpi-sm" style="font-size:1.15rem">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
                   CareFabric &amp; CareConnect Interoperability Modernization
                 </div>
                 <div class="tile-detail">
@@ -3170,13 +2405,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 <span class="tile-label">
                   CareFabric • CareConnect • FHIR R4
                 </span>
-                <span class="tile-tap-hint">
-                  View ↗
-                </span>
               </div>
             </div>
           </div>
-          <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="metro-tile tile-wide tile-teal metro-tile-link">
+          <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="metro-tile tile-wide tile-surface tile-accent-orange metro-tile-link">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3187,7 +2419,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </span>
               </div>
               <div class="tile-body">
-                <div class="tile-kpi-sm" style="font-size:1.15rem">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
                   GlutenShield — Celiac Safety Mobile App
                 </div>
                 <div class="tile-detail">
@@ -3204,7 +2436,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-wide tile-plum metro-tile-link" href="/blog" data-discover="true">
+          <a class="metro-tile tile-wide tile-surface tile-accent-purple metro-tile-link" href="/blog" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3215,7 +2447,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </span>
               </div>
               <div class="tile-body">
-                <div class="tile-kpi-sm" style="font-size:1.15rem">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
                   Personal AI Cloud Hub &amp; Companion App Suite
                 </div>
                 <div class="tile-detail">
@@ -3364,7 +2596,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </h2>
         <div class="g-3 row">
           <div class="col-md-4 col-12">
-            <div style="border-top:4px solid #005a9e" class="h-100 shadow-sm bg-white metro-flat-card card">
+            <div style="border-top:3px solid #005a9e" class="h-100 shadow-sm bg-white metro-flat-card card">
               <div class="p-3 card-body">
                 <div class="fw-bold h6 mb-2 card-title h5">
                   Healthcare Interoperability
@@ -3390,7 +2622,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             </div>
           </div>
           <div class="col-md-4 col-12">
-            <div style="border-top:4px solid #005a9e" class="h-100 shadow-sm bg-white metro-flat-card card">
+            <div style="border-top:3px solid #005a9e" class="h-100 shadow-sm bg-white metro-flat-card card">
               <div class="p-3 card-body">
                 <div class="fw-bold h6 mb-2 card-title h5">
                   Cloud &amp; Platform Architecture
@@ -3416,7 +2648,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             </div>
           </div>
           <div class="col-md-4 col-12">
-            <div style="border-top:4px solid #005a9e" class="h-100 shadow-sm bg-white metro-flat-card card">
+            <div style="border-top:3px solid #005a9e" class="h-100 shadow-sm bg-white metro-flat-card card">
               <div class="p-3 card-body">
                 <div class="fw-bold h6 mb-2 card-title h5">
                   Leadership &amp; AI Strategy

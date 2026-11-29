@@ -347,3 +347,130 @@ a.metro-ctrl-btn:hover {
     min-height: 175px;
   }
 }
+
+/* ==========================================================================
+   Minimalist Surface Tiles (Clean, Calm Metro Aesthetic without Flip Clutter)
+   Dark Canvas: #161f2a surface, #ffffff / #cbd5e1 text (>= 11:1 contrast)
+   Light Canvas: #ffffff surface, #0f172a / #334155 text (>= 10.7:1 contrast)
+   ========================================================================== */
+.metro-tile.tile-surface {
+  background-color: #161f2a;
+  border: 1px solid #2b3a4d;
+  color: #ffffff;
+}
+
+.metro-tile.tile-surface .metro-tile-static-body {
+  color: #ffffff;
+}
+
+.metro-tile.tile-surface .tile-kicker {
+  color: #cbd5e1;
+}
+
+.metro-tile.tile-surface .tile-detail {
+  color: #cbd5e1;
+}
+
+.metro-tile.tile-surface .tile-label,
+.metro-tile.tile-surface .tile-tap-hint {
+  color: #e2e8f0;
+}
+
+.metro-tile.tile-surface .tile-badge-pill {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+.metro-tile.tile-surface:hover:not(.metro-tile-container) {
+  filter: none;
+  background-color: #1d2836;
+  border-color: #60a5fa;
+}
+
+/* Light Canvas Minimalist Surface Tile Overrides */
+.metro-shell.is-light-canvas .metro-tile.tile-surface,
+.metro-shell.is-light-canvas .metro-tile.tile-surface.metro-tile-link,
+.metro-shell.is-light-canvas .metro-tile.tile-surface.metro-tile-link:hover {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a !important;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface .metro-tile-static-body {
+  color: #0f172a;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-kicker {
+  color: #475569;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-kpi,
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-kpi-sm {
+  color: #0f172a;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-detail {
+  color: #334155;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-label,
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-tap-hint {
+  color: #005a9e;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface .tile-badge-pill {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface:hover:not(.metro-tile-container) {
+  background-color: #f8fafc;
+  border-color: #005a9e;
+}
+
+/* Subtle 3px Top Accent Hairlines for Minimalist Surface Tiles */
+.metro-tile.tile-surface.tile-accent-cobalt { border-top: 3px solid #38bdf8; }
+.metro-tile.tile-surface.tile-accent-teal { border-top: 3px solid #2dd4bf; }
+.metro-tile.tile-surface.tile-accent-purple { border-top: 3px solid #c084fc; }
+.metro-tile.tile-surface.tile-accent-orange { border-top: 3px solid #fb923c; }
+.metro-tile.tile-surface.tile-accent-emerald { border-top: 3px solid #4ade80; }
+.metro-tile.tile-surface.tile-accent-crimson { border-top: 3px solid #f87171; }
+.metro-tile.tile-surface.tile-accent-slate { border-top: 3px solid #94a3b8; }
+
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-cobalt { border-top-color: #005a9e; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-teal { border-top-color: #006b5e; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-purple { border-top-color: #5b21b6; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-orange { border-top-color: #b03200; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-emerald { border-top-color: #0b6a0b; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-crimson { border-top-color: #a4262c; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-slate { border-top-color: #475569; }
+
+/* Compact Minimalist Grid option (tighter vertical rhythm on static pages) */
+.metro-grid.is-minimal {
+  grid-auto-rows: minmax(136px, auto);
+  gap: 10px;
+}
+
+.metro-grid.is-minimal .metro-tile {
+  min-height: 136px;
+}
+
+.metro-grid.is-minimal .metro-tile.tile-large {
+  min-height: 282px;
+}
+
+.metro-grid.is-minimal .metro-tile.tile-small .tile-kpi {
+  font-size: 1.55rem;
+  line-height: 1.12;
+}
+
+@media (max-width: 767.98px) {
+  .metro-grid.is-minimal .metro-tile.tile-large {
+    min-height: auto;
+  }
+  .metro-grid.is-minimal .metro-tile.tile-small .tile-kpi {
+    font-size: 1.3rem;
+  }
+}

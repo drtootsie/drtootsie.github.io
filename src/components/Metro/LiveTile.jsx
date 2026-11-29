@@ -12,7 +12,8 @@ const LiveTile = ({
   href,
   onClick,
   size = 'small', // 'small' | 'wide' | 'large' | 'full'
-  color = 'cobalt', // 'cobalt' | 'teal' | 'crimson' | 'emerald' | 'purple' | 'orange' | 'slate' | 'indigo' | 'plum'
+  color = 'cobalt', // 'surface' | 'cobalt' | 'teal' | 'crimson' | 'emerald' | 'purple' | 'orange' | 'slate' | 'indigo' | 'plum'
+  accent = '', // Optional subtle top accent stripe for 'surface' tiles
   flipped = false,
   ariaLabel,
   className = '',
@@ -22,6 +23,7 @@ const LiveTile = ({
 }) => {
   const sizeClass = `tile-${size}`;
   const colorClass = `tile-${color}`;
+  const accentClass = accent ? `tile-accent-${accent}` : '';
   const flipClass = flipped ? 'is-flipped' : '';
   const hasDualFaces = Boolean(front && back);
 
@@ -38,7 +40,7 @@ const LiveTile = ({
     <div className="metro-tile-static-body">{front || children}</div>
   );
 
-  const baseClass = `metro-tile ${sizeClass} ${colorClass} ${flipClass} ${className}`.trim();
+  const baseClass = `metro-tile ${sizeClass} ${colorClass} ${accentClass} ${flipClass} ${className}`.trim();
 
   if (as === 'link' && to) {
     return (

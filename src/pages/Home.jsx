@@ -4,33 +4,21 @@ import { Link } from 'react-router-dom';
 import resumeData from '../data/resume.json';
 import fitnessData from '../data/fitness_stats.json';
 import blogPosts from '../data/posts.json';
-import { useMetroPreferences, useLiveTileCycle } from '../context/MetroThemeContext';
+import { useMetroPreferences } from '../context/MetroThemeContext';
 import LiveTile from '../components/Metro/LiveTile';
 
 const CORE_SKILL_LIMIT = 4;
 const FEATURED_PROJECT_LIMIT = 4;
 
-const IMPACT_TILE_COLORS = ['cobalt', 'teal', 'purple', 'emerald'];
-const PROJECT_TILE_COLORS = ['indigo', 'orange', 'teal', 'plum', 'cobalt', 'slate'];
-
-const HOME_TILE_CYCLE_CONFIG = [
-  { id: 'impact-0', ms: 6500 },
-  { id: 'impact-1', ms: 8500 },
-  { id: 'impact-2', ms: 10500 },
-  { id: 'impact-3', ms: 7500 },
-  { id: 'endurance-live', ms: 7000 },
-  { id: 'blog-live', ms: 9500 },
-  { id: 'family-live', ms: 11000 },
-  { id: 'games-live', ms: 8000 },
-];
+const IMPACT_ACCENTS = ['cobalt', 'teal', 'purple', 'emerald'];
+const PROJECT_ACCENTS = ['cobalt', 'teal', 'orange', 'purple', 'emerald', 'slate'];
 
 const Home = () => {
   const [expandedJobs, setExpandedJobs] = useState({});
   const [expandedSkills, setExpandedSkills] = useState({});
   const [showAllProjects, setShowAllProjects] = useState(false);
 
-  const { lightCanvas, isPaused, toggleLightCanvas, togglePaused } = useMetroPreferences();
-  const { flippedTiles, anyTileFlipped, toggleAllTiles } = useLiveTileCycle(HOME_TILE_CYCLE_CONFIG, true);
+  const { lightCanvas, toggleLightCanvas } = useMetroPreferences();
 
   const toggleJob = (index) => {
     setExpandedJobs((prev) => ({ ...prev, [index]: !prev[index] }));
@@ -72,17 +60,14 @@ const Home = () => {
   return (
     <div className="home-page">
       {/* ================================================================= */}
-      {/* WINDOWS 8 START SCREEN: PORTFOLIO & LIVE APPS COCKPIT             */}
+      {/* MINIMALIST METRO TILE PORTFOLIO GRID                              */}
       {/* ================================================================= */}
       <section
         className={`metro-shell mb-4 mb-md-5 ${lightCanvas ? 'is-light-canvas' : ''}`}
-        aria-label="Pepper Pancoast Windows 8 Start Screen"
+        aria-label="Pepper Pancoast Portfolio Tiles"
       >
         <div className="metro-header">
           <div>
-            <div className="tile-kicker" style={{ color: 'var(--metro-canvas-subtext)' }}>
-              Start • PepperPancoast.com
-            </div>
             <h1 className="metro-title">
               {resumeData.basics.name.split(' ')[0]}{' '}
               <strong>{resumeData.basics.name.split(' ').slice(1).join(' ')}</strong>
@@ -92,23 +77,7 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="metro-toolbar" role="group" aria-label="Start screen tile controls">
-            <button
-              type="button"
-              className={`metro-ctrl-btn ${isPaused ? 'is-active' : ''}`}
-              onClick={togglePaused}
-              aria-pressed={isPaused}
-            >
-              {isPaused ? '▶ Resume Live Tiles' : '⏸ Pause Live Tiles'}
-            </button>
-            <button
-              type="button"
-              className={`metro-ctrl-btn ${anyTileFlipped ? 'is-active' : ''}`}
-              onClick={toggleAllTiles}
-              aria-pressed={anyTileFlipped}
-            >
-              {anyTileFlipped ? '↺ Front Faces' : '↻ Peek Back Faces'}
-            </button>
+          <div className="metro-toolbar" role="group" aria-label="Canvas theme toggle">
             <button
               type="button"
               className="metro-ctrl-btn"
@@ -120,12 +89,12 @@ const Home = () => {
           </div>
         </div>
 
-        {/* Primary Asymmetric Windows 8 Live Tile Grid */}
-        <div className="metro-grid">
-          {/* Hero Identity Tile (2x2 Large Static Container so inner CTA buttons aren't nested in a button) */}
-          <LiveTile as="div" size="large" color="cobalt" ariaLabel="Pepper Pancoast Profile Tile">
+        {/* Primary Minimalist Bento Tile Grid */}
+        <div className="metro-grid is-minimal">
+          {/* Identity Anchor Tile (2x2 Cobalt) */}
+          <LiveTile as="div" size="large" color="cobalt">
             <div className="tile-top-row">
-              <span className="tile-kicker">Executive Engineering Leader</span>
+              <span className="tile-kicker">Engineering Leader</span>
               <span className="tile-badge-pill">Kansas City</span>
             </div>
             <div className="tile-body">
@@ -144,269 +113,127 @@ const Home = () => {
                 <button type="button" className="metro-tile-cta-btn is-solid" onClick={scrollToContact}>
                   Get in Touch
                 </button>
-                <Link to="/projects/endurance-lab" className="metro-tile-cta-btn">
-                  Endurance Lab 👟
-                </Link>
                 <Link to="/about" className="metro-tile-cta-btn">
-                  About
-                </Link>
-                <Link to="/blog" className="metro-tile-cta-btn">
-                  Blog
+                  About Me
                 </Link>
               </div>
             </div>
             <div className="tile-footer">
-              <span className="tile-label">Profile &amp; Mission</span>
-              <span className="tile-tap-hint">Netsmart • CareFabric</span>
+              <span className="tile-label">Netsmart • CareFabric &amp; CareConnect</span>
             </div>
           </LiveTile>
 
-          {/* Live Telemetry Tile: Endurance Lab (Wide 2x1) */}
-          <LiveTile
-            as="link"
-            to="/projects/endurance-lab"
-            size="wide"
-            color="teal"
-            flipped={Boolean(flippedTiles['endurance-live'])}
-            ariaLabel="Open Endurance Lab Live Telemetry Cockpit"
-            front={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Live Garmin Telemetry</span>
-                  <span className="tile-badge-pill" data-snapshot-mask>
-                    VO2 {scorecard.vo2_max || 45.8}
-                  </span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm" data-snapshot-mask>
-                    {todayMission.days_to_race ?? 140}d to Sub-2:00 HM
-                  </div>
-                  <div className="tile-detail" data-snapshot-mask>
-                    {scorecard.total_endurance_miles_2026 || 504} mi YTD • {scorecard.primary_shoe || 'Whitin Barefoot'} • ACWR {scorecard.acwr_weighted || '1.3'}
-                  </div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Endurance Lab 👟</span>
-                  <span className="tile-tap-hint">Open Cockpit →</span>
-                </div>
-              </>
-            }
-            back={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Zero-Drop Performance Lab</span>
-                  <span className="tile-badge-pill">Dual-Option</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">ACWR Sim &amp; Split Planner</div>
-                  <div className="tile-detail">
-                    CTL/ATL/TSB Fitness Curve, 7-Day Compliance, Treadmill Converter &amp; Celiac-Safe Fueling
-                  </div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Endurance Lab 👟</span>
-                  <span className="tile-tap-hint">Launch App →</span>
-                </div>
-              </>
-            }
-          />
+          {/* Endurance Lab Telemetry Snapshot (2x1 Teal Anchor) */}
+          <LiveTile as="link" to="/projects/endurance-lab" size="wide" color="teal">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Endurance Lab</span>
+              <span className="tile-badge-pill" data-snapshot-mask>
+                VO2 {scorecard.vo2_max || 45.8}
+              </span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm" data-snapshot-mask>
+                {todayMission.days_to_race ?? 140}d to Sub-2:00 HM
+              </div>
+              <div className="tile-detail" data-snapshot-mask>
+                {scorecard.total_endurance_miles_2026 || 504} mi YTD • {scorecard.primary_shoe || 'Whitin Barefoot'} • ACWR {scorecard.acwr_weighted || '1.3'}
+              </div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Live Garmin Telemetry</span>
+              <span className="tile-tap-hint">Open Cockpit →</span>
+            </div>
+          </LiveTile>
 
-          {/* Live News Tile: Latest Blog Post (Wide 2x1) */}
-          <LiveTile
-            as="link"
-            to="/blog"
-            size="wide"
-            color="purple"
-            flipped={Boolean(flippedTiles['blog-live'])}
-            ariaLabel="Open Engineering Blog and Latest Thoughts"
-            front={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Latest Blog Post</span>
-                  <span className="tile-badge-pill">{blogPosts.length} Articles</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>
-                    {newestPost?.title || 'Engineering & AI Notes'}
-                  </div>
-                  <div className="tile-detail">
-                    {newestPost?.summary?.slice(0, 105)}…
-                  </div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Engineering Blog</span>
-                  <span className="tile-tap-hint">Read Articles →</span>
-                </div>
-              </>
-            }
-            back={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Topics &amp; Write-Ups</span>
-                  <span className="tile-badge-pill">AI + Cloud</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">Applied Systems Engineering</div>
-                  <div className="tile-detail">
-                    AWS Fargate Monorepos, WCAG 2.1 AA Testing, Playwright Diffs, Health Telemetry &amp; Metro UI
-                  </div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Engineering Blog</span>
-                  <span className="tile-tap-hint">Browse All →</span>
-                </div>
-              </>
-            }
-          />
+          {/* Latest Blog Post (2x1 Minimalist Surface) */}
+          <LiveTile as="link" to="/blog" size="wide" color="surface" accent="purple">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Latest Writing</span>
+              <span className="tile-badge-pill">{blogPosts.length} Posts</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm" style={{ fontSize: '1.12rem' }}>
+                {newestPost?.title || 'Engineering & AI Notes'}
+              </div>
+              <div className="tile-detail">
+                {newestPost?.summary?.slice(0, 110)}…
+              </div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Engineering Blog</span>
+              <span className="tile-tap-hint">Read Articles →</span>
+            </div>
+          </LiveTile>
 
-          {/* 4 Live Executive Impact Tiles (1x1 Small each -> clean 4-col row) */}
+          {/* 4 Minimalist Executive Impact Tiles (1x1 each -> clean 4-col desktop / 2x2 mobile) */}
           {(resumeData.impactMetrics || []).map((metric, idx) => (
             <LiveTile
               key={metric.label}
-              as="button"
-              onClick={toggleAllTiles}
+              as="div"
               size="small"
-              color={IMPACT_TILE_COLORS[idx % IMPACT_TILE_COLORS.length]}
-              flipped={Boolean(flippedTiles[`impact-${idx}`])}
-              ariaLabel={`${metric.label}: ${metric.value}. ${metric.detail}`}
-              front={
-                <>
-                  <div className="tile-top-row">
-                    <span className="tile-kicker">Impact</span>
-                  </div>
-                  <div className="tile-body">
-                    <div className="tile-kpi">
-                      <strong>{metric.value}</strong>
-                    </div>
-                    <div className="tile-detail">{metric.label}</div>
-                  </div>
-                  <div className="tile-footer">
-                    <span className="tile-label">Leadership</span>
-                  </div>
-                </>
-              }
-              back={
-                <>
-                  <div className="tile-top-row">
-                    <span className="tile-kicker">{metric.label}</span>
-                  </div>
-                  <div className="tile-body">
-                    <div className="tile-kpi-sm">{metric.value}</div>
-                    <div className="tile-detail">{metric.detail}</div>
-                  </div>
-                  <div className="tile-footer">
-                    <span className="tile-label">Verified Scale</span>
-                  </div>
-                </>
-              }
-            />
+              color="surface"
+              accent={IMPACT_ACCENTS[idx % IMPACT_ACCENTS.length]}
+            >
+              <div className="tile-top-row">
+                <span className="tile-kicker">{metric.label}</span>
+              </div>
+              <div className="tile-body">
+                <div className="tile-kpi">
+                  <strong>{metric.value}</strong>
+                </div>
+                <div className="tile-detail">{metric.detail}</div>
+              </div>
+            </LiveTile>
           ))}
 
-          {/* Quick-Launch Family & Apps Row */}
-          <LiveTile
-            as="link"
-            to="/hub"
-            size="wide"
-            color="orange"
-            flipped={Boolean(flippedTiles['family-live'])}
-            ariaLabel="Open Family Fun Hub"
-            front={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Pancoast Family Apps</span>
-                  <span className="tile-badge-pill">Interactive</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">Family Fun Hub 🚀</div>
-                  <div className="tile-detail">Puggle Patrol, Adventure Log, Celiac-Safe Mocktail Mixer &amp; Kids Corner</div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Family Hub</span>
-                  <span className="tile-tap-hint">Launch →</span>
-                </div>
-              </>
-            }
-            back={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Dad-Built Tools</span>
-                  <span className="tile-badge-pill">100% GF</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">Stories, Puzzles &amp; Games</div>
-                  <div className="tile-detail">AI Story Studio, Kids Corner Mini-Games &amp; Gluten-Free Mocktails</div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Family Hub</span>
-                  <span className="tile-tap-hint">Explore →</span>
-                </div>
-              </>
-            }
-          />
+          {/* Explore Interactive Apps Row (Clean Minimalist Surface Tiles) */}
+          <LiveTile as="link" to="/hub" size="wide" color="surface" accent="orange">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Family Tech</span>
+              <span className="tile-badge-pill">Interactive</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm">Family Fun Hub 🚀</div>
+              <div className="tile-detail">
+                Kids Corner, AI Story Studio, 100% Gluten-Free Mocktails &amp; Family Trackers
+              </div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Explore Hub</span>
+              <span className="tile-tap-hint">Open →</span>
+            </div>
+          </LiveTile>
 
-          <LiveTile
-            as="link"
-            to="/projects/murdoku"
-            size="small"
-            color="crimson"
-            flipped={Boolean(flippedTiles['games-live'])}
-            ariaLabel="Play Murdoku Logic Grid Puzzle"
-            front={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Puzzle</span>
-                  <span className="tile-badge-pill">9×9</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">Murdoku 🧩</div>
-                  <div className="tile-detail">Whodunit deduction grid</div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Play Now →</span>
-                </div>
-              </>
-            }
-            back={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Also Play</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">Logic Engine</div>
-                  <div className="tile-detail">Room clues, suspects &amp; furniture constraints</div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Murdoku →</span>
-                </div>
-              </>
-            }
-          />
+          <LiveTile as="link" to="/projects/murdoku" size="small" color="surface" accent="crimson">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Puzzle</span>
+              <span className="tile-badge-pill">9×9</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm">Murdoku 🧩</div>
+              <div className="tile-detail">Logic deduction grid</div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Play →</span>
+            </div>
+          </LiveTile>
 
-          <LiveTile
-            as="link"
-            to="/projects/clue"
-            size="small"
-            color="slate"
-            ariaLabel="Open Clue Investigator Deduction Engine"
-            front={
-              <>
-                <div className="tile-top-row">
-                  <span className="tile-kicker">Strategy</span>
-                  <span className="tile-badge-pill">Rule of 3</span>
-                </div>
-                <div className="tile-body">
-                  <div className="tile-kpi-sm">Clue Solver 🔎</div>
-                  <div className="tile-detail">Multi-turn probability &amp; hand deduction</div>
-                </div>
-                <div className="tile-footer">
-                  <span className="tile-label">Launch →</span>
-                </div>
-              </>
-            }
-          />
+          <LiveTile as="link" to="/projects/clue" size="small" color="surface" accent="slate">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Strategy</span>
+              <span className="tile-badge-pill">Solver</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm">Clue Engine 🔎</div>
+              <div className="tile-detail">Hand &amp; probability tracker</div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Launch →</span>
+            </div>
+          </LiveTile>
         </div>
 
-        {/* Featured Projects Live Tile Group */}
+        {/* Featured Projects Minimalist Tile Group */}
         <div className="metro-group-heading">
           <span>Featured Work &amp; Side Projects</span>
           {(resumeData.projects?.length || 0) > FEATURED_PROJECT_LIMIT && (
@@ -420,27 +247,30 @@ const Home = () => {
           )}
         </div>
 
-        <div className="metro-grid">
+        <div className="metro-grid is-minimal">
           {visibleProjects.map((project, index) => {
             const isInternal = Boolean(project.url && project.url.startsWith('/#/'));
             const internalPath = isInternal ? project.url.slice(2) : null;
-            const tileAs = isInternal ? 'link' : project.url && project.url !== '#' ? 'a' : 'div';
+            const hasLink = isInternal || (project.url && project.url !== '#');
+            const tileAs = isInternal ? 'link' : hasLink ? 'a' : 'div';
             return (
               <LiveTile
                 key={project.name}
                 as={tileAs}
                 to={internalPath || undefined}
-                href={!isInternal && project.url && project.url !== '#' ? project.url : undefined}
+                href={!isInternal && hasLink ? project.url : undefined}
                 size="wide"
-                color={PROJECT_TILE_COLORS[index % PROJECT_TILE_COLORS.length]}
-                ariaLabel={`${project.name}: ${project.description}`}
+                color="surface"
+                accent={PROJECT_ACCENTS[index % PROJECT_ACCENTS.length]}
               >
                 <div className="tile-top-row">
                   <span className="tile-kicker">{project.keywords?.[0] || 'Project'}</span>
-                  <span className="tile-badge-pill">{project.linkLabel || 'Featured'}</span>
+                  {project.linkLabel && (
+                    <span className="tile-badge-pill">{project.linkLabel}</span>
+                  )}
                 </div>
                 <div className="tile-body">
-                  <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>
+                  <div className="tile-kpi-sm" style={{ fontSize: '1.12rem' }}>
                     {project.name}
                   </div>
                   <div className="tile-detail">{project.description}</div>
@@ -449,7 +279,9 @@ const Home = () => {
                   <span className="tile-label">
                     {(project.keywords || []).slice(0, 3).join(' • ')}
                   </span>
-                  <span className="tile-tap-hint">{isInternal ? 'Open →' : 'View ↗'}</span>
+                  {hasLink && (
+                    <span className="tile-tap-hint">{isInternal ? 'Open →' : 'View ↗'}</span>
+                  )}
                 </div>
               </LiveTile>
             );
@@ -457,7 +289,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Collapsible Career Timeline (Metro Flat Surface) */}
+      {/* Collapsible Career Timeline (Clean Flat Surface) */}
       <section className="py-4 px-3 px-md-4 mb-4 mb-md-5 bg-light border rounded-1">
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
           <div>
@@ -527,7 +359,7 @@ const Home = () => {
               : skillCategory.keywords.slice(0, CORE_SKILL_LIMIT);
             return (
               <Col xs={12} md={4} key={index}>
-                <Card className="h-100 shadow-sm bg-white metro-flat-card" style={{ borderTop: '4px solid #005a9e' }}>
+                <Card className="h-100 shadow-sm bg-white metro-flat-card" style={{ borderTop: '3px solid #005a9e' }}>
                   <Card.Body className="p-3">
                     <Card.Title className="fw-bold h6 mb-2">{skillCategory.name}</Card.Title>
                     <div className="d-flex flex-wrap gap-1">
@@ -555,7 +387,7 @@ const Home = () => {
         </Row>
       </section>
 
-      {/* Education + Contact Metro Tiles */}
+      {/* Education + Contact Tiles */}
       <Row className="g-3 mb-4" id="contact">
         <Col xs={12} md={5}>
           {resumeData.education.map((edu, index) => (
