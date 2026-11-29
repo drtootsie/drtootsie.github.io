@@ -314,7 +314,7 @@ const EnduranceLab = () => {
           <div className="metro-header">
             <div>
               <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
-                <span className={`metro-readiness-pill tier-${readinessTier}`}>
+                <span className={`metro-readiness-pill tier-${readinessTier}`} data-snapshot-mask>
                   ● {today_mission?.readiness_label || 'Active Block'}
                 </span>
                 <span className="metro-freshness-pill" data-snapshot-mask>
@@ -369,13 +369,13 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">
-                      {today_mission?.today?.day || 'Today'} • Dual-Option
+                      <span data-snapshot-mask>{today_mission?.today?.day || 'Today'}</span> • Dual-Option
                     </span>
-                    <span className="tile-badge-pill">{today_mission?.primary_shoe || scorecard.primary_shoe}</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{today_mission?.primary_shoe || scorecard.primary_shoe}</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">{shortOutdoorHeadline(today_mission?.today?.outdoor)}</div>
-                    <div className="tile-detail">
+                    <div className="tile-kpi-sm" data-snapshot-mask>{shortOutdoorHeadline(today_mission?.today?.outdoor)}</div>
+                    <div className="tile-detail" data-snapshot-mask>
                       {today_mission?.today?.focus} • {today_mission?.readiness_guidance}
                     </div>
                   </div>
@@ -392,14 +392,14 @@ const EnduranceLab = () => {
                     <span className="tile-badge-pill">1.0–1.5% Incline</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">{shortTreadmillHeadline(today_mission?.today?.treadmill)}</div>
-                    <div className="tile-detail">
+                    <div className="tile-kpi-sm" data-snapshot-mask>{shortTreadmillHeadline(today_mission?.today?.treadmill)}</div>
+                    <div className="tile-detail" data-snapshot-mask>
                       {today_mission?.today?.treadmill} • Stealth Mode (time-tracked)
                     </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Today&rsquo;s Mission</span>
-                    <span className="tile-tap-hint">Tomorrow: {today_mission?.tomorrow?.day} →</span>
+                    <span className="tile-tap-hint">Tomorrow: <span data-snapshot-mask>{today_mission?.tomorrow?.day}</span> →</span>
                   </div>
                 </>
               ),
@@ -414,20 +414,20 @@ const EnduranceLab = () => {
               front: (
                 <>
                   <div className="tile-top-row">
-                    <span className="tile-kicker">
+                    <span className="tile-kicker" data-snapshot-mask>
                       {isAtRiskActive ? 'Active Durability Watch' : 'Safe Zone Clear'}
                     </span>
-                    <span className="tile-badge-pill">
+                    <span className="tile-badge-pill" data-snapshot-mask>
                       {at_risk_focus?.active_at_risk_count || 0} At-Risk
                     </span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi">
+                    <div className="tile-kpi" data-snapshot-mask>
                       <strong>{acwrItem ? Number(acwrItem.current_value).toFixed(2) : scorecard.acwr_weighted}</strong>{' '}
                       <span style={{ fontSize: '1rem', fontWeight: 600 }}>ACWR</span>
                     </div>
                     <div className="tile-detail">
-                      Target 0.80–1.30 green corridor • {acwrItem?.delta_label || 'Zero-drop Achilles protection'}
+                      Target 0.80–1.30 green corridor • <span data-snapshot-mask>{acwrItem?.delta_label || 'Zero-drop Achilles protection'}</span>
                     </div>
                     <MiniAcwrSparkline points={acwrItem?.trend || []} />
                   </div>
@@ -444,15 +444,15 @@ const EnduranceLab = () => {
                     <span className="tile-badge-pill">Target &lt; 5.0%</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi">
+                    <div className="tile-kpi" data-snapshot-mask>
                       <strong>{decItem ? decItem.current_display : '8.46%'}</strong>{' '}
                       <span style={{ fontSize: '1rem', fontWeight: 600 }}>DRIFT</span>
                     </div>
-                    <div className="tile-detail">
+                    <div className="tile-detail" data-snapshot-mask>
                       {decItem?.delta_label || 'Improving aerobic coupling across base builds'}
                     </div>
                     <div className="tile-detail mt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.28)', paddingTop: '0.45rem' }}>
-                      <strong>Path to Green:</strong> {decItem?.recovery_plan || 'Keep long runs easy Z2 (<145 bpm)'}
+                      <strong>Path to Green:</strong> <span data-snapshot-mask>{decItem?.recovery_plan || 'Keep long runs easy Z2 (<145 bpm)'}</span>
                     </div>
                   </div>
                   <div className="tile-footer">
@@ -476,10 +476,10 @@ const EnduranceLab = () => {
                     <span className="tile-badge-pill">9:09/mi</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi">
+                    <div className="tile-kpi" data-snapshot-mask>
                       <strong>{today_mission?.days_to_race ?? 140}</strong>
                     </div>
-                    <div className="tile-detail">DAYS • Shape {race_projection?.hm_shape_pct ?? 86}%</div>
+                    <div className="tile-detail" data-snapshot-mask>DAYS • Shape {race_projection?.hm_shape_pct ?? 86}%</div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Race Countdown</span>
@@ -489,15 +489,15 @@ const EnduranceLab = () => {
               back: (
                 <>
                   <div className="tile-top-row">
-                    <span className="tile-kicker">
+                    <span className="tile-kicker" data-snapshot-mask>
                       Week {today_mission?.week_num || 1} / {today_mission?.total_weeks || 20}
                     </span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">
+                    <div className="tile-kpi-sm" data-snapshot-mask>
                       {today_mission?.weekly_progress?.completed_miles ?? 24.7} / {today_mission?.weekly_progress?.target_miles ?? 13.5} mi
                     </div>
-                    <div className="tile-detail">Projected: {race_projection?.projected_time_str || '2:19:43'}</div>
+                    <div className="tile-detail" data-snapshot-mask>Projected: {race_projection?.projected_time_str || '2:19:43'}</div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Split Planner →</span>
@@ -516,10 +516,10 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Achilles</span>
-                    <span className="tile-badge-pill">{scorecard.tendon_armor_reps_per_leg || 15}/leg</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{scorecard.tendon_armor_reps_per_leg || 15}/leg</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi">
+                    <div className="tile-kpi" data-snapshot-mask>
                       <strong>{scorecard.tendon_armor_streak_days}d</strong>
                     </div>
                     <div className="tile-detail">Eccentric heel drops</div>
@@ -533,12 +533,12 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Last 7 Days</span>
-                    <span className="tile-badge-pill">
+                    <span className="tile-badge-pill" data-snapshot-mask>
                       {armor7d.filter((d) => d.done).length}/7
                     </span>
                   </div>
                   <div className="tile-body">
-                    <div className="armor-check-strip" aria-hidden="true">
+                    <div className="armor-check-strip" aria-hidden="true" data-snapshot-mask>
                       {armor7d.map((d) => (
                         <span key={d.date} className={`armor-check-box ${d.done ? 'is-done' : ''}`}>
                           <span>{d.weekday}</span>
@@ -546,7 +546,7 @@ const EnduranceLab = () => {
                         </span>
                       ))}
                     </div>
-                    <div className="tile-detail">72h Descent: {training_balance?.downhill_72h_m ?? 0} m</div>
+                    <div className="tile-detail" data-snapshot-mask>72h Descent: {training_balance?.downhill_72h_m ?? 0} m</div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Tendon Armor</span>
@@ -565,10 +565,10 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">2026 4-Modality Volume</span>
-                    <span className="tile-badge-pill">{ytdTotals.sessions || 96} Sessions</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{ytdTotals.sessions || 96} Sessions</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi">
+                    <div className="tile-kpi" data-snapshot-mask>
                       <strong>{ytdTotals.miles || scorecard.total_endurance_miles_2026}</strong>{' '}
                       <span style={{ fontSize: '1rem', fontWeight: 600 }}>MI</span>
                     </div>
@@ -594,16 +594,16 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Hybrid 48h Guardrail</span>
-                    <span className="tile-badge-pill">
+                    <span className="tile-badge-pill" data-snapshot-mask>
                       {hybridGuardrail.status === 'on_track' ? 'CLEAR' : 'WATCH'}
                     </span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">
+                    <div className="tile-kpi-sm" data-snapshot-mask>
                       {ytdTotals.run_miles} Run / {ytdTotals.cycle_miles} Bike mi
                     </div>
                     <div className="tile-detail">
-                      48h Hard-Leg Separation: {hybridGuardrail.label || 'Clear'}
+                      48h Hard-Leg Separation: <span data-snapshot-mask>{hybridGuardrail.label || 'Clear'}</span>
                     </div>
                   </div>
                   <div className="tile-footer">
@@ -624,13 +624,13 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">VO2 Max</span>
-                    <span className="tile-badge-pill">{scorecard.ef_trend_4wk}</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{scorecard.ef_trend_4wk}</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi">
+                    <div className="tile-kpi" data-snapshot-mask>
                       <strong>{scorecard.vo2_max}</strong>
                     </div>
-                    <div className="tile-detail">EF {scorecard.aerobic_efficiency_factor} • 80/20</div>
+                    <div className="tile-detail" data-snapshot-mask>EF {scorecard.aerobic_efficiency_factor} • 80/20</div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Aerobic Engine</span>
@@ -641,13 +641,13 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">30d Speed</span>
-                    <span className="tile-badge-pill">RHR {scorecard.resting_heart_rate_bpm}</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>RHR {scorecard.resting_heart_rate_bpm}</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">
+                    <div className="tile-kpi-sm" data-snapshot-mask>
                       {speedSummary?.outdoor_run?.recent_30d_mph || scorecard.avg_run_speed_mph} mph
                     </div>
-                    <div className="tile-detail">
+                    <div className="tile-detail" data-snapshot-mask>
                       Easy Z1/Z2: {training_balance?.windows?.['30d']?.easy_pct ?? 75}%
                     </div>
                   </div>
@@ -668,7 +668,7 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Zero-Drop</span>
-                    <span className="tile-badge-pill">{primaryShoeObj?.wear_pct ?? 0}%</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{primaryShoeObj?.wear_pct ?? 0}%</span>
                   </div>
                   <div className="tile-body">
                     <div className="shoe-gauge-layout">
@@ -680,7 +680,7 @@ const EnduranceLab = () => {
                       </div>
                       <div>
                         <div className="tile-kpi-sm">WHITIN</div>
-                        <div className="tile-detail">{primaryShoeObj?.miles ?? 0} / {primaryShoeObj?.max_miles ?? 500} mi</div>
+                        <div className="tile-detail" data-snapshot-mask>{primaryShoeObj?.miles ?? 0} / {primaryShoeObj?.max_miles ?? 500} mi</div>
                       </div>
                     </div>
                   </div>
@@ -693,11 +693,11 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Tendon Mult</span>
-                    <span className="tile-badge-pill">{primaryShoeObj?.tendon_multiplier ?? 1.0}x</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{primaryShoeObj?.tendon_multiplier ?? 1.0}x</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">{primaryShoeObj?.remaining_miles ?? 486} mi left</div>
-                    <div className="tile-detail">{(shoe_rotation || []).length} minimalist pairs tracked</div>
+                    <div className="tile-kpi-sm" data-snapshot-mask>{primaryShoeObj?.remaining_miles ?? 486} mi left</div>
+                    <div className="tile-detail" data-snapshot-mask>{(shoe_rotation || []).length} minimalist pairs tracked</div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Shoe Rotation →</span>
@@ -716,13 +716,13 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">12-Week Consistency Heatmap</span>
-                    <span className="tile-badge-pill">
+                    <span className="tile-badge-pill" data-snapshot-mask>
                       {consistency_heatmap?.current_streak_days ?? 0}d Streak
                     </span>
                   </div>
                   <div className="tile-body">
                     <CompactTileHeatmap days={consistency_heatmap?.days || []} />
-                    <div className="tile-detail">
+                    <div className="tile-detail" data-snapshot-mask>
                       {consistency_heatmap?.active_days ?? 0}/{consistency_heatmap?.window_days ?? 84} active days ({consistency_heatmap?.active_pct ?? 0}%)
                     </div>
                   </div>
@@ -736,15 +736,15 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">2026 Milestones</span>
-                    <span className="tile-badge-pill">{(pr_shelf || []).length} Trophies</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>{(pr_shelf || []).length} Trophies</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm">
+                    <div className="tile-kpi-sm" data-snapshot-mask>
                       {monthly_tracker?.best_run_month
                         ? `${monthly_tracker.best_run_month.label.split(' ')[0]}: ${monthly_tracker.best_run_month.miles} mi`
                         : 'Peak Run Month'}
                     </div>
-                    <div className="tile-detail">
+                    <div className="tile-detail" data-snapshot-mask>
                       Fastest 5K+: {speedSummary?.outdoor_run?.fastest_recent_pace || '9:13 /mi'} • Best Drift: 1.98%
                     </div>
                   </div>

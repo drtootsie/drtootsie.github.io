@@ -71,6 +71,68 @@ export function stripFrameworkArtifacts(rawHtml) {
 }
 
 /**
+ * Replaces the inner HTML of any element carrying `data-snapshot-mask` with `[MASKED]`,
+ * tracking nested tags of the same name so container elements (e.g. 7-day check strips,
+ * live feed lists, or KPI wrappers with child <strong>/<span> nodes) mask cleanly
+ * without breaking DOM balance.
+ */
+function maskTaggedSubtrees(html) {
+  const openRe = /<([a-zA-Z0-9-]+)([^>]*\bdata-snapshot-mask(?:="[^"]*")?[^>]*)>/g;
+  let result = '';
+  let cursor = 0;
+
+  while (cursor < html.length) {
+    openRe.lastIndex = cursor;
+    const match = openRe.exec(html);
+    if (!match) {
+      result += html.slice(cursor);
+      break;
+    }
+
+    const fullOpen = match[0];
+    const tagName = match[1].toLowerCase();
+    const startIdx = match.index;
+    const afterOpen = startIdx + fullOpen.length;
+
+    result += html.slice(cursor, afterOpen);
+
+    if (fullOpen.endsWith('/>') || VOID_TAGS.has(tagName)) {
+      cursor = afterOpen;
+      continue;
+    }
+
+    // Scan forward for balanced matching closing tag </tagName>
+    const tagScanRe = new RegExp(`<(\\/?)${tagName}\\b[^>]*>`, 'gi');
+    tagScanRe.lastIndex = afterOpen;
+    let depth = 1;
+    let closeMatch = null;
+    while (depth > 0) {
+      const nextTag = tagScanRe.exec(html);
+      if (!nextTag) break;
+      const isClosing = nextTag[1] === '/';
+      const isSelfClosing = nextTag[0].endsWith('/>');
+      if (isClosing) {
+        depth -= 1;
+        if (depth === 0) {
+          closeMatch = nextTag;
+        }
+      } else if (!isSelfClosing) {
+        depth += 1;
+      }
+    }
+
+    if (closeMatch) {
+      result += `[MASKED]${closeMatch[0]}`;
+      cursor = closeMatch.index + closeMatch[0].length;
+    } else {
+      cursor = afterOpen;
+    }
+  }
+
+  return result;
+}
+
+/**
  * Masks volatile values (copyright years, ISO timestamps, custom patterns) so
  * daily automated data syncs and clock rollovers never trigger false snapshot failures.
  */
@@ -91,11 +153,8 @@ export function maskDynamicValues(html, options = {}) {
     out = out.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\b/g, '[TIMESTAMP]');
   }
 
-  // Mask contents of any element explicitly tagged with data-snapshot-mask
-  out = out.replace(
-    /(<[a-zA-Z0-9-]+[^>]*\bdata-snapshot-mask(?:="[^"]*")?[^>]*>)([\s\S]*?)(<\/[a-zA-Z0-9-]+>)/g,
-    '$1[MASKED]$3'
-  );
+  // Mask contents of any element explicitly tagged with data-snapshot-mask (supports nested tags)
+  out = maskTaggedSubtrees(out);
 
   for (const [pattern, replacement] of customMasks) {
     out = out.replace(pattern, replacement);
@@ -236,8 +295,9 @@ export function extractStructuralSkeleton(rawHtml, options = {}) {
         else if (tag === 'button') prefix = '[button]';
         else if (tag === 'a') {
           prefix = '[link]';
+          const isMaskedLink = /\bdata-snapshot-mask(?:="[^"]*")?/.test(attrs);
           const href = getAttr(attrs, 'href');
-          if (href) meta = `-> ${href}`;
+          if (href) meta = maskDynamicText && isMaskedLink ? '-> [MASKED]' : `-> ${href}`;
         } else if (tag === 'th') {
           prefix = '[col]';
         }

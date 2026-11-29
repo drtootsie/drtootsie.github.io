@@ -118,6 +118,59 @@ describe('Website Resilient Skeleton Snapshots (Auto-Synced Data Routes)', () =>
       extractStructuralSkeleton(dayTwoHtml, { maskDynamicText: true })
     );
   });
+
+  it('masks nested data-snapshot-mask containers cleanly across weekday rollovers and live feed changes', () => {
+    const saturdayHtml = `
+      <main>
+        <section aria-label="Endurance Lab Start Screen">
+          <button>
+            <span data-snapshot-mask>Saturday</span> • Dual-Option
+            <div data-snapshot-mask>OUTDOOR: 6.0 mi Long Run</div>
+            <div class="armor-check-strip" data-snapshot-mask>
+              <span><span>M</span><span>■</span></span>
+              <span><span>T</span><span>■</span></span>
+              <span><span>S</span><span>■</span></span>
+            </div>
+            <span>Today’s Mission</span>
+            <span>Tomorrow: <span data-snapshot-mask>Sunday</span> →</span>
+          </button>
+        </section>
+        <div data-snapshot-mask>
+          <div><a href="https://example.com/release/v1.0.0">v1.0.0</a></div>
+          <div><a href="https://example.com/doc/2026-11-28">Old Rule</a></div>
+        </div>
+      </main>
+    `;
+
+    const sundayHtml = `
+      <main>
+        <section aria-label="Endurance Lab Start Screen">
+          <button>
+            <span data-snapshot-mask>Sunday</span> • Dual-Option
+            <div data-snapshot-mask>Active Recovery: Barefoot walking</div>
+            <div class="armor-check-strip" data-snapshot-mask>
+              <span><span>T</span><span>■</span></span>
+              <span><span>W</span><span>■</span></span>
+              <span><span>S</span><span>·</span></span>
+            </div>
+            <span>Today’s Mission</span>
+            <span>Tomorrow: <span data-snapshot-mask>Monday</span> →</span>
+          </button>
+        </section>
+        <div data-snapshot-mask>
+          <div><a href="https://example.com/release/v2.0.0">v2.0.0</a></div>
+        </div>
+      </main>
+    `;
+
+    const satSkeleton = extractStructuralSkeleton(saturdayHtml, { maskDynamicText: true });
+    const sunSkeleton = extractStructuralSkeleton(sundayHtml, { maskDynamicText: true });
+    expect(satSkeleton).toBe(sunSkeleton);
+    expect(satSkeleton).toContain('Today’s Mission');
+    expect(satSkeleton).not.toContain('Saturday');
+    expect(satSkeleton).not.toContain('Sunday');
+    expect(satSkeleton).not.toContain('v1.0.0');
+  });
 });
 
 describe('Cross-Framework Snapshot Portability (React vs Angular vs Vue)', () => {
