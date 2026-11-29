@@ -48,6 +48,9 @@ const Layout = () => {
               <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
                 <Nav.Link>Endurance Lab 👟</Nav.Link>
               </LinkContainer>
+              <LinkContainer to="/projects/fhir-radar" onClick={closeMenu}>
+                <Nav.Link>FHIR Radar 🩺</Nav.Link>
+              </LinkContainer>
               <LinkContainer to="/hub" onClick={closeMenu}>
                 <Nav.Link>Family Hub 🚀</Nav.Link>
               </LinkContainer>
@@ -70,6 +73,9 @@ const Layout = () => {
                 </LinkContainer>
                 <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
                   <NavDropdown.Item>Endurance Lab 👟</NavDropdown.Item>
+                </LinkContainer>
+                <LinkContainer to="/projects/fhir-radar" onClick={closeMenu}>
+                  <NavDropdown.Item>FHIR Regulatory Radar 🩺</NavDropdown.Item>
                 </LinkContainer>
                 <LinkContainer to="/projects/convert" onClick={closeMenu}>
                   <NavDropdown.Item>Playlist Converter 🎵</NavDropdown.Item>

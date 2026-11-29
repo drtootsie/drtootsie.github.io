@@ -157,6 +157,13 @@
   ],
   "projects": [
     {
+      "name": "FHIR & Interop Regulatory Radar",
+      "description": "Automated regulatory intelligence cockpit tracking ASTP/ONC (HTI-4/HTI-5), CMS-0057-F Prior Auth, 42 CFR Part 2/DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH with live Federal Register & Inferno feeds and one-click Jira AC export.",
+      "keywords": ["FHIR R4", "TEFCA / QHIN", "42 CFR Part 2", "CMS-0057-F", "Inferno"],
+      "url": "/#/projects/fhir-radar",
+      "linkLabel": "Live Radar"
+    },
+    {
       "name": "AI-Augmented Engineering & Multi-Agent Workflows",
       "description": "Designed and rolled out custom multi-agent AI engineering harnesses, on-demand MCP tool loading, context firewalls, and model-routing playbooks for automated PR triage, architecture spec discovery, and incident-to-coaching handoffs.",
       "keywords": ["Agentic AI", "MCP", "Context Hygiene", "Python", "Developer Velocity"],

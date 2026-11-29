@@ -22,6 +22,7 @@ import MocktailRecipes from '../pages/projects/MocktailRecipes';
 import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
+import FhirRadar from '../pages/projects/FhirRadar';
 
 function renderRouteHtml(routePath, Component) {
   const prevStorage = globalThis.localStorage;
@@ -83,6 +84,7 @@ describe('Website Resilient Skeleton Snapshots (Auto-Synced Data Routes)', () =>
   // without breaking when live VO2/ACWR numbers or MileSplit meet dates update.
   const dynamicRoutes = [
     ['Endurance Lab (/projects/endurance-lab)', '/projects/endurance-lab', EnduranceLab],
+    ['FHIR Regulatory Radar (/projects/fhir-radar)', '/projects/fhir-radar', FhirRadar],
     ['Quakers Track (/projects/quakers-track)', '/projects/quakers-track', MosesBrownTrack],
   ];
 

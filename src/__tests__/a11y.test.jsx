@@ -18,6 +18,7 @@ import MocktailRecipes from '../pages/projects/MocktailRecipes';
 import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
+import FhirRadar from '../pages/projects/FhirRadar';
 
 afterEach(() => {
   cleanup();
@@ -34,6 +35,7 @@ const ROUTES = [
   ['/projects/murdoku', Murdoku],
   ['/projects/quakers-track', MosesBrownTrack],
   ['/projects/endurance-lab', EnduranceLab],
+  ['/projects/fhir-radar', FhirRadar],
   ['/projects/kids-corner', KidsCorner],
   ['/projects/convert', PlaylistConverter],
   ['/projects/story-time', StoryTime],

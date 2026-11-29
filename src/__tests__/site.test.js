@@ -20,10 +20,12 @@ import MocktailRecipes from '../pages/projects/MocktailRecipes';
 import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
+import FhirRadar from '../pages/projects/FhirRadar';
 import resume from '../data/resume.json';
 import posts from '../data/posts.json';
 import trackStats from '../data/track_stats.json';
 import fitnessStats from '../data/fitness_stats.json';
+import fhirRadar from '../data/fhir_radar.json';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
@@ -279,6 +281,18 @@ describe('Resume & Blog Data Integrity', () => {
     );
     expect(mocktailSrc).not.toContain('Coming Soon');
     expect(mocktailSrc).toContain('100% Gluten-Free');
+
+    // Validates FHIR & Interop Regulatory Radar data schema
+    expect(fhirRadar.schema_version).toBe('1.0.0');
+    expect(Array.isArray(fhirRadar.requirements)).toBe(true);
+    expect(fhirRadar.requirements.length).toBeGreaterThanOrEqual(8);
+    expect(fhirRadar.requirements.some((r) => r.id === 'cms-0057-f')).toBe(true);
+    expect(fhirRadar.requirements.some((r) => r.id === 'part-2-hipaa-2026')).toBe(true);
+    expect(fhirRadar.requirements.some((r) => r.id === 'hti-5-final')).toBe(true);
+    expect(Array.isArray(fhirRadar.personas)).toBe(true);
+    expect(fhirRadar.personas).toContain('Behavioral Health & SUD');
+    expect(fhirRadar.personas).toContain('Post-Acute & LTPAC');
+    expect(fhirRadar.personas).toContain('QHIN & TEFCA Network');
   });
 });
 
@@ -293,6 +307,7 @@ describe('Route Render Smoke Checks (SSR)', () => {
     ['/projects/murdoku', Murdoku],
     ['/projects/quakers-track', MosesBrownTrack],
     ['/projects/endurance-lab', EnduranceLab],
+    ['/projects/fhir-radar', FhirRadar],
     ['/projects/kids-corner', KidsCorner],
     ['/projects/convert', PlaylistConverter],
     ['/projects/story-time', StoryTime],

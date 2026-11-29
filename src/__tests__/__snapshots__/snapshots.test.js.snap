@@ -40,6 +40,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   [link] Pancoast Adventures -> /
   [link] Home -> /
   [link] Endurance Lab 👟 -> /projects/endurance-lab
+  [link] FHIR Radar 🩺 -> /projects/fhir-radar
   [link] Family Hub 🚀 -> /hub
   [link] Projects & Tools 🛠️ -> #
   [link] Blog -> /blog
@@ -65,11 +66,85 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 </footer>"
 `;
 
+exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Regulatory Radar (/projects/fhir-radar) 1`] = `
+"<nav>
+  [link] Pancoast Adventures -> /
+  [link] Home -> /
+  [link] Endurance Lab 👟 -> /projects/endurance-lab
+  [link] FHIR Radar 🩺 -> /projects/fhir-radar
+  [link] Family Hub 🚀 -> /hub
+  [link] Projects & Tools 🛠️ -> #
+  [link] Blog -> /blog
+  [link] About -> /about
+</nav>
+<main>
+  <section label="FHIR Regulatory Radar Overview">
+    <h1> FHIR & Interop Regulatory Radar
+    [button] ☀️ Light Canvas
+  </section>
+  <section label="Filter Regulatory Requirements">
+[input:search] e.g., Consent, DS4P, Claim, PACIO, HTI-<NUM>, UDAP...
+[select:select]
+    [button] Expand All
+    [button] All
+    [button] Behavioral Health & SUD
+    [button] Post-Acute & LTPAC
+    [button] QHIN & TEFCA Network
+    [button] Payer & Prior Auth
+    [button] Human Services & SDOH
+  </section>
+  <section label="Tracked FHIR Requirements">
+    <h2> Functional Regulatory Breakdown (<NUM>)
+    <h3> CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs)
+    [button] Copy Jira Brief
+    [button] Hide Details ▴
+    [link] [MASKED] -> https://github.com/inferno-framework/davinci-pas-test-kit/releases/tag/v0.16.0
+    [link] CMS-<NUM>-F Fact Sheet & Final Rule ↗ -> https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f
+    <h3> HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation
+    [button] Copy Jira Brief
+    [button] Functional Details ▾
+    <h3> <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P
+    [button] Copy Jira Brief
+    [button] Hide Details ▴
+    [link] [MASKED] -> https://hl7.org/fhir/us/core/
+    [link] HHS OCR <NUM> CFR Part <NUM> Fact Sheet ↗ -> https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html
+    <h3> TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution
+    [button] Copy Jira Brief
+    [button] Functional Details ▾
+    <h3> HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI)
+    [button] Copy Jira Brief
+    [button] Functional Details ▾
+    <h3> ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles)
+    [button] Copy Jira Brief
+    [button] Functional Details ▾
+    <h3> HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth
+    [button] Copy Jira Brief
+    [button] Functional Details ▾
+    <h3> HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals
+    [button] Copy Jira Brief
+    [button] Functional Details ▾
+  </section>
+  [link] v1.<NUM> ↗ -> https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.0
+  [link] v0.<NUM> ↗ -> https://github.com/inferno-framework/davinci-pas-test-kit/releases/tag/v0.16.0
+  [link] <NUM>.<NUM>-ballot ↗ -> https://github.com/HL7/US-Core/releases/tag/10.0.0-ballot
+  [link] <NUM>.<NUM> ↗ -> https://github.com/HL7/davinci-pas/releases/tag/2.2.1
+  [link] Medicare Program; Contract Year <NUM> Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Programs of All-Inclusive Care for the Elderly ↗ -> https://www.federalregister.gov/documents/2026/11/25/2026-23960/medicare-program-contract-year-2028-policy-and-technical-changes-to-the-medicare-advantage-program
+  [link] HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens ↗ -> https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce
+  [link] Medicare and Medicaid Programs; Cutting Administrative Requirements for Excellence in Patient Care ↗ -> https://www.federalregister.gov/documents/2026/11/10/2026-22812/medicare-and-medicaid-programs-cutting-administrative-requirements-for-excellence-in-patient-care
+  [link] Medicare and Medicaid Programs; CY <NUM> Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program ↗ -> https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other
+  [link] Medicare Program: Hospital Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems; and Quality Reporting Programs; including the Hospital Outpatient Quality Reporting Program and Ambulatory Surgical Center Quality Program; Request for Information on Strengthening the Standardization and Comparability of Hospital Price Transparency (HPT) Data; Prior Authorization; Accrediting Organization (AO) Deeming for Emergency Medical Treatment and Labor Act (EMTALA); and Notices of Closure of Teaching Hospitals and Opportunities To Apply for Available Slots ↗ -> https://www.federalregister.gov/documents/2026/11/06/2026-22739/medicare-program-hospital-outpatient-prospective-payment-and-ambulatory-surgical-center-payment
+  [link] Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity ↗ -> https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity
+</main>
+<footer>
+</footer>"
+`;
+
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Quakers Track (/projects/quakers-track) 1`] = `
 "<nav>
   [link] Pancoast Adventures -> /
   [link] Home -> /
   [link] Endurance Lab 👟 -> /projects/endurance-lab
+  [link] FHIR Radar 🩺 -> /projects/fhir-radar
   [link] Family Hub 🚀 -> /hub
   [link] Projects & Tools 🛠️ -> #
   [link] Blog -> /blog
@@ -148,6 +223,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
@@ -254,6 +332,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
@@ -688,6 +769,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
         </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
+        </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
         </a>
@@ -713,7 +797,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <div class="metro-header">
           <div>
             <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
-              Engineering Notes • 11 Posts
+              Engineering Notes • 12 Posts
             </div>
             <h1 class="metro-title">
               Latest
@@ -744,10 +828,38 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
               <div class="tile-body">
                 <div class="tile-kpi-sm" style="font-size:1.3rem">
+                  Positioning Behavioral Health, Post-Acute &amp; QHIN Platforms for 2026–2027 FHIR Regulation (Plus Our Automated Radar)
+                </div>
+                <div class="tile-detail">
+                  A practical 2026–2027 strategic playbook for behavioral health, post-acute care, human services, and cloud-native QHIN platforms—covering CMS-0057-F (Jan 1, 2027), HTI-5 (Dec …
+                </div>
+              </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  #AI-Written #FHIR
+                </span>
+                <span class="tile-tap-hint">
+                  Read More →
+                </span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-teal">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  Nov 29, 2026
+                </span>
+                <span class="tile-badge-pill">
+                  🤖 Written by AI
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.08rem">
                   Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
                 </div>
                 <div class="tile-detail">
-                  Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek animations, &gt;= 6.3:1 WCAG 2.1 AA palette calibration, prefers-reduced-…
+                  Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek animations…
                 </div>
               </div>
               <div class="tile-footer">
@@ -760,7 +872,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-teal">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-purple">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -788,7 +900,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-purple">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-orange">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -816,7 +928,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-orange">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-emerald">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -844,7 +956,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-emerald">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-slate">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -872,7 +984,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-slate">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-cobalt">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -900,7 +1012,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-cobalt">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-teal">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -928,7 +1040,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-teal">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-purple">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -956,7 +1068,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-purple">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-orange">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -984,7 +1096,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-orange">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-emerald">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -1012,7 +1124,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-surface tile-accent-emerald">
+          <button type="button" class="metro-tile tile-small tile-surface tile-accent-slate">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -1081,6 +1193,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
@@ -1313,6 +1428,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="active nav-link">
           Family Hub 🚀
@@ -1839,6 +1957,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
         </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
+        </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
         </a>
@@ -2063,6 +2184,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
         </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
+        </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
         </a>
@@ -2179,15 +2303,15 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Latest Writing
                 </span>
                 <span class="tile-badge-pill">
-                  11 Posts
+                  12 Posts
                 </span>
               </div>
               <div class="tile-body">
                 <div class="tile-kpi-sm" style="font-size:1.12rem">
-                  Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
+                  Positioning Behavioral Health, Post-Acute &amp; QHIN Platforms for 2026–2027 FHIR Regulation (Plus Our Automated Radar)
                 </div>
                 <div class="tile-detail">
-                  Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek anima…
+                  A practical 2026–2027 strategic playbook for behavioral health, post-acute care, human services, and cloud-nat…
                 </div>
               </div>
               <div class="tile-footer">
@@ -2360,11 +2484,39 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             Featured Work &amp; Side Projects
           </span>
           <button type="button" class="metro-ctrl-btn">
-            View all 9 projects →
+            View all 10 projects →
           </button>
         </div>
         <div class="metro-grid is-minimal">
-          <div class="metro-tile tile-wide tile-surface tile-accent-cobalt metro-tile-container">
+          <a class="metro-tile tile-wide tile-surface tile-accent-cobalt metro-tile-link" href="/projects/fhir-radar" data-discover="true">
+            <div class="metro-tile-static-body">
+              <div class="tile-top-row">
+                <span class="tile-kicker">
+                  FHIR R4
+                </span>
+                <span class="tile-badge-pill">
+                  Live Radar
+                </span>
+              </div>
+              <div class="tile-body">
+                <div class="tile-kpi-sm" style="font-size:1.12rem">
+                  FHIR &amp; Interop Regulatory Radar
+                </div>
+                <div class="tile-detail">
+                  Automated regulatory intelligence cockpit tracking ASTP/ONC (HTI-4/HTI-5), CMS-0057-F Prior Auth, 42 CFR Part 2/DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH with live Federal Register &amp; Inferno feeds and one-click Jira AC export.
+                </div>
+              </div>
+              <div class="tile-footer">
+                <span class="tile-label">
+                  FHIR R4 • TEFCA / QHIN • 42 CFR Part 2
+                </span>
+                <span class="tile-tap-hint">
+                  Open →
+                </span>
+              </div>
+            </div>
+          </a>
+          <div class="metro-tile tile-wide tile-surface tile-accent-teal metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2386,7 +2538,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-surface tile-accent-teal metro-tile-container">
+          <div class="metro-tile tile-wide tile-surface tile-accent-orange metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2408,7 +2560,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="metro-tile tile-wide tile-surface tile-accent-orange metro-tile-link">
+          <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="metro-tile tile-wide tile-surface tile-accent-purple metro-tile-link">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2432,34 +2584,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </span>
                 <span class="tile-tap-hint">
                   View ↗
-                </span>
-              </div>
-            </div>
-          </a>
-          <a class="metro-tile tile-wide tile-surface tile-accent-purple metro-tile-link" href="/blog" data-discover="true">
-            <div class="metro-tile-static-body">
-              <div class="tile-top-row">
-                <span class="tile-kicker">
-                  Cloud Agents
-                </span>
-                <span class="tile-badge-pill">
-                  Read Architecture
-                </span>
-              </div>
-              <div class="tile-body">
-                <div class="tile-kpi-sm" style="font-size:1.12rem">
-                  Personal AI Cloud Hub &amp; Companion App Suite
-                </div>
-                <div class="tile-detail">
-                  An always-on personal AI command hub running on a lightweight cloud micro VM, wired via an asynchronous task bus to decoupled native Android apps for fitness telemetry, daily briefings, and household automation.
-                </div>
-              </div>
-              <div class="tile-footer">
-                <span class="tile-label">
-                  Cloud Agents • GCP • Android
-                </span>
-                <span class="tile-tap-hint">
-                  Open →
                 </span>
               </div>
             </div>
@@ -2757,6 +2881,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
         </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
+        </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
         </a>
@@ -2984,6 +3111,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
@@ -3362,6 +3492,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀
@@ -3789,6 +3922,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </a>
         <a href="/projects/endurance-lab" data-rr-ui-event-key="/projects/endurance-lab" class="nav-link">
           Endurance Lab 👟
+        </a>
+        <a href="/projects/fhir-radar" data-rr-ui-event-key="/projects/fhir-radar" class="nav-link">
+          FHIR Radar 🩺
         </a>
         <a href="/hub" data-rr-ui-event-key="/hub" class="nav-link">
           Family Hub 🚀

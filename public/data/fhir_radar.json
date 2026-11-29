@@ -1,0 +1,528 @@
+{
+  "schema_version": "1.0.0",
+  "synced_at": "2026-11-29T03:20:49Z",
+  "sync_date": "2026-11-29",
+  "market_lens": {
+    "focus": "Post-Acute Care, Behavioral Health / SUD, Human Services & Cloud-Native QHIN (TEFCA)",
+    "disclaimer": "100% public regulatory analysis synthesized from Federal Register, ASTP/ONC, CMS, SAMHSA, OCR, HL7 FHIR IGs, and Sequoia RCE sources. Personal engineering leadership radar.",
+    "strategic_pillars": [
+      {
+        "title": "Cloud-Native QHIN + Facilitated FHIR Moat",
+        "summary": "Leverage AWS serverless QHIN scale to move behavioral health and post-acute networks from legacy C-CDA document exchange to granular FHIR R4 APIs and 360X closed-loop referrals."
+      },
+      {
+        "title": "42 CFR Part 2 + DS4P Privacy-First Unlock",
+        "summary": "Turn Feb 2026 Part 2 alignment into a competitive advantage by pairing single-TPO consent with FHIR Consent + DS4P security tagging—solving what acute-only networks struggle to segment."
+      },
+      {
+        "title": "Prior Auth & Post-Acute Care Transitions",
+        "summary": "Connect Da Vinci CRD/DTR/PAS (Jan 2027 CMS-0057-F deadline) with HL7 PACIO ToC/PFE assessments to cut admission delays, eliminate fax queues, and win value-based care referrals."
+      },
+      {
+        "title": "HTI-5 Focus: Drop Legacy Overhead, Double Down on FHIR",
+        "summary": "HTI-5 (Dec 28, 2026) retires 14 legacy criteria while keeping all 39 core FHIR, ePA, RTPB, and eRx criteria intact—validating investment in automated Inferno-tested FHIR APIs."
+      }
+    ]
+  },
+  "summary_metrics": {
+    "total_requirements": 8,
+    "imminent_45d": 4,
+    "active_enforcement": 1,
+    "tracked_repos": 4,
+    "federal_register_signals": 9
+  },
+  "personas": [
+    "All",
+    "Behavioral Health & SUD",
+    "Post-Acute & LTPAC",
+    "QHIN & TEFCA Network",
+    "Payer & Prior Auth",
+    "Human Services & SDOH"
+  ],
+  "requirements": [
+    {
+      "id": "cms-0057-f",
+      "code": "CMS-0057-F",
+      "title": "CMS Interoperability & Prior Authorization Final Rule (4 Core FHIR APIs)",
+      "agency": "CMS",
+      "status": "Imminent Deadline",
+      "urgency": "critical",
+      "deadline": "2027-01-01",
+      "deadline_label": "Jan 1, 2027 — Payer FHIR APIs Go-Live",
+      "personas": [
+        "Payer & Prior Auth",
+        "Post-Acute & LTPAC",
+        "Behavioral Health & SUD",
+        "QHIN & TEFCA Network"
+      ],
+      "executive_summary": "Mandates that Medicare Advantage, Medicaid/CHIP, and FFE payers operationalize four FHIR R4 APIs (Patient Access, Provider Access, Payer-to-Payer, and Prior Authorization) by January 1, 2027, building on 2026 operational SLAs (72-hour urgent / 7-day standard decisions and specific denial reasons) and CY 2027 MIPS/Promoting Interoperability ePA attestation.",
+      "market_positioning": "Post-acute (home health, SNF, hospice) and behavioral health providers suffer disproportionate prior-auth delays and manual fax overhead. Positioning a cloud-native EHR + QHIN interoperability fabric with turnkey Da Vinci CRD/DTR/PAS connectors turns a regulatory mandate into measurable cash-flow acceleration and clinician burden reduction—bridging providers directly to Medicaid MCOs and MA plans.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "Claim",
+          "ClaimResponse",
+          "Coverage",
+          "Questionnaire",
+          "QuestionnaireResponse",
+          "ServiceRequest",
+          "Bundle"
+        ],
+        "auth_security": "SMART on FHIR v2 backend services (JWT client_credentials), OAuth 2.0 scopes, Provider Access patient opt-out enforcement",
+        "uscdi_delta": "Prior auth status/decisions + clinical documentation payloads aligned with US Core & Da Vinci CRD/DTR/PAS IGs"
+      },
+      "testability": {
+        "change_type": "Additive / Workflow-Critical",
+        "inferno_suite": "Da Vinci PAS Test Kit — v0.16.0 (2026-11-03)",
+        "inferno_url": "https://github.com/inferno-framework/davinci-pas-test-kit/releases/tag/v0.16.0"
+      },
+      "source_label": "CMS-0057-F Fact Sheet & Final Rule",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
+      "days_to_deadline": 33
+    },
+    {
+      "id": "hti-5-final",
+      "code": "ASTP/ONC HTI-5",
+      "title": "HTI-5 Final Rule: Certification Deregulation & Core FHIR Preservation",
+      "agency": "ASTP/ONC",
+      "status": "Imminent Deadline",
+      "urgency": "critical",
+      "deadline": "2026-12-28",
+      "deadline_label": "Dec 28, 2026 — Effective Date (Jan 1, 2027 Phase-In)",
+      "personas": [
+        "Behavioral Health & SUD",
+        "Post-Acute & LTPAC",
+        "QHIN & TEFCA Network",
+        "Payer & Prior Auth"
+      ],
+      "executive_summary": "Streamlines the ONC Health IT Certification Program by retiring 14 legacy or redundant criteria while explicitly preserving 39 core interoperability criteria—keeping FHIR APIs, electronic prior authorization, real-time prescription benefit (RTPB), and modern e-prescribing fully intact.",
+      "market_positioning": "HTI-5 validates a focused platform investment thesis: stop burning engineering cycles maintaining legacy checkbox certification overhead and reallocate capacity into modern FHIR R4 APIs, US Core/USCDI parity, and AI-ready clinical data pipelines where federal momentum remains locked in.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "CapabilityStatement",
+          "Patient",
+          "DocumentReference",
+          "MedicationRequest",
+          "Condition"
+        ],
+        "auth_security": "Preserves SMART App Launch v2, standardized API authentication, and Information Blocking compliance",
+        "uscdi_delta": "Retires 14 legacy criteria; maintains USCDI & standardized FHIR API baseline without rollback"
+      },
+      "testability": {
+        "change_type": "Deregulatory / Scope Streamlining",
+        "inferno_suite": "Inferno Core / US Core — Active ASTP/ONC Suite",
+        "inferno_url": "https://github.com/onc-healthit/inferno-core"
+      },
+      "source_label": "ASTP/ONC Health IT Certification Program",
+      "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-certification-program",
+      "days_to_deadline": 29
+    },
+    {
+      "id": "part-2-hipaa-2026",
+      "code": "42 CFR Part 2",
+      "title": "42 CFR Part 2 Final Rule: HIPAA Alignment, Single TPO Consent & DS4P",
+      "agency": "OCR / SAMHSA",
+      "status": "Enforcement Active",
+      "urgency": "critical",
+      "deadline": "2026-02-16",
+      "deadline_label": "Feb 16, 2026 — Active OCR Enforcement",
+      "personas": [
+        "Behavioral Health & SUD",
+        "QHIN & TEFCA Network",
+        "Human Services & SDOH"
+      ],
+      "executive_summary": "Aligns Substance Use Disorder (SUD) privacy rules with HIPAA Privacy, Breach Notification, and OCR civil enforcement. Enables a single broad patient consent for all future Treatment, Payment, and Healthcare Operations (TPO) while preserving strict prohibitions on legal-proceeding disclosure without a court order.",
+      "market_positioning": "This is the single biggest differentiator for behavioral health & SUD platforms. General acute-care networks still struggle with granular SUD segmentation; combining single-TPO consent workflows with FHIR Consent + HL7 DS4P security labels unlocks whole-person exchange across TEFCA without forcing providers to wall off records.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "Consent",
+          "AuditEvent",
+          "Provenance",
+          "DocumentReference",
+          "Bundle"
+        ],
+        "auth_security": "HL7 DS4P meta.security confidentiality/sensitivity tags (ETH, PSY, SUD), granular consent enforcement, OCR breach audit logs",
+        "uscdi_delta": "SUD counseling note separation + redisclosure notice metadata + consent revocation propagation"
+      },
+      "testability": {
+        "change_type": "Breaking Privacy / Consent Architecture",
+        "inferno_suite": "HL7 DS4P / FHIR Consent IG Validation (Custom Policy Engine + Connectathon Profiles)",
+        "inferno_url": "https://hl7.org/fhir/us/core/"
+      },
+      "source_label": "HHS OCR 42 CFR Part 2 Fact Sheet",
+      "source_url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html",
+      "days_to_deadline": -286
+    },
+    {
+      "id": "tefca-facilitated-fhir",
+      "code": "TEFCA QTF / FHIR",
+      "title": "TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution",
+      "agency": "ASTP/ONC / RCE",
+      "status": "Active Rollout",
+      "urgency": "high",
+      "deadline": "2027-06-30",
+      "deadline_label": "2026–2027 Facilitated FHIR Expansion",
+      "personas": [
+        "QHIN & TEFCA Network",
+        "Behavioral Health & SUD",
+        "Post-Acute & LTPAC",
+        "Payer & Prior Auth"
+      ],
+      "executive_summary": "Advances nationwide Trusted Exchange Framework and Common Agreement (TEFCA) exchange beyond legacy IHE XCA/C-CDA document retrieval toward dynamic, granular Facilitated FHIR R4 API queries across designated Qualified Health Information Networks (QHINs) for Treatment, Individual Access, and Health Care Operations.",
+      "market_positioning": "As a designated cloud-native AWS QHIN, CareConnect sits at the exact nexus connecting historically siloed community-based behavioral health and post-acute providers to acute hospital systems, state HIEs, and federal agencies. Leading on Facilitated FHIR + 360X closed-loop referrals turns compliance connectivity into an enterprise network-effect moat.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "Patient",
+          "Organization",
+          "Endpoint",
+          "DocumentReference",
+          "Condition",
+          "MedicationRequest",
+          "Encounter"
+        ],
+        "auth_security": "HL7 UDAP Security (Dynamic Client Registration, mTLS / X.509 trust communities, B2B JWT assertions)",
+        "uscdi_delta": "Transition from coarse C-CDA bundles to granular US Core FHIR search + TEFCA IAS & Operations SOPs"
+      },
+      "testability": {
+        "change_type": "Additive / Architectural Shift",
+        "inferno_suite": "RCE QHIN Technical Framework (QTF) & UDAP / Facilitated FHIR SOP Conformance Tests",
+        "inferno_url": "https://rce.sequoiaproject.org/tefca/"
+      },
+      "source_label": "Sequoia RCE — TEFCA & QTF Specifications",
+      "source_url": "https://rce.sequoiaproject.org/tefca/",
+      "days_to_deadline": 213
+    },
+    {
+      "id": "pacio-post-acute",
+      "code": "HL7 PACIO / IMPACT",
+      "title": "HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI)",
+      "agency": "HL7 / CMS",
+      "status": "STU / Active Adoption",
+      "urgency": "high",
+      "deadline": "2027-01-01",
+      "deadline_label": "STU 1 Published — Active 2026–2027 Adoption",
+      "personas": [
+        "Post-Acute & LTPAC",
+        "QHIN & TEFCA Network"
+      ],
+      "executive_summary": "Standardizes acute-to-post-acute handoffs under the IMPACT Act via three core FHIR R4 Implementation Guides: Transitions of Care (ToC STU 1), Personal Functioning & Engagement (PFE mapping MDS/OASIS cognitive and mobility assessments), and Advance Healthcare Directive Interoperability (ADI, including mental health directives).",
+      "market_positioning": "Hospital-to-SNF and hospital-to-home-health transitions remain the #1 readmission failure point in U.S. healthcare. Pairing PACIO ToC/PFE structured FHIR profiles with 360X closed-loop referral workflows positions post-acute platforms (SNF, home health, hospice, senior living) as the preferred network partner for value-based ACOs and health systems.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "Observation",
+          "Goal",
+          "CarePlan",
+          "Composition",
+          "Bundle",
+          "DocumentReference",
+          "List"
+        ],
+        "auth_security": "SMART on FHIR + TEFCA / 360X directed closed-loop referral handshakes",
+        "uscdi_delta": "Maps MDS & OASIS functional/cognitive status, mobility, self-care, and patient-authored Advance Directives"
+      },
+      "testability": {
+        "change_type": "Additive / Post-Acute Differentiator",
+        "inferno_suite": "HL7 PACIO ToC IG (STU 1) & HL7 Connectathon Reference Ri",
+        "inferno_url": "https://pacioproject.org/"
+      },
+      "source_label": "HL7 PACIO Project & FHIR IGs",
+      "source_url": "https://pacioproject.org/",
+      "days_to_deadline": 33
+    },
+    {
+      "id": "uscdi-plus-bh",
+      "code": "USCDI+ BH / BHIT",
+      "title": "ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles)",
+      "agency": "ASTP/ONC / SAMHSA",
+      "status": "Active Pilots",
+      "urgency": "high",
+      "deadline": "2027-09-30",
+      "deadline_label": "Active Multi-State Pilots (2026–2027)",
+      "personas": [
+        "Behavioral Health & SUD",
+        "Human Services & SDOH",
+        "QHIN & TEFCA Network"
+      ],
+      "executive_summary": "Joint ASTP/ONC and SAMHSA initiative extending USCDI with a standardized Behavioral Health dataset (USCDI+ BH) and paired HL7 FHIR Behavioral Health Profiles IG—actively piloted across multiple state behavioral health and CCBHC ecosystems to close physical-behavioral data silos.",
+      "market_positioning": "Behavioral health EHRs and CCBHCs have historically been left out of hospital-centric Meaningful Use incentives. Early alignment with USCDI+ BH and FHIR BH Profiles gives behavioral health platforms immediate credibility in state Medicaid/SAMHSA grants, crisis-response integrations, and whole-person value-based care contracts.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "Observation",
+          "Condition",
+          "CarePlan",
+          "QuestionnaireResponse",
+          "Procedure",
+          "Goal"
+        ],
+        "auth_security": "Pairs directly with 42 CFR Part 2 FHIR Consent + DS4P segmentation labels",
+        "uscdi_delta": "Adds standardized behavioral health screening scores (PHQ-9/GAD-7/AUDIT-C), crisis plans, and SUD treatment episodes"
+      },
+      "testability": {
+        "change_type": "Additive / Strategic Early-Mover",
+        "inferno_suite": "ASTP/ONC BHIT Pilot Profiles & HL7 FHIR BH Profiles IG Validation",
+        "inferno_url": "https://www.healthit.gov/topic/behavioral-health"
+      },
+      "source_label": "ASTP/ONC Behavioral Health IT Initiative",
+      "source_url": "https://www.healthit.gov/topic/behavioral-health",
+      "days_to_deadline": 305
+    },
+    {
+      "id": "hti-4-epa",
+      "code": "ASTP/ONC HTI-4",
+      "title": "HTI-4 Final Rule: NCPDP SCRIPT 2023011, RTPB & Electronic Prior Auth",
+      "agency": "ASTP/ONC",
+      "status": "Final Rule",
+      "urgency": "high",
+      "deadline": "2028-01-01",
+      "deadline_label": "Finalized 2025 — Rolling Certification Updates",
+      "personas": [
+        "Payer & Prior Auth",
+        "Behavioral Health & SUD",
+        "Post-Acute & LTPAC"
+      ],
+      "executive_summary": "Adopts NCPDP SCRIPT v2023011 for electronic prescribing, establishes certification criteria for Real-Time Prescription Benefit (RTPB) tools, and codifies provider-side Electronic Prior Authorization (ePA) capabilities—explicitly preserved intact under HTI-5.",
+      "market_positioning": "Medication adherence in behavioral health (psychotropics, MAT/MOUD) and post-acute transitions fails rapidly when patients hit surprise pharmacy denials or unaffordable co-pays. Embedding RTPB + ePA directly at the point of prescribing prevents abandonment and strengthens value-based quality scores.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "MedicationRequest",
+          "Coverage",
+          "Claim",
+          "Task"
+        ],
+        "auth_security": "SMART on FHIR v2 + NCPDP SCRIPT 2023011 / RTPB v13 transaction security",
+        "uscdi_delta": "Preserves medication fill/cancel/prior-auth visibility across EHR and pharmacy intermediaries"
+      },
+      "testability": {
+        "change_type": "Additive / Certification Upgrade",
+        "inferno_suite": "Da Vinci PAS (v0.16.0 (2026-11-03)) + NCPDP eRx Certification Tooling",
+        "inferno_url": "https://github.com/inferno-framework/davinci-pas-test-kit/releases/tag/v0.16.0"
+      },
+      "source_label": "ASTP/ONC HTI-4 Final Rule Overview",
+      "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-electronic-prescribing",
+      "days_to_deadline": 398
+    },
+    {
+      "id": "us-core-uscdi",
+      "code": "US Core / USCDI v4–v5",
+      "title": "HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals",
+      "agency": "HL7 / ASTP/ONC",
+      "status": "Baseline Standard",
+      "urgency": "watch",
+      "deadline": "2027-01-01",
+      "deadline_label": "Continuous Annual USCDI / SVAP Cadence",
+      "personas": [
+        "Human Services & SDOH",
+        "Post-Acute & LTPAC",
+        "Behavioral Health & SUD",
+        "QHIN & TEFCA Network"
+      ],
+      "executive_summary": "Expands the federal baseline data classes across USCDI v4 and v5—adding structured Functional Status, Disability Status, Mental/Cognitive Status, SDOH Assessments/Problems/Goals, and Patient Demographics implemented via HL7 US Core FHIR R4 profiles and Standards Version Advancement Process (SVAP).",
+      "market_positioning": "Human services, IDD, child/family services, and community behavioral providers sit on the richest Social Determinants of Health (SDOH) data in healthcare. Standardizing SDOH and Functional Status into US Core FHIR lets community-based care platforms monetize and prove whole-person outcomes with Medicaid states and MCOs.",
+      "engineering_impact": {
+        "fhir_resources": [
+          "Patient",
+          "Observation",
+          "Condition",
+          "Goal",
+          "ServiceRequest",
+          "CareTeam",
+          "Specimen"
+        ],
+        "auth_security": "SMART on FHIR v2 granular scopes (e.g., patient/Observation.rs?category=sdoh)",
+        "uscdi_delta": "USCDI v4/v5 SDOH, Functional/Disability Status, Health Insurance Information, and Clinical Notes parity"
+      },
+      "testability": {
+        "change_type": "Additive / Annual SVAP Advancement",
+        "inferno_suite": "Inferno US Core Test Kit — v1.2.0 (2026-10-27)",
+        "inferno_url": "https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.0"
+      },
+      "source_label": "HL7 US Core Implementation Guide",
+      "source_url": "https://hl7.org/fhir/us/core/",
+      "days_to_deadline": 33
+    }
+  ],
+  "tracked_releases": [
+    {
+      "repo": "inferno-framework/us-core-test-kit",
+      "label": "Inferno US Core Test Kit",
+      "category": "Inferno Certification",
+      "tag": "v1.2.0",
+      "published_at": "2026-10-27",
+      "url": "https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.0",
+      "rule_ids": [
+        "us-core-uscdi",
+        "hti-5-final"
+      ]
+    },
+    {
+      "repo": "inferno-framework/davinci-pas-test-kit",
+      "label": "Inferno Da Vinci PAS Test Kit",
+      "category": "Inferno Certification",
+      "tag": "v0.16.0",
+      "published_at": "2026-11-03",
+      "url": "https://github.com/inferno-framework/davinci-pas-test-kit/releases/tag/v0.16.0",
+      "rule_ids": [
+        "cms-0057-f",
+        "hti-4-epa"
+      ]
+    },
+    {
+      "repo": "HL7/US-Core",
+      "label": "HL7 US Core IG",
+      "category": "HL7 FHIR IG",
+      "tag": "10.0.0-ballot",
+      "published_at": "2026-11-26",
+      "url": "https://github.com/HL7/US-Core/releases/tag/10.0.0-ballot",
+      "rule_ids": [
+        "us-core-uscdi"
+      ]
+    },
+    {
+      "repo": "HL7/davinci-pas",
+      "label": "HL7 Da Vinci Prior Auth (PAS) IG",
+      "category": "HL7 FHIR IG",
+      "tag": "2.2.1",
+      "published_at": "2026-03-27",
+      "url": "https://github.com/HL7/davinci-pas/releases/tag/2.2.1",
+      "rule_ids": [
+        "cms-0057-f",
+        "hti-4-epa"
+      ]
+    }
+  ],
+  "federal_register_feed": [
+    {
+      "id": "fr-2026-23960",
+      "source": "Federal Register",
+      "topic": "CMS & ASTP/ONC FHIR / Interoperability",
+      "document_number": "2026-23960",
+      "title": "Medicare Program; Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Programs of All-Inclusive Care for the Elderly",
+      "doc_type": "Proposed Rule",
+      "published_date": "2026-11-25",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "This proposed rule would revise the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D), and Programs of All- Inclusive Care for the Elderly regulations to implement changes related to marketing and communications, drug coverage, enroll...",
+      "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23960/medicare-program-contract-year-2028-policy-and-technical-changes-to-the-medicare-advantage-program"
+    },
+    {
+      "id": "fr-2026-23429",
+      "source": "Federal Register",
+      "topic": "42 CFR Part 2 & Behavioral Health",
+      "document_number": "2026-23429",
+      "title": "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
+      "doc_type": "Rule",
+      "published_date": "2026-11-19",
+      "agencies": [
+        "Health and Human Services Department"
+      ],
+      "summary": "The Department of Health and Human Services (HHS or \"Department\") is issuing this final rule to modify the Standards for Privacy of Individually Identifiable Health Information (\"Privacy Rule\") under the Health Insurance Portability and Accountability Act o...",
+      "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce"
+    },
+    {
+      "id": "fr-2026-22812",
+      "source": "Federal Register",
+      "topic": "CMS & ASTP/ONC FHIR / Interoperability",
+      "document_number": "2026-22812",
+      "title": "Medicare and Medicaid Programs; Cutting Administrative Requirements for Excellence in Patient Care",
+      "doc_type": "Proposed Rule",
+      "published_date": "2026-11-10",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "This proposed rule would reform Medicare and Medicaid regulations deemed obsolete or excessively burdensome on healthcare providers and suppliers, with the objective of reducing costs, enhancing flexibility in delivering innovative care, and streamlining ex...",
+      "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22812/medicare-and-medicaid-programs-cutting-administrative-requirements-for-excellence-in-patient-care"
+    },
+    {
+      "id": "fr-2026-22743",
+      "source": "Federal Register",
+      "topic": "CMS & ASTP/ONC FHIR / Interoperability",
+      "document_number": "2026-22743",
+      "title": "Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
+      "doc_type": "Rule",
+      "published_date": "2026-11-09",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "This final rule addresses: changes to the physician fee schedule (PFS); other changes to Medicare Part B payment policies to ensure that payment systems are updated to reflect changes in medical practice, relative value of services, and changes in the statu...",
+      "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other"
+    },
+    {
+      "id": "fr-2026-22739",
+      "source": "Federal Register",
+      "topic": "CMS & ASTP/ONC FHIR / Interoperability",
+      "document_number": "2026-22739",
+      "title": "Medicare Program: Hospital Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems; and Quality Reporting Programs; including the Hospital Outpatient Quality Reporting Program and Ambulatory Surgical Center Quality Program; Request for Information on Strengthening the Standardization and Comparability of Hospital Price Transparency (HPT) Data; Prior Authorization; Accrediting Organization (AO) Deeming for Emergency Medical Treatment and Labor Act (EMTALA); and Notices of Closure of Teaching Hospitals and Opportunities To Apply for Available Slots",
+      "doc_type": "Rule",
+      "published_date": "2026-11-06",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "This final rule with comment period revises the Medicare Hospital Outpatient Prospective Payment System (OPPS) and the Medicare Ambulatory Surgical Center (ASC) payment system for calendar year 2027 based on our continuing experience with these systems. We...",
+      "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22739/medicare-program-hospital-outpatient-prospective-payment-and-ambulatory-surgical-center-payment"
+    },
+    {
+      "id": "fr-2026-21943",
+      "source": "Federal Register",
+      "topic": "ASTP/ONC HTI Certification",
+      "document_number": "2026-21943",
+      "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity",
+      "doc_type": "Rule",
+      "published_date": "2026-10-28",
+      "agencies": [
+        "Health and Human Services Department"
+      ],
+      "summary": "This final rule focuses on deregulatory actions identified in HHS regulations regarding health information technology standards, implementation specifications, and certification criteria and regarding certification programs for health information technology...",
+      "url": "https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity"
+    },
+    {
+      "id": "fr-2026-15833",
+      "source": "Federal Register",
+      "topic": "ASTP/ONC HTI Certification",
+      "document_number": "2026-15833",
+      "title": "Medicare Program; Hospital Inpatient Prospective Payment Systems for Acute Care Hospitals (IPPS) and the Long-Term Care Hospital Prospective Payment System and Policy Changes and Fiscal Year (FY) 2027 Rates; Requirements for Quality Programs; Other Policy Changes; and Adoption of Updated Versions of Certain Health Information Technology Standards",
+      "doc_type": "Rule",
+      "published_date": "2026-08-04",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "This final rule will revise the Medicare hospital inpatient prospective payment systems (IPPS) for operating and capital-related costs of acute care hospitals; make changes relating to Medicare graduate medical education (GME) for teaching hospitals; update...",
+      "url": "https://www.federalregister.gov/documents/2026/08/04/2026-15833/medicare-program-hospital-inpatient-prospective-payment-systems-for-acute-care-hospitals-ipps-and"
+    },
+    {
+      "id": "fr-2026-14327",
+      "source": "Federal Register",
+      "topic": "ASTP/ONC HTI Certification",
+      "document_number": "2026-14327",
+      "title": "Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
+      "doc_type": "Proposed Rule",
+      "published_date": "2026-07-16",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "This proposed rule addresses: changes to the physician fee schedule (PFS); other changes to Medicare Part B payment policies to ensure that payment systems are updated to reflect changes in medical practice, relative value of services, and changes in the st...",
+      "url": "https://www.federalregister.gov/documents/2026/07/16/2026-14327/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other"
+    },
+    {
+      "id": "fr-2026-07205",
+      "source": "Federal Register",
+      "topic": "42 CFR Part 2 & Behavioral Health",
+      "document_number": "2026-07205",
+      "title": "Medicare and Medicaid Programs; Patient Protection and Affordable Care Act; Interoperability Standards and Prior Authorization for Drugs for Medicare Advantage Organizations, Medicaid Managed Care Plans, State Medicaid Agencies, Children's Health Insurance Program (CHIP) Agencies and CHIP Managed Care Entities, and Issuers of Qualified Health Plans on the Federally-Facilitated Exchanges",
+      "doc_type": "Proposed Rule",
+      "published_date": "2026-04-14",
+      "agencies": [
+        "Health and Human Services Department",
+        "Centers for Medicare & Medicaid Services"
+      ],
+      "summary": "These proposals are intended to improve the electronic exchange of health care data and streamline processes related to prior authorization by increasing the interoperability of systems used across the health care industry. We are proposing new requirements...",
+      "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards"
+    }
+  ],
+  "content_hash": "b608f29701b5d206"
+}
