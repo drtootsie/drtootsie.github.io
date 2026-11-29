@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-11-29T00:30:31.752640Z",
+  "exported_at": "2026-11-29T01:51:55.708527Z",
+  "exported_at_ct": "2026-11-28 07:51 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -25,6 +26,107 @@
     "primary_shoe": "Whitin Barefoot",
     "current_status": "HM Week 1 \u2022 Sub-2:00:00 Build (140d to race)",
     "acwr_weighted": 1.55
+  },
+  "today_mission": {
+    "block_name": "Spring 2027 Sub-2:00 Half Marathon Block (Whitin Barefoot Primary)",
+    "week_num": 1,
+    "total_weeks": 20,
+    "week_label": "HM Week 1 (Nov 30\u2013Dec 5): Post-10M Recovery & Zero-Drop Tissue Reset",
+    "race_date": "2027-04-17",
+    "days_to_race": 140,
+    "goal": "Sub-2:00:00 Half Marathon (9:09/mi)",
+    "primary_shoe": "Whitin Barefoot",
+    "readiness_tier": "red",
+    "readiness_label": "Recovery Priority",
+    "readiness_guidance": "Swap impact run for easy TM Z1/Z2 or 25lb Kettlebell Armor.",
+    "today": {
+      "day": "Saturday",
+      "is_hard": true,
+      "focus": "Long Run / Race (5.0 mi)",
+      "outdoor": "Outdoor: 5.0 mi (5.0 mi conversational recovery long run in Whitin Barefoot (<145 bpm). Keep ACWR gentle.)",
+      "treadmill": "TM: 52m Progressive Long Run (1.0\u20131.5% incline, Stealth Mode)",
+      "protocol": "5.0 mi conversational recovery long run in Whitin Barefoot (<145 bpm). Keep ACWR gentle."
+    },
+    "tomorrow": {
+      "day": "Sunday",
+      "is_hard": false,
+      "focus": "Rest, Mobility & Tendon Recovery",
+      "outdoor": "Active Recovery: Barefoot walking, foam rolling, 15 eccentric heel drops/leg",
+      "treadmill": "Optional Z1/Z2 Peloton flush (Keep easy \u2014 Monday/Tuesday run prep)",
+      "protocol": "Zero-impact tendon remodeling + 15 eccentric heel drops/leg."
+    },
+    "week_schedule": [
+      {
+        "day": "Mon",
+        "focus": "Easy Shakeout",
+        "outdoor": "2.0 mi easy Z1/Z2",
+        "treadmill": "25m TM (1.0\u20131.5%)",
+        "miles": 2.0,
+        "is_hard": false
+      },
+      {
+        "day": "Tue",
+        "focus": "Aerobic Flush",
+        "outdoor": "3.0 mi easy Zone 1/2 flush in Whitin Barefoot (<138 bpm). Zero speedwork; Peloton Z1/Z2 spin optional.",
+        "treadmill": "32m TM (1.0\u20131.5%)",
+        "miles": 3.0,
+        "is_hard": false
+      },
+      {
+        "day": "Thu",
+        "focus": "Aerobic / Tempo Rhythm",
+        "outdoor": "3.5 mi relaxed aerobic jog (1.0-1.5% TM incline, <142 bpm) + 15 eccentric heel drops/leg.",
+        "treadmill": "38m TM (1.0\u20131.5%)",
+        "miles": 3.5,
+        "is_hard": false
+      },
+      {
+        "day": "Sat",
+        "focus": "Long Run",
+        "outdoor": "5.0 mi conversational recovery long run in Whitin Barefoot (<145 bpm). Keep ACWR gentle.",
+        "treadmill": "52m TM Long Run (1.0\u20131.5%)",
+        "miles": 5.0,
+        "is_hard": true
+      },
+      {
+        "day": "Sun",
+        "focus": "Active Recovery",
+        "outdoor": "Mobility + 15/leg eccentric heel drops",
+        "treadmill": "Peloton 25m Easy Z1/Z2 Spin (Calendar tracking only; do not start watch)",
+        "miles": 0.0,
+        "is_hard": false
+      }
+    ],
+    "weekly_progress": {
+      "completed_miles": 24.7,
+      "target_miles": 13.5,
+      "pct": 183
+    },
+    "acwr_simulator_inputs": {
+      "acute_stress_7d": 30.53,
+      "chronic_weekly_stress": 19.7,
+      "miles_7d": 24.7,
+      "chronic_weekly_miles": 17.1,
+      "acwr_weighted": 1.55,
+      "primary_shoe": "Whitin Barefoot",
+      "shoes": [
+        {
+          "name": "Whitin Barefoot",
+          "multiplier": 1.0,
+          "role": "Primary"
+        },
+        {
+          "name": "Vibram V-Run",
+          "multiplier": 1.15,
+          "role": "Secondary"
+        },
+        {
+          "name": "Vibram Thin",
+          "multiplier": 1.25,
+          "role": "Rotation"
+        }
+      ]
+    }
   },
   "goal_tracking": {
     "overall_status": "At Risk \u2014 Deload & Protect Recovery",
@@ -333,6 +435,1768 @@
             "status": "at_risk"
           }
         ]
+      }
+    ]
+  },
+  "consistency_heatmap": {
+    "window_days": 84,
+    "start_date": "2026-09-06",
+    "end_date": "2026-11-28",
+    "active_days": 44,
+    "active_pct": 52,
+    "current_streak_days": 12,
+    "longest_streak_days": 12,
+    "armor_last_7d": [
+      {
+        "date": "2026-11-22",
+        "weekday": "S",
+        "done": true
+      },
+      {
+        "date": "2026-11-23",
+        "weekday": "M",
+        "done": true
+      },
+      {
+        "date": "2026-11-24",
+        "weekday": "T",
+        "done": true
+      },
+      {
+        "date": "2026-11-25",
+        "weekday": "W",
+        "done": true
+      },
+      {
+        "date": "2026-11-26",
+        "weekday": "T",
+        "done": true
+      },
+      {
+        "date": "2026-11-27",
+        "weekday": "F",
+        "done": true
+      },
+      {
+        "date": "2026-11-28",
+        "weekday": "S",
+        "done": true
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-09-06",
+        "short_date": "Sep 06",
+        "weekday": "Sun",
+        "level": 4,
+        "miles": 9.1,
+        "run_miles": 9.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-07",
+        "short_date": "Sep 07",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-08",
+        "short_date": "Sep 08",
+        "weekday": "Tue",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-09",
+        "short_date": "Sep 09",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-10",
+        "short_date": "Sep 10",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-11",
+        "short_date": "Sep 11",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-12",
+        "short_date": "Sep 12",
+        "weekday": "Sat",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-13",
+        "short_date": "Sep 13",
+        "weekday": "Sun",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-14",
+        "short_date": "Sep 14",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-15",
+        "short_date": "Sep 15",
+        "weekday": "Tue",
+        "level": 3,
+        "miles": 4.1,
+        "run_miles": 4.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-16",
+        "short_date": "Sep 16",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-17",
+        "short_date": "Sep 17",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-18",
+        "short_date": "Sep 18",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-19",
+        "short_date": "Sep 19",
+        "weekday": "Sat",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-20",
+        "short_date": "Sep 20",
+        "weekday": "Sun",
+        "level": 4,
+        "miles": 15.6,
+        "run_miles": 2.4,
+        "cycle_miles": 13.2,
+        "sessions": 2,
+        "armor_done": false,
+        "categories": [
+          "cycle",
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-21",
+        "short_date": "Sep 21",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-22",
+        "short_date": "Sep 22",
+        "weekday": "Tue",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-23",
+        "short_date": "Sep 23",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-24",
+        "short_date": "Sep 24",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-25",
+        "short_date": "Sep 25",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-09-26",
+        "short_date": "Sep 26",
+        "weekday": "Sat",
+        "level": 2,
+        "miles": 2.8,
+        "run_miles": 2.8,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-27",
+        "short_date": "Sep 27",
+        "weekday": "Sun",
+        "level": 2,
+        "miles": 2.5,
+        "run_miles": 2.5,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-28",
+        "short_date": "Sep 28",
+        "weekday": "Mon",
+        "level": 3,
+        "miles": 3.0,
+        "run_miles": 3.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-29",
+        "short_date": "Sep 29",
+        "weekday": "Tue",
+        "level": 3,
+        "miles": 3.9,
+        "run_miles": 3.9,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-09-30",
+        "short_date": "Sep 30",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-01",
+        "short_date": "Oct 01",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-02",
+        "short_date": "Oct 02",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-03",
+        "short_date": "Oct 03",
+        "weekday": "Sat",
+        "level": 3,
+        "miles": 3.7,
+        "run_miles": 3.7,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-04",
+        "short_date": "Oct 04",
+        "weekday": "Sun",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-05",
+        "short_date": "Oct 05",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-06",
+        "short_date": "Oct 06",
+        "weekday": "Tue",
+        "level": 3,
+        "miles": 3.7,
+        "run_miles": 3.7,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "short_date": "Oct 07",
+        "weekday": "Wed",
+        "level": 2,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-10-08",
+        "short_date": "Oct 08",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-09",
+        "short_date": "Oct 09",
+        "weekday": "Fri",
+        "level": 3,
+        "miles": 3.6,
+        "run_miles": 3.6,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-10",
+        "short_date": "Oct 10",
+        "weekday": "Sat",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-11",
+        "short_date": "Oct 11",
+        "weekday": "Sun",
+        "level": 4,
+        "miles": 6.7,
+        "run_miles": 6.7,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "short_date": "Oct 12",
+        "weekday": "Mon",
+        "level": 2,
+        "miles": 2.6,
+        "run_miles": 2.6,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-13",
+        "short_date": "Oct 13",
+        "weekday": "Tue",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-14",
+        "short_date": "Oct 14",
+        "weekday": "Wed",
+        "level": 2,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-10-15",
+        "short_date": "Oct 15",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-16",
+        "short_date": "Oct 16",
+        "weekday": "Fri",
+        "level": 2,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-10-17",
+        "short_date": "Oct 17",
+        "weekday": "Sat",
+        "level": 3,
+        "miles": 4.1,
+        "run_miles": 4.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-18",
+        "short_date": "Oct 18",
+        "weekday": "Sun",
+        "level": 3,
+        "miles": 3.5,
+        "run_miles": 3.5,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor",
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-19",
+        "short_date": "Oct 19",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-20",
+        "short_date": "Oct 20",
+        "weekday": "Tue",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-21",
+        "short_date": "Oct 21",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-22",
+        "short_date": "Oct 22",
+        "weekday": "Thu",
+        "level": 3,
+        "miles": 4.0,
+        "run_miles": 4.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-23",
+        "short_date": "Oct 23",
+        "weekday": "Fri",
+        "level": 2,
+        "miles": 1.7,
+        "run_miles": 1.7,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-24",
+        "short_date": "Oct 24",
+        "weekday": "Sat",
+        "level": 4,
+        "miles": 7.2,
+        "run_miles": 7.2,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-25",
+        "short_date": "Oct 25",
+        "weekday": "Sun",
+        "level": 2,
+        "miles": 2.1,
+        "run_miles": 2.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-26",
+        "short_date": "Oct 26",
+        "weekday": "Mon",
+        "level": 2,
+        "miles": 2.2,
+        "run_miles": 2.2,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-27",
+        "short_date": "Oct 27",
+        "weekday": "Tue",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-28",
+        "short_date": "Oct 28",
+        "weekday": "Wed",
+        "level": 3,
+        "miles": 4.5,
+        "run_miles": 4.5,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "short_date": "Oct 29",
+        "weekday": "Thu",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-30",
+        "short_date": "Oct 30",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-10-31",
+        "short_date": "Oct 31",
+        "weekday": "Sat",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-01",
+        "short_date": "Nov 01",
+        "weekday": "Sun",
+        "level": 4,
+        "miles": 5.8,
+        "run_miles": 5.8,
+        "cycle_miles": 0.0,
+        "sessions": 2,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-02",
+        "short_date": "Nov 02",
+        "weekday": "Mon",
+        "level": 2,
+        "miles": 2.7,
+        "run_miles": 2.7,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-03",
+        "short_date": "Nov 03",
+        "weekday": "Tue",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-04",
+        "short_date": "Nov 04",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-05",
+        "short_date": "Nov 05",
+        "weekday": "Thu",
+        "level": 3,
+        "miles": 3.5,
+        "run_miles": 3.5,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-06",
+        "short_date": "Nov 06",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-07",
+        "short_date": "Nov 07",
+        "weekday": "Sat",
+        "level": 2,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "short_date": "Nov 08",
+        "weekday": "Sun",
+        "level": 3,
+        "miles": 6.0,
+        "run_miles": 6.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-09",
+        "short_date": "Nov 09",
+        "weekday": "Mon",
+        "level": 2,
+        "miles": 1.9,
+        "run_miles": 1.9,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-10",
+        "short_date": "Nov 10",
+        "weekday": "Tue",
+        "level": 3,
+        "miles": 4.1,
+        "run_miles": 4.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-11",
+        "short_date": "Nov 11",
+        "weekday": "Wed",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-12",
+        "short_date": "Nov 12",
+        "weekday": "Thu",
+        "level": 3,
+        "miles": 3.6,
+        "run_miles": 3.6,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-13",
+        "short_date": "Nov 13",
+        "weekday": "Fri",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-14",
+        "short_date": "Nov 14",
+        "weekday": "Sat",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-15",
+        "short_date": "Nov 15",
+        "weekday": "Sun",
+        "level": 4,
+        "miles": 7.1,
+        "run_miles": 7.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "short_date": "Nov 16",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
+      },
+      {
+        "date": "2026-11-17",
+        "short_date": "Nov 17",
+        "weekday": "Tue",
+        "level": 3,
+        "miles": 5.3,
+        "run_miles": 5.3,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-18",
+        "short_date": "Nov 18",
+        "weekday": "Wed",
+        "level": 3,
+        "miles": 3.6,
+        "run_miles": 3.6,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": false,
+        "categories": [
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-19",
+        "short_date": "Nov 19",
+        "weekday": "Thu",
+        "level": 4,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 2,
+        "armor_done": false,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-11-20",
+        "short_date": "Nov 20",
+        "weekday": "Fri",
+        "level": 3,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "short_date": "Nov 21",
+        "weekday": "Sat",
+        "level": 3,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-11-22",
+        "short_date": "Nov 22",
+        "weekday": "Sun",
+        "level": 4,
+        "miles": 6.1,
+        "run_miles": 6.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor",
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-23",
+        "short_date": "Nov 23",
+        "weekday": "Mon",
+        "level": 1,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": true,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "short_date": "Nov 24",
+        "weekday": "Tue",
+        "level": 4,
+        "miles": 5.1,
+        "run_miles": 5.1,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor",
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "short_date": "Nov 25",
+        "weekday": "Wed",
+        "level": 3,
+        "miles": 3.0,
+        "run_miles": 3.0,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor",
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "short_date": "Nov 26",
+        "weekday": "Thu",
+        "level": 3,
+        "miles": 3.2,
+        "run_miles": 3.2,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor",
+          "run"
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "short_date": "Nov 27",
+        "weekday": "Fri",
+        "level": 1,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": true,
+        "categories": [
+          "armor"
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "short_date": "Nov 28",
+        "weekday": "Sat",
+        "level": 4,
+        "miles": 7.3,
+        "run_miles": 7.3,
+        "cycle_miles": 0.0,
+        "sessions": 1,
+        "armor_done": true,
+        "categories": [
+          "armor",
+          "run"
+        ]
+      }
+    ]
+  },
+  "training_balance": {
+    "downhill_72h_m": 81.1,
+    "downhill_7d_m": 269.9,
+    "downhill_risk": "moderate",
+    "downhill_label": "Moderate Downhill Load",
+    "windows": {
+      "30d": {
+        "sessions": 16,
+        "run_sessions": 16,
+        "cycle_sessions": 0,
+        "easy_sessions": 12,
+        "moderate_sessions": 3,
+        "hard_sessions": 1,
+        "easy_pct": 75,
+        "moderate_pct": 19,
+        "hard_pct": 6,
+        "aerobic_te_total": 48.0,
+        "anaerobic_te_total": 0.9,
+        "aerobic_share_pct": 98.2,
+        "avg_hr": 138,
+        "downhill_m": 620.3,
+        "polarized_status": "On Target (80/20)",
+        "status_level": "on_track"
+      },
+      "90d": {
+        "sessions": 39,
+        "run_sessions": 38,
+        "cycle_sessions": 1,
+        "easy_sessions": 29,
+        "moderate_sessions": 9,
+        "hard_sessions": 1,
+        "easy_pct": 74,
+        "moderate_pct": 23,
+        "hard_pct": 3,
+        "aerobic_te_total": 115.4,
+        "anaerobic_te_total": 3.3,
+        "aerobic_share_pct": 97.2,
+        "avg_hr": 137,
+        "downhill_m": 1095.2,
+        "polarized_status": "Grey-Zone Watch",
+        "status_level": "watch"
+      },
+      "ytd": {
+        "sessions": 96,
+        "run_sessions": 87,
+        "cycle_sessions": 9,
+        "easy_sessions": 66,
+        "moderate_sessions": 22,
+        "hard_sessions": 8,
+        "easy_pct": 69,
+        "moderate_pct": 23,
+        "hard_pct": 8,
+        "aerobic_te_total": 284.8,
+        "anaerobic_te_total": 23.1,
+        "aerobic_share_pct": 92.5,
+        "avg_hr": 137,
+        "downhill_m": 3626.7,
+        "polarized_status": "Grey-Zone Watch",
+        "status_level": "watch"
+      }
+    }
+  },
+  "pr_shelf": [
+    {
+      "id": "fastest_run_pace",
+      "category": "Speed",
+      "title": "Fastest 5K+ Pace",
+      "value": "9:13 /mi",
+      "subvalue": "6.51 mph \u2022 3.16 mi",
+      "detail": "5K Dress Rehearsal (2026-11-26)",
+      "accent": "cobalt"
+    },
+    {
+      "id": "longest_run",
+      "category": "Endurance",
+      "title": "Longest Run Logged",
+      "value": "13.51 mi",
+      "subvalue": "11:40 /mi avg",
+      "detail": "Outdoor Aerobic Run (2026-01-01)",
+      "accent": "teal"
+    },
+    {
+      "id": "best_decoupling",
+      "category": "Durability",
+      "title": "Best Cardiac Coupling",
+      "value": "1.98%",
+      "subvalue": "EF 0.982 \u2022 134 bpm",
+      "detail": "Treadmill Aerobic Base Session (2026-11-17)",
+      "accent": "emerald"
+    },
+    {
+      "id": "top_run_month",
+      "category": "Volume",
+      "title": "Peak Running Month",
+      "value": "68.4 mi",
+      "subvalue": "16 runs in November 2026",
+      "detail": "2026 YTD Total: 504.2 mi across all 4 sports",
+      "accent": "purple"
+    },
+    {
+      "id": "tendon_streak",
+      "category": "Consistency",
+      "title": "Tendon Armor Streak",
+      "value": "9 days",
+      "subvalue": "Daily slow eccentric heel drops",
+      "detail": "Zero-drop Achilles durability protocol",
+      "accent": "orange"
+    },
+    {
+      "id": "longest_ride",
+      "category": "Hybrid Bike",
+      "title": "Longest Cycle Ride",
+      "value": "16.6 mi",
+      "subvalue": "16.6 mph avg",
+      "detail": "Peloton Z1/Z2 Active Recovery Flush (2026-06-07)",
+      "accent": "slate"
+    }
+  ],
+  "race_projection": {
+    "goal_name": "Spring 2027 Half Marathon",
+    "goal_time_str": "1:59:59",
+    "goal_time_sec": 7199,
+    "goal_pace_sec": 549,
+    "goal_pace_str": "9:09 /mi",
+    "projected_time_sec": 8383,
+    "projected_time_str": "2:19:43",
+    "projected_pace_sec": 639,
+    "projected_pace_str": "10:39 /mi",
+    "gap_sec": 1184,
+    "hm_shape_pct": 86,
+    "vo2_max": 45.8,
+    "ef_current": 1.01,
+    "decoupling_current": 8.46,
+    "fastest_5k_speed_mph": 6.51,
+    "fastest_5k_pace_str": "9:13 /mi"
+  },
+  "weekly_compliance": {
+    "week_start": "2026-11-23",
+    "week_end": "2026-11-29",
+    "week_label": "HM Week 1 (Nov 30\u2013Dec 5): Post-10M Recovery & Zero-Drop Tissue Reset",
+    "cap_miles": 13.5,
+    "completed_run_miles": 18.6,
+    "completed_cycle_miles": 0.0,
+    "cap_pct": 138,
+    "cap_status": "over_cap",
+    "cap_label": "Over Weekly Cap (18.6 / 13.5 mi)",
+    "hit_count": 1,
+    "scheduled_past_or_today": 4,
+    "days": [
+      {
+        "date": "2026-11-23",
+        "short_date": "Nov 23",
+        "day": "Mon",
+        "is_today": false,
+        "is_hard": false,
+        "planned_miles": 2.0,
+        "planned_focus": "Easy Shakeout",
+        "planned_outdoor": "2.0 mi easy Z1/Z2",
+        "planned_treadmill": "25m TM (1.0\u20131.5%)",
+        "actual_run_miles": 0.0,
+        "actual_cycle_miles": 0.0,
+        "sessions": 0,
+        "status": "red",
+        "status_label": "Missed",
+        "note": "Planned 2.0 mi not logged"
+      },
+      {
+        "date": "2026-11-24",
+        "short_date": "Nov 24",
+        "day": "Tue",
+        "is_today": false,
+        "is_hard": false,
+        "planned_miles": 3.0,
+        "planned_focus": "Aerobic Flush",
+        "planned_outdoor": "3.0 mi easy Zone 1/2 flush in Whitin Barefoot (<138 bpm). Zero speedwork; Peloton Z1/Z2 spin optional.",
+        "planned_treadmill": "32m TM (1.0\u20131.5%)",
+        "actual_run_miles": 5.1,
+        "actual_cycle_miles": 0.0,
+        "sessions": 1,
+        "status": "red",
+        "status_label": "Over Plan",
+        "note": "5.1 mi vs 3.0 mi cap"
+      },
+      {
+        "date": "2026-11-25",
+        "short_date": "Nov 25",
+        "day": "Wed",
+        "is_today": false,
+        "is_hard": false,
+        "planned_miles": 0.0,
+        "planned_focus": "Rest / Mobility",
+        "planned_outdoor": "Rest or 15/leg Tendon Armor",
+        "planned_treadmill": "Optional easy Z1 recovery",
+        "actual_run_miles": 3.0,
+        "actual_cycle_miles": 0.0,
+        "sessions": 1,
+        "status": "green",
+        "status_label": "Active Rec",
+        "note": "3.0 mi run / 0.0 mi bike"
+      },
+      {
+        "date": "2026-11-26",
+        "short_date": "Nov 26",
+        "day": "Thu",
+        "is_today": false,
+        "is_hard": false,
+        "planned_miles": 3.5,
+        "planned_focus": "Aerobic / Tempo Rhythm",
+        "planned_outdoor": "3.5 mi relaxed aerobic jog (1.0-1.5% TM incline, <142 bpm) + 15 eccentric heel drops/leg.",
+        "planned_treadmill": "38m TM (1.0\u20131.5%)",
+        "actual_run_miles": 3.2,
+        "actual_cycle_miles": 0.0,
+        "sessions": 1,
+        "status": "green",
+        "status_label": "Hit Target",
+        "note": "3.2 / 3.5 mi completed"
+      },
+      {
+        "date": "2026-11-27",
+        "short_date": "Nov 27",
+        "day": "Fri",
+        "is_today": false,
+        "is_hard": false,
+        "planned_miles": 0.0,
+        "planned_focus": "Rest / Mobility",
+        "planned_outdoor": "Rest or 15/leg Tendon Armor",
+        "planned_treadmill": "Optional easy Z1 recovery",
+        "actual_run_miles": 0.0,
+        "actual_cycle_miles": 0.0,
+        "sessions": 0,
+        "status": "green",
+        "status_label": "Recovery OK",
+        "note": "Rest & Tendon Armor"
+      },
+      {
+        "date": "2026-11-28",
+        "short_date": "Nov 28",
+        "day": "Sat",
+        "is_today": true,
+        "is_hard": true,
+        "planned_miles": 5.0,
+        "planned_focus": "Long Run",
+        "planned_outdoor": "5.0 mi conversational recovery long run in Whitin Barefoot (<145 bpm). Keep ACWR gentle.",
+        "planned_treadmill": "52m TM Long Run (1.0\u20131.5%)",
+        "actual_run_miles": 7.3,
+        "actual_cycle_miles": 0.0,
+        "sessions": 1,
+        "status": "red",
+        "status_label": "Over Plan",
+        "note": "7.3 mi vs 5.0 mi cap"
+      },
+      {
+        "date": "2026-11-29",
+        "short_date": "Nov 29",
+        "day": "Sun",
+        "is_today": false,
+        "is_hard": false,
+        "planned_miles": 0.0,
+        "planned_focus": "Active Recovery",
+        "planned_outdoor": "Mobility + 15/leg eccentric heel drops",
+        "planned_treadmill": "Peloton 25m Easy Z1/Z2 Spin (Calendar tracking only; do not start watch)",
+        "actual_run_miles": 0.0,
+        "actual_cycle_miles": 0.0,
+        "sessions": 0,
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Active Recovery"
+      }
+    ]
+  },
+  "fitness_form_curve": {
+    "current_ctl": 26.2,
+    "current_atl": 39.3,
+    "current_tsb": -4.9,
+    "form_zone": "Optimal Build (-10 to +5)",
+    "form_status": "on_track",
+    "guidance": "Balanced fitness gain vs. fatigue \u2014 steady aerobic remodeling for Spring 2027 HM.",
+    "taper_target_date": "2027-04-17",
+    "taper_tsb_window": "+8 to +18",
+    "points": [
+      {
+        "date": "2026-09-30",
+        "label": "Sep 30",
+        "ctl": 17.1,
+        "atl": 19.1,
+        "tsb": -4.8,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-02",
+        "label": "Oct 2",
+        "ctl": 16.3,
+        "atl": 14.0,
+        "tsb": 0.3,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-04",
+        "label": "Oct 4",
+        "ctl": 16.8,
+        "atl": 17.1,
+        "tsb": -2.7,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-06",
+        "label": "Oct 6",
+        "ctl": 17.1,
+        "atl": 19.4,
+        "tsb": 1.7,
+        "load": 47.7
+      },
+      {
+        "date": "2026-10-08",
+        "label": "Oct 8",
+        "ctl": 16.3,
+        "atl": 14.2,
+        "tsb": 0.1,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-10",
+        "label": "Oct 10",
+        "ctl": 16.8,
+        "atl": 17.1,
+        "tsb": -2.7,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-12",
+        "label": "Oct 12",
+        "ctl": 18.8,
+        "atl": 27.8,
+        "tsb": -7.8,
+        "load": 37.7
+      },
+      {
+        "date": "2026-10-14",
+        "label": "Oct 14",
+        "ctl": 17.9,
+        "atl": 20.4,
+        "tsb": -5.5,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-16",
+        "label": "Oct 16",
+        "ctl": 17.1,
+        "atl": 15.0,
+        "tsb": -0.0,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-18",
+        "label": "Oct 18",
+        "ctl": 18.7,
+        "atl": 24.8,
+        "tsb": -3.3,
+        "load": 45.3
+      },
+      {
+        "date": "2026-10-20",
+        "label": "Oct 20",
+        "ctl": 17.9,
+        "atl": 18.2,
+        "tsb": -3.0,
+        "load": 0.0
+      },
+      {
+        "date": "2026-10-22",
+        "label": "Oct 22",
+        "ctl": 18.4,
+        "atl": 21.8,
+        "tsb": 1.8,
+        "load": 58.5
+      },
+      {
+        "date": "2026-10-24",
+        "label": "Oct 24",
+        "ctl": 20.3,
+        "atl": 32.0,
+        "tsb": -3.9,
+        "load": 88.5
+      },
+      {
+        "date": "2026-10-26",
+        "label": "Oct 26",
+        "ctl": 20.6,
+        "atl": 30.9,
+        "tsb": -10.8,
+        "load": 29.3
+      },
+      {
+        "date": "2026-10-28",
+        "label": "Oct 28",
+        "ctl": 21.0,
+        "atl": 30.8,
+        "tsb": -6.4,
+        "load": 56.3
+      },
+      {
+        "date": "2026-10-30",
+        "label": "Oct 30",
+        "ctl": 20.0,
+        "atl": 22.6,
+        "tsb": -5.9,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-01",
+        "label": "Nov 1",
+        "ctl": 21.1,
+        "atl": 28.7,
+        "tsb": 0.2,
+        "load": 84.6
+      },
+      {
+        "date": "2026-11-03",
+        "label": "Nov 3",
+        "ctl": 20.9,
+        "atl": 25.4,
+        "tsb": -8.2,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-05",
+        "label": "Nov 5",
+        "ctl": 21.0,
+        "atl": 24.9,
+        "tsb": -1.3,
+        "load": 43.8
+      },
+      {
+        "date": "2026-11-07",
+        "label": "Nov 7",
+        "ctl": 20.0,
+        "atl": 18.3,
+        "tsb": -0.9,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-09",
+        "label": "Nov 9",
+        "ctl": 21.4,
+        "atl": 26.2,
+        "tsb": -5.0,
+        "load": 26.0
+      },
+      {
+        "date": "2026-11-11",
+        "label": "Nov 11",
+        "ctl": 21.6,
+        "atl": 25.7,
+        "tsb": -7.9,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-13",
+        "label": "Nov 13",
+        "ctl": 21.6,
+        "atl": 24.4,
+        "tsb": -6.3,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-15",
+        "label": "Nov 15",
+        "ctl": 23.2,
+        "atl": 33.6,
+        "tsb": 0.2,
+        "load": 109.6
+      },
+      {
+        "date": "2026-11-17",
+        "label": "Nov 17",
+        "ctl": 23.7,
+        "atl": 33.8,
+        "tsb": -6.1,
+        "load": 64.1
+      },
+      {
+        "date": "2026-11-19",
+        "label": "Nov 19",
+        "ctl": 23.6,
+        "atl": 30.5,
+        "tsb": -11.4,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-21",
+        "label": "Nov 21",
+        "ctl": 22.5,
+        "atl": 22.4,
+        "tsb": -3.1,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-23",
+        "label": "Nov 23",
+        "ctl": 23.1,
+        "atl": 25.4,
+        "tsb": -5.9,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-25",
+        "label": "Nov 25",
+        "ctl": 24.4,
+        "atl": 31.8,
+        "tsb": -6.7,
+        "load": 37.9
+      },
+      {
+        "date": "2026-11-27",
+        "label": "Nov 27",
+        "ctl": 24.4,
+        "atl": 29.3,
+        "tsb": -9.2,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-28",
+        "label": "Nov 28",
+        "ctl": 26.2,
+        "atl": 39.3,
+        "tsb": -4.9,
+        "load": 99.0
+      }
+    ]
+  },
+  "cycling_guardrail_calendar": {
+    "bike_name": "Specialized Allez",
+    "bike_base_miles": 9198.6,
+    "peloton_sync_note": "Native Peloton \u2192 Garmin Connect (HR broadcast via Forerunner 945; no duplicate indoor bike watch file).",
+    "recent_14d_cycle_sessions": 0,
+    "recent_14d_cycle_miles": 0.0,
+    "return_status": "Run Peak Pause \u2014 Easy Z1/Z2 Flush Active",
+    "evening_cutoff": "8:30\u20139:00 PM CT (Sleep Protection)",
+    "days": [
+      {
+        "date": "2026-11-28",
+        "short_date": "Nov 28",
+        "day": "Sat",
+        "is_today": true,
+        "clearance": "run_priority",
+        "label": "Run Priority",
+        "run_focus": "Long Run",
+        "recommendation": "Protect legs for Long Run. Skip Peloton HIIT/Tabata."
+      },
+      {
+        "date": "2026-11-29",
+        "short_date": "Nov 29",
+        "day": "Sun",
+        "is_today": false,
+        "clearance": "green_bike",
+        "label": "Green for HIIT/Allez",
+        "run_focus": "Active Recovery",
+        "recommendation": "48h window clear \u2014 Green light for Peloton Power Zone/HIIT or Specialized Allez road ride."
+      },
+      {
+        "date": "2026-11-30",
+        "short_date": "Nov 30",
+        "day": "Mon",
+        "is_today": false,
+        "clearance": "green_bike",
+        "label": "Green for HIIT/Allez",
+        "run_focus": "Easy Shakeout",
+        "recommendation": "48h window clear \u2014 Green light for Peloton Power Zone/HIIT or Specialized Allez road ride."
+      },
+      {
+        "date": "2026-12-01",
+        "short_date": "Dec 1",
+        "day": "Tue",
+        "is_today": false,
+        "clearance": "green_bike",
+        "label": "Green for HIIT/Allez",
+        "run_focus": "Aerobic Flush",
+        "recommendation": "48h window clear \u2014 Green light for Peloton Power Zone/HIIT or Specialized Allez road ride."
+      },
+      {
+        "date": "2026-12-02",
+        "short_date": "Dec 2",
+        "day": "Wed",
+        "is_today": false,
+        "clearance": "green_bike",
+        "label": "Green for HIIT/Allez",
+        "run_focus": "Recovery / Flexible",
+        "recommendation": "48h window clear \u2014 Green light for Peloton Power Zone/HIIT or Specialized Allez road ride."
+      },
+      {
+        "date": "2026-12-03",
+        "short_date": "Dec 3",
+        "day": "Thu",
+        "is_today": false,
+        "clearance": "easy_flush",
+        "label": "Easy Z1/Z2 Only",
+        "run_focus": "Aerobic / Tempo Rhythm",
+        "recommendation": "48h before Long Run \u2014 Easy Z1/Z2 Peloton flush only (<135 bpm, finish by 8:30 PM)."
+      },
+      {
+        "date": "2026-12-04",
+        "short_date": "Dec 4",
+        "day": "Fri",
+        "is_today": false,
+        "clearance": "easy_flush",
+        "label": "Easy Z1/Z2 Only",
+        "run_focus": "Recovery / Flexible",
+        "recommendation": "24h before Long Run \u2014 Easy Z1/Z2 Peloton flush only (<135 bpm, finish by 8:30 PM)."
       }
     ]
   },
@@ -1412,6 +3276,7 @@
   "recent_activities": [
     {
       "date": "2026-11-28",
+      "days_ago": 0,
       "title": "10-Miler Race Pace Checkpoint",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -1420,22 +3285,14 @@
       "pace": "9:55 /mi",
       "speed_mph": 6.05,
       "avg_hr": 149,
+      "aerobic_te": 4.1,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 50.2,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
-      "date": "2026-11-27",
-      "title": "Achilles Tendon Armor (15 Eccentric Drops/Leg)",
-      "sport": "Armor & Strength",
-      "modality": "strength",
-      "distance_miles": 0.0,
-      "duration": "5m 0s",
-      "pace": null,
-      "speed_mph": null,
-      "avg_hr": null,
-      "notes": "Posterior chain power and tendon protection."
-    },
-    {
       "date": "2026-11-26",
+      "days_ago": 2,
       "title": "5K Dress Rehearsal",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -1444,10 +3301,14 @@
       "pace": "9:13 /mi",
       "speed_mph": 6.51,
       "avg_hr": 154,
+      "aerobic_te": 3.6,
+      "anaerobic_te": 0.3,
+      "elevation_loss_m": 30.9,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-25",
+      "days_ago": 3,
       "title": "Outdoor: 2.0mi Ultra-Light Taper",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -1456,10 +3317,14 @@
       "pace": "13:04 /mi",
       "speed_mph": 4.58,
       "avg_hr": 125,
+      "aerobic_te": 2.2,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 22.2,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-24",
+      "days_ago": 4,
       "title": "Outdoor: 3.0mi Taper Sharpening",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -1468,10 +3333,14 @@
       "pace": "13:54 /mi",
       "speed_mph": 4.31,
       "avg_hr": 122,
+      "aerobic_te": 3.0,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 66.5,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-22",
+      "days_ago": 6,
       "title": "Outdoor Aerobic Run",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -1480,10 +3349,14 @@
       "pace": "11:34 /mi",
       "speed_mph": 5.18,
       "avg_hr": null,
+      "aerobic_te": 2.7,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 100.1,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-21",
+      "days_ago": 7,
       "title": "Ab ripper",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -1492,10 +3365,14 @@
       "pace": null,
       "speed_mph": null,
       "avg_hr": null,
+      "aerobic_te": 0.0,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
       "notes": "Posterior chain power and tendon protection."
     },
     {
       "date": "2026-11-20",
+      "days_ago": 8,
       "title": "Strength",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -1504,10 +3381,14 @@
       "pace": null,
       "speed_mph": null,
       "avg_hr": 91,
+      "aerobic_te": 0.2,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
       "notes": "Posterior chain power and tendon protection."
     },
     {
       "date": "2026-11-19",
+      "days_ago": 9,
       "title": "Strength",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -1516,22 +3397,14 @@
       "pace": null,
       "speed_mph": null,
       "avg_hr": 102,
-      "notes": "Posterior chain power and tendon protection."
-    },
-    {
-      "date": "2026-11-19",
-      "title": "Dan John Kettlebell Armor (800+ Swings)",
-      "sport": "Armor & Strength",
-      "modality": "strength",
-      "distance_miles": 0.0,
-      "duration": "1m 42s",
-      "pace": null,
-      "speed_mph": null,
-      "avg_hr": 107,
+      "aerobic_te": 0.1,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
       "notes": "Posterior chain power and tendon protection."
     },
     {
       "date": "2026-11-18",
+      "days_ago": 10,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -1540,10 +3413,14 @@
       "pace": "11:38 /mi",
       "speed_mph": 5.15,
       "avg_hr": 136,
+      "aerobic_te": 2.7,
+      "anaerobic_te": 0.1,
+      "elevation_loss_m": null,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-17",
+      "days_ago": 11,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -1552,7 +3429,330 @@
       "pace": "12:13 /mi",
       "speed_mph": 4.91,
       "avg_hr": 134,
+      "aerobic_te": 2.6,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
       "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-15",
+      "days_ago": 13,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 7.12,
+      "duration": "1h 9m 36s",
+      "pace": "9:46 /mi",
+      "speed_mph": 6.14,
+      "avg_hr": 158,
+      "aerobic_te": 4.4,
+      "anaerobic_te": 0.5,
+      "elevation_loss_m": 89.5,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-12",
+      "days_ago": 16,
+      "title": "Sprint 1: 45m Aerobic Build",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 3.65,
+      "duration": "45m 6s",
+      "pace": "12:21 /mi",
+      "speed_mph": 4.86,
+      "avg_hr": 128,
+      "aerobic_te": 2.2,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-10",
+      "days_ago": 18,
+      "title": "Sprint 1: 42m Tempo Rhythm",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 4.08,
+      "duration": "45m 33s",
+      "pace": "11:09 /mi",
+      "speed_mph": 5.37,
+      "avg_hr": 138,
+      "aerobic_te": 3.4,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 61.2,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-09",
+      "days_ago": 19,
+      "title": "Sprint 1: 30m Recovery Shakeout",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 1.92,
+      "duration": "30m 1s",
+      "pace": "15:38 /mi",
+      "speed_mph": 3.84,
+      "avg_hr": 128,
+      "aerobic_te": 2.1,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-08",
+      "days_ago": 20,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 5.98,
+      "duration": "1h 8m 57s",
+      "pace": "11:32 /mi",
+      "speed_mph": 5.2,
+      "avg_hr": 144,
+      "aerobic_te": 3.8,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 88.1,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-07",
+      "days_ago": 21,
+      "title": "Dan John Kettlebell Armor (800+ Swings)",
+      "sport": "Armor & Strength",
+      "modality": "strength",
+      "distance_miles": 0.0,
+      "duration": "33m 58s",
+      "pace": null,
+      "speed_mph": null,
+      "avg_hr": 103,
+      "aerobic_te": 0.6,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Posterior chain power and tendon protection."
+    },
+    {
+      "date": "2026-11-05",
+      "days_ago": 23,
+      "title": "Sprint 1: 45m Aerobic Build",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 3.54,
+      "duration": "45m 3s",
+      "pace": "12:43 /mi",
+      "speed_mph": 4.71,
+      "avg_hr": 129,
+      "aerobic_te": 2.2,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-02",
+      "days_ago": 26,
+      "title": "Sprint 1: 2.5mi Recovery Shakeou",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 2.73,
+      "duration": "36m 45s",
+      "pace": "13:27 /mi",
+      "speed_mph": 4.46,
+      "avg_hr": 127,
+      "aerobic_te": 2.3,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-01",
+      "days_ago": 27,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 2.09,
+      "duration": "19m 45s",
+      "pace": "9:28 /mi",
+      "speed_mph": 6.35,
+      "avg_hr": 145,
+      "aerobic_te": 3.3,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 41.5,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-11-01",
+      "days_ago": 27,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 3.71,
+      "duration": "39m 43s",
+      "pace": "10:42 /mi",
+      "speed_mph": 5.6,
+      "avg_hr": 146,
+      "aerobic_te": 3.4,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 70.1,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-28",
+      "days_ago": 31,
+      "title": "Sprint 1: 4.0mi Tempo Rhythm",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 4.45,
+      "duration": "50m 7s",
+      "pace": "11:15 /mi",
+      "speed_mph": 5.33,
+      "avg_hr": 138,
+      "aerobic_te": 3.1,
+      "anaerobic_te": 0.1,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-26",
+      "days_ago": 33,
+      "title": "Sprint 1: 2.5mi Recovery Shakeou",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 2.25,
+      "duration": "35m 13s",
+      "pace": "15:40 /mi",
+      "speed_mph": 3.83,
+      "avg_hr": 127,
+      "aerobic_te": 2.0,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 52.8,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-25",
+      "days_ago": 34,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 2.08,
+      "duration": "32m 20s",
+      "pace": "15:33 /mi",
+      "speed_mph": 3.86,
+      "avg_hr": 101,
+      "aerobic_te": 1.6,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 6.8,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-24",
+      "days_ago": 35,
+      "title": "Sprint 1: 6.0mi Outdoor Trail Ru",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 7.19,
+      "duration": "1h 22m 14s",
+      "pace": "11:26 /mi",
+      "speed_mph": 5.25,
+      "avg_hr": 141,
+      "aerobic_te": 4.0,
+      "anaerobic_te": 0.2,
+      "elevation_loss_m": 46.1,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-23",
+      "days_ago": 36,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 1.69,
+      "duration": "17m 01s",
+      "pace": "10:04 /mi",
+      "speed_mph": 5.96,
+      "avg_hr": 145,
+      "aerobic_te": 3.0,
+      "anaerobic_te": 0.4,
+      "elevation_loss_m": 13.4,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-22",
+      "days_ago": 37,
+      "title": "Treadmill Aerobic Base Session",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 4.0,
+      "duration": "45m 08s",
+      "pace": "11:17 /mi",
+      "speed_mph": 5.32,
+      "avg_hr": 149,
+      "aerobic_te": 3.9,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-18",
+      "days_ago": 41,
+      "title": "Treadmill Aerobic Base Session",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 3.5,
+      "duration": "40m 20s",
+      "pace": "11:30 /mi",
+      "speed_mph": 5.21,
+      "avg_hr": 139,
+      "aerobic_te": 3.0,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-17",
+      "days_ago": 42,
+      "title": "Outdoor Aerobic Run",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
+      "distance_miles": 4.08,
+      "duration": "42m 1s",
+      "pace": "10:17 /mi",
+      "speed_mph": 5.83,
+      "avg_hr": 149,
+      "aerobic_te": 4.0,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": 69.4,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
+    {
+      "date": "2026-10-16",
+      "days_ago": 43,
+      "title": "Dan John Kettlebell Armor (800+ Swings)",
+      "sport": "Armor & Strength",
+      "modality": "strength",
+      "distance_miles": null,
+      "duration": "49m 31s",
+      "pace": null,
+      "speed_mph": null,
+      "avg_hr": 105,
+      "aerobic_te": 0.9,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Posterior chain power and tendon protection."
+    },
+    {
+      "date": "2026-10-14",
+      "days_ago": 45,
+      "title": "Dan John Kettlebell Armor (800+ Swings)",
+      "sport": "Armor & Strength",
+      "modality": "strength",
+      "distance_miles": null,
+      "duration": "56m 44s",
+      "pace": null,
+      "speed_mph": null,
+      "avg_hr": 102,
+      "aerobic_te": 0.7,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Posterior chain power and tendon protection."
     }
   ]
 }
