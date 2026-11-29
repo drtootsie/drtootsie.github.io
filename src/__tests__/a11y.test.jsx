@@ -60,7 +60,7 @@ function renderRoute(routePath, Component) {
   );
 }
 
-describe('Accessibility (axe-core WCAG 2.1 AA)', () => {
+describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
   for (const [routePath, Component] of ROUTES) {
     it(`has no axe-core violations on ${routePath}`, async () => {
       const { container } = renderRoute(routePath, Component);
@@ -78,6 +78,20 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', () => {
     const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
     const fullBtn = getByRole('button', { name: /Full Telemetry/i });
     fireEvent.click(fullBtn);
+    const results = await axe(container, {
+      runOnly: {
+        type: 'tag',
+        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+      },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations on Endurance Lab Trends & Tracker tab', async () => {
+    const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
+    const trendsTab = getByRole('tab', { name: /Trends & Tracker/i });
+    fireEvent.click(trendsTab);
+    fireEvent.click(getByRole('button', { name: /Recent 12 Runs/i }));
     const results = await axe(container, {
       runOnly: {
         type: 'tag',

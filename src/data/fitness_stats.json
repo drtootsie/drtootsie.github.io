@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-11-28T20:37:33.282198Z",
+  "exported_at": "2026-11-29T00:30:31.752640Z",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -12,8 +12,13 @@
     "resting_heart_rate_bpm": 63,
     "aerobic_efficiency_factor": 1.01,
     "ef_trend_4wk": "+2.43%",
-    "total_runs_2026": 23,
-    "logged_run_miles_2026": 95.71,
+    "total_runs_2026": 87,
+    "logged_run_miles_2026": 380.4,
+    "total_cycle_rides_2026": 9,
+    "logged_cycle_miles_2026": 123.8,
+    "total_endurance_miles_2026": 504.2,
+    "avg_run_speed_mph": 5.02,
+    "avg_run_pace": "11:57 /mi",
     "outdoor_cycling_base_miles": "~9,199 mi",
     "tendon_armor_streak_days": 9,
     "tendon_armor_reps_per_leg": 15,
@@ -160,6 +165,1139 @@
       }
     ]
   },
+  "at_risk_focus": {
+    "active_at_risk_count": 2,
+    "headline": "2 At-Risk Durability Stats Tracked \u2014 Deload & Coupling Progress",
+    "items": [
+      {
+        "id": "tendon_acwr",
+        "title": "Zero-Drop Tendon Load (ACWR)",
+        "short_title": "Tendon Load (ACWR)",
+        "status": "at_risk",
+        "status_label": "At Risk",
+        "current_value": 1.55,
+        "current_display": "1.55 ratio",
+        "target_display": "0.80 \u2013 1.30 safe zone",
+        "target_min": 0.8,
+        "target_max": 1.3,
+        "danger_threshold": 1.5,
+        "unit": "ratio",
+        "progress_pct": 30,
+        "delta_vs_prev": 0.33,
+        "delta_label": "+0.33 vs prior wk",
+        "gap_summary": "0.25 above 1.30 safe ceiling (24.7 mi 7d vs 17.1 mi/wk chronic)",
+        "recovery_plan": "Cap Week 1 at \u2264 13.5 mi easy Z1/Z2 in Whitin Barefoot (<140 bpm) to return ACWR \u2264 1.30.",
+        "progress_wins": [
+          "Tendon Armor active: 9d streak (7/7d @ 15 drops/leg)",
+          "5/10 recent weeks kept inside or below safe corridor prior to race-week surge",
+          "Zero downhill overload & Whitin Barefoot (1.0x multiplier) primary for deload week"
+        ],
+        "trend": [
+          {
+            "date": "2026-09-26",
+            "label": "Sep 26",
+            "miles_7d": 5.2,
+            "chronic_weekly_miles": 6.3,
+            "value": 0.83,
+            "status": "on_track"
+          },
+          {
+            "date": "2026-10-03",
+            "label": "Oct 3",
+            "miles_7d": 13.0,
+            "chronic_weekly_miles": 7.9,
+            "value": 1.65,
+            "status": "at_risk"
+          },
+          {
+            "date": "2026-10-10",
+            "label": "Oct 10",
+            "miles_7d": 7.3,
+            "chronic_weekly_miles": 7.4,
+            "value": 0.99,
+            "status": "on_track"
+          },
+          {
+            "date": "2026-10-17",
+            "label": "Oct 17",
+            "miles_7d": 13.4,
+            "chronic_weekly_miles": 9.7,
+            "value": 1.37,
+            "status": "watch"
+          },
+          {
+            "date": "2026-10-24",
+            "label": "Oct 24",
+            "miles_7d": 16.4,
+            "chronic_weekly_miles": 12.5,
+            "value": 1.31,
+            "status": "watch"
+          },
+          {
+            "date": "2026-10-31",
+            "label": "Oct 31",
+            "miles_7d": 8.8,
+            "chronic_weekly_miles": 11.5,
+            "value": 0.77,
+            "status": "watch"
+          },
+          {
+            "date": "2026-11-07",
+            "label": "Nov 7",
+            "miles_7d": 12.1,
+            "chronic_weekly_miles": 12.7,
+            "value": 0.95,
+            "status": "on_track"
+          },
+          {
+            "date": "2026-11-14",
+            "label": "Nov 14",
+            "miles_7d": 15.6,
+            "chronic_weekly_miles": 13.2,
+            "value": 1.18,
+            "status": "on_track"
+          },
+          {
+            "date": "2026-11-21",
+            "label": "Nov 21",
+            "miles_7d": 16.1,
+            "chronic_weekly_miles": 13.1,
+            "value": 1.22,
+            "status": "on_track"
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Nov 28",
+            "miles_7d": 24.7,
+            "chronic_weekly_miles": 17.1,
+            "value": 1.55,
+            "status": "at_risk"
+          }
+        ]
+      },
+      {
+        "id": "decoupling",
+        "title": "Aerobic Decoupling (Pa:HR)",
+        "short_title": "Cardiac Drift (Pa:HR)",
+        "status": "at_risk",
+        "status_label": "At Risk",
+        "current_value": 8.46,
+        "current_display": "8.46%",
+        "target_display": "< 5.0% drift (45m+ run)",
+        "target_min": 0.0,
+        "target_max": 5.0,
+        "danger_threshold": 8.0,
+        "unit": "%",
+        "progress_pct": 40,
+        "delta_vs_prev": -0.75,
+        "delta_label": "-0.75% vs prior 45m+ test",
+        "gap_summary": "3.46% above <5.0% coupled target (improved 0.75% vs prior test)",
+        "recovery_plan": "Log steady 45\u201360m Zone 2 base runs (<145 bpm) before layering Half Marathon pace intervals; re-test Pa:HR coupling.",
+        "progress_wins": [
+          "Proven coupled baseline: 1.98% drift on Nov 17 (5.33 mi)",
+          "4-week Aerobic Efficiency (EF) climbing: 1.01 (+2.43%)",
+          "Latest 7.28 mi test improved 0.75% vs prior 45m+ run while holding faster race pace (EF 1.087)"
+        ],
+        "trend": [
+          {
+            "date": "2026-11-17",
+            "label": "Nov 17",
+            "title": "Treadmill Aerobic Base Session",
+            "distance_miles": 5.33,
+            "duration_min": 65.1,
+            "value": 1.98,
+            "ef": 0.98,
+            "avg_hr": 134,
+            "status": "on_track"
+          },
+          {
+            "date": "2026-11-24",
+            "label": "Nov 24",
+            "title": "Outdoor: 3.0mi Taper Sharpening",
+            "distance_miles": 5.13,
+            "duration_min": 70.4,
+            "value": 9.21,
+            "ef": 0.935,
+            "avg_hr": 123,
+            "status": "at_risk"
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Nov 28",
+            "title": "10-Miler Race Pace Checkpoint",
+            "distance_miles": 7.28,
+            "duration_min": 72.2,
+            "value": 8.46,
+            "ef": 1.087,
+            "avg_hr": 149,
+            "status": "at_risk"
+          }
+        ]
+      }
+    ]
+  },
+  "modality_tracking": {
+    "year": 2026,
+    "totals_ytd": {
+      "sessions": 96,
+      "miles": 504.2,
+      "hours": 83.7,
+      "run_miles": 380.4,
+      "run_sessions": 87,
+      "cycle_miles": 123.8,
+      "cycle_sessions": 9
+    },
+    "hybrid_guardrail": {
+      "hard_leg_48h_clear": true,
+      "evening_peloton_clear": true,
+      "run_miles_7d": 24.7,
+      "cycle_mins_7d": 0.0,
+      "aerobic_te_7d": 15.6
+    },
+    "modalities": [
+      {
+        "id": "outdoor_run",
+        "label": "Outdoor Run",
+        "short_label": "Outdoor",
+        "category": "running",
+        "subtitle": "GPS Distance \u2022 Whitin / Vibram",
+        "color": "#0a58ca",
+        "role_note": "Primary race-specificity engine; tracks outdoor pace, elevation, and aerobic decoupling.",
+        "sessions_ytd": 43,
+        "miles_ytd": 224.3,
+        "hours_ytd": 44.4,
+        "sessions_30d": 10,
+        "miles_30d": 47.6,
+        "avg_speed_mph": 5.05,
+        "avg_pace": "11:53 /mi",
+        "speed_display": "5.05 mph (11:53 /mi)",
+        "avg_hr": 144,
+        "last_date": "2026-11-28",
+        "share_miles_pct": 44.5,
+        "status_badge": "Active Core",
+        "status_variant": "success"
+      },
+      {
+        "id": "treadmill_run",
+        "label": "Treadmill Run",
+        "short_label": "Treadmill",
+        "category": "running",
+        "subtitle": "Time-Based \u2022 1.0\u20131.5% Incline",
+        "color": "#0f766e",
+        "role_note": "Controlled-HR Zone 2 base & tendon-friendly flat miles (Stealth Mode, zero GPS drift).",
+        "sessions_ytd": 44,
+        "miles_ytd": 156.1,
+        "hours_ytd": 31.5,
+        "sessions_30d": 6,
+        "miles_30d": 20.8,
+        "avg_speed_mph": 4.96,
+        "avg_pace": "12:06 /mi",
+        "speed_display": "4.96 mph (12:06 /mi)",
+        "avg_hr": 132,
+        "last_date": "2026-11-18",
+        "share_miles_pct": 31.0,
+        "status_badge": "Active Core",
+        "status_variant": "success"
+      },
+      {
+        "id": "peloton",
+        "label": "Peloton",
+        "short_label": "Peloton",
+        "category": "cycling",
+        "subtitle": "Indoor Cycle \u2022 Native Garmin Sync",
+        "color": "#6f42c1",
+        "role_note": "Zero-impact aerobic flush & cross-training; honors 48h hard-leg separation before key runs.",
+        "sessions_ytd": 6,
+        "miles_ytd": 77.7,
+        "hours_ytd": 4.9,
+        "sessions_30d": 0,
+        "miles_30d": 0,
+        "avg_speed_mph": 15.79,
+        "avg_pace": null,
+        "speed_display": "15.8 mph",
+        "avg_hr": 118,
+        "last_date": "2026-09-20",
+        "share_miles_pct": 15.4,
+        "status_badge": "Paused in Run Peak",
+        "status_variant": "secondary"
+      },
+      {
+        "id": "outdoor_cycle",
+        "label": "Outdoor Cycle",
+        "short_label": "Allez Road",
+        "category": "cycling",
+        "subtitle": "Specialized Allez \u2022 ~9,199 mi Base",
+        "color": "#b45309",
+        "role_note": "Long-duration aerobic endurance foundation without Achilles impact loading.",
+        "sessions_ytd": 3,
+        "miles_ytd": 46.1,
+        "hours_ytd": 2.9,
+        "sessions_30d": 0,
+        "miles_30d": 0,
+        "avg_speed_mph": 15.7,
+        "avg_pace": null,
+        "speed_display": "15.7 mph",
+        "avg_hr": 155,
+        "last_date": "2026-06-04",
+        "share_miles_pct": 9.1,
+        "status_badge": "Paused in Run Peak",
+        "status_variant": "secondary"
+      }
+    ]
+  },
+  "speed_trends": {
+    "goal_pace": "9:09 /mi",
+    "goal_speed_mph": 6.56,
+    "summary": {
+      "outdoor_run": {
+        "current_mph": 5.43,
+        "current_pace": "11:03 /mi",
+        "prior_mph": 5.12,
+        "prior_pace": "11:43 /mi",
+        "ytd_mph": 5.06,
+        "ytd_pace": "11:51 /mi",
+        "delta_mph": 0.31,
+        "delta_pct": 6.1,
+        "sessions_30d": 10,
+        "fastest_recent_mph": 6.51,
+        "fastest_recent_pace": "9:13 /mi",
+        "fastest_recent_date": "2026-11-26",
+        "fastest_recent_title": "5K Dress Rehearsal"
+      },
+      "treadmill_run": {
+        "current_mph": 4.72,
+        "current_pace": "12:43 /mi",
+        "prior_mph": 4.98,
+        "prior_pace": "12:03 /mi",
+        "ytd_mph": 4.96,
+        "ytd_pace": "12:06 /mi",
+        "delta_mph": -0.26,
+        "delta_pct": -5.2,
+        "sessions_30d": 6,
+        "fastest_recent_mph": 5.15,
+        "fastest_recent_pace": "11:39 /mi",
+        "fastest_recent_date": "2026-11-18",
+        "fastest_recent_title": "Treadmill Aerobic Base Session"
+      },
+      "peloton": {
+        "ytd_mph": 15.79,
+        "best_mph": 17.59,
+        "best_date": "2026-09-20",
+        "latest_mph": 17.59,
+        "latest_date": "2026-09-20",
+        "sessions_ytd": 6
+      },
+      "outdoor_cycle": {
+        "ytd_mph": 15.69,
+        "best_mph": 15.75,
+        "best_date": "2026-06-04",
+        "latest_mph": 15.75,
+        "latest_date": "2026-06-04",
+        "sessions_ytd": 3
+      }
+    },
+    "monthly_speed": [
+      {
+        "month": "2026-01",
+        "label": "Jan",
+        "outdoor_run_mph": 5.23,
+        "outdoor_run_pace": "11:28 /mi",
+        "treadmill_run_mph": 5.89,
+        "treadmill_run_pace": "10:11 /mi",
+        "combined_run_mph": 5.4,
+        "combined_run_pace": "11:07 /mi",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-02",
+        "label": "Feb",
+        "outdoor_run_mph": 5.38,
+        "outdoor_run_pace": "11:09 /mi",
+        "treadmill_run_mph": 5.99,
+        "treadmill_run_pace": "10:01 /mi",
+        "combined_run_mph": 5.61,
+        "combined_run_pace": "10:42 /mi",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-03",
+        "label": "Mar",
+        "outdoor_run_mph": null,
+        "outdoor_run_pace": null,
+        "treadmill_run_mph": null,
+        "treadmill_run_pace": null,
+        "combined_run_mph": null,
+        "combined_run_pace": "\u2014",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": 15.65
+      },
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "outdoor_run_mph": 5.01,
+        "outdoor_run_pace": "11:59 /mi",
+        "treadmill_run_mph": 3.82,
+        "treadmill_run_pace": "15:42 /mi",
+        "combined_run_mph": 4.66,
+        "combined_run_pace": "12:53 /mi",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "outdoor_run_mph": 4.84,
+        "outdoor_run_pace": "12:24 /mi",
+        "treadmill_run_mph": 4.6,
+        "treadmill_run_pace": "13:03 /mi",
+        "combined_run_mph": 4.78,
+        "combined_run_pace": "12:33 /mi",
+        "peloton_mph": 15.53,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "outdoor_run_mph": 4.18,
+        "outdoor_run_pace": "14:21 /mi",
+        "treadmill_run_mph": 5.6,
+        "treadmill_run_pace": "10:43 /mi",
+        "combined_run_mph": 4.87,
+        "combined_run_pace": "12:19 /mi",
+        "peloton_mph": 16.74,
+        "outdoor_cycle_mph": 15.71
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "outdoor_run_mph": 4.95,
+        "outdoor_run_pace": "12:07 /mi",
+        "treadmill_run_mph": 5.28,
+        "treadmill_run_pace": "11:22 /mi",
+        "combined_run_mph": 5.15,
+        "combined_run_pace": "11:39 /mi",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "outdoor_run_mph": 5.17,
+        "outdoor_run_pace": "11:36 /mi",
+        "treadmill_run_mph": 4.35,
+        "treadmill_run_pace": "13:48 /mi",
+        "combined_run_mph": 4.69,
+        "combined_run_pace": "12:48 /mi",
+        "peloton_mph": 12.25,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "outdoor_run_mph": 5.0,
+        "outdoor_run_pace": "12:00 /mi",
+        "treadmill_run_mph": 5.31,
+        "treadmill_run_pace": "11:18 /mi",
+        "combined_run_mph": 5.11,
+        "combined_run_pace": "11:45 /mi",
+        "peloton_mph": 17.58,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct",
+        "outdoor_run_mph": 5.21,
+        "outdoor_run_pace": "11:31 /mi",
+        "treadmill_run_mph": 5.0,
+        "treadmill_run_pace": "12:00 /mi",
+        "combined_run_mph": 5.1,
+        "combined_run_pace": "11:46 /mi",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov",
+        "outdoor_run_mph": 5.43,
+        "outdoor_run_pace": "11:03 /mi",
+        "treadmill_run_mph": 4.72,
+        "treadmill_run_pace": "12:43 /mi",
+        "combined_run_mph": 5.19,
+        "combined_run_pace": "11:34 /mi",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      },
+      {
+        "month": "2026-12",
+        "label": "Dec",
+        "outdoor_run_mph": null,
+        "outdoor_run_pace": null,
+        "treadmill_run_mph": null,
+        "treadmill_run_pace": null,
+        "combined_run_mph": null,
+        "combined_run_pace": "\u2014",
+        "peloton_mph": null,
+        "outdoor_cycle_mph": null
+      }
+    ],
+    "recent_runs": [
+      {
+        "date": "2026-11-08",
+        "label": "Nov 8",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "Outdoor Aerobic Run",
+        "distance_miles": 5.98,
+        "speed_mph": 5.2,
+        "pace": "11:32 /mi",
+        "avg_hr": 144,
+        "ef": 0.969
+      },
+      {
+        "date": "2026-11-09",
+        "label": "Nov 9",
+        "modality": "treadmill_run",
+        "modality_label": "Treadmill",
+        "title": "Sprint 1: 30m Recovery Shakeout",
+        "distance_miles": 1.92,
+        "speed_mph": 3.84,
+        "pace": "15:38 /mi",
+        "avg_hr": 128,
+        "ef": 0.804
+      },
+      {
+        "date": "2026-11-10",
+        "label": "Nov 10",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "Sprint 1: 42m Tempo Rhythm",
+        "distance_miles": 4.08,
+        "speed_mph": 5.37,
+        "pace": "11:10 /mi",
+        "avg_hr": 138,
+        "ef": 1.045
+      },
+      {
+        "date": "2026-11-12",
+        "label": "Nov 12",
+        "modality": "treadmill_run",
+        "modality_label": "Treadmill",
+        "title": "Sprint 1: 45m Aerobic Build",
+        "distance_miles": 3.65,
+        "speed_mph": 4.86,
+        "pace": "12:21 /mi",
+        "avg_hr": 128,
+        "ef": 1.017
+      },
+      {
+        "date": "2026-11-15",
+        "label": "Nov 15",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "Outdoor Aerobic Run",
+        "distance_miles": 7.12,
+        "speed_mph": 6.14,
+        "pace": "9:46 /mi",
+        "avg_hr": 158,
+        "ef": 1.041
+      },
+      {
+        "date": "2026-11-17",
+        "label": "Nov 17",
+        "modality": "treadmill_run",
+        "modality_label": "Treadmill",
+        "title": "Treadmill Aerobic Base Session",
+        "distance_miles": 5.33,
+        "speed_mph": 4.91,
+        "pace": "12:13 /mi",
+        "avg_hr": 134,
+        "ef": 0.982
+      },
+      {
+        "date": "2026-11-18",
+        "label": "Nov 18",
+        "modality": "treadmill_run",
+        "modality_label": "Treadmill",
+        "title": "Treadmill Aerobic Base Session",
+        "distance_miles": 3.61,
+        "speed_mph": 5.15,
+        "pace": "11:39 /mi",
+        "avg_hr": 136,
+        "ef": 1.016
+      },
+      {
+        "date": "2026-11-22",
+        "label": "Nov 22",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "Outdoor Aerobic Run",
+        "distance_miles": 6.1,
+        "speed_mph": 5.18,
+        "pace": "11:35 /mi",
+        "avg_hr": null,
+        "ef": null
+      },
+      {
+        "date": "2026-11-24",
+        "label": "Nov 24",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "Outdoor: 3.0mi Taper Sharpening",
+        "distance_miles": 5.13,
+        "speed_mph": 4.31,
+        "pace": "13:55 /mi",
+        "avg_hr": 122,
+        "ef": 0.949
+      },
+      {
+        "date": "2026-11-25",
+        "label": "Nov 25",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "Outdoor: 2.0mi Ultra-Light Taper",
+        "distance_miles": 3.0,
+        "speed_mph": 4.58,
+        "pace": "13:06 /mi",
+        "avg_hr": 125,
+        "ef": 0.984
+      },
+      {
+        "date": "2026-11-26",
+        "label": "Nov 26",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "5K Dress Rehearsal",
+        "distance_miles": 3.16,
+        "speed_mph": 6.51,
+        "pace": "9:13 /mi",
+        "avg_hr": 154,
+        "ef": 1.133
+      },
+      {
+        "date": "2026-11-28",
+        "label": "Nov 28",
+        "modality": "outdoor_run",
+        "modality_label": "Outdoor",
+        "title": "10-Miler Race Pace Checkpoint",
+        "distance_miles": 7.28,
+        "speed_mph": 6.05,
+        "pace": "9:55 /mi",
+        "avg_hr": 149,
+        "ef": 1.088
+      }
+    ]
+  },
+  "monthly_tracker": {
+    "year": 2026,
+    "months": [
+      {
+        "month": "2026-01",
+        "label": "Jan",
+        "full_label": "January 2026",
+        "is_future": false,
+        "total_miles": 28.8,
+        "run_miles": 28.8,
+        "cycle_miles": 0.0,
+        "total_sessions": 5,
+        "total_hours": 5.3,
+        "combined_run_mph": 5.4,
+        "combined_run_pace": "11:07 /mi",
+        "outdoor_run": {
+          "sessions": 3,
+          "miles": 20.7,
+          "hours": 4.0,
+          "avg_speed_mph": 5.23,
+          "avg_pace": "11:28 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 2,
+          "miles": 8.1,
+          "hours": 1.4,
+          "avg_speed_mph": 5.89,
+          "avg_pace": "10:11 /mi"
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-02",
+        "label": "Feb",
+        "full_label": "February 2026",
+        "is_future": false,
+        "total_miles": 13.9,
+        "run_miles": 13.9,
+        "cycle_miles": 0.0,
+        "total_sessions": 3,
+        "total_hours": 2.5,
+        "combined_run_mph": 5.61,
+        "combined_run_pace": "10:42 /mi",
+        "outdoor_run": {
+          "sessions": 2,
+          "miles": 8.4,
+          "hours": 1.6,
+          "avg_speed_mph": 5.38,
+          "avg_pace": "11:09 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 1,
+          "miles": 5.5,
+          "hours": 0.9,
+          "avg_speed_mph": 5.99,
+          "avg_pace": "10:01 /mi"
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-03",
+        "label": "Mar",
+        "full_label": "March 2026",
+        "is_future": false,
+        "total_miles": 30.8,
+        "run_miles": 0.0,
+        "cycle_miles": 30.8,
+        "total_sessions": 2,
+        "total_hours": 2.0,
+        "combined_run_mph": null,
+        "combined_run_pace": "\u2014",
+        "outdoor_run": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "treadmill_run": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 2,
+          "miles": 30.8,
+          "hours": 2.0,
+          "avg_speed_mph": 15.65,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "full_label": "April 2026",
+        "is_future": false,
+        "total_miles": 26.5,
+        "run_miles": 26.5,
+        "cycle_miles": 0.0,
+        "total_sessions": 5,
+        "total_hours": 5.7,
+        "combined_run_mph": 4.66,
+        "combined_run_pace": "12:53 /mi",
+        "outdoor_run": {
+          "sessions": 2,
+          "miles": 20.1,
+          "hours": 4.0,
+          "avg_speed_mph": 5.01,
+          "avg_pace": "11:59 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 3,
+          "miles": 6.4,
+          "hours": 1.7,
+          "avg_speed_mph": 3.82,
+          "avg_pace": "15:42 /mi"
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "full_label": "May 2026",
+        "is_future": false,
+        "total_miles": 66.5,
+        "run_miles": 41.9,
+        "cycle_miles": 24.6,
+        "total_sessions": 10,
+        "total_hours": 10.3,
+        "combined_run_mph": 4.78,
+        "combined_run_pace": "12:33 /mi",
+        "outdoor_run": {
+          "sessions": 5,
+          "miles": 32.2,
+          "hours": 6.7,
+          "avg_speed_mph": 4.84,
+          "avg_pace": "12:24 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 3,
+          "miles": 9.7,
+          "hours": 2.1,
+          "avg_speed_mph": 4.6,
+          "avg_pace": "13:03 /mi"
+        },
+        "peloton": {
+          "sessions": 2,
+          "miles": 24.6,
+          "hours": 1.6,
+          "avg_speed_mph": 15.53,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "full_label": "June 2026",
+        "is_future": false,
+        "total_miles": 85.1,
+        "run_miles": 39.2,
+        "cycle_miles": 45.9,
+        "total_sessions": 14,
+        "total_hours": 10.8,
+        "combined_run_mph": 4.87,
+        "combined_run_pace": "12:19 /mi",
+        "outdoor_run": {
+          "sessions": 5,
+          "miles": 17.2,
+          "hours": 4.1,
+          "avg_speed_mph": 4.18,
+          "avg_pace": "14:21 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 6,
+          "miles": 22.0,
+          "hours": 3.9,
+          "avg_speed_mph": 5.6,
+          "avg_pace": "10:43 /mi"
+        },
+        "peloton": {
+          "sessions": 2,
+          "miles": 30.7,
+          "hours": 1.8,
+          "avg_speed_mph": 16.74,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 1,
+          "miles": 15.2,
+          "hours": 1.0,
+          "avg_speed_mph": 15.71,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "full_label": "July 2026",
+        "is_future": false,
+        "total_miles": 36.8,
+        "run_miles": 36.8,
+        "cycle_miles": 0.0,
+        "total_sessions": 8,
+        "total_hours": 7.1,
+        "combined_run_mph": 5.15,
+        "combined_run_pace": "11:39 /mi",
+        "outdoor_run": {
+          "sessions": 2,
+          "miles": 13.3,
+          "hours": 2.7,
+          "avg_speed_mph": 4.95,
+          "avg_pace": "12:07 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 6,
+          "miles": 23.5,
+          "hours": 4.5,
+          "avg_speed_mph": 5.28,
+          "avg_pace": "11:22 /mi"
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "full_label": "August 2026",
+        "is_future": false,
+        "total_miles": 51.7,
+        "run_miles": 42.5,
+        "cycle_miles": 9.2,
+        "total_sessions": 11,
+        "total_hours": 9.8,
+        "combined_run_mph": 4.69,
+        "combined_run_pace": "12:48 /mi",
+        "outdoor_run": {
+          "sessions": 2,
+          "miles": 19.2,
+          "hours": 3.7,
+          "avg_speed_mph": 5.17,
+          "avg_pace": "11:36 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 8,
+          "miles": 23.3,
+          "hours": 5.4,
+          "avg_speed_mph": 4.35,
+          "avg_pace": "13:48 /mi"
+        },
+        "peloton": {
+          "sessions": 1,
+          "miles": 9.2,
+          "hours": 0.8,
+          "avg_speed_mph": 12.25,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "full_label": "September 2026",
+        "is_future": false,
+        "total_miles": 46.1,
+        "run_miles": 32.9,
+        "cycle_miles": 13.2,
+        "total_sessions": 9,
+        "total_hours": 7.2,
+        "combined_run_mph": 5.11,
+        "combined_run_pace": "11:45 /mi",
+        "outdoor_run": {
+          "sessions": 5,
+          "miles": 20.9,
+          "hours": 4.2,
+          "avg_speed_mph": 5.0,
+          "avg_pace": "12:00 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 3,
+          "miles": 12.0,
+          "hours": 2.3,
+          "avg_speed_mph": 5.31,
+          "avg_pace": "11:18 /mi"
+        },
+        "peloton": {
+          "sessions": 1,
+          "miles": 13.2,
+          "hours": 0.8,
+          "avg_speed_mph": 17.58,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct",
+        "full_label": "October 2026",
+        "is_future": false,
+        "total_miles": 49.5,
+        "run_miles": 49.5,
+        "cycle_miles": 0.0,
+        "total_sessions": 13,
+        "total_hours": 9.7,
+        "combined_run_mph": 5.1,
+        "combined_run_pace": "11:46 /mi",
+        "outdoor_run": {
+          "sessions": 7,
+          "miles": 24.6,
+          "hours": 4.7,
+          "avg_speed_mph": 5.21,
+          "avg_pace": "11:31 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 6,
+          "miles": 24.9,
+          "hours": 5.0,
+          "avg_speed_mph": 5.0,
+          "avg_pace": "12:00 /mi"
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov",
+        "full_label": "November 2026",
+        "is_future": false,
+        "total_miles": 68.4,
+        "run_miles": 68.4,
+        "cycle_miles": 0.0,
+        "total_sessions": 16,
+        "total_hours": 13.2,
+        "combined_run_mph": 5.19,
+        "combined_run_pace": "11:34 /mi",
+        "outdoor_run": {
+          "sessions": 10,
+          "miles": 47.6,
+          "hours": 8.8,
+          "avg_speed_mph": 5.43,
+          "avg_pace": "11:03 /mi"
+        },
+        "treadmill_run": {
+          "sessions": 6,
+          "miles": 20.8,
+          "hours": 4.4,
+          "avg_speed_mph": 4.72,
+          "avg_pace": "12:43 /mi"
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      },
+      {
+        "month": "2026-12",
+        "label": "Dec",
+        "full_label": "December 2026",
+        "is_future": true,
+        "total_miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "total_sessions": 0,
+        "total_hours": 0.0,
+        "combined_run_mph": null,
+        "combined_run_pace": "\u2014",
+        "outdoor_run": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "treadmill_run": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "peloton": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        },
+        "outdoor_cycle": {
+          "sessions": 0,
+          "miles": 0,
+          "hours": 0.0,
+          "avg_speed_mph": null,
+          "avg_pace": null
+        }
+      }
+    ],
+    "best_total_month": {
+      "month": "2026-06",
+      "label": "June 2026",
+      "miles": 85.1,
+      "sessions": 14
+    },
+    "best_run_month": {
+      "month": "2026-11",
+      "label": "November 2026",
+      "miles": 68.4,
+      "sessions": 16
+    }
+  },
   "roadmap_2027": [
     {
       "target_date": "April 17, 2027",
@@ -275,9 +1413,12 @@
     {
       "date": "2026-11-28",
       "title": "10-Miler Race Pace Checkpoint",
-      "sport": "Running",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
       "distance_miles": 7.28,
       "duration": "1h 12m 13s",
+      "pace": "9:55 /mi",
+      "speed_mph": 6.05,
       "avg_hr": 149,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
@@ -285,44 +1426,59 @@
       "date": "2026-11-27",
       "title": "Achilles Tendon Armor (15 Eccentric Drops/Leg)",
       "sport": "Armor & Strength",
+      "modality": "strength",
       "distance_miles": 0.0,
       "duration": "5m 0s",
+      "pace": null,
+      "speed_mph": null,
       "avg_hr": null,
       "notes": "Posterior chain power and tendon protection."
     },
     {
       "date": "2026-11-26",
       "title": "5K Dress Rehearsal",
-      "sport": "Running",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
       "distance_miles": 3.16,
       "duration": "29m 8s",
+      "pace": "9:13 /mi",
+      "speed_mph": 6.51,
       "avg_hr": 154,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-25",
       "title": "Outdoor: 2.0mi Ultra-Light Taper",
-      "sport": "Running",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
       "distance_miles": 3.0,
       "duration": "39m 16s",
+      "pace": "13:04 /mi",
+      "speed_mph": 4.58,
       "avg_hr": 125,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-24",
       "title": "Outdoor: 3.0mi Taper Sharpening",
-      "sport": "Running",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
       "distance_miles": 5.13,
       "duration": "1h 11m 21s",
+      "pace": "13:54 /mi",
+      "speed_mph": 4.31,
       "avg_hr": 122,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-22",
       "title": "Outdoor Aerobic Run",
-      "sport": "Running",
+      "sport": "Outdoor Run",
+      "modality": "outdoor_run",
       "distance_miles": 6.1,
       "duration": "1h 10m 36s",
+      "pace": "11:34 /mi",
+      "speed_mph": 5.18,
       "avg_hr": null,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
@@ -330,8 +1486,11 @@
       "date": "2026-11-21",
       "title": "Ab ripper",
       "sport": "Armor & Strength",
+      "modality": "strength",
       "distance_miles": 0.0,
       "duration": "14m 0s",
+      "pace": null,
+      "speed_mph": null,
       "avg_hr": null,
       "notes": "Posterior chain power and tendon protection."
     },
@@ -339,8 +1498,11 @@
       "date": "2026-11-20",
       "title": "Strength",
       "sport": "Armor & Strength",
+      "modality": "strength",
       "distance_miles": 0.0,
       "duration": "34m 19s",
+      "pace": null,
+      "speed_mph": null,
       "avg_hr": 91,
       "notes": "Posterior chain power and tendon protection."
     },
@@ -348,8 +1510,11 @@
       "date": "2026-11-19",
       "title": "Strength",
       "sport": "Armor & Strength",
+      "modality": "strength",
       "distance_miles": 0.0,
       "duration": "11m 36s",
+      "pace": null,
+      "speed_mph": null,
       "avg_hr": 102,
       "notes": "Posterior chain power and tendon protection."
     },
@@ -357,26 +1522,35 @@
       "date": "2026-11-19",
       "title": "Dan John Kettlebell Armor (800+ Swings)",
       "sport": "Armor & Strength",
+      "modality": "strength",
       "distance_miles": 0.0,
       "duration": "1m 42s",
+      "pace": null,
+      "speed_mph": null,
       "avg_hr": 107,
       "notes": "Posterior chain power and tendon protection."
     },
     {
       "date": "2026-11-18",
       "title": "Treadmill Aerobic Base Session",
-      "sport": "Running",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
       "distance_miles": 3.61,
       "duration": "42m 1s",
+      "pace": "11:38 /mi",
+      "speed_mph": 5.15,
       "avg_hr": 136,
       "notes": "Controlled aerobic effort in minimalist footwear."
     },
     {
       "date": "2026-11-17",
       "title": "Treadmill Aerobic Base Session",
-      "sport": "Running",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
       "distance_miles": 5.33,
       "duration": "1h 5m 8s",
+      "pace": "12:13 /mi",
+      "speed_mph": 4.91,
       "avg_hr": 134,
       "notes": "Controlled aerobic effort in minimalist footwear."
     }

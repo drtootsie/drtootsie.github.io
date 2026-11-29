@@ -202,6 +202,24 @@ describe('Resume & Blog Data Integrity', () => {
     expect(Array.isArray(fitnessStats.shoe_rotation)).toBe(true);
     expect(fitnessStats.shoe_rotation.some((s) => s.name === 'Whitin Barefoot')).toBe(true);
 
+    // Validates At-Risk Focus, Multi-Sport Modality Tracking, Speed Trends & Monthly Tracker
+    expect(fitnessStats.at_risk_focus).toBeTruthy();
+    expect(Array.isArray(fitnessStats.at_risk_focus.items)).toBe(true);
+    expect(fitnessStats.at_risk_focus.items.some((i) => i.id === 'tendon_acwr')).toBe(true);
+    expect(fitnessStats.at_risk_focus.items.some((i) => i.id === 'decoupling')).toBe(true);
+    expect(fitnessStats.modality_tracking).toBeTruthy();
+    expect(fitnessStats.modality_tracking.modalities.map((m) => m.id)).toEqual([
+      'outdoor_run',
+      'treadmill_run',
+      'peloton',
+      'outdoor_cycle',
+    ]);
+    expect(fitnessStats.speed_trends).toBeTruthy();
+    expect(Array.isArray(fitnessStats.speed_trends.monthly_speed)).toBe(true);
+    expect(Array.isArray(fitnessStats.speed_trends.recent_runs)).toBe(true);
+    expect(fitnessStats.monthly_tracker).toBeTruthy();
+    expect(fitnessStats.monthly_tracker.months.length).toBeGreaterThanOrEqual(10);
+
     const cname = fs.readFileSync(path.join(REPO_ROOT, 'public/CNAME'), 'utf-8').trim();
     expect(cname.length).toBeGreaterThan(3);
 
@@ -292,6 +310,8 @@ describe('Route Render Smoke Checks (SSR)', () => {
         if (routePath === '/projects/endurance-lab') {
           expect(html).toContain('At-a-Glance');
           expect(html).toContain('Full Telemetry');
+          expect(html).toContain('At-Risk Stats');
+          expect(html).toContain('Trends &amp; Tracker');
         }
       }
     } finally {

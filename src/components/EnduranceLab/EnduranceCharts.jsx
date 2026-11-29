@@ -1,0 +1,529 @@
+import React from 'react';
+
+const STATUS_COLORS = {
+  on_track: '#146c43',
+  watch: '#b45309',
+  at_risk: '#bb2d3b',
+};
+
+export const MODALITY_COLORS = {
+  outdoor_run: '#0a58ca',
+  treadmill_run: '#0f766e',
+  peloton: '#6f42c1',
+  outdoor_cycle: '#b45309',
+};
+
+/**
+ * Accessible responsive SVG trend chart for At-Risk durability metrics (ACWR & Pa:HR Decoupling).
+ */
+export const AtRiskTrendChart = ({ item }) => {
+  const points = item?.trend || [];
+  if (points.length === 0) {
+    return null;
+  }
+
+  const width = 360;
+  const height = 138;
+  const pad = { top: 18, right: 20, bottom: 26, left: 36 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const isAcwr = item.id === 'tendon_acwr';
+  const values = points.map((p) => Number(p.value || 0));
+  const rawMax = Math.max(...values, Number(item.danger_threshold || 0), Number(item.target_max || 0));
+  const yMin = 0;
+  const yMax = isAcwr ? Math.max(1.85, Math.ceil((rawMax + 0.15) * 10) / 10) : Math.max(10.5, Math.ceil(rawMax + 1.5));
+
+  const xFor = (idx) => {
+    if (points.length === 1) return pad.left + plotW / 2;
+    return pad.left + (idx / (points.length - 1)) * plotW;
+  };
+  const yFor = (val) => pad.top + plotH - ((val - yMin) / Math.max(0.01, yMax - yMin)) * plotH;
+
+  const safeTop = yFor(Number(item.target_max ?? (isAcwr ? 1.3 : 5.0)));
+  const safeBottom = yFor(Number(item.target_min ?? (isAcwr ? 0.8 : 0.0)));
+  const dangerY = yFor(Number(item.danger_threshold ?? (isAcwr ? 1.5 : 8.0)));
+
+  const polyPoints = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.value).toFixed(1)}`).join(' ');
+  const yTicks = isAcwr ? [0.8, 1.3, 1.5] : [0, 5, 8];
+
+  // Show start, mid, and end x-axis labels so mobile view never crowds
+  const xLabelIndices = new Set([0, points.length - 1]);
+  if (points.length >= 3) {
+    xLabelIndices.add(Math.floor((points.length - 1) / 2));
+  }
+
+  const ariaSummary = `${item.title} trend chart. Latest value ${item.current_display} versus target ${item.target_display}.`;
+
+  return (
+    <div className="endurance-chart-wrap my-2">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        width="100%"
+        role="img"
+        aria-label={ariaSummary}
+        className="endurance-svg-chart"
+      >
+        {/* Safe zone green band */}
+        <rect
+          x={pad.left}
+          y={safeTop}
+          width={plotW}
+          height={Math.max(2, safeBottom - safeTop)}
+          fill="rgba(20, 108, 67, 0.13)"
+          rx="2"
+        />
+        <text
+          x={pad.left + 4}
+          y={Math.min(safeBottom - 3, safeTop + 11)}
+          fontSize="9"
+          fontWeight="600"
+          fill="#146c43"
+        >
+          Safe Zone ({isAcwr ? '0.80–1.30' : '< 5.0%'})
+        </text>
+
+        {/* Horizontal threshold guides */}
+        {yTicks.map((tick) => {
+          const y = yFor(tick);
+          const isDanger = tick === Number(item.danger_threshold);
+          return (
+            <g key={tick}>
+              <line
+                x1={pad.left}
+                x2={width - pad.right}
+                y1={y}
+                y2={y}
+                stroke={isDanger ? '#bb2d3b' : '#ced4da'}
+                strokeWidth={isDanger ? '1.2' : '0.8'}
+                strokeDasharray={isDanger ? '4 3' : '2 2'}
+              />
+              <text
+                x={pad.left - 5}
+                y={y + 3}
+                textAnchor="end"
+                fontSize="9"
+                fill={isDanger ? '#bb2d3b' : '#495057'}
+                fontWeight={isDanger ? '700' : '500'}
+              >
+                {isAcwr ? tick.toFixed(1) : `${tick}%`}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Guardrail annotation */}
+        <text
+          x={width - pad.right}
+          y={Math.max(11, dangerY - 3)}
+          textAnchor="end"
+          fontSize="8.5"
+          fontWeight="700"
+          fill="#bb2d3b"
+        >
+          {isAcwr ? '1.50 Spike Cap' : '8.0% High Drift'}
+        </text>
+
+        {/* Connecting line */}
+        {points.length > 1 && (
+          <polyline
+            fill="none"
+            stroke="#343a40"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            points={polyPoints}
+          />
+        )}
+
+        {/* Data points */}
+        {points.map((pt, idx) => {
+          const cx = xFor(idx);
+          const cy = yFor(pt.value);
+          const color = STATUS_COLORS[pt.status] || '#0a58ca';
+          const isLast = idx === points.length - 1;
+          const isBestDec = !isAcwr && pt.value === Math.min(...values);
+          return (
+            <g key={`${pt.date}-${idx}`}>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isLast ? 4.8 : 3.6}
+                fill={color}
+                stroke="#ffffff"
+                strokeWidth="1.5"
+              />
+              {(isLast || isBestDec || points.length <= 4) && (
+                <text
+                  x={cx}
+                  y={Math.max(12, cy - 8)}
+                  textAnchor={idx === 0 ? 'start' : (isLast ? 'end' : 'middle')}
+                  fontSize="9.5"
+                  fontWeight="700"
+                  fill={color}
+                >
+                  {isAcwr ? pt.value.toFixed(2) : `${pt.value.toFixed(1)}%`}
+                </text>
+              )}
+              {xLabelIndices.has(idx) && (
+                <text
+                  x={cx}
+                  y={height - 7}
+                  textAnchor={idx === 0 ? 'start' : (isLast ? 'end' : 'middle')}
+                  fontSize="9"
+                  fill="#495057"
+                >
+                  {pt.label}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+};
+
+/**
+ * Accessible responsive SVG Speed Trend chart supporting Monthly Runs, Recent Runs, and Cycling views.
+ */
+export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
+  const width = 640;
+  const height = 215;
+  const pad = { top: 20, right: 24, bottom: 32, left: 46 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  if (!speedTrends) return null;
+
+  if (mode === 'recent_runs') {
+    const runs = speedTrends.recent_runs || [];
+    if (runs.length === 0) return null;
+    const goalMph = Number(speedTrends.goal_speed_mph || 6.56);
+    const spds = runs.map((r) => Number(r.speed_mph || 0));
+    const yMin = Math.max(3.0, Math.floor((Math.min(...spds) - 0.4) * 2) / 2);
+    const yMax = Math.ceil((Math.max(...spds, goalMph) + 0.4) * 2) / 2;
+
+    const xFor = (i) => (runs.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (runs.length - 1)) * plotW);
+    const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
+
+    const poly = runs.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.speed_mph).toFixed(1)}`).join(' ');
+    const yTicks = [yMin, Number(((yMin + yMax) / 2).toFixed(1)), yMax];
+
+    return (
+      <div className="endurance-chart-wrap">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          width="100%"
+          role="img"
+          aria-label={`Recent ${runs.length} runs speed progression chart in miles per hour versus ${speedTrends.goal_pace} Half Marathon target`}
+          className="endurance-svg-chart"
+        >
+          {yTicks.map((t) => {
+            const y = yFor(t);
+            return (
+              <g key={t}>
+                <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#dee2e6" strokeDasharray="3 3" />
+                <text x={pad.left - 7} y={y + 4} textAnchor="end" fontSize="10" fill="#495057">
+                  {t.toFixed(1)}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* HM Target pace line */}
+          <line
+            x1={pad.left}
+            x2={width - pad.right}
+            y1={yFor(goalMph)}
+            y2={yFor(goalMph)}
+            stroke="#146c43"
+            strokeWidth="1.4"
+            strokeDasharray="5 4"
+          />
+          <text
+            x={width - pad.right}
+            y={Math.max(12, yFor(goalMph) - 5)}
+            textAnchor="end"
+            fontSize="10"
+            fontWeight="700"
+            fill="#146c43"
+          >
+            HM Target {goalMph.toFixed(2)} mph ({speedTrends.goal_pace})
+          </text>
+
+          <polyline fill="none" stroke="#6c757d" strokeWidth="1.8" points={poly} />
+
+          {runs.map((r, i) => {
+            const cx = xFor(i);
+            const cy = yFor(r.speed_mph);
+            const color = MODALITY_COLORS[r.modality] || '#0a58ca';
+            const showLabel = i === 0 || i === runs.length - 1 || i % 3 === 0;
+            const isFastest = r.speed_mph === Math.max(...spds);
+            return (
+              <g key={`${r.date}-${i}`}>
+                <circle cx={cx} cy={cy} r={isFastest ? 5.5 : 4.2} fill={color} stroke="#ffffff" strokeWidth="1.6" />
+                {(isFastest || i === runs.length - 1) && (
+                  <text
+                    x={cx}
+                    y={Math.max(14, cy - 9)}
+                    textAnchor={i === runs.length - 1 ? 'end' : 'middle'}
+                    fontSize="10"
+                    fontWeight="700"
+                    fill={color}
+                  >
+                    {r.speed_mph.toFixed(2)} ({r.pace.replace(' /mi', '')})
+                  </text>
+                )}
+                {showLabel && (
+                  <text
+                    x={cx}
+                    y={height - 10}
+                    textAnchor={i === 0 ? 'start' : (i === runs.length - 1 ? 'end' : 'middle')}
+                    fontSize="10"
+                    fill="#495057"
+                  >
+                    {r.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  // Monthly trends: either runs (Outdoor + Treadmill) or cycling (Peloton + Outdoor Cycle)
+  const monthly = speedTrends.monthly_speed || [];
+  if (monthly.length === 0) return null;
+
+  const isCycling = mode === 'cycling';
+  const seriesA = isCycling
+    ? { key: 'peloton_mph', label: 'Peloton', color: MODALITY_COLORS.peloton, dashed: false }
+    : { key: 'outdoor_run_mph', label: 'Outdoor Run', color: MODALITY_COLORS.outdoor_run, dashed: false };
+  const seriesB = isCycling
+    ? { key: 'outdoor_cycle_mph', label: 'Outdoor Cycle', color: MODALITY_COLORS.outdoor_cycle, dashed: true }
+    : { key: 'treadmill_run_mph', label: 'Treadmill Run', color: MODALITY_COLORS.treadmill_run, dashed: true };
+
+  const allVals = [];
+  for (const m of monthly) {
+    if (m[seriesA.key]) allVals.push(Number(m[seriesA.key]));
+    if (m[seriesB.key]) allVals.push(Number(m[seriesB.key]));
+  }
+  if (allVals.length === 0) {
+    return <div className="text-muted small py-3 text-center">No speed sessions logged yet for this modality.</div>;
+  }
+
+  const yMin = isCycling
+    ? Math.max(8, Math.floor(Math.min(...allVals) - 2))
+    : Math.max(3.0, Math.floor((Math.min(...allVals) - 0.5) * 2) / 2);
+  const yMax = isCycling
+    ? Math.ceil(Math.max(...allVals) + 1.5)
+    : Math.ceil((Math.max(...allVals) + 0.5) * 2) / 2;
+
+  const xFor = (i) => (monthly.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (monthly.length - 1)) * plotW);
+  const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
+  const yTicks = [yMin, Number(((yMin + yMax) / 2).toFixed(1)), yMax];
+
+  const renderSeries = (series) => {
+    const pts = monthly
+      .map((m, idx) => (m[series.key] ? { idx, val: Number(m[series.key]), label: m.label } : null))
+      .filter(Boolean);
+    if (pts.length === 0) return null;
+    const poly = pts.map((p) => `${xFor(p.idx).toFixed(1)},${yFor(p.val).toFixed(1)}`).join(' ');
+    const lastPt = pts[pts.length - 1];
+    return (
+      <g key={series.key}>
+        {pts.length > 1 && (
+          <polyline
+            fill="none"
+            stroke={series.color}
+            strokeWidth="2.4"
+            strokeDasharray={series.dashed ? '6 4' : undefined}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            points={poly}
+          />
+        )}
+        {pts.map((p) => (
+          <circle
+            key={`${series.key}-${p.idx}`}
+            cx={xFor(p.idx)}
+            cy={yFor(p.val)}
+            r={p.idx === lastPt.idx ? 5 : 3.8}
+            fill={series.color}
+            stroke="#ffffff"
+            strokeWidth="1.5"
+          />
+        ))}
+        <text
+          x={xFor(lastPt.idx)}
+          y={Math.max(14, yFor(lastPt.val) - 8)}
+          textAnchor={lastPt.idx >= monthly.length - 2 ? 'end' : 'middle'}
+          fontSize="10"
+          fontWeight="700"
+          fill={series.color}
+        >
+          {lastPt.val.toFixed(1)} mph
+        </text>
+      </g>
+    );
+  };
+
+  return (
+    <div className="endurance-chart-wrap">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        width="100%"
+        role="img"
+        aria-label={`2026 monthly average speed trend chart for ${seriesA.label} and ${seriesB.label} in miles per hour`}
+        className="endurance-svg-chart"
+      >
+        {yTicks.map((t) => {
+          const y = yFor(t);
+          return (
+            <g key={t}>
+              <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#dee2e6" strokeDasharray="3 3" />
+              <text x={pad.left - 7} y={y + 4} textAnchor="end" fontSize="10" fill="#495057">
+                {t.toFixed(1)}
+              </text>
+            </g>
+          );
+        })}
+
+        <text x={8} y={pad.top - 6} fontSize="9.5" fontWeight="600" fill="#495057">
+          mph
+        </text>
+
+        {renderSeries(seriesA)}
+        {renderSeries(seriesB)}
+
+        {monthly.map((m, i) => (
+          <text
+            key={m.month}
+            x={xFor(i)}
+            y={height - 10}
+            textAnchor="middle"
+            fontSize="10"
+            fill="#495057"
+          >
+            {m.label}
+          </text>
+        ))}
+      </svg>
+    </div>
+  );
+};
+
+/**
+ * Accessible stacked bar chart for the 2026 Monthly Endurance Tracker across all 4 modalities.
+ */
+export const MonthlyStackedBarChart = ({ months, selectedMonth }) => {
+  if (!months || months.length === 0) return null;
+
+  const width = 640;
+  const height = 205;
+  const pad = { top: 22, right: 16, bottom: 30, left: 38 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const maxMiles = Math.max(20, ...months.map((m) => Number(m.total_miles || 0)));
+  const yMax = Math.ceil((maxMiles + 8) / 10) * 10;
+  const slotW = plotW / months.length;
+  const barW = Math.min(34, Math.max(16, slotW * 0.62));
+  const yFor = (v) => pad.top + plotH - (v / yMax) * plotH;
+  const yTicks = [0, Math.round(yMax / 2), yMax];
+  const stackOrder = ['outdoor_run', 'treadmill_run', 'peloton', 'outdoor_cycle'];
+
+  return (
+    <div className="endurance-chart-wrap">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        width="100%"
+        role="img"
+        aria-label={`2026 monthly endurance mileage stacked bar chart across Outdoor Run, Treadmill Run, Peloton, and Outdoor Cycle`}
+        className="endurance-svg-chart"
+      >
+        {yTicks.map((t) => {
+          const y = yFor(t);
+          return (
+            <g key={t}>
+              <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#dee2e6" strokeDasharray="3 3" />
+              <text x={pad.left - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#495057">
+                {t}
+              </text>
+            </g>
+          );
+        })}
+
+        <text x={6} y={pad.top - 7} fontSize="9.5" fontWeight="600" fill="#495057">
+          mi
+        </text>
+
+        {months.map((m, idx) => {
+          const centerX = pad.left + slotW * idx + slotW / 2;
+          const x = centerX - barW / 2;
+          const isSelected = m.month === selectedMonth;
+          let cumMiles = 0;
+
+          return (
+            <g key={m.month}>
+              {isSelected && (
+                <rect
+                  x={centerX - slotW * 0.44}
+                  y={pad.top - 4}
+                  width={slotW * 0.88}
+                  height={plotH + 8}
+                  fill="rgba(10, 88, 202, 0.08)"
+                  rx="4"
+                />
+              )}
+              {stackOrder.map((modKey) => {
+                const segMiles = Number(m[modKey]?.miles || 0);
+                if (segMiles <= 0) return null;
+                const yBottom = yFor(cumMiles);
+                cumMiles += segMiles;
+                const yTop = yFor(cumMiles);
+                const h = Math.max(1.5, yBottom - yTop);
+                return (
+                  <rect
+                    key={modKey}
+                    x={x}
+                    y={yTop}
+                    width={barW}
+                    height={h}
+                    fill={MODALITY_COLORS[modKey]}
+                    rx="1.5"
+                  />
+                );
+              })}
+              {m.total_miles > 0 && (
+                <text
+                  x={centerX}
+                  y={Math.max(13, yFor(m.total_miles) - 5)}
+                  textAnchor="middle"
+                  fontSize="9.5"
+                  fontWeight={isSelected ? '700' : '600'}
+                  fill={isSelected ? '#0a58ca' : '#212529'}
+                >
+                  {Math.round(m.total_miles)}
+                </text>
+              )}
+              <text
+                x={centerX}
+                y={height - 10}
+                textAnchor="middle"
+                fontSize="10"
+                fontWeight={isSelected ? '700' : '500'}
+                fill={isSelected ? '#0a58ca' : '#495057'}
+              >
+                {m.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+};

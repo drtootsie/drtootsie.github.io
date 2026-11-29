@@ -50,6 +50,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   [button] At-a-Glance
   [button] Full Telemetry
   [tab] 🎯 Overview
+  [tab] 📈 Trends & Tracker
   [tab] 🗺️ Roadmap
   [tab] 👟 Shoes
   [tab] 🔬 Benchmarks
@@ -61,10 +62,33 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   [button] Vol <METRIC>
   [button] Armor <METRIC>
   [button] 48h Sep Clear
+  [button] Speed Trends & Monthly Tracker →
   [button] HIGH Zero-Drop Tendon Load Spike (ACWR <NUM>) ▾
   [button] HIGH High Late-Run Cardiac Drift (<NUM>% Pa:HR) ▾
   [button] WATCH Autonomic Recovery Priority (Readiness <NUM>/<NUM>) ▾
   [button] INFO Sleep Recovery Sync Stale (Health Connect) ▾
+  [button] Monthly Runs
+  [button] Recent <NUM> Runs
+  [button] Cycling (mph)
+  [button] Jan
+  [button] Feb
+  [button] Mar
+  [button] Apr
+  [button] May
+  [button] Jun
+  [button] Jul
+  [button] Aug
+  [button] Sep
+  [button] Oct
+  [button] Nov
+  [button] Dec
+  [col] Month
+  [col] Total
+  [col] Outdoor Run
+  [col] Treadmill Run
+  [col] Peloton
+  [col] Outdoor Cycle
+  [col] Run Avg
   [col] Target Date
   [col] Event
   [col] Goal Time
@@ -82,8 +106,9 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   [button] Show reference ▾
   [col] Date
   [col] Activity
-  [col] Sport
+  [col] Modality
   [col] Distance
+  [col] Pace / Speed
   [col] Duration
   [col] Avg HR
   [col] Focus

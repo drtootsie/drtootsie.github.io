@@ -107,12 +107,23 @@ async function run() {
       await firstChip.click();
       await page.locator('.status-chip-btn.is-selected').waitFor({ state: 'visible' });
 
+      // Verify At-Risk Stats & Recovery Progress section is visible on Overview
+      await page.getByText(/At-Risk Stats & Recovery Progress/i).waitFor({ state: 'visible' });
+
       // Switch to Full Telemetry mode
       await page.getByRole('button', { name: /Full Telemetry/i }).click();
       await page.getByRole('progressbar').first().waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'Endurance Lab Full Telemetry');
 
-      // Walk through tabs
+      // Inspect new Trends & Tracker tab (Multi-Sport, Speed Trends, Monthly Tracker)
+      await page.getByRole('tab', { name: /Trends & Tracker/i }).click();
+      await page.getByText(/Multi-Sport Tracking/i).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /Recent 12 Runs/i }).click();
+      await page.getByRole('button', { name: /Cycling \(mph\)/i }).click();
+      await page.getByRole('button', { name: /^Nov$/i }).click();
+      await assertCleanA11y(page, 'Endurance Lab Trends & Monthly Tracker');
+
+      // Walk through remaining tabs
       for (const tabPattern of [/Roadmap/i, /Shoes/i, /Benchmarks/i, /Log/i]) {
         await page.getByRole('tab', { name: tabPattern }).click();
         await page.waitForTimeout(100);
