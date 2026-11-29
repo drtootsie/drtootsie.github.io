@@ -74,10 +74,10 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
     });
   }
 
-  it('has no axe-core violations when Endurance Lab switches to Full Telemetry', async () => {
+  it('has no axe-core violations when flipping Endurance Lab Live Tiles and switching to Light Canvas', async () => {
     const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
-    const fullBtn = getByRole('button', { name: /Full Telemetry/i });
-    fireEvent.click(fullBtn);
+    fireEvent.click(getByRole('button', { name: /Peek Back Faces/i }));
+    fireEvent.click(getByRole('button', { name: /Light Canvas/i }));
     const results = await axe(container, {
       runOnly: {
         type: 'tag',
@@ -87,16 +87,52 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('has no axe-core violations on Endurance Lab Trends & Tracker tab', async () => {
+  it('has no axe-core violations on Endurance Lab Today Mission & Full Telemetry view', async () => {
     const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
-    const trendsTab = getByRole('tab', { name: /Trends & Tracker/i });
-    fireEvent.click(trendsTab);
+    fireEvent.click(getByRole('button', { name: /Open Today's Mission/i }));
+    fireEvent.click(getByRole('button', { name: /Full Telemetry/i }));
+    const results = await axe(container, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations on Endurance Lab At-Risk Sentinel & What-If Simulator view', async () => {
+    const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
+    fireEvent.click(getByRole('button', { name: /Open At-Risk Sentinel/i }));
+    fireEvent.click(getByRole('button', { name: /After 3 Easy Deload Days/i }));
+    const results = await axe(container, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations on Endurance Lab Trends & Tracker view', async () => {
+    const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
+    fireEvent.click(getByRole('button', { name: /Open Multi-Sport Trends/i }));
     fireEvent.click(getByRole('button', { name: /Recent 12 Runs/i }));
     const results = await axe(container, {
-      runOnly: {
-        type: 'tag',
-        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
-      },
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations on Endurance Lab Race Split Planner view', async () => {
+    const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
+    fireEvent.click(getByRole('button', { name: /Open 2027 Roadmap/i }));
+    fireEvent.click(getByRole('button', { name: /Even Splits/i }));
+    const results = await axe(container, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations on Endurance Lab Heatmap, PR Shelf & Filterable Log view', async () => {
+    const { container, getByRole } = renderRoute('/projects/endurance-lab', EnduranceLab);
+    fireEvent.click(getByRole('button', { name: /Open No Zero Days/i }));
+    fireEvent.click(getByRole('button', { name: /Outdoor Run/i }));
+    const results = await axe(container, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
     });
     expect(results).toHaveNoViolations();
   });

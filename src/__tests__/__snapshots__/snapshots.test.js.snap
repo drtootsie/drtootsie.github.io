@@ -46,72 +46,20 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   [link] About -> /about
 </nav>
 <main>
-  <h1> Endurance Lab 👟
-  [button] At-a-Glance
-  [button] Full Telemetry
-  [tab] 🎯 Overview
-  [tab] 📈 Trends & Tracker
-  [tab] 🗺️ Roadmap
-  [tab] 👟 Shoes
-  [tab] 🔬 Benchmarks
-  [tab] 📋 Log
-  [button] VO2 <NUM>
-  [button] EF <NUM> (+<NUM>%)
-  [button] Drift <NUM>%
-  [button] ACWR <NUM>
-  [button] Vol <METRIC>
-  [button] Armor <METRIC>
-  [button] 48h Sep Clear
-  [button] Speed Trends & Monthly Tracker →
-  [button] HIGH Zero-Drop Tendon Load Spike (ACWR <NUM>) ▾
-  [button] HIGH High Late-Run Cardiac Drift (<NUM>% Pa:HR) ▾
-  [button] WATCH Autonomic Recovery Priority (Readiness <NUM>/<NUM>) ▾
-  [button] INFO Sleep Recovery Sync Stale (Health Connect) ▾
-  [button] Monthly Runs
-  [button] Recent <NUM> Runs
-  [button] Cycling (mph)
-  [button] Jan
-  [button] Feb
-  [button] Mar
-  [button] Apr
-  [button] May
-  [button] Jun
-  [button] Jul
-  [button] Aug
-  [button] Sep
-  [button] Oct
-  [button] Nov
-  [button] Dec
-  [col] Month
-  [col] Total
-  [col] Outdoor Run
-  [col] Treadmill Run
-  [col] Peloton
-  [col] Outdoor Cycle
-  [col] Run Avg
-  [col] Target Date
-  [col] Event
-  [col] Goal Time
-  [col] Pace
-  [col] VO2
-  [col] Footwear
-  [col] Execution
-  [col] Date
-  [col] Test Name
-  [col] Volume / Pace
-  [col] Avg HR
-  [col] Decoupling
-  [col] Grade
-  [col] Notes
-  [button] Show reference ▾
-  [col] Date
-  [col] Activity
-  [col] Modality
-  [col] Distance
-  [col] Pace / Speed
-  [col] Duration
-  [col] Avg HR
-  [col] Focus
+  <section label="Endurance Lab Start Screen">
+    <h1> Endurance Lab
+    [button] ⏸ Pause Live Tiles
+    [button] ↻ Peek Back Faces
+    [button] ☀️ Light Canvas
+    [button] Saturday • Dual-Option Whitin Barefoot OUTDOOR: <METRIC> Long Run / Race (<METRIC>) • Swap impact run for easy TM Z1/Z2 or 25lb Kettlebell Armor. Today’s Mission Plan & Pillars → Indoor Treadmill Option <NUM>–<NUM>% Incline TM: 52M TM: 52m Progressive Long Run (<NUM>–<NUM>% incline, Stealth Mode) • Stealth Mode (time-tracked) Today’s Mission Tomorrow: Sunday →
+    [button] Active Durability Watch <NUM> At-Risk <NUM> ACWR Target <NUM>–<NUM> green corridor • +<NUM> vs prior wk At-Risk Sentinel Charts + What-If Sim → Pa:HR Cardiac Coupling Target &lt; <NUM>% <NUM>% DRIFT -<NUM>% vs prior 45m+ test Path to Green: Log steady <NUM>–60m Zone <NUM> base runs (&lt;<METRIC>) before layering Half Marathon pace intervals; re-test Pa:HR coupling. At-Risk Sentinel Open Simulator →
+    [button] Sub-<TIME> HM <TIME> <METRIC> • Shape <NUM>% Race Countdown Week <NUM> / <NUM> <NUM> / <METRIC> Projected: <TIME> Split Planner →
+    [button] Achilles <NUM>/leg <METRIC> Eccentric heel drops Tendon Armor Last <METRIC> <NUM>/<METRIC> ■ M ■ T ■ W ■ T ■ F ■ S ■ 72h Descent: <NUM> m Tendon Armor
+    [button] <NUM> <NUM>-Modality Volume <NUM> Sessions <METRIC> Out Run • Treadmill • Peloton • Allez Multi-Sport <NUM> Trends & Tracker → Hybrid 48h Guardrail WATCH <NUM> Run / <NUM> Bike mi 48h Hard-Leg Separation: Clear Multi-Sport <NUM> Monthly Breakdown →
+    [button] VO2 Max +<NUM>% <NUM> EF <NUM> • <NUM>/<NUM> Aerobic Engine <METRIC> Speed RHR <NUM> <NUM> mph Easy Z1/Z2: <NUM>% <NUM>/<NUM> Balance →
+    [button] Zero-Drop <NUM>% WHITIN <NUM> / <METRIC> Active Shoe Tendon Mult 1x <METRIC> left <NUM> minimalist pairs tracked Shoe Rotation →
+    [button] <NUM>-Week Consistency Heatmap <METRIC> Streak <NUM>/<NUM> active days (<NUM>%) No Zero Days PRs & Log → <NUM> Milestones <NUM> Trophies November: <METRIC> Fastest 5K+: <TIME> /mi • Best Drift: <NUM>% No Zero Days Filterable Log →
+  </section>
 </main>
 <footer>
 </footer>"

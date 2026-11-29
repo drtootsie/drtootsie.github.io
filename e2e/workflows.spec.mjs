@@ -97,44 +97,68 @@ async function run() {
       await modal.waitFor({ state: 'hidden' });
     });
 
-    // Workflow 2: Endurance Lab Interactive Telemetry & Tabs Flow
-    await runWorkflow('2/6 Endurance Lab Pillar Drill-Down, Full Telemetry & Tab Switching', async () => {
+    // Workflow 2: Endurance Lab Windows 8 Live Tiles Start Screen & Interactive Lab Views
+    await runWorkflow('2/6 Endurance Lab Live Tiles, ACWR Simulator, Heatmap, Split Planner & Trends', async () => {
       await page.goto(`${BASE_URL}/#/projects/endurance-lab`, { waitUntil: 'networkidle' });
       await page.getByRole('heading', { name: /Endurance Lab/i }).waitFor({ state: 'visible' });
 
-      // Tap first readiness pillar chip in At-a-Glance mode
+      // Exercise Live Tile Start Screen controls (Pause, Peek Back Faces, Light Canvas)
+      await page.getByRole('button', { name: /Pause Live Tiles/i }).click();
+      await page.getByRole('button', { name: /Peek Back Faces/i }).click();
+      await assertCleanA11y(page, 'Endurance Lab Start Screen Back Faces');
+      await page.getByRole('button', { name: /Light Canvas/i }).click();
+      await assertCleanA11y(page, 'Endurance Lab Start Screen Light Canvas');
+      await page.getByRole('button', { name: /Dark Canvas/i }).click();
+      await page.getByRole('button', { name: /Front Faces/i }).click();
+
+      // 1. Tap At-Risk Sentinel tile -> inspect charts + What-If ACWR Simulator
+      await page.getByRole('button', { name: /Open At-Risk Sentinel/i }).click();
+      await page.getByText(/At-Risk Stats & Recovery Progress/i).waitFor({ state: 'visible' });
+      await page.getByText(/Interactive.*What-If.*ACWR Load Simulator/i).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /After 3 Easy Deload Days/i }).click();
+      await page.getByRole('button', { name: /5 mi/i }).click();
+      await assertCleanA11y(page, 'Endurance Lab At-Risk Sentinel & What-If Simulator');
+
+      // 2. Jump to Today's Mission -> tap pillar chip + switch to Full Telemetry
+      await page.getByRole('button', { name: /Today's Mission/i }).click();
       const firstChip = page.locator('.status-chip-btn').first();
       await firstChip.click();
       await page.locator('.status-chip-btn.is-selected').waitFor({ state: 'visible' });
-
-      // Verify At-Risk Stats & Recovery Progress section is visible on Overview
-      await page.getByText(/At-Risk Stats & Recovery Progress/i).waitFor({ state: 'visible' });
-
-      // Switch to Full Telemetry mode
       await page.getByRole('button', { name: /Full Telemetry/i }).click();
       await page.getByRole('progressbar').first().waitFor({ state: 'visible' });
-      await assertCleanA11y(page, 'Endurance Lab Full Telemetry');
+      await assertCleanA11y(page, 'Endurance Lab Today Mission & Full Telemetry');
 
-      // Inspect new Trends & Tracker tab (Multi-Sport, Speed Trends, Monthly Tracker)
-      await page.getByRole('tab', { name: /Trends & Tracker/i }).click();
+      // 3. Jump to Trends & Tracker -> Speed Trends + Monthly Tracker
+      await page.getByRole('button', { name: /Trends & Tracker/i }).click();
       await page.getByText(/Multi-Sport Tracking/i).waitFor({ state: 'visible' });
       await page.getByRole('button', { name: /Recent 12 Runs/i }).click();
       await page.getByRole('button', { name: /Cycling \(mph\)/i }).click();
       await page.getByRole('button', { name: /^Nov$/i }).click();
       await assertCleanA11y(page, 'Endurance Lab Trends & Monthly Tracker');
 
-      // Walk through remaining tabs
-      for (const tabPattern of [/Roadmap/i, /Shoes/i, /Benchmarks/i, /Log/i]) {
-        await page.getByRole('tab', { name: tabPattern }).click();
-        await page.waitForTimeout(100);
-      }
+      // 4. Jump to Race & Split Planner
+      await page.getByRole('button', { name: /Race & Split Planner/i }).click();
+      await page.getByText(/Sub-2:00 Half Marathon Pace & Split Planner/i).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /Even Splits/i }).click();
+      await assertCleanA11y(page, 'Endurance Lab Race & Split Planner');
 
-      // Open Benchmarks protocol standards drawer
-      await page.getByRole('tab', { name: /Benchmarks/i }).click();
-      await page.waitForTimeout(250);
+      // 5. Jump to 80/20 & Engine -> expand Protocol Standards
+      await page.getByRole('button', { name: /80\/20 & Engine/i }).click();
+      await page.getByRole('button', { name: /^90D$/i }).click();
       await page.getByRole('button', { name: /Show reference/i }).click();
       await page.getByText(/Efficiency Factor \(EF\)/i).waitFor({ state: 'visible' });
-      await assertCleanA11y(page, 'Endurance Lab Benchmarks + Protocol Standards');
+      await assertCleanA11y(page, 'Endurance Lab 80/20 & Benchmarks');
+
+      // 6. Jump to Heatmap, PRs & Filterable Log
+      await page.getByRole('button', { name: /Heatmap, PRs & Log/i }).click();
+      await page.getByText(/2026 PR & Milestone Trophy Shelf/i).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /Outdoor Run/i }).click();
+      await page.getByRole('button', { name: /^30D$/i }).click();
+      await assertCleanA11y(page, 'Endurance Lab Heatmap, PR Shelf & Filterable Log');
+
+      // 7. Return to Start Screen
+      await page.getByRole('button', { name: /← Start Screen/i }).click();
+      await page.getByRole('button', { name: /Open Today's Mission/i }).waitFor({ state: 'visible' });
     });
 
     // Workflow 3: Clue Investigator End-to-End Setup -> Hand -> Turn Logging -> Logic Grid

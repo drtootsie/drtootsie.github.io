@@ -1,12 +1,22 @@
-import React, { useState } from 'react';
-import { Container, Row, Col, Card, Table, Badge, ProgressBar, Tabs, Tab, Alert, Button } from 'react-bootstrap';
+import React, { useState, useEffect } from 'react';
+import { Container, Row, Col, Card, Table, Badge, Alert, Button } from 'react-bootstrap';
 import fitnessData from '../../data/fitness_stats.json';
 import {
   AtRiskTrendChart,
   SpeedTrendChart,
   MonthlyStackedBarChart,
+  MiniAcwrSparkline,
   MODALITY_COLORS,
 } from '../../components/EnduranceLab/EnduranceCharts';
+import {
+  AcwrWhatIfSimulator,
+  ConsistencyHeatmap,
+  CompactTileHeatmap,
+  TrainingBalancePanel,
+  HalfMarathonPlanner,
+  PrTrophyShelf,
+} from '../../components/EnduranceLab/EnduranceTools';
+import '../../components/EnduranceLab/MetroTiles.css';
 
 const STATUS_VARIANT = {
   on_track: 'success',
@@ -46,21 +56,62 @@ const MODALITY_LEGEND = [
   { id: 'outdoor_cycle', label: 'Outdoor Cycle', color: MODALITY_COLORS.outdoor_cycle },
 ];
 
+const APP_VIEWS = [
+  { id: 'mission', label: "Today's Mission", headerBg: '#005a9e', icon: '🎯' },
+  { id: 'at_risk', label: 'At-Risk & Simulator', headerBg: '#a4262c', icon: '🛡️' },
+  { id: 'trends', label: 'Trends & Tracker', headerBg: '#4b2078', icon: '📈' },
+  { id: 'race', label: 'Race & Split Planner', headerBg: '#006b5e', icon: '🏁' },
+  { id: 'engine', label: '80/20 & Engine', headerBg: '#005a9e', icon: '🫀' },
+  { id: 'armor', label: 'Tendon Armor', headerBg: '#b03200', icon: '🦴' },
+  { id: 'shoes', label: 'Shoe Rotation', headerBg: '#252f3f', icon: '👟' },
+  { id: 'log', label: 'Heatmap, PRs & Log', headerBg: '#252f3f', icon: '🔥' },
+];
+
+const TILE_CYCLE_CONFIG = [
+  { id: 'mission', ms: 6000 },
+  { id: 'at_risk', ms: 9000 },
+  { id: 'race', ms: 11000 },
+  { id: 'armor', ms: 6000 },
+  { id: 'trends', ms: 9000 },
+  { id: 'engine', ms: 11000 },
+  { id: 'shoes', ms: 9000 },
+  { id: 'log', ms: 11000 },
+];
+
 const shortPillarValue = (pillar) => {
   const val = String(pillar.current || '');
   if (pillar.id === 'vo2_max') return val.replace(' ml/kg/min', '');
   if (pillar.id === 'tendon_acwr') return val.replace(' ratio', '');
-  if (pillar.id === 'weekly_volume') return val.replace(' (7d)', '');
-  if (pillar.id === 'tendon_armor') return val.split(' ')[0];
-  if (pillar.id === 'hard_leg_sep') return pillar.status === 'on_track' ? 'Clear' : 'Conflict';
-  return val;
+  if (pillar.id === 'tendon_armor') return val.replace(' streak', '');
+  if (pillar.id === 'hard_leg_sep') return val.includes('Clear') ? 'Clear' : 'Alert';
+  return val.split(' ')[0];
+};
+
+const shortOutdoorHeadline = (text) => {
+  const s = String(text || '');
+  const m = s.match(/Outdoor:\s*([0-9.]+\s*mi)/i);
+  if (m) return `OUTDOOR: ${m[1].toUpperCase()}`;
+  return s.length > 34 ? `${s.slice(0, 34)}…` : s;
+};
+
+const shortTreadmillHeadline = (text) => {
+  const s = String(text || '');
+  const m = s.match(/TM:\s*([0-9]+m)/i);
+  if (m) return `TM: ${m[1].toUpperCase()}`;
+  return s.length > 34 ? `${s.slice(0, 34)}…` : s;
 };
 
 const EnduranceLab = () => {
   const {
+    athlete,
     scorecard,
+    today_mission,
     goal_tracking,
     at_risk_focus,
+    consistency_heatmap,
+    training_balance,
+    pr_shelf,
+    race_projection,
     modality_tracking,
     speed_trends,
     monthly_tracker,
@@ -68,1171 +119,1625 @@ const EnduranceLab = () => {
     shoe_rotation,
     benchmarks,
     recent_activities,
+    exported_at,
   } = fitnessData;
 
-  const monthlyList = monthly_tracker?.months || [];
-  const activeMonthlyList = monthlyList.filter((m) => !m.is_future);
-  const defaultSelectedMonth =
-    activeMonthlyList.length > 0
-      ? activeMonthlyList[activeMonthlyList.length - 1].month
-      : (monthlyList[0]?.month || null);
+  // Hub-and-Spoke navigation ('start' or one of APP_VIEWS ids)
+  const [activeView, setActiveView] = useState('start');
+  const [lightCanvas, setLightCanvas] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [flippedTiles, setFlippedTiles] = useState({});
 
-  const [activeTab, setActiveTab] = useState('overview');
-  const [viewMode, setViewMode] = useState('simple'); // 'simple' (default) | 'deep'
+  // Detail-view interactive states
+  const [pillarViewMode, setPillarViewMode] = useState('summary'); // 'summary' | 'full'
   const [selectedPillarId, setSelectedPillarId] = useState(null);
-  const [expandedRisks, setExpandedRisks] = useState({});
-  const [showProtocols, setShowProtocols] = useState(false);
-  const [speedChartMode, setSpeedChartMode] = useState('monthly_runs'); // 'monthly_runs' | 'recent_runs' | 'cycling'
-  const [selectedMonth, setSelectedMonth] = useState(defaultSelectedMonth);
+  const [expandedRiskId, setExpandedRiskId] = useState(null);
+  const [showAllRisks, setShowAllRisks] = useState(false);
+  const [showStandards, setShowStandards] = useState(false);
+  const [speedMode, setSpeedMode] = useState('monthly_runs');
+  const [logModalityFilter, setLogModalityFilter] = useState('all');
+  const [logRangeFilter, setLogRangeFilter] = useState('ytd');
 
-  const activeGoal = goal_tracking?.active_goal || {};
+  const monthlyList = monthly_tracker?.months || [];
+  const defaultMonth = (() => {
+    const active = [...monthlyList].reverse().find((m) => Number(m.total_miles || 0) > 0);
+    return active?.month || monthlyList[monthlyList.length - 1]?.month || '';
+  })();
+  const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
+
+  // Detect prefers-reduced-motion safely on client
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mq.matches);
+    const handler = (event) => setPrefersReducedMotion(event.matches);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', handler);
+      return () => mq.removeEventListener('change', handler);
+    }
+    return undefined;
+  }, []);
+
+  // Staggered Windows 8 Live Tile cycling (strictly paused under reduced-motion or manual Pause)
+  useEffect(() => {
+    if (activeView !== 'start' || isPaused || prefersReducedMotion) {
+      return undefined;
+    }
+    const timers = TILE_CYCLE_CONFIG.map((cfg, idx) =>
+      setInterval(() => {
+        setFlippedTiles((prev) => ({ ...prev, [cfg.id]: !prev[cfg.id] }));
+      }, cfg.ms + idx * 700)
+    );
+    return () => {
+      timers.forEach((t) => clearInterval(t));
+    };
+  }, [activeView, isPaused, prefersReducedMotion]);
+
+  const anyTileFlipped = Object.values(flippedTiles).some(Boolean);
+  const handleFlipAllTiles = () => {
+    const nextState = !anyTileFlipped;
+    const nextMap = {};
+    TILE_CYCLE_CONFIG.forEach((c) => {
+      nextMap[c.id] = nextState;
+    });
+    setFlippedTiles(nextMap);
+  };
+
+  // Derived telemetry values
+  const lastUpdated = exported_at
+    ? new Date(exported_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    : 'Live Sync';
+
   const pillars = goal_tracking?.pillars || [];
   const risks = goal_tracking?.risks || [];
   const atRiskItems = at_risk_focus?.items || [];
-  const modalities = modality_tracking?.modalities || [];
-  const ytdTotals = modality_tracking?.totals_ytd || {};
-  const hybridGuard = modality_tracking?.hybrid_guardrail || {};
-  const speedSummary = speed_trends?.summary || {};
+  const acwrItem = atRiskItems.find((i) => i.id === 'tendon_acwr');
+  const decItem = atRiskItems.find((i) => i.id === 'decoupling');
+  const isAtRiskActive = Number(at_risk_focus?.active_at_risk_count || 0) > 0;
 
-  const verdictVariant = STATUS_VARIANT[goal_tracking?.status_level] || 'info';
-  const highRiskCount = goal_tracking?.risk_counts?.high || 0;
-  const totalRiskCount = goal_tracking?.risk_counts?.total ?? risks.length;
-  const onTrackCount = goal_tracking?.pillar_counts?.on_track ?? 0;
-  const totalPillars = goal_tracking?.pillar_counts?.total ?? pillars.length;
-  const activeAtRiskCount = at_risk_focus?.active_at_risk_count ?? 0;
+  const modalityList = modality_tracking?.modalities || [];
+  const ytdTotals = modality_tracking?.totals_ytd || {};
+  const hybridGuardrail = modality_tracking?.hybrid_guardrail || {};
+  const speedSummary = speed_trends?.summary || {};
+  const selectedMonthData = monthlyList.find((m) => m.month === selectedMonth) || monthlyList[monthlyList.length - 1];
+
+  const primaryShoeObj =
+    (shoe_rotation || []).find((s) => s.name === scorecard.primary_shoe) || (shoe_rotation || [])[0];
 
   const selectedPillar = pillars.find((p) => p.id === selectedPillarId) || null;
-  const selectedMonthData = monthlyList.find((m) => m.month === selectedMonth) || monthlyList[monthlyList.length - 1] || null;
-  const isSimple = viewMode === 'simple';
+  const visibleRisks = showAllRisks ? risks : risks.slice(0, 2);
 
-  const toggleRisk = (id) => {
-    setExpandedRisks((prev) => ({ ...prev, [id]: !prev[id] }));
+  // Activity Log filtering (modality + 30d/90d/YTD)
+  const filteredActivities = (recent_activities || []).filter((act) => {
+    if (logModalityFilter !== 'all' && act.modality !== logModalityFilter) {
+      return false;
+    }
+    const daysAgo = act.days_ago;
+    if (typeof daysAgo === 'number') {
+      if (logRangeFilter === '30d' && daysAgo > 30) return false;
+      if (logRangeFilter === '90d' && daysAgo > 90) return false;
+    }
+    return true;
+  });
+
+  const activeAppMeta = APP_VIEWS.find((v) => v.id === activeView) || APP_VIEWS[0];
+  const readinessTier = today_mission?.readiness_tier || 'amber';
+  const armor7d = consistency_heatmap?.armor_last_7d || [];
+
+  const renderLiveTile = ({ id, sizeClass, colorClass, ariaLabel, front, back }) => {
+    const isFlipped = Boolean(flippedTiles[id]);
+    return (
+      <button
+        key={id}
+        type="button"
+        className={`metro-tile ${sizeClass} ${colorClass} ${isFlipped ? 'is-flipped' : ''}`}
+        onClick={() => setActiveView(id)}
+        aria-label={ariaLabel}
+      >
+        <div className="metro-tile-stage">
+          <div className="metro-tile-face face-front" aria-hidden={isFlipped ? 'true' : undefined}>
+            {front}
+          </div>
+          <div className="metro-tile-face face-back" aria-hidden={isFlipped ? undefined : 'true'}>
+            {back}
+          </div>
+        </div>
+      </button>
+    );
   };
 
   return (
-    <Container className="py-3 py-md-4 px-0 px-md-2">
-      {/* Compact Header + Simple/Deep Toggle */}
-      <Row className="mb-3 align-items-center g-2">
-        <Col xs={12} md={7}>
-          <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
-            {goal_tracking?.overall_status && (
-              <Badge
-                bg={verdictVariant}
-                text={verdictVariant === 'warning' || verdictVariant === 'info' ? 'dark' : 'white'}
-                className="px-2 py-1"
+    <Container className="py-4 py-md-5">
+      {/* =================================================================== */}
+      {/* START SCREEN: Windows 8 / Metro Live Tiles Cockpit                  */}
+      {/* =================================================================== */}
+      {activeView === 'start' && (
+        <section
+          className={`metro-shell ${lightCanvas ? 'is-light-canvas' : ''}`}
+          aria-label="Endurance Lab Start Screen"
+        >
+          {/* Metro Top Header & Motion/Theme Controls */}
+          <div className="metro-header">
+            <div>
+              <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <span className={`metro-readiness-pill tier-${readinessTier}`}>
+                  ● {today_mission?.readiness_label || 'Active Block'}
+                </span>
+                <span className="small" style={{ color: 'var(--metro-canvas-subtext)' }} data-snapshot-mask>
+                  Synced {lastUpdated}
+                </span>
+              </div>
+              <h1 className="metro-title">
+                Endurance <strong>Lab</strong>
+              </h1>
+              <p className="metro-subtitle">
+                {scorecard.current_status} • Tap any Live Tile to drill into telemetry &amp; tools
+              </p>
+            </div>
+
+            <div className="metro-toolbar" role="group" aria-label="Start screen controls">
+              <button
+                type="button"
+                className={`metro-ctrl-btn ${isPaused ? 'is-active' : ''}`}
+                onClick={() => setIsPaused((p) => !p)}
+                aria-pressed={isPaused}
               >
-                {goal_tracking.overall_status}
-              </Badge>
-            )}
-            <span className="text-muted small">
-              Synced {fitnessData.exported_at ? new Date(fitnessData.exported_at).toLocaleDateString() : 'Active'}
+                {isPaused ? '▶ Resume Live Tiles' : '⏸ Pause Live Tiles'}
+              </button>
+              <button
+                type="button"
+                className={`metro-ctrl-btn ${anyTileFlipped ? 'is-active' : ''}`}
+                onClick={handleFlipAllTiles}
+                aria-pressed={anyTileFlipped}
+              >
+                {anyTileFlipped ? '↺ Front Faces' : '↻ Peek Back Faces'}
+              </button>
+              <button
+                type="button"
+                className="metro-ctrl-btn"
+                onClick={() => setLightCanvas((l) => !l)}
+                aria-pressed={lightCanvas}
+              >
+                {lightCanvas ? '🌙 Dark Canvas' : '☀️ Light Canvas'}
+              </button>
+            </div>
+          </div>
+
+          {/* 8-Tile Asymmetric Windows 8 Live Tile Grid */}
+          <div className="metro-grid">
+            {/* 1. Wide 2x1 — Today's Mission (Cobalt Blue) */}
+            {renderLiveTile({
+              id: 'mission',
+              sizeClass: 'tile-wide',
+              colorClass: 'tile-cobalt',
+              ariaLabel: "Open Today's Mission and weekly dual-option training plan",
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">
+                      {today_mission?.today?.day || 'Today'} • Dual-Option
+                    </span>
+                    <span className="tile-badge-pill">{today_mission?.primary_shoe || scorecard.primary_shoe}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">{shortOutdoorHeadline(today_mission?.today?.outdoor)}</div>
+                    <div className="tile-detail">
+                      {today_mission?.today?.focus} • {today_mission?.readiness_guidance}
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Today&rsquo;s Mission</span>
+                    <span className="tile-tap-hint">Plan &amp; Pillars →</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Indoor Treadmill Option</span>
+                    <span className="tile-badge-pill">1.0–1.5% Incline</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">{shortTreadmillHeadline(today_mission?.today?.treadmill)}</div>
+                    <div className="tile-detail">
+                      {today_mission?.today?.treadmill} • Stealth Mode (time-tracked)
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Today&rsquo;s Mission</span>
+                    <span className="tile-tap-hint">Tomorrow: {today_mission?.tomorrow?.day} →</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 2. Large 2x2 — At-Risk Sentinel (Crimson when active, Emerald when safe) */}
+            {renderLiveTile({
+              id: 'at_risk',
+              sizeClass: 'tile-large',
+              colorClass: isAtRiskActive ? 'tile-crimson' : 'tile-emerald',
+              ariaLabel: 'Open At-Risk Sentinel charts and interactive What-If ACWR load simulator',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">
+                      {isAtRiskActive ? 'Active Durability Watch' : 'Safe Zone Clear'}
+                    </span>
+                    <span className="tile-badge-pill">
+                      {at_risk_focus?.active_at_risk_count || 0} At-Risk
+                    </span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi">
+                      <strong>{acwrItem ? Number(acwrItem.current_value).toFixed(2) : scorecard.acwr_weighted}</strong>{' '}
+                      <span style={{ fontSize: '1rem', fontWeight: 600 }}>ACWR</span>
+                    </div>
+                    <div className="tile-detail">
+                      Target 0.80–1.30 green corridor • {acwrItem?.delta_label || 'Zero-drop Achilles protection'}
+                    </div>
+                    <MiniAcwrSparkline points={acwrItem?.trend || []} />
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">At-Risk Sentinel</span>
+                    <span className="tile-tap-hint">Charts + What-If Sim →</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Pa:HR Cardiac Coupling</span>
+                    <span className="tile-badge-pill">Target &lt; 5.0%</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi">
+                      <strong>{decItem ? decItem.current_display : '8.46%'}</strong>{' '}
+                      <span style={{ fontSize: '1rem', fontWeight: 600 }}>DRIFT</span>
+                    </div>
+                    <div className="tile-detail">
+                      {decItem?.delta_label || 'Improving aerobic coupling across base builds'}
+                    </div>
+                    <div className="tile-detail mt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.28)', paddingTop: '0.45rem' }}>
+                      <strong>Path to Green:</strong> {decItem?.recovery_plan || 'Keep long runs easy Z2 (<145 bpm)'}
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">At-Risk Sentinel</span>
+                    <span className="tile-tap-hint">Open Simulator →</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 3. Small 1x1 — Race Countdown (Metro Teal) */}
+            {renderLiveTile({
+              id: 'race',
+              sizeClass: 'tile-small',
+              colorClass: 'tile-teal',
+              ariaLabel: 'Open 2027 Roadmap and Sub-2:00 Half Marathon Split Planner',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Sub-2:00 HM</span>
+                    <span className="tile-badge-pill">9:09/mi</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi">
+                      <strong>{today_mission?.days_to_race ?? 140}</strong>
+                    </div>
+                    <div className="tile-detail">DAYS • Shape {race_projection?.hm_shape_pct ?? 86}%</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Race Countdown</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">
+                      Week {today_mission?.week_num || 1} / {today_mission?.total_weeks || 20}
+                    </span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">
+                      {today_mission?.weekly_progress?.completed_miles ?? 24.7} / {today_mission?.weekly_progress?.target_miles ?? 13.5} mi
+                    </div>
+                    <div className="tile-detail">Projected: {race_projection?.projected_time_str || '2:19:43'}</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Split Planner →</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 4. Small 1x1 — Tendon Armor (Burnt Orange) */}
+            {renderLiveTile({
+              id: 'armor',
+              sizeClass: 'tile-small',
+              colorClass: 'tile-orange',
+              ariaLabel: 'Open Tendon Armor streak and downhill stress details',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Achilles</span>
+                    <span className="tile-badge-pill">{scorecard.tendon_armor_reps_per_leg || 15}/leg</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi">
+                      <strong>{scorecard.tendon_armor_streak_days}d</strong>
+                    </div>
+                    <div className="tile-detail">Eccentric heel drops</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Tendon Armor</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Last 7 Days</span>
+                    <span className="tile-badge-pill">
+                      {armor7d.filter((d) => d.done).length}/7
+                    </span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="armor-check-strip" aria-hidden="true">
+                      {armor7d.map((d) => (
+                        <span key={d.date} className={`armor-check-box ${d.done ? 'is-done' : ''}`}>
+                          <span>{d.weekday}</span>
+                          <span>{d.done ? '■' : '·'}</span>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="tile-detail">72h Descent: {training_balance?.downhill_72h_m ?? 0} m</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Tendon Armor</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 5. Wide 2x1 — Multi-Sport 2026 (Metro Purple) */}
+            {renderLiveTile({
+              id: 'trends',
+              sizeClass: 'tile-wide',
+              colorClass: 'tile-purple',
+              ariaLabel: 'Open Multi-Sport Trends, Speed Progression, and 2026 Monthly Tracker',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">2026 4-Modality Volume</span>
+                    <span className="tile-badge-pill">{ytdTotals.sessions || 96} Sessions</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi">
+                      <strong>{ytdTotals.miles || scorecard.total_endurance_miles_2026}</strong>{' '}
+                      <span style={{ fontSize: '1rem', fontWeight: 600 }}>MI</span>
+                    </div>
+                    <div className="tile-metro-bar" aria-hidden="true">
+                      {modalityList.map((m) =>
+                        m.share_pct > 0 ? (
+                          <div
+                            key={m.id}
+                            style={{ width: `${Math.max(4, m.share_pct)}%`, backgroundColor: m.color }}
+                          />
+                        ) : null
+                      )}
+                    </div>
+                    <div className="tile-detail">Out Run • Treadmill • Peloton • Allez</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Multi-Sport 2026</span>
+                    <span className="tile-tap-hint">Trends &amp; Tracker →</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Hybrid 48h Guardrail</span>
+                    <span className="tile-badge-pill">
+                      {hybridGuardrail.status === 'on_track' ? 'CLEAR' : 'WATCH'}
+                    </span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">
+                      {ytdTotals.run_miles} Run / {ytdTotals.cycle_miles} Bike mi
+                    </div>
+                    <div className="tile-detail">
+                      48h Hard-Leg Separation: {hybridGuardrail.label || 'Clear'}
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Multi-Sport 2026</span>
+                    <span className="tile-tap-hint">Monthly Breakdown →</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 6. Small 1x1 — Aerobic Engine (Cobalt Blue) */}
+            {renderLiveTile({
+              id: 'engine',
+              sizeClass: 'tile-small',
+              colorClass: 'tile-cobalt',
+              ariaLabel: 'Open Aerobic Engine, 80/20 HR Zone Balance, and Decoupling Benchmarks',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">VO2 Max</span>
+                    <span className="tile-badge-pill">{scorecard.ef_trend_4wk}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi">
+                      <strong>{scorecard.vo2_max}</strong>
+                    </div>
+                    <div className="tile-detail">EF {scorecard.aerobic_efficiency_factor} • 80/20</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Aerobic Engine</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">30d Speed</span>
+                    <span className="tile-badge-pill">RHR {scorecard.resting_heart_rate_bpm}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">
+                      {speedSummary?.outdoor_run?.recent_30d_mph || scorecard.avg_run_speed_mph} mph
+                    </div>
+                    <div className="tile-detail">
+                      Easy Z1/Z2: {training_balance?.windows?.['30d']?.easy_pct ?? 75}%
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">80/20 Balance →</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 7. Small 1x1 — Active Shoe (Metro Slate) */}
+            {renderLiveTile({
+              id: 'shoes',
+              sizeClass: 'tile-small',
+              colorClass: 'tile-slate',
+              ariaLabel: 'Open Minimalist Footwear Rotation and Shoe Wear Alerts',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Zero-Drop</span>
+                    <span className="tile-badge-pill">{primaryShoeObj?.wear_pct ?? 0}%</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="shoe-gauge-layout">
+                      <div className="shoe-liquid-tube" aria-hidden="true">
+                        <div
+                          className="shoe-liquid-fill"
+                          style={{ height: `${Math.min(100, Math.max(8, primaryShoeObj?.wear_pct || 8))}%` }}
+                        />
+                      </div>
+                      <div>
+                        <div className="tile-kpi-sm">WHITIN</div>
+                        <div className="tile-detail">{primaryShoeObj?.miles ?? 0} / {primaryShoeObj?.max_miles ?? 500} mi</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Active Shoe</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Tendon Mult</span>
+                    <span className="tile-badge-pill">{primaryShoeObj?.tendon_multiplier ?? 1.0}x</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">{primaryShoeObj?.remaining_miles ?? 486} mi left</div>
+                    <div className="tile-detail">{(shoe_rotation || []).length} minimalist pairs tracked</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Shoe Rotation →</span>
+                  </div>
+                </>
+              ),
+            })}
+
+            {/* 8. Wide 2x1 — No Zero Days (Metro Slate) */}
+            {renderLiveTile({
+              id: 'log',
+              sizeClass: 'tile-wide',
+              colorClass: 'tile-slate',
+              ariaLabel: 'Open No Zero Days Consistency Heatmap, PR Trophy Shelf, and Filterable Activity Log',
+              front: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">12-Week Consistency Heatmap</span>
+                    <span className="tile-badge-pill">
+                      {consistency_heatmap?.current_streak_days ?? 0}d Streak
+                    </span>
+                  </div>
+                  <div className="tile-body">
+                    <CompactTileHeatmap days={consistency_heatmap?.days || []} />
+                    <div className="tile-detail">
+                      {consistency_heatmap?.active_days ?? 0}/{consistency_heatmap?.window_days ?? 84} active days ({consistency_heatmap?.active_pct ?? 0}%)
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">No Zero Days</span>
+                    <span className="tile-tap-hint">PRs &amp; Log →</span>
+                  </div>
+                </>
+              ),
+              back: (
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">2026 Milestones</span>
+                    <span className="tile-badge-pill">{(pr_shelf || []).length} Trophies</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm">
+                      {monthly_tracker?.best_run_month
+                        ? `${monthly_tracker.best_run_month.label.split(' ')[0]}: ${monthly_tracker.best_run_month.miles} mi`
+                        : 'Peak Run Month'}
+                    </div>
+                    <div className="tile-detail">
+                      Fastest 5K+: {speedSummary?.outdoor_run?.fastest_recent_pace || '9:13 /mi'} • Best Drift: 1.98%
+                    </div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">No Zero Days</span>
+                    <span className="tile-tap-hint">Filterable Log →</span>
+                  </div>
+                </>
+              ),
+            })}
+          </div>
+
+          <div
+            className="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 small"
+            style={{
+              borderTop: '1px solid var(--metro-canvas-border)',
+              color: 'var(--metro-canvas-subtext)',
+            }}
+          >
+            <span>🔒 Sanitized public telemetry — zero GPS routes, city names, or raw medical biometrics.</span>
+            <span>{athlete.philosophy}</span>
+          </div>
+        </section>
+      )}
+
+      {/* =================================================================== */}
+      {/* HUB-AND-SPOKE DETAIL APP VIEWS                                      */}
+      {/* =================================================================== */}
+      {activeView !== 'start' && (
+        <section aria-label={`${activeAppMeta.label} Detail View`}>
+          {/* Windows 8 App Header Bar */}
+          <div className="metro-app-header" style={{ backgroundColor: activeAppMeta.headerBg }}>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+              <button
+                type="button"
+                className="metro-back-btn"
+                onClick={() => setActiveView('start')}
+              >
+                ← Start Screen
+              </button>
+              <h1 className="h4 mb-0 fw-bold text-white">
+                {activeAppMeta.icon} {activeAppMeta.label}
+              </h1>
+            </div>
+            <span className="small text-white" data-snapshot-mask>
+              Endurance Lab • Synced {lastUpdated}
             </span>
           </div>
-          <h1 className="display-5 fw-bold text-primary mb-0">Endurance Lab 👟</h1>
-        </Col>
-        <Col xs={12} md={5} className="d-flex flex-wrap align-items-center justify-content-md-end gap-2">
-          <div className="view-mode-toggle" role="group" aria-label="View density toggle">
-            <button
-              type="button"
-              className={isSimple ? 'active' : ''}
-              onClick={() => setViewMode('simple')}
-            >
-              At-a-Glance
-            </button>
-            <button
-              type="button"
-              className={!isSimple ? 'active' : ''}
-              onClick={() => setViewMode('deep')}
-            >
-              Full Telemetry
-            </button>
-          </div>
-        </Col>
-      </Row>
 
-      {/* Primary Telemetry Scorecard (2x2 on mobile) */}
-      <Row className="g-2 g-md-3 mb-3">
-        <Col xs={6} lg={3}>
-          <Card className="h-100 shadow-sm border-0 border-top border-4 border-primary">
-            <Card.Body className="p-2 p-md-3 text-center">
-              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>VO2 Max</div>
-              <div className="display-6 fw-bold text-primary my-1">{scorecard?.vo2_max || 45.1}</div>
-              <div className="text-success fw-medium" style={{ fontSize: '0.75rem' }}>
-                RHR {scorecard?.resting_heart_rate_bpm || 63} bpm
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
+          {/* Quick-Jump Metro App Strip */}
+          <nav className="metro-app-nav" aria-label="Switch Endurance Lab view">
+            {APP_VIEWS.map((view) => (
+              <button
+                key={view.id}
+                type="button"
+                className={`metro-app-nav-btn ${activeView === view.id ? 'is-active' : ''}`}
+                onClick={() => setActiveView(view.id)}
+                aria-current={activeView === view.id ? 'page' : undefined}
+              >
+                {view.icon} {view.label}
+              </button>
+            ))}
+          </nav>
 
-        <Col xs={6} lg={3}>
-          <Card className="h-100 shadow-sm border-0 border-top border-4 border-success">
-            <Card.Body className="p-2 p-md-3 text-center">
-              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>Aerobic EF</div>
-              <div className="display-6 fw-bold text-success my-1">{scorecard?.aerobic_efficiency_factor || 1.01}</div>
-              <div className="text-muted fw-medium" style={{ fontSize: '0.75rem' }}>
-                {scorecard?.ef_trend_4wk || '+2.4%'} (4 wk)
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col xs={6} lg={3}>
-          <Card className="h-100 shadow-sm border-0 border-top border-4 border-warning">
-            <Card.Body className="p-2 p-md-3 text-center">
-              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>2026 Run Miles</div>
-              <div className="display-6 fw-bold text-dark my-1">{scorecard?.logged_run_miles_2026 || 380.4}</div>
-              <div className="text-muted fw-medium" style={{ fontSize: '0.75rem' }}>
-                {scorecard?.total_runs_2026 || 87} runs{scorecard?.logged_cycle_miles_2026 ? ` • ${scorecard.logged_cycle_miles_2026} bike` : ''}
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col xs={6} lg={3}>
-          <Card className="h-100 shadow-sm border-0 border-top border-4 border-danger">
-            <Card.Body className="p-2 p-md-3 text-center">
-              <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.7rem' }}>Tendon Armor</div>
-              <div className="display-6 fw-bold text-danger my-1">{scorecard?.tendon_armor_streak_days || 9}d</div>
-              <div className="text-muted fw-medium" style={{ fontSize: '0.75rem' }}>
-                {scorecard?.tendon_armor_reps_per_leg || 15}/leg daily
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-
-      {/* Swipeable Mobile Tabs */}
-      <Tabs
-        activeKey={activeTab}
-        onSelect={(k) => setActiveTab(k)}
-        id="endurance-lab-tabs"
-        className="mb-3 nav-pills"
-      >
-        {/* Tab 1: Overview (At-Risk Progress Spotlight + Readiness + Modality Snapshot + Risks) */}
-        <Tab eventKey="overview" title="🎯 Overview">
-          {goal_tracking && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                <span className="fw-bold small">
-                  {activeGoal.goal_time || 'Sub-2:00:00'} Half Marathon ({activeGoal.goal_pace || '9:09 /mi'})
-                </span>
-                <Badge bg="success">{activeGoal.days_remaining ?? 140}d to Race</Badge>
-              </Card.Header>
-              <Card.Body className="p-3">
-                {/* Block Progress Row */}
-                <div className="d-flex justify-content-between align-items-baseline flex-wrap gap-1 mb-1">
-                  <div className="fw-semibold small text-dark">
-                    Week {activeGoal.current_week} of {activeGoal.total_weeks} • {activeGoal.target_date}
-                  </div>
-                  <div className="small text-muted">
-                    7d: <strong>{activeGoal.actual_7d_miles} mi</strong> / {activeGoal.weekly_target_miles} mi plan
-                  </div>
-                </div>
-                <ProgressBar style={{ height: '8px' }} className="mb-3">
-                  <ProgressBar
-                    now={activeGoal.block_progress_pct}
-                    variant="primary"
-                    aria-label={`Training block progress: week ${activeGoal.current_week} of ${activeGoal.total_weeks}`}
-                  />
-                </ProgressBar>
-
-                {/* Pillars: Compact Chips in Simple Mode, Full Cards in Deep Mode */}
-                <div className="d-flex justify-content-between align-items-center mb-2">
-                  <span className="fw-bold text-uppercase text-muted" style={{ fontSize: '0.72rem' }}>
-                    Readiness ({onTrackCount}/{totalPillars} On Track)
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 1: TODAY'S MISSION, WEEK PLAN & READINESS PILLARS          */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'mission' && (
+            <>
+              <Card className="shadow-sm border-0 mb-3">
+                <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                  <span className="fw-bold small">🎯 {today_mission?.week_label || 'Active Training Week'}</span>
+                  <span className={`metro-readiness-pill tier-${readinessTier}`}>
+                    ● {today_mission?.readiness_label}
                   </span>
-                  {isSimple && (
-                    <span className="text-muted" style={{ fontSize: '0.72rem' }}>Tap chip for details</span>
-                  )}
-                </div>
+                </Card.Header>
+                <Card.Body className="p-3">
+                  <Alert
+                    variant={readinessTier === 'red' ? 'danger' : readinessTier === 'amber' ? 'warning' : 'success'}
+                    className="py-2 px-3 small mb-3"
+                  >
+                    <strong>Daily Readiness Cue:</strong> {today_mission?.readiness_guidance}
+                  </Alert>
 
-                {isSimple ? (
-                  <>
-                    <div className="d-flex flex-wrap gap-2">
-                      {pillars.map((p) => {
-                        const dotColor = STATUS_DOT_COLOR[p.status] || '#565e64';
-                        const isSelected = selectedPillarId === p.id;
+                  <Row className="g-3 mb-3">
+                    <Col md={6}>
+                      <div className="p-3 rounded-3 border border-primary bg-light h-100">
+                        <div className="d-flex justify-content-between align-items-center mb-2">
+                          <span className="fw-bold text-primary">
+                            Today ({today_mission?.today?.day}) — {today_mission?.today?.focus}
+                          </span>
+                          <Badge bg="primary">Dual-Option</Badge>
+                        </div>
+                        <div className="small mb-2">
+                          <strong>Outdoor (GPS Distance):</strong> {today_mission?.today?.outdoor}
+                        </div>
+                        <div className="small mb-2">
+                          <strong>Treadmill (Time + 1.0–1.5%):</strong> {today_mission?.today?.treadmill}
+                        </div>
+                        <div className="small text-muted">
+                          <strong>Protocol:</strong> {today_mission?.today?.protocol}
+                        </div>
+                      </div>
+                    </Col>
+
+                    <Col md={6}>
+                      <div className="p-3 rounded-3 border bg-light h-100">
+                        <div className="d-flex justify-content-between align-items-center mb-2">
+                          <span className="fw-bold text-dark">
+                            Tomorrow ({today_mission?.tomorrow?.day}) — {today_mission?.tomorrow?.focus}
+                          </span>
+                          <Badge bg="secondary">Up Next</Badge>
+                        </div>
+                        <div className="small mb-2">
+                          <strong>Outdoor Option:</strong> {today_mission?.tomorrow?.outdoor}
+                        </div>
+                        <div className="small mb-2">
+                          <strong>Indoor / Cross-Train:</strong> {today_mission?.tomorrow?.treadmill}
+                        </div>
+                        <div className="small text-muted">
+                          <strong>Protocol:</strong> {today_mission?.tomorrow?.protocol}
+                        </div>
+                      </div>
+                    </Col>
+                  </Row>
+
+                  {today_mission?.week_schedule?.length > 0 && (
+                    <>
+                      <h2 className="h6 fw-bold mb-2">Weekly Dual-Option Schedule</h2>
+                      <Table responsive hover size="sm" className="mb-0 align-middle small">
+                        <thead className="bg-light">
+                          <tr>
+                            <th>Day</th>
+                            <th>Focus</th>
+                            <th>Outdoor Option</th>
+                            <th>Treadmill / Bike Option</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {today_mission.week_schedule.map((row) => (
+                            <tr key={row.day}>
+                              <td className="fw-bold text-primary">{row.day}</td>
+                              <td className="fw-semibold">{row.focus}</td>
+                              <td>{row.outdoor}</td>
+                              <td className="text-muted">{row.treadmill}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </Table>
+                    </>
+                  )}
+                </Card.Body>
+              </Card>
+
+              {/* Readiness Pillars (At-a-Glance / Full Telemetry toggle) */}
+              {goal_tracking && (
+                <Card className="shadow-sm border-0 mb-3">
+                  <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                    <span className="fw-bold small">
+                      Readiness Pillars ({goal_tracking.pillar_counts?.on_track}/{pillars.length} On Track)
+                    </span>
+                    <div className="view-mode-toggle" role="group" aria-label="Readiness pillar detail mode">
+                      <button
+                        type="button"
+                        className={pillarViewMode === 'summary' ? 'active' : ''}
+                        onClick={() => setPillarViewMode('summary')}
+                        aria-pressed={pillarViewMode === 'summary'}
+                      >
+                        At-a-Glance
+                      </button>
+                      <button
+                        type="button"
+                        className={pillarViewMode === 'full' ? 'active' : ''}
+                        onClick={() => setPillarViewMode('full')}
+                        aria-pressed={pillarViewMode === 'full'}
+                      >
+                        Full Telemetry
+                      </button>
+                    </div>
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    {pillarViewMode === 'summary' ? (
+                      <>
+                        <div className="d-flex flex-wrap gap-2">
+                          {pillars.map((pillar) => {
+                            const isSelected = selectedPillarId === pillar.id;
+                            return (
+                              <button
+                                key={pillar.id}
+                                type="button"
+                                className={`status-chip-btn ${isSelected ? 'is-selected' : ''}`}
+                                onClick={() => setSelectedPillarId(isSelected ? null : pillar.id)}
+                                aria-expanded={isSelected}
+                              >
+                                <span
+                                  className="status-dot"
+                                  style={{ backgroundColor: STATUS_DOT_COLOR[pillar.status] || '#6c757d' }}
+                                />
+                                <span>{PILLAR_SHORT_LABELS[pillar.id] || pillar.label}</span>
+                                <span className="text-muted fw-normal">{shortPillarValue(pillar)}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {selectedPillar && (
+                          <div className="mt-3 p-3 bg-light rounded-3 border">
+                            <div className="d-flex justify-content-between align-items-center mb-1">
+                              <strong>{selectedPillar.label}</strong>
+                              <Badge
+                                bg={STATUS_VARIANT[selectedPillar.status] || 'secondary'}
+                                text={selectedPillar.status === 'watch' ? 'dark' : 'white'}
+                              >
+                                {selectedPillar.status_label}
+                              </Badge>
+                            </div>
+                            <div className="small mb-2">
+                              <strong>Current:</strong> {selectedPillar.current} &nbsp;•&nbsp;
+                              <strong>Target:</strong> {selectedPillar.target}
+                            </div>
+                            <div className="progress mb-2" style={{ height: '7px' }}>
+                              <div
+                                className={`progress-bar bg-${STATUS_VARIANT[selectedPillar.status] || 'primary'}`}
+                                role="progressbar"
+                                aria-label={`${selectedPillar.label} progress`}
+                                aria-valuenow={Math.min(100, Math.max(0, selectedPillar.progress_pct || 0))}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                style={{ width: `${Math.min(100, Math.max(0, selectedPillar.progress_pct || 0))}%` }}
+                              />
+                            </div>
+                            <p className="small text-muted mb-0">{selectedPillar.detail}</p>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <Row className="g-3">
+                        {pillars.map((pillar) => {
+                          const variant = STATUS_VARIANT[pillar.status] || 'secondary';
+                          return (
+                            <Col md={6} lg={4} key={pillar.id}>
+                              <div className="p-3 bg-light rounded-3 h-100 border">
+                                <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                  <span className="fw-bold small">{pillar.label}</span>
+                                  <Badge bg={variant} text={variant === 'warning' ? 'dark' : 'white'}>
+                                    {pillar.status_label}
+                                  </Badge>
+                                </div>
+                                <div className="h5 fw-bold text-primary mb-1">{pillar.current}</div>
+                                <div className="small text-muted mb-2">Target: {pillar.target}</div>
+                                <div className="progress mb-2" style={{ height: '8px' }}>
+                                  <div
+                                    className={`progress-bar bg-${variant}`}
+                                    role="progressbar"
+                                    aria-label={`${pillar.label} progress`}
+                                    aria-valuenow={Math.min(100, Math.max(0, pillar.progress_pct || 0))}
+                                    aria-valuemin={0}
+                                    aria-valuemax={100}
+                                    style={{ width: `${Math.min(100, Math.max(0, pillar.progress_pct || 0))}%` }}
+                                  />
+                                </div>
+                                <p className="small text-muted mb-0">{pillar.detail}</p>
+                              </div>
+                            </Col>
+                          );
+                        })}
+                      </Row>
+                    )}
+                  </Card.Body>
+                </Card>
+              )}
+
+              {/* Active Risk Radar */}
+              {risks.length > 0 && (
+                <Card className="shadow-sm border-0 mb-3">
+                  <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
+                    <span className="fw-bold small">🛡️ Active Risk Radar ({risks.length})</span>
+                    {risks.length > 2 && (
+                      <Button
+                        variant="outline-light"
+                        size="sm"
+                        className="py-0 px-2"
+                        onClick={() => setShowAllRisks((s) => !s)}
+                      >
+                        {showAllRisks ? 'Show fewer' : `Show all ${risks.length}`}
+                      </Button>
+                    )}
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    <div className="d-flex flex-column gap-2">
+                      {visibleRisks.map((risk) => {
+                        const meta = SEVERITY_META[risk.severity] || SEVERITY_META.low;
+                        const isOpen = expandedRiskId === risk.id;
                         return (
                           <button
-                            key={p.id}
+                            key={risk.id}
                             type="button"
-                            className={`status-chip-btn ${isSelected ? 'is-selected' : ''}`}
-                            onClick={() => setSelectedPillarId(isSelected ? null : p.id)}
+                            className={`risk-row-btn ${meta.border}`}
+                            onClick={() => setExpandedRiskId(isOpen ? null : risk.id)}
+                            aria-expanded={isOpen}
                           >
-                            <span className="status-dot" style={{ backgroundColor: dotColor }} />
-                            <span className="text-muted fw-normal">{PILLAR_SHORT_LABELS[p.id] || p.label}</span>
-                            <span>{shortPillarValue(p)}</span>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                              <div className="d-flex align-items-center gap-2 flex-wrap">
+                                <Badge bg={meta.bg} text={meta.text}>{meta.label}</Badge>
+                                <span className="fw-semibold small text-dark">{risk.title}</span>
+                              </div>
+                              <span className="small text-muted text-nowrap">{isOpen ? '▲' : '▼'}</span>
+                            </div>
+                            {isOpen && (
+                              <div className="mt-2 pt-2 border-top small">
+                                <div className="text-muted mb-1">{risk.trigger}</div>
+                                <div>
+                                  <strong className="text-success">Mitigation:</strong> {risk.mitigation}
+                                </div>
+                              </div>
+                            )}
                           </button>
                         );
                       })}
                     </div>
-                    {selectedPillar && (
-                      <div className="mt-3 p-2 px-3 bg-light rounded-3 border small">
-                        <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-                          <strong className="text-dark">{selectedPillar.label}</strong>
-                          <Badge
-                            bg={STATUS_VARIANT[selectedPillar.status] || 'secondary'}
-                            text={selectedPillar.status === 'watch' ? 'dark' : 'white'}
-                          >
-                            {selectedPillar.status_label}
-                          </Badge>
-                        </div>
-                        <div className="text-muted">
-                          <strong>{selectedPillar.current}</strong> vs Target {selectedPillar.target} — {selectedPillar.detail}
-                        </div>
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <Row className="g-2 g-md-3">
-                    {pillars.map((p) => {
-                      const variant = STATUS_VARIANT[p.status] || 'secondary';
-                      return (
-                        <Col md={6} key={p.id}>
-                          <div className="p-3 bg-light rounded-3 h-100 border">
-                            <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                              <span className="fw-bold text-dark small">{p.label}</span>
-                              <Badge bg={variant} text={variant === 'warning' ? 'dark' : 'white'}>
-                                {p.status_label}
-                              </Badge>
-                            </div>
-                            <div className="d-flex justify-content-between small mb-1">
-                              <span className="fw-semibold text-primary">{p.current}</span>
-                              <span className="text-muted">Target: {p.target}</span>
-                            </div>
-                            <ProgressBar style={{ height: '6px' }} className="mb-2">
-                              <ProgressBar
-                                now={p.progress_pct}
-                                variant={variant}
-                                aria-label={`${p.label} readiness progress`}
-                              />
-                            </ProgressBar>
-                            <div className="text-muted" style={{ fontSize: '0.8rem' }}>{p.detail}</div>
-                          </div>
-                        </Col>
-                      );
-                    })}
-                  </Row>
-                )}
-              </Card.Body>
-            </Card>
+                  </Card.Body>
+                </Card>
+              )}
+            </>
           )}
 
-          {/* Dedicated Spotlight: The Two At-Risk Durability Stats & Recovery Progress */}
-          {atRiskItems.length > 0 && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                <span className="fw-bold small">🚨 At-Risk Stats &amp; Recovery Progress</span>
-                <Badge
-                  bg={activeAtRiskCount > 0 ? 'danger' : 'success'}
-                  text="white"
-                >
-                  {activeAtRiskCount > 0 ? `${activeAtRiskCount} Active Focus` : 'In Safe Zone'}
-                </Badge>
-              </Card.Header>
-              <Card.Body className="p-3">
-                <Row className="g-3">
-                  {atRiskItems.map((item) => {
-                    const variant = STATUS_VARIANT[item.status] || 'danger';
-                    const isImproving = item.delta_vs_prev !== null && item.delta_vs_prev < 0;
-                    return (
-                      <Col xs={12} lg={6} key={item.id}>
-                        <div className={`at-risk-focus-card p-3 rounded-3 h-100 border border-start border-4 border-${variant}`}>
-                          <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                            <div>
-                              <div className="fw-bold text-dark">{item.title}</div>
-                              <div className="small text-muted">Target: {item.target_display}</div>
-                            </div>
-                            <Badge bg={variant} text={variant === 'warning' ? 'dark' : 'white'}>
-                              {item.status_label}
-                            </Badge>
-                          </div>
-
-                          <div className="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mt-2 mb-1">
-                            <span
-                              className="fs-4 fw-bold"
-                              style={{ color: STATUS_DOT_COLOR[item.status] || '#bb2d3b' }}
-                            >
-                              {item.current_display}
-                            </span>
-                            <span
-                              className={`small fw-semibold ${isImproving ? 'text-success' : 'text-secondary'}`}
-                            >
-                              {item.delta_label}
-                            </span>
-                          </div>
-
-                          <ProgressBar style={{ height: '7px' }} className="mb-2">
-                            <ProgressBar
-                              now={item.progress_pct}
-                              variant={variant}
-                              aria-label={`${item.title} recovery progress (${item.progress_pct}%)`}
-                            />
-                          </ProgressBar>
-
-                          <div className="small text-dark mb-1">
-                            <strong>Status:</strong> {item.gap_summary}
-                          </div>
-
-                          {/* Historical Trend Sparkchart vs Safe Zone */}
-                          <AtRiskTrendChart item={item} />
-
-                          <div className="small text-dark bg-white p-2 rounded-2 border mb-2">
-                            <strong className="text-primary">Path to Green:</strong> {item.recovery_plan}
-                          </div>
-
-                          {item.progress_wins?.length > 0 && (
-                            <div>
-                              <div className="text-uppercase fw-bold text-muted mb-1" style={{ fontSize: '0.7rem' }}>
-                                Progress &amp; Protective Signals
-                              </div>
-                              <ul className="mb-0 ps-3 small text-secondary">
-                                {(isSimple ? item.progress_wins.slice(0, 2) : item.progress_wins).map((win, idx) => (
-                                  <li key={idx} className="mb-1">{win}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                        </div>
-                      </Col>
-                    );
-                  })}
-                </Row>
-              </Card.Body>
-            </Card>
-          )}
-
-          {/* Compact Multi-Sport & Speed Snapshot Strip (bridges Overview -> Trends & Tracker) */}
-          {modalities.length > 0 && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-light d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                <span className="fw-bold text-dark small">
-                  ⚡ 2026 Multi-Sport Snapshot ({ytdTotals.miles || 0} mi • {ytdTotals.sessions || 0} sessions)
-                </span>
-                <Button
-                  variant="outline-primary"
-                  size="sm"
-                  className="py-0 px-2 fw-semibold"
-                  onClick={() => setActiveTab('trends')}
-                >
-                  Speed Trends &amp; Monthly Tracker →
-                </Button>
-              </Card.Header>
-              <Card.Body className="p-3">
-                <Row className="g-2">
-                  {modalities.map((mod) => (
-                    <Col xs={6} md={3} key={mod.id}>
-                      <div
-                        className="p-2 px-3 rounded-3 bg-light border h-100"
-                        style={{ borderTop: `3px solid ${mod.color}` }}
-                      >
-                        <div className="d-flex justify-content-between align-items-center gap-1">
-                          <span className="fw-bold small text-dark">{mod.short_label}</span>
-                          <span className="small text-muted">{mod.sessions_ytd}x</span>
-                        </div>
-                        <div className="fw-bold fs-5 text-dark my-0">{mod.miles_ytd} mi</div>
-                        <div className="text-muted" style={{ fontSize: '0.76rem' }}>
-                          {mod.category === 'running'
-                            ? `${mod.avg_speed_mph || '—'} mph • ${mod.avg_pace || '—'}`
-                            : `${mod.avg_speed_mph || '—'} mph avg`}
-                        </div>
-                      </div>
-                    </Col>
-                  ))}
-                </Row>
-                {speedSummary.outdoor_run?.delta_pct !== null && speedSummary.outdoor_run?.delta_pct !== undefined && (
-                  <div className="mt-2 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
-                    <span>
-                      <strong>Outdoor Run Speed (30d):</strong>{' '}
-                      <span className="text-primary fw-semibold">
-                        {speedSummary.outdoor_run.current_mph} mph ({speedSummary.outdoor_run.current_pace})
-                      </span>{' '}
-                      <span className={speedSummary.outdoor_run.delta_pct >= 0 ? 'text-success fw-semibold' : 'text-danger fw-semibold'}>
-                        ({speedSummary.outdoor_run.delta_pct >= 0 ? '+' : ''}{speedSummary.outdoor_run.delta_pct}% vs prior 60d)
-                      </span>
-                    </span>
-                    {speedSummary.outdoor_run.fastest_recent_pace && (
-                      <span>
-                        Fastest recent: <strong>{speedSummary.outdoor_run.fastest_recent_pace}</strong> vs {speed_trends?.goal_pace} HM target
-                      </span>
-                    )}
-                  </div>
-                )}
-              </Card.Body>
-            </Card>
-          )}
-
-          {/* Risk Guardrails: 1-Line Expandable Headlines in Simple Mode, Full Cards in Deep Mode */}
-          {goal_tracking && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
-                <span className="fw-bold small">🛡️ Guardrails &amp; Risks</span>
-                <Badge
-                  bg={highRiskCount > 0 ? 'danger' : (totalRiskCount > 0 ? 'warning' : 'success')}
-                  text={highRiskCount === 0 && totalRiskCount > 0 ? 'dark' : 'white'}
-                >
-                  {totalRiskCount === 0 ? 'All Clear' : `${totalRiskCount} Active`}
-                </Badge>
-              </Card.Header>
-              <Card.Body className="p-3">
-                {risks.length === 0 ? (
-                  <Alert variant="success" className="mb-0 py-2 small">
-                    <strong>All Green:</strong> Zero active load or durability flags.
-                  </Alert>
-                ) : isSimple ? (
-                  <div className="d-flex flex-column gap-2">
-                    {risks.map((risk) => {
-                      const meta = SEVERITY_META[risk.severity] || SEVERITY_META.low;
-                      const isOpen = Boolean(expandedRisks[risk.id]);
-                      return (
-                        <button
-                          key={risk.id}
-                          type="button"
-                          className={`risk-row-btn ${meta.border}`}
-                          onClick={() => toggleRisk(risk.id)}
-                          aria-expanded={isOpen}
-                        >
-                          <div className="d-flex justify-content-between align-items-center gap-2">
-                            <div className="d-flex align-items-center gap-2 min-w-0">
-                              <Badge bg={meta.bg} text={meta.text} className="flex-shrink-0">
-                                {meta.label}
-                              </Badge>
-                              <span className="fw-semibold text-dark small">{risk.title}</span>
-                            </div>
-                            <span className="text-muted small flex-shrink-0">{isOpen ? '▴' : '▾'}</span>
-                          </div>
-                          {isOpen && (
-                            <div className="mt-2 pt-2 border-top small">
-                              <div className="text-secondary mb-1">
-                                <strong>Signal:</strong> {risk.metric}
-                              </div>
-                              <div className="text-dark">
-                                <strong>Action:</strong> {risk.mitigation}
-                              </div>
-                            </div>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <Row className="g-3">
-                    {risks.map((risk) => {
-                      const meta = SEVERITY_META[risk.severity] || SEVERITY_META.low;
-                      return (
-                        <Col md={6} key={risk.id}>
-                          <Card className={`h-100 border-0 border-start border-4 ${meta.border} bg-light`}>
-                            <Card.Body className="p-3">
-                              <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-                                <Badge bg={meta.bg} text={meta.text}>{meta.label}</Badge>
-                                <span className="text-muted small fw-semibold">{risk.category}</span>
-                              </div>
-                              <div className="fw-bold text-dark mb-1">{risk.title}</div>
-                              <div className="small text-secondary mb-2">
-                                <strong>Signal:</strong> {risk.metric}
-                              </div>
-                              <div className="small text-dark">
-                                <strong>Action:</strong> {risk.mitigation}
-                              </div>
-                            </Card.Body>
-                          </Card>
-                        </Col>
-                      );
-                    })}
-                  </Row>
-                )}
-              </Card.Body>
-            </Card>
-          )}
-        </Tab>
-
-        {/* Tab 2: Speed Trends, Multi-Sport Tracking & 2026 Monthly Tracker */}
-        <Tab eventKey="trends" title="📈 Trends & Tracker">
-          {/* Section A: Multi-Sport Tracking (Outdoor Run, Treadmill Run, Peloton, Outdoor Cycle) */}
-          {modalities.length > 0 && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                <span className="fw-bold small">🚴‍♂️🏃 Multi-Sport Tracking (Runs, Peloton &amp; Outdoor Cycle)</span>
-                <div className="d-flex flex-wrap gap-2 align-items-center">
-                  <Badge bg="primary">{ytdTotals.miles || 0} mi YTD</Badge>
-                  <Badge bg={hybridGuard.hard_leg_48h_clear ? 'success' : 'danger'}>
-                    {hybridGuard.hard_leg_48h_clear ? '48h Separation Clear' : '48h Conflict'}
-                  </Badge>
-                </div>
-              </Card.Header>
-              <Card.Body className="p-3">
-                {/* Stacked Volume Mix Bar */}
-                <div className="mb-3">
-                  <div className="d-flex justify-content-between small text-muted mb-1">
-                    <span>
-                      <strong>{ytdTotals.run_miles || 0} mi</strong> Running ({ytdTotals.run_sessions || 0}x) +{' '}
-                      <strong>{ytdTotals.cycle_miles || 0} mi</strong> Cycling ({ytdTotals.cycle_sessions || 0}x)
-                    </span>
-                    <span>{ytdTotals.hours || 0} hrs total</span>
-                  </div>
-                  <div className="modality-mix-bar" role="img" aria-label="2026 mileage distribution across Outdoor Run, Treadmill Run, Peloton, and Outdoor Cycle">
-                    {modalities.map((mod) => (
-                      <div
-                        key={mod.id}
-                        style={{
-                          width: `${Math.max(mod.share_miles_pct, mod.miles_ytd > 0 ? 4 : 0)}%`,
-                          backgroundColor: mod.color,
-                        }}
-                        title={`${mod.label}: ${mod.miles_ytd} mi (${mod.share_miles_pct}%)`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* 4 Modality Cards */}
-                <Row className="g-2 g-md-3">
-                  {modalities.map((mod) => (
-                    <Col xs={12} md={6} key={mod.id}>
-                      <div
-                        className="p-3 bg-light rounded-3 border h-100"
-                        style={{ borderLeft: `4px solid ${mod.color}` }}
-                      >
-                        <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                          <div>
-                            <div className="fw-bold text-dark">{mod.label}</div>
-                            <div className="text-muted" style={{ fontSize: '0.78rem' }}>{mod.subtitle}</div>
-                          </div>
-                          <Badge bg={mod.status_variant || 'secondary'}>{mod.status_badge}</Badge>
-                        </div>
-
-                        <Row className="g-2 my-2 text-center">
-                          <Col xs={4}>
-                            <div className="bg-white rounded-2 p-2 border">
-                              <div className="text-muted" style={{ fontSize: '0.68rem' }}>2026 Miles</div>
-                              <div className="fw-bold text-dark small">{mod.miles_ytd} mi</div>
-                            </div>
-                          </Col>
-                          <Col xs={4}>
-                            <div className="bg-white rounded-2 p-2 border">
-                              <div className="text-muted" style={{ fontSize: '0.68rem' }}>Sessions</div>
-                              <div className="fw-bold text-dark small">{mod.sessions_ytd} ({mod.hours_ytd}h)</div>
-                            </div>
-                          </Col>
-                          <Col xs={4}>
-                            <div className="bg-white rounded-2 p-2 border">
-                              <div className="text-muted" style={{ fontSize: '0.68rem' }}>Avg Speed</div>
-                              <div className="fw-bold small" style={{ color: mod.color }}>
-                                {mod.avg_speed_mph ? `${mod.avg_speed_mph} mph` : '—'}
-                              </div>
-                            </div>
-                          </Col>
-                        </Row>
-
-                        <div className="d-flex flex-wrap justify-content-between gap-2 small text-muted">
-                          <span>
-                            {mod.avg_pace ? `Avg Pace: ${mod.avg_pace}` : `Share: ${mod.share_miles_pct}% of mi`}
-                            {mod.avg_hr ? ` • ${mod.avg_hr} bpm` : ''}
-                          </span>
-                          <span>
-                            30d: <strong>{mod.miles_30d} mi</strong> ({mod.sessions_30d}x)
-                            {mod.last_date ? ` • Last ${mod.last_date}` : ''}
-                          </span>
-                        </div>
-                        {!isSimple && mod.role_note && (
-                          <div className="small text-secondary mt-2 pt-2 border-top">{mod.role_note}</div>
-                        )}
-                      </div>
-                    </Col>
-                  ))}
-                </Row>
-              </Card.Body>
-            </Card>
-          )}
-
-          {/* Section B: Speed & Pace Trends */}
-          {speed_trends && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                <span className="fw-bold small">⚡ Speed &amp; Pace Trends</span>
-                <div className="d-flex flex-wrap gap-1" role="group" aria-label="Speed chart modality filter">
-                  {[
-                    { key: 'monthly_runs', label: 'Monthly Runs' },
-                    { key: 'recent_runs', label: 'Recent 12 Runs' },
-                    { key: 'cycling', label: 'Cycling (mph)' },
-                  ].map((opt) => (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      className={`btn btn-sm ${speedChartMode === opt.key ? 'btn-primary' : 'btn-outline-light'}`}
-                      style={{ fontSize: '0.75rem', padding: '0.2rem 0.55rem' }}
-                      onClick={() => setSpeedChartMode(opt.key)}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </Card.Header>
-              <Card.Body className="p-3">
-                {/* 4 Compact Speed KPI Tiles */}
-                <Row className="g-2 mb-3">
-                  <Col xs={6} lg={3}>
-                    <div className="p-2 px-3 bg-light rounded-3 border h-100">
-                      <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.68rem' }}>
-                        Outdoor Run (30d)
-                      </div>
-                      <div className="fw-bold fs-5 text-primary">
-                        {speedSummary.outdoor_run?.current_mph || '—'} mph
-                      </div>
-                      <div className="small text-muted">
-                        {speedSummary.outdoor_run?.current_pace || '—'}{' '}
-                        {speedSummary.outdoor_run?.delta_pct !== null && speedSummary.outdoor_run?.delta_pct !== undefined && (
-                          <span className={speedSummary.outdoor_run.delta_pct >= 0 ? 'text-success fw-semibold' : 'text-danger fw-semibold'}>
-                            ({speedSummary.outdoor_run.delta_pct >= 0 ? '+' : ''}{speedSummary.outdoor_run.delta_pct}%)
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </Col>
-
-                  <Col xs={6} lg={3}>
-                    <div className="p-2 px-3 bg-light rounded-3 border h-100">
-                      <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.68rem' }}>
-                        Treadmill Base (30d)
-                      </div>
-                      <div className="fw-bold fs-5" style={{ color: MODALITY_COLORS.treadmill_run }}>
-                        {speedSummary.treadmill_run?.current_mph || '—'} mph
-                      </div>
-                      <div className="small text-muted">
-                        {speedSummary.treadmill_run?.current_pace || '—'} • Z2 Cap
-                      </div>
-                    </div>
-                  </Col>
-
-                  <Col xs={6} lg={3}>
-                    <div className="p-2 px-3 bg-light rounded-3 border h-100">
-                      <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.68rem' }}>
-                        Peloton Avg / Peak
-                      </div>
-                      <div className="fw-bold fs-5" style={{ color: MODALITY_COLORS.peloton }}>
-                        {speedSummary.peloton?.ytd_mph || '—'} mph
-                      </div>
-                      <div className="small text-muted">
-                        Peak {speedSummary.peloton?.best_mph || '—'} mph ({speedSummary.peloton?.sessions_ytd || 0} rides)
-                      </div>
-                    </div>
-                  </Col>
-
-                  <Col xs={6} lg={3}>
-                    <div className="p-2 px-3 bg-light rounded-3 border h-100">
-                      <div className="text-muted fw-semibold text-uppercase" style={{ fontSize: '0.68rem' }}>
-                        Allez Outdoor Avg
-                      </div>
-                      <div className="fw-bold fs-5" style={{ color: MODALITY_COLORS.outdoor_cycle }}>
-                        {speedSummary.outdoor_cycle?.ytd_mph || '—'} mph
-                      </div>
-                      <div className="small text-muted">
-                        Peak {speedSummary.outdoor_cycle?.best_mph || '—'} mph ({speedSummary.outdoor_cycle?.sessions_ytd || 0} rides)
-                      </div>
-                    </div>
-                  </Col>
-                </Row>
-
-                {/* Responsive SVG Speed Chart */}
-                <SpeedTrendChart speedTrends={speed_trends} mode={speedChartMode} />
-
-                {/* Chart Legend & Race Pace Callout */}
-                <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top small">
-                  <div className="d-flex flex-wrap gap-3">
-                    {speedChartMode === 'cycling' ? (
-                      <>
-                        <span className="d-inline-flex align-items-center gap-1">
-                          <span className="status-dot" style={{ backgroundColor: MODALITY_COLORS.peloton }} />
-                          Peloton Indoor
-                        </span>
-                        <span className="d-inline-flex align-items-center gap-1">
-                          <span className="status-dot" style={{ backgroundColor: MODALITY_COLORS.outdoor_cycle }} />
-                          Outdoor Cycle (Allez)
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="d-inline-flex align-items-center gap-1">
-                          <span className="status-dot" style={{ backgroundColor: MODALITY_COLORS.outdoor_run }} />
-                          Outdoor Run
-                        </span>
-                        <span className="d-inline-flex align-items-center gap-1">
-                          <span className="status-dot" style={{ backgroundColor: MODALITY_COLORS.treadmill_run }} />
-                          Treadmill Run
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  {speedSummary.outdoor_run?.fastest_recent_pace && (
-                    <span className="text-muted">
-                      Peak Recent Run: <strong className="text-dark">{speedSummary.outdoor_run.fastest_recent_pace}</strong>{' '}
-                      ({speedSummary.outdoor_run.fastest_recent_title}) vs{' '}
-                      <strong className="text-success">{speed_trends.goal_pace}</strong> HM target
-                    </span>
-                  )}
-                </div>
-              </Card.Body>
-            </Card>
-          )}
-
-          {/* Section C: 2026 Monthly Endurance Tracker */}
-          {monthlyList.length > 0 && (
-            <Card className="shadow-sm border-0 mb-3">
-              <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                <span className="fw-bold small">📅 {monthly_tracker?.year || 2026} Monthly Endurance Tracker</span>
-                <div className="d-flex flex-wrap gap-2">
-                  {monthly_tracker?.best_run_month && (
-                    <Badge bg="success">
-                      Top Run Mo: {monthly_tracker.best_run_month.label.split(' ')[0]} ({monthly_tracker.best_run_month.miles} mi)
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 2: AT-RISK SENTINEL & WHAT-IF ACWR SIMULATOR               */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'at_risk' && (
+            <>
+              {atRiskItems.length > 0 && (
+                <Card className="shadow-sm border-0 mb-3">
+                  <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                    <span className="fw-bold small">🛡️ At-Risk Stats &amp; Recovery Progress</span>
+                    <Badge bg={isAtRiskActive ? 'danger' : 'success'}>
+                      {isAtRiskActive
+                        ? `${at_risk_focus.active_at_risk_count} Active Watch`
+                        : 'All Durability Stats Safe'}
                     </Badge>
-                  )}
-                </div>
-              </Card.Header>
-              <Card.Body className="p-3">
-                {/* Stacked Monthly Bar Chart */}
-                <MonthlyStackedBarChart months={monthlyList} selectedMonth={selectedMonth} />
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    <Row className="g-3">
+                      {atRiskItems.map((item) => {
+                        const badgeBg = STATUS_VARIANT[item.status] || 'secondary';
+                        const isWatch = item.status === 'watch';
+                        return (
+                          <Col lg={6} key={item.id}>
+                            <div className="at-risk-focus-card p-3 rounded-3 border h-100 d-flex flex-column">
+                              <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <div>
+                                  <h2 className="h6 fw-bold mb-0">{item.title}</h2>
+                                  <div className="small text-muted">{item.gap_summary}</div>
+                                </div>
+                                <Badge bg={badgeBg} text={isWatch ? 'dark' : 'white'}>
+                                  {item.status_label}
+                                </Badge>
+                              </div>
 
-                {/* Legend */}
-                <div className="d-flex flex-wrap justify-content-center gap-3 small text-muted my-2">
-                  {MODALITY_LEGEND.map((item) => (
-                    <span key={item.id} className="d-inline-flex align-items-center gap-1">
-                      <span className="status-dot" style={{ backgroundColor: item.color }} />
-                      {item.label}
+                              <div className="d-flex flex-wrap align-items-baseline gap-2 my-1">
+                                <span
+                                  className="h4 fw-bold mb-0"
+                                  style={{
+                                    color:
+                                      item.status === 'at_risk'
+                                        ? '#bb2d3b'
+                                        : item.status === 'watch'
+                                          ? '#92400e'
+                                          : '#146c43',
+                                  }}
+                                >
+                                  {item.current_display}
+                                </span>
+                                <span className="small text-muted">Target: {item.target_display}</span>
+                              </div>
+                              {item.delta_label && (
+                                <div className="small fw-semibold text-primary mb-1">{item.delta_label}</div>
+                              )}
+
+                              <AtRiskTrendChart item={item} />
+
+                              <div className="small mt-2">
+                                {item.recovery_plan && (
+                                  <div className="mb-2">
+                                    <div className="fw-bold text-dark mb-1">Recovery Plan (Path to Green):</div>
+                                    <p className="text-muted mb-0">{item.recovery_plan}</p>
+                                  </div>
+                                )}
+                                {Array.isArray(item.progress_wins) && item.progress_wins.length > 0 && (
+                                  <div className="p-2 bg-white rounded-2 border">
+                                    <div className="fw-bold text-success mb-1">Early Progress Signals:</div>
+                                    <ul className="ps-3 mb-0 text-dark">
+                                      {item.progress_wins.map((sig, i) => (
+                                        <li key={i}>{sig}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </Col>
+                        );
+                      })}
+                    </Row>
+                  </Card.Body>
+                </Card>
+              )}
+
+              <AcwrWhatIfSimulator simInputs={today_mission?.acwr_simulator_inputs} />
+            </>
+          )}
+
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 3: MULTI-SPORT TRENDS & 2026 MONTHLY TRACKER               */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'trends' && (
+            <>
+              {/* Section A: Multi-Sport Modality Tracking */}
+              {modalityList.length > 0 && (
+                <Card className="shadow-sm border-0 mb-3">
+                  <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                    <span className="fw-bold small">
+                      🔀 {modality_tracking?.year || 2026} Multi-Sport Tracking (Runs, Treadmill, Peloton &amp; Allez)
                     </span>
-                  ))}
-                </div>
-
-                {/* Interactive Month Selector Pills */}
-                <div className="d-flex flex-wrap gap-1 justify-content-center my-2" role="group" aria-label="Select month to inspect">
-                  {monthlyList.map((m) => (
-                    <button
-                      key={m.month}
-                      type="button"
-                      className={`month-pill-btn ${m.month === selectedMonth ? 'is-selected' : ''}`}
-                      onClick={() => setSelectedMonth(m.month)}
-                      aria-pressed={m.month === selectedMonth}
-                    >
-                      {m.label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Selected Month Inspector */}
-                {selectedMonthData && (
-                  <div className="p-3 bg-light rounded-3 border my-3">
-                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                      <strong className="text-primary">{selectedMonthData.full_label} Breakdown</strong>
-                      <span className="small text-muted">
-                        <strong>{selectedMonthData.total_miles} mi</strong> total • {selectedMonthData.total_sessions} sessions • {selectedMonthData.total_hours} hrs
-                      </span>
+                    <div className="d-flex flex-wrap gap-2">
+                      <Badge bg="light" text="dark">
+                        {ytdTotals.miles} mi YTD ({ytdTotals.sessions} sessions)
+                      </Badge>
+                      <Badge
+                        bg={STATUS_VARIANT[hybridGuardrail.status] || 'success'}
+                        text={hybridGuardrail.status === 'watch' ? 'dark' : 'white'}
+                      >
+                        48h Sep: {hybridGuardrail.label || 'Clear'}
+                      </Badge>
                     </div>
-                    <Row className="g-2 small">
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    <div className="mb-3">
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>YTD Distance Share ({ytdTotals.run_miles} mi Run / {ytdTotals.cycle_miles} mi Cycle)</span>
+                        <span>{ytdTotals.hours} total hrs</span>
+                      </div>
+                      <div className="modality-mix-bar" role="img" aria-label="2026 distance distribution across all four modalities">
+                        {modalityList.map((m) =>
+                          m.share_pct > 0 ? (
+                            <div
+                              key={m.id}
+                              style={{ width: `${Math.max(2, m.share_pct)}%`, backgroundColor: m.color }}
+                              title={`${m.label}: ${m.ytd_miles} mi (${m.share_pct}%)`}
+                            />
+                          ) : null
+                        )}
+                      </div>
+                    </div>
+
+                    <Row className="g-2">
+                      {modalityList.map((m) => (
+                        <Col xs={6} lg={3} key={m.id}>
+                          <div
+                            className="p-3 bg-light rounded-3 border h-100"
+                            style={{ borderTop: `4px solid ${m.color}` }}
+                          >
+                            <div className="d-flex justify-content-between align-items-center mb-1">
+                              <span className="fw-bold small">{m.label}</span>
+                              <Badge bg="secondary">{m.share_pct}%</Badge>
+                            </div>
+                            <div className="h4 fw-bold mb-0" style={{ color: m.color }}>
+                              {m.ytd_miles} mi
+                            </div>
+                            <div className="small text-muted mb-2">
+                              {m.ytd_sessions} sessions • {m.ytd_hours} hrs
+                            </div>
+                            <div className="small">
+                              <div>
+                                <strong>Avg:</strong>{' '}
+                                {m.is_running
+                                  ? `${m.avg_pace} (${m.avg_speed_mph || '—'} mph)`
+                                  : (m.avg_speed_mph ? `${m.avg_speed_mph} mph` : '—')}
+                              </div>
+                              <div className="text-muted">
+                                Last 30d: <strong>{m.recent_30d_miles} mi</strong> ({m.recent_30d_sessions}x)
+                              </div>
+                              <div className="text-muted">
+                                Last: {m.last_session_date || 'No 2026 log'}
+                              </div>
+                            </div>
+                          </div>
+                        </Col>
+                      ))}
+                    </Row>
+                  </Card.Body>
+                </Card>
+              )}
+
+              {/* Section B: Speed Trends */}
+              {speed_trends && (
+                <Card className="shadow-sm border-0 mb-3">
+                  <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                    <span className="fw-bold small">⚡ Speed &amp; Pace Trends (Tap Points to Inspect)</span>
+                    <div className="view-mode-toggle" role="group" aria-label="Speed trend chart mode">
+                      <button
+                        type="button"
+                        className={speedMode === 'monthly_runs' ? 'active' : ''}
+                        onClick={() => setSpeedMode('monthly_runs')}
+                        aria-pressed={speedMode === 'monthly_runs'}
+                      >
+                        Monthly Avg
+                      </button>
+                      <button
+                        type="button"
+                        className={speedMode === 'recent_runs' ? 'active' : ''}
+                        onClick={() => setSpeedMode('recent_runs')}
+                        aria-pressed={speedMode === 'recent_runs'}
+                      >
+                        Recent 12 Runs
+                      </button>
+                      <button
+                        type="button"
+                        className={speedMode === 'cycling' ? 'active' : ''}
+                        onClick={() => setSpeedMode('cycling')}
+                        aria-pressed={speedMode === 'cycling'}
+                      >
+                        Cycling (mph)
+                      </button>
+                    </div>
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    <Row className="g-2 mb-3">
                       <Col xs={6} md={3}>
-                        <div className="bg-white p-2 rounded-2 border">
-                          <div className="fw-semibold" style={{ color: MODALITY_COLORS.outdoor_run }}>Outdoor Run</div>
-                          <div className="fw-bold text-dark">{selectedMonthData.outdoor_run.miles} mi ({selectedMonthData.outdoor_run.sessions}x)</div>
-                          <div className="text-muted">
-                            {selectedMonthData.outdoor_run.avg_speed_mph
-                              ? `${selectedMonthData.outdoor_run.avg_speed_mph} mph (${selectedMonthData.outdoor_run.avg_pace})`
-                              : 'No sessions'}
+                        <div className="p-2 bg-light rounded-2 border h-100">
+                          <div className="small text-muted">Outdoor Run (30d)</div>
+                          <div className="fw-bold text-primary">
+                            {speedSummary.outdoor_run?.recent_30d_mph ? `${speedSummary.outdoor_run.recent_30d_mph} mph` : '—'}
+                          </div>
+                          <div className="small text-muted">{speedSummary.outdoor_run?.recent_30d_pace || '—'}</div>
+                        </div>
+                      </Col>
+                      <Col xs={6} md={3}>
+                        <div className="p-2 bg-light rounded-2 border h-100">
+                          <div className="small text-muted">Outdoor Trend vs 60d</div>
+                          <div
+                            className="fw-bold"
+                            style={{
+                              color:
+                                (speedSummary.outdoor_run?.delta_mph ?? 0) >= 0 ? '#146c43' : '#bb2d3b',
+                            }}
+                          >
+                            {speedSummary.outdoor_run?.delta_pct !== null && speedSummary.outdoor_run?.delta_pct !== undefined
+                              ? `${speedSummary.outdoor_run.delta_pct >= 0 ? '+' : ''}${speedSummary.outdoor_run.delta_pct}%`
+                              : 'Steady'}
+                          </div>
+                          <div className="small text-muted">
+                            {speedSummary.outdoor_run?.delta_mph !== null && speedSummary.outdoor_run?.delta_mph !== undefined
+                              ? `${speedSummary.outdoor_run.delta_mph >= 0 ? '+' : ''}${speedSummary.outdoor_run.delta_mph} mph`
+                              : 'Baseline'}
                           </div>
                         </div>
                       </Col>
                       <Col xs={6} md={3}>
-                        <div className="bg-white p-2 rounded-2 border">
-                          <div className="fw-semibold" style={{ color: MODALITY_COLORS.treadmill_run }}>Treadmill Run</div>
-                          <div className="fw-bold text-dark">{selectedMonthData.treadmill_run.miles} mi ({selectedMonthData.treadmill_run.sessions}x)</div>
-                          <div className="text-muted">
-                            {selectedMonthData.treadmill_run.avg_speed_mph
-                              ? `${selectedMonthData.treadmill_run.avg_speed_mph} mph (${selectedMonthData.treadmill_run.avg_pace})`
-                              : 'No sessions'}
+                        <div className="p-2 bg-light rounded-2 border h-100">
+                          <div className="small text-muted">Treadmill Base (30d)</div>
+                          <div className="fw-bold" style={{ color: MODALITY_COLORS.treadmill_run }}>
+                            {speedSummary.treadmill_run?.recent_30d_mph ? `${speedSummary.treadmill_run.recent_30d_mph} mph` : '—'}
                           </div>
+                          <div className="small text-muted">{speedSummary.treadmill_run?.recent_30d_pace || '—'}</div>
                         </div>
                       </Col>
                       <Col xs={6} md={3}>
-                        <div className="bg-white p-2 rounded-2 border">
-                          <div className="fw-semibold" style={{ color: MODALITY_COLORS.peloton }}>Peloton</div>
-                          <div className="fw-bold text-dark">{selectedMonthData.peloton.miles} mi ({selectedMonthData.peloton.sessions}x)</div>
-                          <div className="text-muted">
-                            {selectedMonthData.peloton.avg_speed_mph
-                              ? `${selectedMonthData.peloton.avg_speed_mph} mph avg`
-                              : 'No rides'}
+                        <div className="p-2 bg-light rounded-2 border h-100">
+                          <div className="small text-muted">Cycling Speed (YTD)</div>
+                          <div className="fw-bold" style={{ color: MODALITY_COLORS.peloton }}>
+                            {speedSummary.peloton?.ytd_avg_mph ? `${speedSummary.peloton.ytd_avg_mph} mph` : '—'}
                           </div>
-                        </div>
-                      </Col>
-                      <Col xs={6} md={3}>
-                        <div className="bg-white p-2 rounded-2 border">
-                          <div className="fw-semibold" style={{ color: MODALITY_COLORS.outdoor_cycle }}>Outdoor Cycle</div>
-                          <div className="fw-bold text-dark">{selectedMonthData.outdoor_cycle.miles} mi ({selectedMonthData.outdoor_cycle.sessions}x)</div>
-                          <div className="text-muted">
-                            {selectedMonthData.outdoor_cycle.avg_speed_mph
-                              ? `${selectedMonthData.outdoor_cycle.avg_speed_mph} mph avg`
-                              : 'No rides'}
+                          <div className="small text-muted">
+                            Peloton • Allez {speedSummary.outdoor_cycle?.ytd_avg_mph ? `${speedSummary.outdoor_cycle.ytd_avg_mph} mph` : '—'}
                           </div>
                         </div>
                       </Col>
                     </Row>
-                  </div>
-                )}
 
-                {/* Full Monthly Table (Desktop) */}
-                <div className="d-none d-md-block">
-                  <Table responsive hover size="sm" className="mb-0 align-middle small">
-                    <thead className="bg-light">
-                      <tr>
-                        <th className="ps-3">Month</th>
-                        <th>Total</th>
-                        <th>Outdoor Run</th>
-                        <th>Treadmill Run</th>
-                        <th>Peloton</th>
-                        <th>Outdoor Cycle</th>
-                        <th className="pe-3 text-end">Run Avg</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[...activeMonthlyList].reverse().map((m) => (
-                        <tr
-                          key={m.month}
-                          className={m.month === selectedMonth ? 'table-primary bg-opacity-25' : ''}
-                        >
-                          <td className="ps-3 fw-bold text-nowrap">{m.full_label}</td>
-                          <td className="fw-semibold text-nowrap">
-                            {m.total_miles} mi <span className="text-muted fw-normal">({m.total_sessions}x)</span>
-                          </td>
-                          <td className="text-nowrap">
-                            {m.outdoor_run.miles > 0
-                              ? `${m.outdoor_run.miles} mi (${m.outdoor_run.avg_speed_mph} mph)`
-                              : '—'}
-                          </td>
-                          <td className="text-nowrap">
-                            {m.treadmill_run.miles > 0
-                              ? `${m.treadmill_run.miles} mi (${m.treadmill_run.avg_speed_mph} mph)`
-                              : '—'}
-                          </td>
-                          <td className="text-nowrap">
-                            {m.peloton.miles > 0
-                              ? `${m.peloton.miles} mi (${m.peloton.avg_speed_mph} mph)`
-                              : '—'}
-                          </td>
-                          <td className="text-nowrap">
-                            {m.outdoor_cycle.miles > 0
-                              ? `${m.outdoor_cycle.miles} mi (${m.outdoor_cycle.avg_speed_mph} mph)`
-                              : '—'}
-                          </td>
-                          <td className="pe-3 text-end text-nowrap fw-medium text-primary">
-                            {m.combined_run_mph ? `${m.combined_run_mph} mph (${m.combined_run_pace})` : '—'}
-                          </td>
-                        </tr>
+                    <SpeedTrendChart speedTrends={speed_trends} mode={speedMode} />
+                  </Card.Body>
+                </Card>
+              )}
+
+              {/* Section C: 2026 Monthly Endurance Tracker */}
+              {monthlyList.length > 0 && (
+                <Card className="shadow-sm border-0 mb-3">
+                  <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                    <span className="fw-bold small">📅 {monthly_tracker?.year || 2026} Monthly Endurance Tracker</span>
+                    {monthly_tracker?.best_run_month && (
+                      <Badge bg="success">
+                        Top Run Mo: {monthly_tracker.best_run_month.label.split(' ')[0]} ({monthly_tracker.best_run_month.miles} mi)
+                      </Badge>
+                    )}
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    <MonthlyStackedBarChart
+                      months={monthlyList}
+                      selectedMonth={selectedMonth}
+                      onSelectMonth={setSelectedMonth}
+                    />
+
+                    <div className="d-flex flex-wrap justify-content-center gap-3 small text-muted my-2">
+                      {MODALITY_LEGEND.map((item) => (
+                        <span key={item.id} className="d-inline-flex align-items-center gap-1">
+                          <span className="status-dot" style={{ backgroundColor: item.color }} />
+                          {item.label}
+                        </span>
                       ))}
-                    </tbody>
-                  </Table>
-                </div>
-
-                {/* Mobile Compact Monthly Cards */}
-                <div className="d-md-none d-flex flex-column gap-2">
-                  {[...activeMonthlyList].reverse().slice(0, isSimple ? 4 : activeMonthlyList.length).map((m) => (
-                    <div key={m.month} className="p-2 px-3 bg-light rounded-3 border small">
-                      <div className="d-flex justify-content-between align-items-center mb-1">
-                        <strong className="text-dark">{m.full_label}</strong>
-                        <Badge bg="dark">{m.total_miles} mi • {m.total_sessions}x</Badge>
-                      </div>
-                      <div className="d-flex flex-wrap gap-2 text-muted" style={{ fontSize: '0.78rem' }}>
-                        {m.outdoor_run.miles > 0 && <span>Out: <strong>{m.outdoor_run.miles}m</strong> @ {m.outdoor_run.avg_speed_mph}</span>}
-                        {m.treadmill_run.miles > 0 && <span>TM: <strong>{m.treadmill_run.miles}m</strong> @ {m.treadmill_run.avg_speed_mph}</span>}
-                        {m.peloton.miles > 0 && <span>Peloton: <strong>{m.peloton.miles}m</strong></span>}
-                        {m.outdoor_cycle.miles > 0 && <span>Allez: <strong>{m.outdoor_cycle.miles}m</strong></span>}
-                      </div>
                     </div>
+
+                    <div className="d-flex flex-wrap gap-1 justify-content-center my-2" role="group" aria-label="Select month to inspect">
+                      {monthlyList.map((m) => (
+                        <button
+                          key={m.month}
+                          type="button"
+                          className={`month-pill-btn ${m.month === selectedMonth ? 'is-selected' : ''}`}
+                          onClick={() => setSelectedMonth(m.month)}
+                          aria-pressed={m.month === selectedMonth}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {selectedMonthData && (
+                      <div className="p-3 bg-light rounded-3 border my-3">
+                        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                          <strong className="text-primary">{selectedMonthData.full_label} Breakdown</strong>
+                          <span className="small text-muted">
+                            <strong>{selectedMonthData.total_miles} mi</strong> total • {selectedMonthData.total_sessions} sessions • {selectedMonthData.total_hours} hrs
+                          </span>
+                        </div>
+                        <Row className="g-2 small">
+                          {MODALITY_LEGEND.map((mod) => {
+                            const mData = selectedMonthData[mod.id] || {};
+                            return (
+                              <Col xs={6} md={3} key={mod.id}>
+                                <div className="bg-white p-2 rounded-2 border">
+                                  <div className="fw-semibold" style={{ color: mod.color }}>{mod.label}</div>
+                                  <div className="fw-bold">{mData.miles || 0} mi ({mData.sessions || 0}x)</div>
+                                  <div className="text-muted">
+                                    {mod.id.includes('run')
+                                      ? (mData.avg_pace && mData.avg_pace !== '—' ? mData.avg_pace : '—')
+                                      : (mData.avg_speed_mph ? `${mData.avg_speed_mph} mph` : '—')}
+                                  </div>
+                                </div>
+                              </Col>
+                            );
+                          })}
+                        </Row>
+                      </div>
+                    )}
+
+                    <div className="d-none d-md-block">
+                      <Table hover responsive size="sm" className="mb-0 align-middle small">
+                        <thead className="bg-light">
+                          <tr>
+                            <th>Month</th>
+                            <th>Total</th>
+                            <th>Outdoor Run</th>
+                            <th>Treadmill</th>
+                            <th>Peloton</th>
+                            <th>Outdoor Cycle</th>
+                            <th>Avg Run Speed</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {[...monthlyList].reverse().map((m) => (
+                            <tr
+                              key={m.month}
+                              className={m.month === selectedMonth ? 'table-primary' : ''}
+                              onClick={() => setSelectedMonth(m.month)}
+                              style={{ cursor: 'pointer' }}
+                            >
+                              <td className="fw-semibold">{m.full_label}</td>
+                              <td className="fw-bold">{m.total_miles} mi</td>
+                              <td>{m.outdoor_run.miles} mi ({m.outdoor_run.sessions}x)</td>
+                              <td>{m.treadmill_run.miles} mi ({m.treadmill_run.sessions}x)</td>
+                              <td>{m.peloton.miles} mi ({m.peloton.sessions}x)</td>
+                              <td>{m.outdoor_cycle.miles} mi ({m.outdoor_cycle.sessions}x)</td>
+                              <td>{m.avg_run_speed_mph ? `${m.avg_run_speed_mph} mph (${m.avg_run_pace})` : '—'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </Card.Body>
+                </Card>
+              )}
+            </>
+          )}
+
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 4: RACE COUNTDOWN, HM SPLIT PLANNER & 2027 ROADMAP         */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'race' && (
+            <>
+              <HalfMarathonPlanner raceProjection={race_projection} />
+
+              <Card className="shadow-sm border-0 mb-3">
+                <Card.Header className="bg-dark text-white fw-bold small py-2 px-3">
+                  🗺️ 2027 Multi-Milestone Endurance Roadmap
+                </Card.Header>
+                <Card.Body className="p-3">
+                  <Row className="g-3">
+                    {roadmap_2027?.map((milestone, idx) => (
+                      <Col md={4} key={idx}>
+                        <Card className="h-100 border">
+                          <Card.Body className="d-flex flex-column p-3">
+                            <div className="d-flex justify-content-between align-items-center mb-2">
+                              <Badge bg={idx === 0 ? 'primary' : 'secondary'}>{milestone.target_date}</Badge>
+                              <span className="fw-bold text-success small">{milestone.goal_pace}</span>
+                            </div>
+                            <h2 className="h6 fw-bold mb-1">{milestone.milestone}</h2>
+                            <div className="h5 text-primary fw-bold mb-2">{milestone.goal_time}</div>
+                            <div className="small mb-2">
+                              <Badge bg="light" text="dark" className="border">{milestone.status}</Badge>
+                            </div>
+                            <p className="text-muted small flex-grow-1 mb-0">{milestone.strategy}</p>
+                          </Card.Body>
+                        </Card>
+                      </Col>
+                    ))}
+                  </Row>
+                </Card.Body>
+              </Card>
+            </>
+          )}
+
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 5: AEROBIC ENGINE, 80/20 BALANCE & BENCHMARKS              */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'engine' && (
+            <>
+              <TrainingBalancePanel trainingBalance={training_balance} />
+
+              <Card className="shadow-sm border-0 mb-3">
+                <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
+                  <span className="fw-bold small">📈 Aerobic Decoupling Benchmarks (&lt; 5% Coupled Standard)</span>
+                  <Badge bg="success">Best: 1.98% Drift</Badge>
+                </Card.Header>
+                <Card.Body className="p-3">
+                  <Row className="g-3">
+                    {benchmarks?.map((b, idx) => (
+                      <Col md={6} key={idx}>
+                        <div className="p-3 border rounded-3 h-100">
+                          <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                              <h2 className="h6 fw-bold mb-0">{b.title}</h2>
+                              <small className="text-muted">{b.date} • {b.footwear}</small>
+                            </div>
+                            <Badge bg={b.decoupling_pct <= 5.0 ? 'success' : 'secondary'}>
+                              {b.grade}
+                            </Badge>
+                          </div>
+                          <Row className="g-2 text-center my-2">
+                            <Col xs={4}>
+                              <div className="bg-light rounded p-2">
+                                <div className="small text-muted">Distance</div>
+                                <div className="fw-bold small">{b.distance_miles} mi</div>
+                              </div>
+                            </Col>
+                            <Col xs={4}>
+                              <div className="bg-light rounded p-2">
+                                <div className="small text-muted">EF Score</div>
+                                <div className="fw-bold small text-primary">{b.efficiency_factor}</div>
+                              </div>
+                            </Col>
+                            <Col xs={4}>
+                              <div className="bg-light rounded p-2">
+                                <div className="small text-muted">Drift</div>
+                                <div className="fw-bold small text-success">{b.decoupling_pct}%</div>
+                              </div>
+                            </Col>
+                          </Row>
+                          <div className="small text-muted mb-1">
+                            <strong>Duration:</strong> {b.duration} • <strong>Pace:</strong> {b.pace} • <strong>Avg HR:</strong> {b.avg_hr} bpm
+                          </div>
+                          <p className="small mb-0">{b.notes}</p>
+                        </div>
+                      </Col>
+                    ))}
+                  </Row>
+                </Card.Body>
+              </Card>
+
+              <Card className="shadow-sm border-0 mb-3">
+                <Card.Body className="p-3">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h2 className="h6 fw-bold mb-0">📚 Protocol Standards &amp; Metric Definitions</h2>
+                      <small className="text-muted">Efficiency Factor, Pa:HR Decoupling, ACWR &amp; 48-Hour Rule</small>
+                    </div>
+                    <Button
+                      variant="outline-primary"
+                      size="sm"
+                      onClick={() => setShowStandards((s) => !s)}
+                      aria-expanded={showStandards}
+                    >
+                      {showStandards ? 'Hide reference' : 'Show reference'}
+                    </Button>
+                  </div>
+                  {showStandards && (
+                    <Row className="g-3 mt-2 pt-2 border-top small text-muted">
+                      <Col md={6}>
+                        <ul className="mb-0">
+                          <li className="mb-1"><strong>Efficiency Factor (EF):</strong> Speed (m/min) ÷ Avg HR. Rising EF at identical HR proves aerobic adaptation.</li>
+                          <li><strong>Aerobic Decoupling (Pa:HR):</strong> Drift between 1st-half and 2nd-half EF on 45+ minute sessions. &lt; 5% confirms aerobic durability.</li>
+                        </ul>
+                      </Col>
+                      <Col md={6}>
+                        <ul className="mb-0">
+                          <li className="mb-1"><strong>Tendon ACWR:</strong> Acute 7d ÷ Chronic 28d weighted minimalist running load. Safe remodeling band: 0.80–1.30.</li>
+                          <li><strong>48-Hour Hard-Leg Separation:</strong> Zero high-intensity Peloton/Allez sessions within 48h of key Tempo or Long Runs.</li>
+                        </ul>
+                      </Col>
+                    </Row>
+                  )}
+                </Card.Body>
+              </Card>
+            </>
+          )}
+
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 6: TENDON ARMOR & DOWNHILL STRESS                          */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'armor' && (
+            <>
+              <Card className="shadow-sm border-0 mb-3">
+                <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
+                  <span className="fw-bold small">🦴 Zero-Drop Achilles Tendon Armor Protocol</span>
+                  <Badge bg="success">{scorecard.tendon_armor_streak_days}-Day Streak</Badge>
+                </Card.Header>
+                <Card.Body className="p-3">
+                  <Row className="g-3 mb-3">
+                    <Col md={4}>
+                      <div className="p-3 rounded-3 text-white h-100" style={{ backgroundColor: '#b03200' }}>
+                        <div className="tile-kicker">Daily Eccentrics</div>
+                        <div className="display-5 fw-bold my-1">{scorecard.tendon_armor_streak_days}d</div>
+                        <div className="small">
+                          {scorecard.tendon_armor_reps_per_leg || 15} slow eccentric heel drops/leg every day
+                        </div>
+                      </div>
+                    </Col>
+                    <Col md={4}>
+                      <div className="p-3 bg-light rounded-3 border h-100">
+                        <div className="small fw-bold text-uppercase text-muted mb-2">Last 7 Days Completion</div>
+                        <div className="d-flex gap-1 mb-2">
+                          {armor7d.map((d) => (
+                            <div
+                              key={d.date}
+                              className="flex-fill text-center p-2 rounded-2 fw-bold small"
+                              style={{
+                                backgroundColor: d.done ? '#146c43' : '#e2e8f0',
+                                color: d.done ? '#ffffff' : '#334155',
+                              }}
+                              title={`${d.date}: ${d.done ? 'Completed' : 'Pending'}`}
+                            >
+                              <div>{d.weekday}</div>
+                              <div>{d.done ? '✓' : '·'}</div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="small text-muted">
+                          Zero-drop Achilles collagen remodeling stays strongest with daily mechanical loading.
+                        </div>
+                      </div>
+                    </Col>
+                    <Col md={4}>
+                      <div className="p-3 bg-light rounded-3 border h-100">
+                        <div className="small fw-bold text-uppercase text-muted mb-1">Downhill Eccentric Stress</div>
+                        <div className="h4 fw-bold text-primary mb-1">{training_balance?.downhill_72h_m ?? 0} m (72h)</div>
+                        <div className="small text-muted mb-2">
+                          7-Day Descent: <strong>{training_balance?.downhill_7d_m ?? 0} m</strong> • {training_balance?.downhill_label}
+                        </div>
+                        <Button
+                          variant="outline-primary"
+                          size="sm"
+                          onClick={() => setActiveView('at_risk')}
+                        >
+                          Open What-If ACWR Simulator →
+                        </Button>
+                      </div>
+                    </Col>
+                  </Row>
+                </Card.Body>
+              </Card>
+
+              <TrainingBalancePanel trainingBalance={training_balance} />
+            </>
+          )}
+
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 7: MINIMALIST FOOTWEAR ROTATION                            */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'shoes' && (
+            <Card className="shadow-sm border-0 mb-3">
+              <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
+                <span className="fw-bold small">👟 Minimalist Zero-Drop Footwear Rotation</span>
+                <Badge bg="light" text="dark">Primary: {scorecard.primary_shoe}</Badge>
+              </Card.Header>
+              <Card.Body className="p-3">
+                <Row className="g-3 mb-3">
+                  {shoe_rotation?.map((shoe, idx) => (
+                    <Col md={4} key={idx}>
+                      <div className="p-3 bg-light rounded-3 border h-100">
+                        <div className="d-flex justify-content-between align-items-center mb-2">
+                          <Badge bg={shoe.role.includes('Primary') ? 'primary' : 'secondary'}>
+                            {shoe.role}
+                          </Badge>
+                          <Badge bg={shoe.status === 'Healthy' ? 'success' : 'warning'} text={shoe.status === 'Healthy' ? 'white' : 'dark'}>
+                            {shoe.status}
+                          </Badge>
+                        </div>
+                        <h2 className="h6 fw-bold mb-0">{shoe.name}</h2>
+                        <div className="small text-muted mb-3">{shoe.model}</div>
+                        <div className="d-flex justify-content-between small fw-semibold mb-1">
+                          <span>{shoe.miles} / {shoe.max_miles} mi</span>
+                          <span>{shoe.wear_pct}%</span>
+                        </div>
+                        <div className="progress mb-3" style={{ height: '9px' }}>
+                          <div
+                            className={`progress-bar bg-${shoe.wear_pct > 80 ? 'danger' : shoe.wear_pct > 60 ? 'warning' : 'success'}`}
+                            role="progressbar"
+                            aria-label={`${shoe.name} wear percentage`}
+                            aria-valuenow={Math.min(100, Math.round(shoe.wear_pct || 0))}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            style={{ width: `${Math.min(100, shoe.wear_pct || 0)}%` }}
+                          />
+                        </div>
+                        <div className="small text-muted">
+                          <div><strong>Remaining:</strong> {shoe.remaining_miles} mi</div>
+                          <div><strong>Tendon Multiplier:</strong> {shoe.tendon_multiplier}x</div>
+                          {shoe.notes && <div className="mt-1">{shoe.notes}</div>}
+                        </div>
+                      </div>
+                    </Col>
                   ))}
-                </div>
+                </Row>
+                <Alert variant="light" className="border small mb-0">
+                  <strong>Footwear Philosophy:</strong> {athlete.footwear_philosophy} •{' '}
+                  <strong>Recovery Standard:</strong> {athlete.recovery_standard}
+                </Alert>
               </Card.Body>
             </Card>
           )}
-        </Tab>
 
-        {/* Tab 3: 2027 Race Roadmap (Mobile Cards + Desktop Table) */}
-        <Tab eventKey="roadmap" title="🗺️ Roadmap">
-          {/* Mobile Cards */}
-          <div className="d-md-none d-flex flex-column gap-2">
-            {roadmap_2027?.map((m, idx) => (
-              <Card key={idx} className={`shadow-sm border-0 ${idx === 0 ? 'border-start border-4 border-success' : ''}`}>
+          {/* --------------------------------------------------------------- */}
+          {/* VIEW 8: NO ZERO DAYS HEATMAP, PR TROPHY SHELF & FILTERABLE LOG  */}
+          {/* --------------------------------------------------------------- */}
+          {activeView === 'log' && (
+            <>
+              <ConsistencyHeatmap heatmap={consistency_heatmap} />
+              <PrTrophyShelf trophies={pr_shelf} />
+
+              <Card className="shadow-sm border-0 mb-3">
+                <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                  <span className="fw-bold small">📝 Sanitized Activity Log ({filteredActivities.length} sessions)</span>
+                  <div className="d-flex gap-1" role="group" aria-label="Filter activity log date range">
+                    {['30d', '90d', 'ytd'].map((rng) => (
+                      <button
+                        key={rng}
+                        type="button"
+                        className={`month-pill-btn ${logRangeFilter === rng ? 'is-selected' : ''}`}
+                        onClick={() => setLogRangeFilter(rng)}
+                        aria-pressed={logRangeFilter === rng}
+                      >
+                        {rng.toUpperCase()}
+                      </button>
+                    ))}
+                  </div>
+                </Card.Header>
                 <Card.Body className="p-3">
-                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                    <div>
-                      <div className="fw-bold text-primary">{m.event}</div>
-                      <div className="small text-muted">{m.target_date}</div>
+                  {/* 1-Tap Modality Filter Chips */}
+                  <div className="d-flex flex-wrap gap-1 mb-3" role="group" aria-label="Filter activities by modality">
+                    {[
+                      { id: 'all', label: 'All' },
+                      { id: 'outdoor_run', label: 'Outdoor Run' },
+                      { id: 'treadmill_run', label: 'Treadmill' },
+                      { id: 'peloton', label: 'Peloton' },
+                      { id: 'outdoor_cycle', label: 'Allez' },
+                      { id: 'strength', label: 'Armor' },
+                    ].map((chip) => (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        className={`month-pill-btn ${logModalityFilter === chip.id ? 'is-selected' : ''}`}
+                        onClick={() => setLogModalityFilter(chip.id)}
+                        aria-pressed={logModalityFilter === chip.id}
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {filteredActivities.length === 0 ? (
+                    <div className="text-muted small py-3 text-center">
+                      No sessions match this modality and time window.
                     </div>
-                    <Badge bg="dark" className="px-2 py-1">{m.goal_time}</Badge>
-                  </div>
-                  <div className="d-flex flex-wrap gap-2 small mt-2">
-                    <span className="text-success fw-semibold">{m.goal_pace}</span>
-                    {m.target_vo2 && <span className="text-muted">• VO2 {m.target_vo2}+</span>}
-                    <span className="badge bg-light text-dark border">{m.footwear}</span>
-                  </div>
-                  {!isSimple && m.strategy && (
-                    <div className="small text-muted mt-2 pt-2 border-top">{m.strategy}</div>
+                  ) : (
+                    <Table responsive hover size="sm" className="mb-0 align-middle small">
+                      <thead className="bg-light">
+                        <tr>
+                          <th>Date</th>
+                          <th>Activity</th>
+                          <th>Modality</th>
+                          <th>Distance</th>
+                          <th>Pace / Speed</th>
+                          <th>Duration</th>
+                          <th>Avg HR</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredActivities.map((act, idx) => (
+                          <tr key={`${act.date}-${act.title}-${idx}`}>
+                            <td className="text-nowrap fw-medium">{act.date}</td>
+                            <td className="fw-semibold text-primary">{act.title}</td>
+                            <td>
+                              <span
+                                className="badge text-white"
+                                style={{ backgroundColor: MODALITY_COLORS[act.modality] || '#565e64' }}
+                              >
+                                {act.sport}
+                              </span>
+                            </td>
+                            <td>{act.distance_miles ? `${act.distance_miles} mi` : '—'}</td>
+                            <td className="text-nowrap">
+                              {act.pace ? act.pace : (act.speed_mph ? `${act.speed_mph} mph` : '—')}
+                            </td>
+                            <td>{act.duration}</td>
+                            <td>{act.avg_hr ? `${act.avg_hr} bpm` : '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </Table>
                   )}
                 </Card.Body>
               </Card>
-            ))}
-          </div>
-
-          {/* Desktop Table */}
-          <Card className="d-none d-md-block shadow-sm border-0">
-            <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center">
-              <span className="fw-bold">2027 Macrocycle Race Roadmap</span>
-              <Badge bg="success">Next: {roadmap_2027?.[0]?.target_date || 'April 17, 2027'}</Badge>
-            </Card.Header>
-            <Card.Body className="p-0">
-              <Table responsive hover className="mb-0 align-middle">
-                <thead className="bg-light">
-                  <tr>
-                    <th className="ps-4">Target Date</th>
-                    <th>Event</th>
-                    <th>Goal Time</th>
-                    <th>Pace</th>
-                    <th>VO2</th>
-                    <th>Footwear</th>
-                    <th className="pe-4">Execution</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {roadmap_2027?.map((m, idx) => (
-                    <tr key={idx} className={idx === 0 ? 'table-success bg-opacity-25' : ''}>
-                      <td className="ps-4 fw-bold text-nowrap">{m.target_date}</td>
-                      <td>
-                        <span className="fw-semibold text-primary">{m.event}</span>
-                        {m.status && (
-                          <Badge bg={idx === 0 ? 'primary' : 'secondary'} className="ms-2">
-                            {m.status}
-                          </Badge>
-                        )}
-                      </td>
-                      <td><Badge bg="dark" className="px-2">{m.goal_time}</Badge></td>
-                      <td className="fw-medium text-success text-nowrap">{m.goal_pace}</td>
-                      <td className="fw-medium">{m.target_vo2 ? `${m.target_vo2}+` : '—'}</td>
-                      <td><span className="badge bg-light text-dark border">{m.footwear}</span></td>
-                      <td className="pe-4 text-muted small">{m.strategy}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-            </Card.Body>
-          </Card>
-        </Tab>
-
-        {/* Tab 4: Minimalist Shoe Rotation */}
-        <Tab eventKey="shoes" title="👟 Shoes">
-          <Row className="g-2 g-md-3">
-            {shoe_rotation?.map((shoe, idx) => (
-              <Col xs={12} md={4} key={idx}>
-                <Card className="h-100 shadow-sm border-0">
-                  <Card.Header className="bg-light d-flex justify-content-between align-items-center py-2 px-3">
-                    <span className="fw-bold small">{shoe.name}</span>
-                    <Badge bg={shoe.role.includes('Primary') ? 'primary' : 'secondary'}>{shoe.role}</Badge>
-                  </Card.Header>
-                  <Card.Body className="p-3">
-                    <div className="d-flex justify-content-between small text-muted mb-1">
-                      <span>{shoe.miles} / {shoe.max_miles} mi</span>
-                      <strong>{shoe.wear_pct}%</strong>
-                    </div>
-                    <ProgressBar style={{ height: '8px' }}>
-                      <ProgressBar
-                        now={shoe.wear_pct}
-                        variant={shoe.wear_pct > 80 ? 'danger' : (shoe.wear_pct > 50 ? 'warning' : 'success')}
-                        aria-label={`${shoe.name} wear progress (${shoe.wear_pct}%)`}
-                      />
-                    </ProgressBar>
-                    <div className="d-flex justify-content-between small text-muted mt-2">
-                      <span>Tendon: <strong>{shoe.tendon_multiplier}x</strong></span>
-                      <span className="text-success fw-bold">{shoe.status}</span>
-                    </div>
-                    {!isSimple && shoe.notes && (
-                      <div className="small text-secondary mt-2 pt-2 border-top">{shoe.notes}</div>
-                    )}
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-        </Tab>
-
-        {/* Tab 5: Decoupling Benchmarks (Mobile Cards + Collapsible Protocol) */}
-        <Tab eventKey="benchmarks" title="🔬 Benchmarks">
-          {/* Mobile Cards */}
-          <div className="d-md-none d-flex flex-column gap-2 mb-3">
-            {benchmarks?.map((b, idx) => (
-              <Card key={idx} className="shadow-sm border-0">
-                <Card.Body className="p-3">
-                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                    <div>
-                      <div className="fw-bold text-primary small">{b.title}</div>
-                      <div className="text-muted" style={{ fontSize: '0.78rem' }}>{b.date}</div>
-                    </div>
-                    <Badge
-                      bg={b.decoupling_pct < 5.0 ? 'success' : (b.decoupling_pct <= 8.0 ? 'warning' : 'danger')}
-                      text={b.decoupling_pct >= 5.0 && b.decoupling_pct <= 8.0 ? 'dark' : 'white'}
-                    >
-                      {b.decoupling_pct}% drift
-                    </Badge>
-                  </div>
-                  <div className="d-flex flex-wrap gap-2 small mt-1">
-                    <span>{b.distance_miles} mi @ {b.pace}</span>
-                    {b.avg_hr && <span className="text-muted">• {b.avg_hr} bpm</span>}
-                    <span className="fw-bold">• {b.grade}</span>
-                  </div>
-                  {!isSimple && b.notes && (
-                    <div className="text-muted small mt-2 pt-2 border-top">{b.notes}</div>
-                  )}
-                </Card.Body>
-              </Card>
-            ))}
-          </div>
-
-          {/* Desktop Table */}
-          <Card className="d-none d-md-block shadow-sm border-0 mb-3">
-            <Card.Header className="bg-dark text-white">
-              <span className="fw-bold">Aerobic Decoupling (Pa:HR) &amp; Baseline Tests</span>
-            </Card.Header>
-            <Card.Body className="p-0">
-              <Table responsive hover className="mb-0 align-middle">
-                <thead className="bg-light">
-                  <tr>
-                    <th className="ps-4">Date</th>
-                    <th>Test Name</th>
-                    <th>Volume / Pace</th>
-                    <th>Avg HR</th>
-                    <th>Decoupling</th>
-                    <th>Grade</th>
-                    <th className="pe-4">Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {benchmarks?.map((b, idx) => (
-                    <tr key={idx}>
-                      <td className="ps-4 fw-bold text-nowrap">{b.date}</td>
-                      <td className="fw-semibold text-primary">{b.title}</td>
-                      <td className="text-nowrap">{b.distance_miles} mi @ {b.pace}</td>
-                      <td>{b.avg_hr ? `${b.avg_hr} bpm` : '—'}</td>
-                      <td>
-                        <Badge
-                          bg={b.decoupling_pct < 5.0 ? 'success' : (b.decoupling_pct <= 8.0 ? 'warning' : 'danger')}
-                          text={b.decoupling_pct >= 5.0 && b.decoupling_pct <= 8.0 ? 'dark' : 'white'}
-                        >
-                          {b.decoupling_pct}%
-                        </Badge>
-                      </td>
-                      <td><span className="fw-bold">{b.grade}</span></td>
-                      <td className="pe-4 text-muted small">{b.notes}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-            </Card.Body>
-          </Card>
-
-          {/* Collapsible Protocol Reference */}
-          <Card className="bg-light border-0 shadow-sm">
-            <Card.Body className="p-3">
-              <div className="d-flex justify-content-between align-items-center">
-                <span className="fw-bold text-primary small">Physiological Protocol Standards</span>
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="p-0 text-decoration-none fw-semibold"
-                  onClick={() => setShowProtocols((prev) => !prev)}
-                >
-                  {showProtocols ? 'Hide ▴' : 'Show reference ▾'}
-                </Button>
-              </div>
-              {showProtocols && (
-                <Row className="g-2 text-muted small mt-2 pt-2 border-top">
-                  <Col md={6}>
-                    <p className="mb-1"><strong>Efficiency Factor (EF):</strong> <code>Speed / Avg HR</code>. Tracks aerobic output per heartbeat.</p>
-                    <p className="mb-0"><strong>Decoupling:</strong> Target &lt; 5.0% over 45–60 min steady runs.</p>
-                  </Col>
-                  <Col md={6}>
-                    <p className="mb-1"><strong>48h Hard-Leg Separation:</strong> Keeps hard Peloton rides off the day before key runs.</p>
-                    <p className="mb-0"><strong>Dual-Option Runs:</strong> Outdoor GPS distance paired with indoor time @ 1.0–1.5% incline.</p>
-                  </Col>
-                </Row>
-              )}
-            </Card.Body>
-          </Card>
-        </Tab>
-
-        {/* Tab 6: Recent Activities (Mobile Cards + Desktop Table) */}
-        <Tab eventKey="activities" title="📋 Log">
-          {/* Mobile Cards */}
-          <div className="d-md-none d-flex flex-column gap-2">
-            {recent_activities?.map((act, idx) => (
-              <Card key={idx} className="shadow-sm border-0">
-                <Card.Body className="p-3">
-                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                    <div className="fw-semibold text-primary small">{act.title}</div>
-                    <Badge bg="secondary" className="flex-shrink-0">{act.sport}</Badge>
-                  </div>
-                  <div className="d-flex flex-wrap gap-2 small text-muted">
-                    <span>{act.date}</span>
-                    {act.distance_miles > 0 && <span>• <strong>{act.distance_miles} mi</strong></span>}
-                    {act.pace && <span>• {act.pace}</span>}
-                    <span>• {act.duration}</span>
-                    {act.avg_hr && <span>• {act.avg_hr} bpm</span>}
-                  </div>
-                </Card.Body>
-              </Card>
-            ))}
-          </div>
-
-          {/* Desktop Table */}
-          <Card className="d-none d-md-block shadow-sm border-0">
-            <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center">
-              <span className="fw-bold">Recent Training Sessions</span>
-              <Badge bg="secondary">{recent_activities?.length || 0} Logged</Badge>
-            </Card.Header>
-            <Card.Body className="p-0">
-              <Table responsive hover className="mb-0 align-middle">
-                <thead className="bg-light">
-                  <tr>
-                    <th className="ps-4">Date</th>
-                    <th>Activity</th>
-                    <th>Modality</th>
-                    <th>Distance</th>
-                    <th>Pace / Speed</th>
-                    <th>Duration</th>
-                    <th>Avg HR</th>
-                    <th className="pe-4">Focus</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {recent_activities?.map((act, idx) => (
-                    <tr key={idx}>
-                      <td className="ps-4 text-nowrap fw-medium">{act.date}</td>
-                      <td className="fw-semibold text-primary">{act.title}</td>
-                      <td>
-                        <span
-                          className="badge text-white"
-                          style={{
-                            backgroundColor: MODALITY_COLORS[act.modality] || '#565e64',
-                          }}
-                        >
-                          {act.sport}
-                        </span>
-                      </td>
-                      <td>{act.distance_miles ? `${act.distance_miles} mi` : '—'}</td>
-                      <td className="text-nowrap">
-                        {act.pace ? act.pace : (act.speed_mph ? `${act.speed_mph} mph` : '—')}
-                      </td>
-                      <td>{act.duration}</td>
-                      <td>{act.avg_hr ? `${act.avg_hr} bpm` : '—'}</td>
-                      <td className="pe-4 text-muted small">{act.notes}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-            </Card.Body>
-          </Card>
-        </Tab>
-      </Tabs>
+            </>
+          )}
+        </section>
+      )}
     </Container>
   );
 };

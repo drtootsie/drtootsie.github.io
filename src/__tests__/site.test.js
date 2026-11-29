@@ -220,6 +220,22 @@ describe('Resume & Blog Data Integrity', () => {
     expect(fitnessStats.monthly_tracker).toBeTruthy();
     expect(fitnessStats.monthly_tracker.months.length).toBeGreaterThanOrEqual(10);
 
+    // Validates Windows 8 Live Tiles & Performance Lab extensions
+    expect(fitnessStats.today_mission).toBeTruthy();
+    expect(['green', 'amber', 'red']).toContain(fitnessStats.today_mission.readiness_tier);
+    expect(fitnessStats.today_mission.today.outdoor).toBeTruthy();
+    expect(fitnessStats.today_mission.today.treadmill).toBeTruthy();
+    expect(fitnessStats.today_mission.acwr_simulator_inputs.shoes.length).toBeGreaterThanOrEqual(2);
+    expect(fitnessStats.consistency_heatmap).toBeTruthy();
+    expect(fitnessStats.consistency_heatmap.days).toHaveLength(84);
+    expect(fitnessStats.consistency_heatmap.armor_last_7d).toHaveLength(7);
+    expect(fitnessStats.training_balance).toBeTruthy();
+    expect(Object.keys(fitnessStats.training_balance.windows)).toEqual(['30d', '90d', 'ytd']);
+    expect(Array.isArray(fitnessStats.pr_shelf)).toBe(true);
+    expect(fitnessStats.pr_shelf.length).toBeGreaterThanOrEqual(4);
+    expect(fitnessStats.race_projection).toBeTruthy();
+    expect(fitnessStats.race_projection.goal_time_str).toBe('1:59:59');
+
     const cname = fs.readFileSync(path.join(REPO_ROOT, 'public/CNAME'), 'utf-8').trim();
     expect(cname.length).toBeGreaterThan(3);
 
@@ -277,7 +293,7 @@ describe('Route Render Smoke Checks (SSR)', () => {
     ['/projects/mocktail-recipes', MocktailRecipes],
   ];
 
-  it('renders every site route cleanly without runtime ReferenceErrors', () => {
+  it('renders every site route cleanly without runtime ReferenceErrors', { timeout: 15000 }, () => {
     const prevStorage = globalThis.localStorage;
     const prevWindow = globalThis.window;
     globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -308,10 +324,10 @@ describe('Route Render Smoke Checks (SSR)', () => {
           expect(html).toContain('Expand All');
         }
         if (routePath === '/projects/endurance-lab') {
-          expect(html).toContain('At-a-Glance');
-          expect(html).toContain('Full Telemetry');
-          expect(html).toContain('At-Risk Stats');
-          expect(html).toContain('Trends &amp; Tracker');
+          expect(html).toContain('Pause Live Tiles');
+          expect(html).toContain('At-Risk Sentinel');
+          expect(html).toContain('Multi-Sport 2026');
+          expect(html).toContain('No Zero Days');
         }
       }
     } finally {

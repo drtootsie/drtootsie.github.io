@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Windows 8 / Metro Live Tiles Design System for Endurance Lab
+   Strictly calibrated for WCAG 2.1 AA (>= 4.5:1 contrast on all faces)
+   ========================================================================== */
+
+.metro-shell {
+  --metro-canvas-bg: #0f1419;
+  --metro-canvas-surface: #18212b;
+  --metro-canvas-border: #2c3a4b;
+  --metro-canvas-text: #ffffff;
+  --metro-canvas-subtext: #cbd5e1;
+  --metro-btn-bg: #1e293b;
+  --metro-btn-border: #475569;
+  --metro-btn-hover: #2d3c52;
+  --metro-btn-active-bg: #005a9e;
+  --metro-btn-active-border: #38bdf8;
+
+  /* Calibrated WCAG AA Saturated Metro Tile Palette (all >= 6.3:1 vs #FFFFFF) */
+  --tile-cobalt: #005a9e;
+  --tile-teal: #006b5e;
+  --tile-crimson: #a4262c;
+  --tile-emerald: #0b6a0b;
+  --tile-purple: #4b2078;
+  --tile-orange: #b03200;
+  --tile-slate: #252f3f;
+
+  background-color: var(--metro-canvas-bg);
+  color: var(--metro-canvas-text);
+  border-radius: 4px;
+  padding: 1.25rem;
+  border: 1px solid var(--metro-canvas-border);
+}
+
+.metro-shell.is-light-canvas {
+  --metro-canvas-bg: #f1f5f9;
+  --metro-canvas-surface: #ffffff;
+  --metro-canvas-border: #cbd5e1;
+  --metro-canvas-text: #0f172a;
+  --metro-canvas-subtext: #334155;
+  --metro-btn-bg: #ffffff;
+  --metro-btn-border: #94a3b8;
+  --metro-btn-hover: #e2e8f0;
+  --metro-btn-active-bg: #005a9e;
+  --metro-btn-active-border: #005a9e;
+}
+
+.metro-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.metro-title {
+  font-size: 1.9rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--metro-canvas-text);
+}
+
+.metro-title strong {
+  font-weight: 700;
+}
+
+.metro-subtitle {
+  font-size: 0.88rem;
+  color: var(--metro-canvas-subtext);
+  margin: 0.25rem 0 0;
+}
+
+.metro-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.metro-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--metro-btn-bg);
+  color: var(--metro-canvas-text);
+  border: 1px solid var(--metro-btn-border);
+  border-radius: 2px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.metro-ctrl-btn:hover {
+  background-color: var(--metro-btn-hover);
+}
+
+.metro-ctrl-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.metro-ctrl-btn.is-active {
+  background-color: var(--metro-btn-active-bg);
+  border-color: var(--metro-btn-active-border);
+  color: #ffffff;
+}
+
+.metro-readiness-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.metro-readiness-pill.tier-red {
+  background-color: var(--tile-crimson);
+}
+
+.metro-readiness-pill.tier-amber {
+  background-color: var(--tile-orange);
+}
+
+.metro-readiness-pill.tier-green {
+  background-color: var(--tile-emerald);
+}
+
+/* ==========================================================================
+   Asymmetric Metro Start Screen Grid (2-col Mobile / 4-col Desktop)
+   ========================================================================== */
+.metro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(148px, auto);
+  grid-auto-flow: dense;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .metro-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(158px, auto);
+  }
+}
+
+/* Live Tile Button */
+.metro-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 148px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  color: #ffffff;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--tile-cobalt);
+  transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
+}
+
+.metro-tile:hover {
+  filter: brightness(1.07);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.metro-tile:active {
+  transform: scale(0.985);
+}
+
+.metro-tile:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+/* Tile Grid Spans */
+.metro-tile.tile-small {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.metro-tile.tile-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.metro-tile.tile-large {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 304px;
+}
+
+@media (min-width: 768px) {
+  .metro-tile {
+    min-height: 158px;
+  }
+  .metro-tile.tile-large {
+    min-height: 324px;
+  }
+}
+
+/* Metro Tile Colors */
+.metro-tile.tile-cobalt { background-color: var(--tile-cobalt); }
+.metro-tile.tile-teal { background-color: var(--tile-teal); }
+.metro-tile.tile-crimson { background-color: var(--tile-crimson); }
+.metro-tile.tile-emerald { background-color: var(--tile-emerald); }
+.metro-tile.tile-purple { background-color: var(--tile-purple); }
+.metro-tile.tile-orange { background-color: var(--tile-orange); }
+.metro-tile.tile-slate { background-color: var(--tile-slate); }
+
+/* Slide-Peek Live Faces */
+.metro-tile-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+.metro-tile-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.85rem 0.95rem 0.7rem;
+  color: #ffffff;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.metro-tile-face.face-front {
+  transform: translateY(0%);
+  opacity: 1;
+  visibility: visible;
+}
+
+.metro-tile-face.face-back {
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.metro-tile.is-flipped .metro-tile-face.face-front {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.metro-tile.is-flipped .metro-tile-face.face-back {
+  transform: translateY(0%);
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-tile,
+  .metro-tile-face {
+    transition: none !important;
+  }
+}
+
+/* Authentic Metro Typography inside Tiles */
+.tile-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.tile-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.tile-badge-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.4rem;
+  border-radius: 2px;
+  background-color: rgba(0, 0, 0, 0.32);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.tile-body {
+  margin: auto 0;
+  padding: 0.25rem 0;
+}
+
+.tile-kpi {
+  font-size: 2.35rem;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.tile-kpi strong {
+  font-weight: 700;
+}
+
+.tile-kpi-sm {
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.tile-detail {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.94);
+  margin-top: 0.25rem;
+}
+
+.tile-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.tile-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.tile-tap-hint {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+/* 4-Color Metro Split Bar inside Multi-Sport Tile */
+.tile-metro-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 1px;
+  overflow: hidden;
+  gap: 2px;
+  margin-top: 0.5rem;
+}
+
+/* Tendon Armor 7-Day Check Blocks inside Live Tile */
+.armor-check-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0.45rem;
+}
+
+.armor-check-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.1rem;
+  border-radius: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.armor-check-box.is-done {
+  background: #ffffff;
+  color: #b03200;
+  border-color: #ffffff;
+}
+
+/* Vertical Liquid-Fill Shoe Wear Gauge inside Active Shoe Tile */
+.shoe-gauge-layout {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.shoe-liquid-tube {
+  width: 22px;
+  height: 66px;
+  border-radius: 2px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.shoe-liquid-fill {
+  width: 100%;
+  background: #38bdf8;
+  min-height: 4px;
+}
+
+/* Compact 12-Week Heatmap inside No Zero Days Tile */
+.tile-mini-heatmap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  margin-top: 0.35rem;
+  width: 100%;
+  max-width: 260px;
+}
+
+.tile-mini-heatmap-cell {
+  height: 8px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tile-mini-heatmap-cell.lvl-1 { background: #38bdf8; opacity: 0.65; }
+.tile-mini-heatmap-cell.lvl-2 { background: #38bdf8; }
+.tile-mini-heatmap-cell.lvl-3 { background: #4ade80; }
+.tile-mini-heatmap-cell.lvl-4 { background: #facc15; }
+
+/* Full Interactive 12-Week Consistency Heatmap */
+.full-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  max-width: 540px;
+}
+
+.full-heatmap-btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 16px;
+  padding: 0;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 2px;
+  cursor: pointer;
+  background: #e2e8f0;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.full-heatmap-btn:hover,
+.full-heatmap-btn.is-selected {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #0a58ca;
+  z-index: 1;
+}
+
+.full-heatmap-btn.lvl-1 { background: #93c5fd; }
+.full-heatmap-btn.lvl-2 { background: #3b82f6; }
+.full-heatmap-btn.lvl-3 { background: #16a34a; }
+.full-heatmap-btn.lvl-4 { background: #14532d; }
+
+/* ==========================================================================
+   Hub-and-Spoke Detail App Bar (Windows 8 App Header)
+   ========================================================================== */
+.metro-app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 2px;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.metro-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  padding: 0.38rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.metro-back-btn:hover {
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.metro-app-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.4rem;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1rem;
+  scrollbar-width: none;
+}
+
+.metro-app-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.metro-app-nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 2px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.metro-app-nav-btn:hover {
+  border-color: #005a9e;
+  color: #005a9e;
+}
+
+.metro-app-nav-btn.is-active {
+  background: #005a9e;
+  border-color: #005a9e;
+  color: #ffffff;
+}
+
+/* PR Trophy Cards */
+.trophy-tile {
+  border-radius: 2px;
+  padding: 0.9rem 1rem;
+  color: #ffffff;
+  height: 100%;
+}
+
+.trophy-tile.accent-cobalt { background-color: #005a9e; }
+.trophy-tile.accent-teal { background-color: #006b5e; }
+.trophy-tile.accent-emerald { background-color: #0b6a0b; }
+.trophy-tile.accent-purple { background-color: #4b2078; }
+.trophy-tile.accent-orange { background-color: #b03200; }
+.trophy-tile.accent-slate { background-color: #252f3f; }
+
+/* Interactive Chart Inspector Banner */
+.chart-inspector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #0f172a;
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 575.98px) {
+  .metro-shell {
+    padding: 0.85rem;
+  }
+  .metro-title {
+    font-size: 1.55rem;
+  }
+  .tile-kpi {
+    font-size: 2rem;
+  }
+}

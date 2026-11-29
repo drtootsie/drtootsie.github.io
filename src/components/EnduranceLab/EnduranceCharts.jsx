@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const STATUS_COLORS = {
   on_track: '#146c43',
@@ -13,14 +13,103 @@ export const MODALITY_COLORS = {
   outdoor_cycle: '#b45309',
 };
 
+const MODALITY_NAMES = {
+  outdoor_run: 'Outdoor Run',
+  treadmill_run: 'Treadmill Run',
+  peloton: 'Peloton',
+  outdoor_cycle: 'Outdoor Cycle',
+};
+
 /**
- * Accessible responsive SVG trend chart for At-Risk durability metrics (ACWR & Pa:HR Decoupling).
+ * Compact high-contrast white/emerald sparkline for embedding inside the 2x2 At-Risk Sentinel Live Tile.
+ * Decorative (aria-hidden) because the parent Live Tile button announces the live KPI text.
+ */
+export const MiniAcwrSparkline = ({ points = [], targetMin = 0.8, targetMax = 1.3 }) => {
+  if (!points || points.length === 0) return null;
+  const width = 220;
+  const height = 64;
+  const pad = { top: 8, right: 8, bottom: 8, left: 8 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const vals = points.map((p) => Number(p.value || 0));
+  const yMin = 0.4;
+  const yMax = Math.max(1.75, ...vals, targetMax + 0.25);
+
+  const xFor = (i) => (points.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (points.length - 1)) * plotW);
+  const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
+
+  const safeTop = yFor(targetMax);
+  const safeBottom = yFor(targetMin);
+  const poly = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.value).toFixed(1)}`).join(' ');
+  const lastIdx = points.length - 1;
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      width="100%"
+      aria-hidden="true"
+      focusable="false"
+      className="d-block mt-2"
+      style={{ maxHeight: '68px' }}
+    >
+      {/* Safe 0.80-1.30 corridor */}
+      <rect
+        x={pad.left}
+        y={safeTop}
+        width={plotW}
+        height={Math.max(4, safeBottom - safeTop)}
+        fill="rgba(74, 222, 128, 0.28)"
+        rx="2"
+      />
+      <line
+        x1={pad.left}
+        x2={width - pad.right}
+        y1={safeTop}
+        y2={safeTop}
+        stroke="rgba(255, 255, 255, 0.65)"
+        strokeDasharray="3 3"
+        strokeWidth="1"
+      />
+      {points.length > 1 && (
+        <polyline
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          points={poly}
+        />
+      )}
+      {points.map((pt, i) => (
+        <circle
+          key={`${pt.date}-${i}`}
+          cx={xFor(i)}
+          cy={yFor(pt.value)}
+          r={i === lastIdx ? 4.2 : 2.5}
+          fill={i === lastIdx ? '#facc15' : '#ffffff'}
+          stroke="rgba(0,0,0,0.28)"
+          strokeWidth="1"
+        />
+      ))}
+    </svg>
+  );
+};
+
+/**
+ * Accessible responsive SVG trend chart for At-Risk durability metrics (ACWR & Pa:HR Decoupling)
+ * with tap-to-inspect point tooltips.
  */
 export const AtRiskTrendChart = ({ item }) => {
   const points = item?.trend || [];
+  const [selectedIdx, setSelectedIdx] = useState(() => Math.max(0, points.length - 1));
+
   if (points.length === 0) {
     return null;
   }
+
+  const safeIdx = Math.min(selectedIdx, points.length - 1);
+  const activePt = points[safeIdx] || points[points.length - 1];
 
   const width = 360;
   const height = 138;
@@ -47,7 +136,6 @@ export const AtRiskTrendChart = ({ item }) => {
   const polyPoints = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.value).toFixed(1)}`).join(' ');
   const yTicks = isAcwr ? [0.8, 1.3, 1.5] : [0, 5, 8];
 
-  // Show start, mid, and end x-axis labels so mobile view never crowds
   const xLabelIndices = new Set([0, points.length - 1]);
   if (points.length >= 3) {
     xLabelIndices.add(Math.floor((points.length - 1) / 2));
@@ -136,27 +224,37 @@ export const AtRiskTrendChart = ({ item }) => {
           />
         )}
 
-        {/* Data points */}
+        {/* Interactive Data points */}
         {points.map((pt, idx) => {
           const cx = xFor(idx);
           const cy = yFor(pt.value);
           const color = STATUS_COLORS[pt.status] || '#0a58ca';
           const isLast = idx === points.length - 1;
+          const isSelected = idx === safeIdx;
           const isBestDec = !isAcwr && pt.value === Math.min(...values);
           return (
-            <g key={`${pt.date}-${idx}`}>
+            <g key={`${pt.date}-${idx}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedIdx(idx)}>
+              {isSelected && (
+                <circle cx={cx} cy={cy} r={8.5} fill="rgba(10, 88, 202, 0.16)" />
+              )}
               <circle
                 cx={cx}
                 cy={cy}
-                r={isLast ? 4.8 : 3.6}
+                r={isSelected ? 5.2 : (isLast ? 4.6 : 3.6)}
                 fill={color}
                 stroke="#ffffff"
-                strokeWidth="1.5"
-              />
-              {(isLast || isBestDec || points.length <= 4) && (
+                strokeWidth="1.6"
+              >
+                <title>
+                  {pt.date}: {isAcwr ? pt.value.toFixed(2) : `${pt.value.toFixed(2)}%`}
+                </title>
+              </circle>
+              {/* Invisible generous tap target for fingers */}
+              <circle cx={cx} cy={cy} r={12} fill="transparent" />
+              {(isSelected || isLast || isBestDec || points.length <= 4) && (
                 <text
                   x={cx}
-                  y={Math.max(12, cy - 8)}
+                  y={Math.max(12, cy - 9)}
                   textAnchor={idx === 0 ? 'start' : (isLast ? 'end' : 'middle')}
                   fontSize="9.5"
                   fontWeight="700"
@@ -180,14 +278,31 @@ export const AtRiskTrendChart = ({ item }) => {
           );
         })}
       </svg>
+
+      {/* Tap-to-inspect readout bar */}
+      {activePt && (
+        <div className="chart-inspector-bar" data-snapshot-mask>
+          <span>
+            <strong>{activePt.date || activePt.label}</strong>:{' '}
+            <strong>{isAcwr ? `${Number(activePt.value).toFixed(2)} ratio` : `${Number(activePt.value).toFixed(2)}% drift`}</strong>
+            {activePt.ef ? ` • EF ${activePt.ef}` : ''}
+            {activePt.miles_7d ? ` • ${activePt.miles_7d} mi (7d)` : ''}
+          </span>
+          <span className="text-muted">Tap any point to inspect</span>
+        </div>
+      )}
     </div>
   );
 };
 
 /**
- * Accessible responsive SVG Speed Trend chart supporting Monthly Runs, Recent Runs, and Cycling views.
+ * Accessible responsive SVG Speed Trend chart supporting Monthly Runs, Recent Runs, and Cycling views
+ * with tap-to-inspect point tooltips.
  */
 export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
+  const [selectedRunIdx, setSelectedRunIdx] = useState(null);
+  const [selectedMonthIdx, setSelectedMonthIdx] = useState(null);
+
   const width = 640;
   const height = 215;
   const pad = { top: 20, right: 24, bottom: 32, left: 46 };
@@ -199,6 +314,8 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
   if (mode === 'recent_runs') {
     const runs = speedTrends.recent_runs || [];
     if (runs.length === 0) return null;
+    const activeIdx = selectedRunIdx !== null && selectedRunIdx < runs.length ? selectedRunIdx : runs.length - 1;
+    const activeRun = runs[activeIdx];
     const goalMph = Number(speedTrends.goal_speed_mph || 6.56);
     const spds = runs.map((r) => Number(r.speed_mph || 0));
     const yMin = Math.max(3.0, Math.floor((Math.min(...spds) - 0.4) * 2) / 2);
@@ -260,13 +377,25 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
             const color = MODALITY_COLORS[r.modality] || '#0a58ca';
             const showLabel = i === 0 || i === runs.length - 1 || i % 3 === 0;
             const isFastest = r.speed_mph === Math.max(...spds);
+            const isSelected = i === activeIdx;
             return (
-              <g key={`${r.date}-${i}`}>
-                <circle cx={cx} cy={cy} r={isFastest ? 5.5 : 4.2} fill={color} stroke="#ffffff" strokeWidth="1.6" />
-                {(isFastest || i === runs.length - 1) && (
+              <g key={`${r.date}-${i}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedRunIdx(i)}>
+                {isSelected && <circle cx={cx} cy={cy} r={10} fill="rgba(10, 88, 202, 0.16)" />}
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={isSelected ? 6 : (isFastest ? 5.5 : 4.2)}
+                  fill={color}
+                  stroke="#ffffff"
+                  strokeWidth="1.6"
+                >
+                  <title>{`${r.date} • ${r.title} • ${r.pace} (${r.speed_mph} mph)`}</title>
+                </circle>
+                <circle cx={cx} cy={cy} r={13} fill="transparent" />
+                {(isSelected || isFastest || i === runs.length - 1) && (
                   <text
                     x={cx}
-                    y={Math.max(14, cy - 9)}
+                    y={Math.max(14, cy - 10)}
                     textAnchor={i === runs.length - 1 ? 'end' : 'middle'}
                     fontSize="10"
                     fontWeight="700"
@@ -290,6 +419,18 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
             );
           })}
         </svg>
+
+        {activeRun && (
+          <div className="chart-inspector-bar" data-snapshot-mask>
+            <span>
+              <strong>{activeRun.date}</strong> • {activeRun.title} ({MODALITY_NAMES[activeRun.modality] || 'Run'}) •{' '}
+              <strong>{activeRun.pace}</strong> ({activeRun.speed_mph} mph)
+              {activeRun.distance_miles ? ` • ${activeRun.distance_miles} mi` : ''}
+              {activeRun.avg_hr ? ` • ${activeRun.avg_hr} bpm` : ''}
+            </span>
+            <span className="text-muted">Tap any dot to inspect</span>
+          </div>
+        )}
       </div>
     );
   }
@@ -326,6 +467,15 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
   const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
   const yTicks = [yMin, Number(((yMin + yMax) / 2).toFixed(1)), yMax];
 
+  const defaultMonthIdx = (() => {
+    for (let i = monthly.length - 1; i >= 0; i -= 1) {
+      if (monthly[i][seriesA.key] || monthly[i][seriesB.key]) return i;
+    }
+    return monthly.length - 1;
+  })();
+  const activeMIdx = selectedMonthIdx !== null && selectedMonthIdx < monthly.length ? selectedMonthIdx : defaultMonthIdx;
+  const activeMonth = monthly[activeMIdx];
+
   const renderSeries = (series) => {
     const pts = monthly
       .map((m, idx) => (m[series.key] ? { idx, val: Number(m[series.key]), label: m.label } : null))
@@ -346,17 +496,25 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
             points={poly}
           />
         )}
-        {pts.map((p) => (
-          <circle
-            key={`${series.key}-${p.idx}`}
-            cx={xFor(p.idx)}
-            cy={yFor(p.val)}
-            r={p.idx === lastPt.idx ? 5 : 3.8}
-            fill={series.color}
-            stroke="#ffffff"
-            strokeWidth="1.5"
-          />
-        ))}
+        {pts.map((p) => {
+          const isSel = p.idx === activeMIdx;
+          return (
+            <g key={`${series.key}-${p.idx}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedMonthIdx(p.idx)}>
+              {isSel && <circle cx={xFor(p.idx)} cy={yFor(p.val)} r={9} fill="rgba(10, 88, 202, 0.14)" />}
+              <circle
+                cx={xFor(p.idx)}
+                cy={yFor(p.val)}
+                r={isSel ? 5.6 : (p.idx === lastPt.idx ? 5 : 3.8)}
+                fill={series.color}
+                stroke="#ffffff"
+                strokeWidth="1.5"
+              >
+                <title>{`${p.label} ${series.label}: ${p.val.toFixed(2)} mph`}</title>
+              </circle>
+              <circle cx={xFor(p.idx)} cy={yFor(p.val)} r={12} fill="transparent" />
+            </g>
+          );
+        })}
         <text
           x={xFor(lastPt.idx)}
           y={Math.max(14, yFor(lastPt.val) - 8)}
@@ -406,20 +564,35 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
             y={height - 10}
             textAnchor="middle"
             fontSize="10"
-            fill="#495057"
+            fontWeight={i === activeMIdx ? '700' : '400'}
+            fill={i === activeMIdx ? '#0a58ca' : '#495057'}
+            style={{ cursor: 'pointer' }}
+            onClick={() => setSelectedMonthIdx(i)}
           >
             {m.label}
           </text>
         ))}
       </svg>
+
+      {activeMonth && (
+        <div className="chart-inspector-bar" data-snapshot-mask>
+          <span>
+            <strong>{activeMonth.label} 2026</strong> •{' '}
+            {seriesA.label}: <strong>{activeMonth[seriesA.key] ? `${Number(activeMonth[seriesA.key]).toFixed(2)} mph` : '—'}</strong> •{' '}
+            {seriesB.label}: <strong>{activeMonth[seriesB.key] ? `${Number(activeMonth[seriesB.key]).toFixed(2)} mph` : '—'}</strong>
+          </span>
+          <span className="text-muted">Tap any month point to inspect</span>
+        </div>
+      )}
     </div>
   );
 };
 
 /**
  * Accessible stacked bar chart for the 2026 Monthly Endurance Tracker across all 4 modalities.
+ * Supports tap-on-bar month selection.
  */
-export const MonthlyStackedBarChart = ({ months, selectedMonth }) => {
+export const MonthlyStackedBarChart = ({ months, selectedMonth, onSelectMonth }) => {
   if (!months || months.length === 0) return null;
 
   const width = 640;
@@ -442,7 +615,7 @@ export const MonthlyStackedBarChart = ({ months, selectedMonth }) => {
         viewBox={`0 0 ${width} ${height}`}
         width="100%"
         role="img"
-        aria-label={`2026 monthly endurance mileage stacked bar chart across Outdoor Run, Treadmill Run, Peloton, and Outdoor Cycle`}
+        aria-label="2026 monthly endurance mileage stacked bar chart across Outdoor Run, Treadmill Run, Peloton, and Outdoor Cycle"
         className="endurance-svg-chart"
       >
         {yTicks.map((t) => {
@@ -468,17 +641,21 @@ export const MonthlyStackedBarChart = ({ months, selectedMonth }) => {
           let cumMiles = 0;
 
           return (
-            <g key={m.month}>
-              {isSelected && (
-                <rect
-                  x={centerX - slotW * 0.44}
-                  y={pad.top - 4}
-                  width={slotW * 0.88}
-                  height={plotH + 8}
-                  fill="rgba(10, 88, 202, 0.08)"
-                  rx="4"
-                />
-              )}
+            <g
+              key={m.month}
+              style={{ cursor: onSelectMonth ? 'pointer' : 'default' }}
+              onClick={() => onSelectMonth && onSelectMonth(m.month)}
+            >
+              <rect
+                x={centerX - slotW * 0.44}
+                y={pad.top - 4}
+                width={slotW * 0.88}
+                height={plotH + 24}
+                fill={isSelected ? 'rgba(10, 88, 202, 0.09)' : 'transparent'}
+                rx="4"
+              >
+                <title>{`${m.full_label || m.label}: ${m.total_miles} mi (${m.total_sessions} sessions)`}</title>
+              </rect>
               {stackOrder.map((modKey) => {
                 const segMiles = Number(m[modKey]?.miles || 0);
                 if (segMiles <= 0) return null;
