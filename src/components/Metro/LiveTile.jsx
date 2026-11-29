@@ -42,7 +42,7 @@ const LiveTile = ({
 
   if (as === 'link' && to) {
     return (
-      <Link to={to} className={`${baseClass} metro-tile-link`} aria-label={ariaLabel}>
+      <Link to={to} className={`${baseClass} metro-tile-link`}>
         {content}
       </Link>
     );
@@ -55,7 +55,6 @@ const LiveTile = ({
         target="_blank"
         rel="noopener noreferrer"
         className={`${baseClass} metro-tile-link`}
-        aria-label={ariaLabel}
       >
         {content}
       </a>
@@ -64,14 +63,14 @@ const LiveTile = ({
 
   if (as === 'div') {
     return (
-      <div className={`${baseClass} metro-tile-container`} aria-label={ariaLabel}>
+      <div className={`${baseClass} metro-tile-container`}>
         {content}
       </div>
     );
   }
 
   return (
-    <button type="button" className={baseClass} onClick={onClick} aria-label={ariaLabel}>
+    <button type="button" className={baseClass} onClick={onClick}>
       {content}
     </button>
   );

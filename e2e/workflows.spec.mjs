@@ -112,7 +112,7 @@ async function run() {
       await page.getByRole('button', { name: /Front Faces/i }).click();
 
       // 1. Tap At-Risk Sentinel tile -> verify URL deep link (?view=at_risk) + browser Back + simulator
-      await page.getByRole('button', { name: /Open At-Risk Sentinel/i }).click();
+      await page.getByRole('button', { name: /At-Risk Sentinel/i }).click();
       await page.getByText(/At-Risk Stats & Recovery Progress/i).waitFor({ state: 'visible' });
       assert.ok(page.url().includes('view=at_risk'), `Expected URL deep link ?view=at_risk, got ${page.url()}`);
       await page.getByText(/Interactive.*What-If.*ACWR Load Simulator/i).waitFor({ state: 'visible' });
@@ -122,10 +122,10 @@ async function run() {
 
       // Browser Back returns to Start Screen
       await page.goBack();
-      await page.getByRole('button', { name: /Open Today's Mission/i }).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /Today.s Mission/i }).waitFor({ state: 'visible' });
 
       // 2. Jump to Today's Mission -> verify 7-Day Compliance + Treadmill Converter + Full Telemetry
-      await page.getByRole('button', { name: /Open Today's Mission/i }).click();
+      await page.getByRole('button', { name: /Today.s Mission/i }).click();
       await page.getByText(/7-Day Planned vs\. Actual Compliance/i).waitFor({ state: 'visible' });
       await page.getByText(/Dual-Option Treadmill/i).waitFor({ state: 'visible' });
       const firstChip = page.locator('.status-chip-btn').first();
@@ -169,7 +169,7 @@ async function run() {
 
       // 7. Return to Start Screen
       await page.getByRole('button', { name: /← Start Screen/i }).click();
-      await page.getByRole('button', { name: /Open Today's Mission/i }).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /Today.s Mission/i }).waitFor({ state: 'visible' });
     });
 
     // Workflow 3: Clue Investigator End-to-End Setup -> Hand -> Turn Logging -> Logic Grid

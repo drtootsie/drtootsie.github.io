@@ -279,7 +279,7 @@ const EnduranceLab = () => {
   const readinessTier = today_mission?.readiness_tier || 'amber';
   const armor7d = consistency_heatmap?.armor_last_7d || [];
 
-  const renderLiveTile = ({ id, sizeClass, colorClass, ariaLabel, front, back }) => {
+  const renderLiveTile = ({ id, sizeClass, colorClass, front, back }) => {
     const isFlipped = Boolean(flippedTiles[id]);
     return (
       <button
@@ -287,7 +287,6 @@ const EnduranceLab = () => {
         type="button"
         className={`metro-tile ${sizeClass} ${colorClass} ${isFlipped ? 'is-flipped' : ''}`}
         onClick={() => setActiveView(id)}
-        aria-label={ariaLabel}
       >
         <div className="metro-tile-stage">
           <div className="metro-tile-face face-front" aria-hidden={isFlipped ? 'true' : undefined}>
@@ -806,7 +805,7 @@ const EnduranceLab = () => {
                   aria-label="Previous Endurance Lab view"
                   title="Previous view (Left Arrow or Swipe)"
                 >
-                  ◀
+                  <span aria-hidden="true">◀</span>
                 </button>
                 <button
                   type="button"
@@ -815,7 +814,7 @@ const EnduranceLab = () => {
                   aria-label="Next Endurance Lab view"
                   title="Next view (Right Arrow or Swipe)"
                 >
-                  ▶
+                  <span aria-hidden="true">▶</span>
                 </button>
               </div>
             </div>

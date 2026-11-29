@@ -305,7 +305,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
         <div class="metro-grid mb-3">
-          <div class="metro-tile tile-large tile-cobalt metro-tile-container" aria-label="Pepper Pancoast Story">
+          <div class="metro-tile tile-large tile-cobalt metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -337,7 +337,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-slate metro-tile-container" aria-label="Netsmart Engineering Leadership">
+          <div class="metro-tile tile-wide tile-slate metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -362,7 +362,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-teal metro-tile-container" aria-label="Engineering Philosophy">
+          <div class="metro-tile tile-wide tile-teal metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -397,7 +397,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </a>
         </div>
         <div class="metro-grid mb-3">
-          <button type="button" class="metro-tile tile-wide tile-cobalt" aria-label="Context Hygiene Over Prompt Bloat: Auditing real-world agent harnesses showed that giant always-on instruction monoliths silently burn context and dilute accuracy. Dynamically loading tools, skills, and domain context only when needed keeps agents fast and sharp.">
+          <button type="button" class="metro-tile tile-wide tile-cobalt">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -444,7 +444,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-wide tile-teal" aria-label="Player-Coach AI Steering: AI should elevate engineering rigor—not accelerate &quot;vibe-coding&quot; debt. Codifying architecture guardrails, testing gates, and review standards into version-controlled steering scales senior judgment across the whole team.">
+          <button type="button" class="metro-tile tile-wide tile-teal">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -491,7 +491,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-wide tile-purple" aria-label="Right-Sized Model Routing: Not every task needs a frontier reasoning model. Routing routine terminal checks, lookups, and drafts to fast, lightweight models—while reserving heavy reasoning for complex architecture and compliance—cuts latency and cost dramatically.">
+          <button type="button" class="metro-tile tile-wide tile-purple">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -538,7 +538,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-wide tile-indigo" aria-label="Asynchronous &amp; Mobile-First Agents: The best AI workflows do not require babysitting a chat window. Short conversational prompts from a phone can delegate investigation, test verification, and daily telemetry briefings to autonomous background cloud agents.">
+          <button type="button" class="metro-tile tile-wide tile-indigo">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -592,7 +592,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </span>
         </div>
         <div class="metro-grid-3">
-          <a class="metro-tile tile-small tile-emerald metro-tile-link" aria-label="Hybrid Endurance &amp; Minimalist Running: Training for 10-milers and half marathons in minimalist footwear alongside long rides, Garmin telemetry, and data-driven recovery." href="/projects/endurance-lab" data-discover="true">
+          <a class="metro-tile tile-small tile-emerald metro-tile-link" href="/projects/endurance-lab" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -636,7 +636,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-slate metro-tile-link" aria-label="Personal AI &amp; Home Lab: Tinkering with 24/7 cloud agents on lightweight VMs, self-hosted automation, and focused native Android utilities built for everyday life." href="/blog" data-discover="true">
+          <a class="metro-tile tile-small tile-slate metro-tile-link" href="/blog" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -680,7 +680,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-crimson metro-tile-link" aria-label="Board Games, Puzzles &amp; Strategy: Exploring strategy games, logic grids, and probability engines—fueling interactive apps on this site like Clue Investigator and Murdoku." href="/projects/murdoku" data-discover="true">
+          <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -724,7 +724,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-cobalt metro-tile-link" aria-label="Sports Analytics &amp; Fantasy: Combining athletics with automated data pipelines, from high school track &amp; cross country analytics dashboards to dynasty fantasy leagues." href="/projects/quakers-track" data-discover="true">
+          <a class="metro-tile tile-small tile-cobalt metro-tile-link" href="/projects/quakers-track" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -768,7 +768,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-orange metro-tile-link" aria-label="Dad-Built Family Tech: Building playful mini-games, interactive story studios, and practical everyday tools inspired by raising two curious young kids." href="/hub" data-discover="true">
+          <a class="metro-tile tile-small tile-orange metro-tile-link" href="/hub" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -812,7 +812,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-plum metro-tile-link" aria-label="Hands-On Systems Tinkering: Staying close to the code every week—shipping experiments across React, Python, Kotlin/Android, and AWS cloud architecture." href="/projects" data-discover="true">
+          <a class="metro-tile tile-small tile-plum metro-tile-link" href="/projects" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -948,7 +948,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
         <div class="metro-grid-3">
-          <button type="button" class="metro-tile tile-wide tile-cobalt" aria-label="Read More: Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry">
+          <button type="button" class="metro-tile tile-wide tile-cobalt">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1004,7 +1004,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-teal" aria-label="Read More: From Polyrepo Drift to a Selective-Release Reactor: Migrating AWS Fargate Services into One Monorepo">
+          <button type="button" class="metro-tile tile-small tile-teal">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1060,7 +1060,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-purple" aria-label="Read More: Unifying Wearable Health Data: Multi-Device Analytics Architecture and Real-World Gotchas">
+          <button type="button" class="metro-tile tile-small tile-purple">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1116,7 +1116,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-orange" aria-label="Read More: Zero-Bloat Pixel Visual Diffs, Strict WCAG 2.1 AA, and Playwright Workflows in GitHub Actions">
+          <button type="button" class="metro-tile tile-small tile-orange">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1172,7 +1172,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-emerald" aria-label="Read More: Automated Accessibility with axe-core: Jest/Vitest vs. Playwright Across React, Vue, and Beyond">
+          <button type="button" class="metro-tile tile-small tile-emerald">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1228,7 +1228,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-indigo" aria-label="Read More: How I Actually Use AI as an Engineering Leader: Escaping the Meta-Orchestration Trap">
+          <button type="button" class="metro-tile tile-small tile-indigo">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1284,7 +1284,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-plum" aria-label="Read More: Running a 24/7 Personal AI Hub &amp; Why Hub-and-Satellite Mobile Apps Win">
+          <button type="button" class="metro-tile tile-small tile-plum">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1340,7 +1340,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-slate" aria-label="Read More: Shipping GlutenShield: Designing Mobile AI for Real-World Celiac Safety">
+          <button type="button" class="metro-tile tile-small tile-slate">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1396,7 +1396,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-cobalt" aria-label="Read More: Building a Modern Portfolio with React &amp; GitHub Actions">
+          <button type="button" class="metro-tile tile-small tile-cobalt">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1452,7 +1452,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-teal" aria-label="Read More: Leading Engineering Teams in Healthcare">
+          <button type="button" class="metro-tile tile-small tile-teal">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1508,7 +1508,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-purple" aria-label="Read More: From Electrical Engineering to Software Leadership">
+          <button type="button" class="metro-tile tile-small tile-purple">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -1882,7 +1882,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
         <div class="metro-grid">
-          <a class="metro-tile tile-small tile-orange metro-tile-link" aria-label="Open Kids Corner Games" href="/projects/kids-corner" data-discover="true">
+          <a class="metro-tile tile-small tile-orange metro-tile-link" href="/projects/kids-corner" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -1907,7 +1907,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-purple metro-tile-link" aria-label="Open AI Story Studio" href="/projects/story-time" data-discover="true">
+          <a class="metro-tile tile-small tile-purple metro-tile-link" href="/projects/story-time" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -1932,7 +1932,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-teal metro-tile-link" aria-label="Open 100% Gluten-Free Mocktail Recipes" href="/projects/mocktail-recipes" data-discover="true">
+          <a class="metro-tile tile-small tile-teal metro-tile-link" href="/projects/mocktail-recipes" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -1957,7 +1957,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-crimson metro-tile-link" aria-label="Open Murdoku Puzzle" href="/projects/murdoku" data-discover="true">
+          <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2407,7 +2407,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
         <div class="metro-grid">
-          <div class="metro-tile tile-wide tile-cobalt metro-tile-container" aria-label="drtootsie.github.io repository">
+          <div class="metro-tile tile-wide tile-cobalt metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2434,7 +2434,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-teal metro-tile-container" aria-label="turn-based-besties repository">
+          <div class="metro-tile tile-wide tile-teal metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2464,7 +2464,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-purple metro-tile-container" aria-label="antigravity-bedtime-bridge repository">
+          <div class="metro-tile tile-wide tile-purple metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2491,7 +2491,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-emerald metro-tile-container" aria-label="monarch-view-poa repository">
+          <div class="metro-tile tile-wide tile-emerald metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2518,7 +2518,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-orange metro-tile-container" aria-label="ebook-scout repository">
+          <div class="metro-tile tile-wide tile-orange metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2637,7 +2637,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
         <div class="metro-grid">
-          <div class="metro-tile tile-large tile-cobalt metro-tile-container" aria-label="Pepper Pancoast Profile Tile">
+          <div class="metro-tile tile-large tile-cobalt metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -2686,7 +2686,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <a class="metro-tile tile-wide tile-teal metro-tile-link" aria-label="Open Endurance Lab Live Telemetry Cockpit" href="/projects/endurance-lab" data-discover="true">
+          <a class="metro-tile tile-wide tile-teal metro-tile-link" href="/projects/endurance-lab" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -2742,7 +2742,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-wide tile-purple metro-tile-link" aria-label="Open Engineering Blog and Latest Thoughts" href="/blog" data-discover="true">
+          <a class="metro-tile tile-wide tile-purple metro-tile-link" href="/blog" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -2798,7 +2798,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <button type="button" class="metro-tile tile-small tile-cobalt" aria-label="Enterprise Cloud &amp; HealthTech: 12+ Years. Scaling clinical platforms &amp; interoperability">
+          <button type="button" class="metro-tile tile-small tile-cobalt">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -2844,7 +2844,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-teal" aria-label="Global US &amp; India Org: ~30 Engineers. Architects, managers &amp; platform teams">
+          <button type="button" class="metro-tile tile-small tile-teal">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -2890,7 +2890,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-purple" aria-label="Clinical Queries Powered: 6.5B+ / Yr. 1st AWS-native Designated QHIN">
+          <button type="button" class="metro-tile tile-small tile-purple">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -2936,7 +2936,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-emerald" aria-label="AI-Native Engineering: &gt;90% Less Toil. Multi-agent MCP triage &amp; spec workflows">
+          <button type="button" class="metro-tile tile-small tile-emerald">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -2982,7 +2982,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <a class="metro-tile tile-wide tile-orange metro-tile-link" aria-label="Open Family Fun Hub" href="/hub" data-discover="true">
+          <a class="metro-tile tile-wide tile-orange metro-tile-link" href="/hub" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -3038,7 +3038,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-crimson metro-tile-link" aria-label="Play Murdoku Logic Grid Puzzle" href="/projects/murdoku" data-discover="true">
+          <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
             <div class="metro-tile-stage">
               <div class="metro-tile-face face-front">
                 <div class="tile-top-row">
@@ -3085,7 +3085,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-small tile-slate metro-tile-link" aria-label="Open Clue Investigator Deduction Engine" href="/projects/clue" data-discover="true">
+          <a class="metro-tile tile-small tile-slate metro-tile-link" href="/projects/clue" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3120,7 +3120,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </button>
         </div>
         <div class="metro-grid">
-          <div class="metro-tile tile-wide tile-indigo metro-tile-container" aria-label="AI-Augmented Engineering &amp; Multi-Agent Workflows: Designed and rolled out custom multi-agent AI engineering harnesses, on-demand MCP tool loading, context firewalls, and model-routing playbooks for automated PR triage, architecture spec discovery, and incident-to-coaching handoffs.">
+          <div class="metro-tile tile-wide tile-indigo metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3148,7 +3148,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <div class="metro-tile tile-wide tile-orange metro-tile-container" aria-label="CareFabric &amp; CareConnect Interoperability Modernization: Directed the architectural evolution of CareFabric and CareConnect across national healthcare networks (TEFCA/QHIN, Carequality, FHIR R4, HTI-1/HTI-4) and multi-tenant AWS event pipelines.">
+          <div class="metro-tile tile-wide tile-orange metro-tile-container">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3176,7 +3176,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </div>
-          <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="metro-tile tile-wide tile-teal metro-tile-link" aria-label="GlutenShield — Celiac Safety Mobile App: Native Android utility designed for fast, real-world Celiac living—combining CameraX barcode scanning, on-device OCR, and AI-assisted menu/ingredient auditing for instant gluten safety checks.">
+          <a href="./glutenshield/privacy.html" target="_blank" rel="noopener noreferrer" class="metro-tile tile-wide tile-teal metro-tile-link">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3204,7 +3204,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </a>
-          <a class="metro-tile tile-wide tile-plum metro-tile-link" aria-label="Personal AI Cloud Hub &amp; Companion App Suite: An always-on personal AI command hub running on a lightweight cloud micro VM, wired via an asynchronous task bus to decoupled native Android apps for fitness telemetry, daily briefings, and household automation." href="/blog" data-discover="true">
+          <a class="metro-tile tile-wide tile-plum metro-tile-link" href="/blog" data-discover="true">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3569,7 +3569,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
         <div class="metro-grid" role="group" aria-label="Choose a Kids Corner game">
-          <button type="button" class="metro-tile tile-wide tile-cobalt border border-3 border-white" aria-label="Play Emoji Match: Memory card pairs">
+          <button type="button" class="metro-tile tile-wide tile-cobalt border border-3 border-white">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3594,7 +3594,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-teal" aria-label="Play Puppy Puzzle: Slide to solve">
+          <button type="button" class="metro-tile tile-small tile-teal">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3619,7 +3619,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-purple" aria-label="Play Color Copy: Repeat the pattern">
+          <button type="button" class="metro-tile tile-small tile-purple">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3644,7 +3644,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-orange" aria-label="Play Treasure Hunt: Follow map clues">
+          <button type="button" class="metro-tile tile-small tile-orange">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
@@ -3669,7 +3669,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
             </div>
           </button>
-          <button type="button" class="metro-tile tile-small tile-emerald" aria-label="Play Block Fit: Fit shapes in grid">
+          <button type="button" class="metro-tile tile-small tile-emerald">
             <div class="metro-tile-static-body">
               <div class="tile-top-row">
                 <span class="tile-kicker">
