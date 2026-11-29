@@ -1,37 +1,88 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Card, Table, Badge, ListGroup, Button, Tabs, Tab, Form } from 'react-bootstrap';
+import { Container, Row, Col, Card, Table, Badge, ListGroup, Tabs, Tab, Form } from 'react-bootstrap';
 import trackData from '../../data/track_stats.json';
+import { useMetroPreferences } from '../../context/MetroThemeContext';
+import LiveTile from '../../components/Metro/LiveTile';
 
 const MosesBrownTrack = () => {
   const [selectedMeet, setSelectedMeet] = useState(Object.keys(trackData.full_meet_archive)[0]);
+  const { lightCanvas, toggleLightCanvas } = useMetroPreferences();
+  const stateQualCount = (trackData.recent_performances || []).filter((r) => r.state_qualified).length;
+  const meetCount = Object.keys(trackData.full_meet_archive || {}).length;
 
   return (
     <Container className="py-3 py-md-5 px-0 px-md-2">
-      <Row className="mb-3 mb-md-4 align-items-center g-2">
-        <Col md={7}>
-          <h1 className="display-4 fw-bold text-primary mb-1">Quakers Performance Hub 🏃‍♂️</h1>
-          <p className="lead text-muted mb-0">Moses Brown Track &amp; XC - Season Stats &amp; Meet Archive</p>
-        </Col>
-        <Col md={5} className="d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
-          <Button
-            variant="outline-primary"
-            size="sm"
-            href="https://ri.milesplit.com/teams/14717-moses-brown-school"
-            target="_blank"
-          >
-            📊 MileSplit
-          </Button>
-          <Button
-            variant="outline-secondary"
-            size="sm"
-            href="https://github.com/drtootsie/drtootsie.github.io/actions/workflows/sync_stats.yml"
-            target="_blank"
-          >
-            🔄 Sync Dashboard
-          </Button>
-          <Badge bg="dark" className="p-2 px-3 shadow-sm">MB Athletics</Badge>
-        </Col>
-      </Row>
+      <section className={`metro-shell mb-4 ${lightCanvas ? 'is-light-canvas' : ''}`} aria-label="Quakers Performance Hub Scoreboard">
+        <div className="metro-header">
+          <div>
+            <div className="tile-kicker" style={{ color: 'var(--metro-canvas-subtext)' }}>
+              MB Athletics • Automated MileSplit Telemetry
+            </div>
+            <h1 className="metro-title">
+              Quakers Performance <strong>Hub 🏃‍♂️</strong>
+            </h1>
+            <p className="metro-subtitle">Moses Brown Track &amp; XC — Season Stats &amp; Meet Archive</p>
+          </div>
+          <div className="metro-toolbar">
+            <a
+              className="metro-ctrl-btn text-decoration-none"
+              href="https://ri.milesplit.com/teams/14717-moses-brown-school"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📊 MileSplit ↗
+            </a>
+            <a
+              className="metro-ctrl-btn text-decoration-none"
+              href="https://github.com/drtootsie/drtootsie.github.io/actions/workflows/sync_stats.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🔄 Sync Dashboard ↗
+            </a>
+            <button
+              type="button"
+              className="metro-ctrl-btn"
+              onClick={toggleLightCanvas}
+              aria-pressed={lightCanvas}
+            >
+              {lightCanvas ? '🌙 Dark Canvas' : '☀️ Light Canvas'}
+            </button>
+          </div>
+        </div>
+
+        <div className="metro-grid">
+          <LiveTile as="div" size="small" color="cobalt" ariaLabel="Season Leaders Tracked">
+            <div className="tile-top-row"><span className="tile-kicker">2026 Season</span></div>
+            <div className="tile-body">
+              <div className="tile-kpi"><strong>{(trackData.recent_performances || []).length}</strong></div>
+              <div className="tile-detail">Top marks tracked</div>
+            </div>
+            <div className="tile-footer"><span className="tile-label">Leaderboard</span></div>
+          </LiveTile>
+
+          <LiveTile as="div" size="small" color="crimson" ariaLabel="State Qualifiers">
+            <div className="tile-top-row"><span className="tile-kicker">Championship</span></div>
+            <div className="tile-body">
+              <div className="tile-kpi"><strong>{stateQualCount}</strong></div>
+              <div className="tile-detail">State-qualified marks</div>
+            </div>
+            <div className="tile-footer"><span className="tile-label">State Quals</span></div>
+          </LiveTile>
+
+          <LiveTile as="div" size="wide" color="teal" ariaLabel="Meet Archive Summary">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Full Meet Archive</span>
+              <span className="tile-badge-pill">{meetCount} Meets</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>{selectedMeet}</div>
+              <div className="tile-detail">Switch tabs below to inspect meet-by-meet results &amp; records</div>
+            </div>
+            <div className="tile-footer"><span className="tile-label">Moses Brown Quakers</span></div>
+          </LiveTile>
+        </div>
+      </section>
 
       <Tabs defaultActiveKey="athletes" id="coach-tabs" className="mb-4 nav-pills custom-pills">
         {/* Top PRs Tab */}

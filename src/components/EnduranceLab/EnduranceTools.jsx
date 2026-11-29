@@ -572,3 +572,347 @@ export const PrTrophyShelf = ({ trophies = [] }) => {
     </Card>
   );
 };
+
+/**
+ * 7-Day Planned vs. Actual Compliance Strip (Mon-Sun)
+ * Bridges Training Blocks targets to completed Garmin workouts and enforces weekly deload caps.
+ */
+export const WeeklyComplianceStrip = ({ compliance }) => {
+  if (!compliance || !Array.isArray(compliance.days) || compliance.days.length === 0) return null;
+
+  const badgeVariant =
+    compliance.cap_status === 'over_cap'
+      ? 'danger'
+      : compliance.cap_status === 'on_track'
+        ? 'success'
+        : 'primary';
+
+  const statusMeta = {
+    green: { icon: '✅', bg: 'success', text: 'white' },
+    amber: { icon: '🟡', bg: 'warning', text: 'dark' },
+    red: { icon: '🔴', bg: 'danger', text: 'white' },
+    today_pending: { icon: '🎯', bg: 'primary', text: 'white' },
+    upcoming: { icon: '⏳', bg: 'secondary', text: 'white' },
+  };
+
+  return (
+    <Card className="shadow-sm border-0 mb-3 metro-flat-card">
+      <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+        <span className="fw-bold small">📋 7-Day Planned vs. Actual Compliance (Mon–Sun)</span>
+        <Badge bg={badgeVariant}>{compliance.cap_label}</Badge>
+      </Card.Header>
+      <Card.Body className="p-3">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small">
+          <span>
+            <strong>{compliance.week_label}</strong> ({compliance.week_start} → {compliance.week_end})
+          </span>
+          <span className="text-muted">
+            Completed: <strong>{compliance.completed_run_miles} mi run</strong>
+            {compliance.completed_cycle_miles > 0 ? ` + ${compliance.completed_cycle_miles} mi bike` : ''} • Cap:{' '}
+            <strong>≤ {compliance.cap_miles} mi</strong>
+          </span>
+        </div>
+
+        <div className="progress mb-3" style={{ height: '9px' }}>
+          <div
+            className={`progress-bar bg-${badgeVariant}`}
+            role="progressbar"
+            aria-label="Weekly mileage cap progress"
+            aria-valuenow={Math.min(100, compliance.cap_pct || 0)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            style={{ width: `${Math.min(100, compliance.cap_pct || 0)}%` }}
+          />
+        </div>
+
+        <div className="compliance-strip-grid" role="list" aria-label="Monday through Sunday workout compliance">
+          {compliance.days.map((d) => {
+            const meta = statusMeta[d.status] || statusMeta.upcoming;
+            return (
+              <div
+                key={d.date}
+                role="listitem"
+                className={`compliance-day-tile status-${d.status} ${d.is_today ? 'is-today' : ''}`}
+              >
+                <div className="d-flex justify-content-between align-items-center gap-1">
+                  <span className="fw-bold small">
+                    {d.day} <span className="text-muted fw-normal">{d.short_date.split(' ')[1]}</span>
+                  </span>
+                  <span aria-hidden="true">{meta.icon}</span>
+                </div>
+                <div className="my-1">
+                  <div className="fw-bold" style={{ fontSize: '0.82rem' }}>
+                    {d.actual_run_miles > 0 ? `${d.actual_run_miles} mi` : d.planned_miles > 0 ? `Plan ${d.planned_miles} mi` : 'Recovery'}
+                  </div>
+                  <div className="text-muted" style={{ fontSize: '0.72rem', lineHeight: 1.2 }}>
+                    {d.note}
+                  </div>
+                </div>
+                <div>
+                  <Badge bg={meta.bg} text={meta.text} style={{ fontSize: '0.66rem' }}>
+                    {d.status_label}
+                  </Badge>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Card.Body>
+    </Card>
+  );
+};
+
+/**
+ * Dual-Option Treadmill <-> Outdoor Converter
+ * Converts outdoor pace & distance into 1.0–1.5% incline Stealth Mode belt speed (mph) + time-based duration.
+ */
+export const TreadmillPaceConverter = ({ idPrefix = 'tm-conv' }) => {
+  const [paceSec, setPaceSec] = useState(549); // 9:09/mi Sub-2:00 HM Goal
+  const [distanceMi, setDistanceMi] = useState(4.0);
+  const [inclinePct, setInclinePct] = useState(1.0);
+
+  const outdoorMph = 3600 / Math.max(240, paceSec);
+  // At 1.0% incline, flat outdoor pace matches ~1.0% belt speed closely; at 1.5% incline, slight ~1.5% effort offset
+  const inclineFactor = inclinePct === 1.5 ? 0.985 : 1.0;
+  const beltMph = outdoorMph * inclineFactor;
+  const totalTimeSec = paceSec * distanceMi;
+
+  const presets = [
+    { label: '9:09 (HM Goal)', sec: 549 },
+    { label: '9:30 (10-Miler)', sec: 570 },
+    { label: '10:15 (Easy Z2)', sec: 615 },
+    { label: '8:30 (Tempo)', sec: 510 },
+  ];
+
+  return (
+    <Card className="shadow-sm border-0 mb-3 metro-flat-card">
+      <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+        <span className="fw-bold small">🏃 Dual-Option Treadmill ↔ Outdoor Pace Converter</span>
+        <Badge bg="light" text="dark">Stealth Mode • Time-Tracked</Badge>
+      </Card.Header>
+      <Card.Body className="p-3">
+        <Row className="g-3 align-items-center">
+          <Col md={7}>
+            <div className="mb-2">
+              <div className="small fw-semibold mb-1">Quick Outdoor Pace Presets</div>
+              <div className="d-flex flex-wrap gap-1" role="group" aria-label="Outdoor pace presets">
+                {presets.map((p) => (
+                  <button
+                    key={p.sec}
+                    type="button"
+                    className={`month-pill-btn ${paceSec === p.sec ? 'is-selected' : ''}`}
+                    onClick={() => setPaceSec(p.sec)}
+                    aria-pressed={paceSec === p.sec}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <Row className="g-2 mb-2">
+              <Col sm={6}>
+                <Form.Label htmlFor={`${idPrefix}-pace`} className="small fw-semibold mb-1">
+                  Target Outdoor Pace: <strong className="text-primary">{formatClock(paceSec)} /mi</strong>
+                </Form.Label>
+                <Form.Range
+                  id={`${idPrefix}-pace`}
+                  min={420}
+                  max={750}
+                  step={3}
+                  value={paceSec}
+                  onChange={(e) => setPaceSec(parseInt(e.target.value, 10))}
+                />
+              </Col>
+              <Col sm={6}>
+                <Form.Label htmlFor={`${idPrefix}-dist`} className="small fw-semibold mb-1">
+                  Target Distance: <strong className="text-primary">{distanceMi.toFixed(1)} mi</strong>
+                </Form.Label>
+                <Form.Range
+                  id={`${idPrefix}-dist`}
+                  min={1}
+                  max={13.1}
+                  step={0.5}
+                  value={distanceMi}
+                  onChange={(e) => setDistanceMi(parseFloat(e.target.value))}
+                />
+              </Col>
+            </Row>
+
+            <div className="d-flex flex-wrap align-items-center gap-2">
+              <span className="small fw-semibold">Treadmill Incline:</span>
+              {[1.0, 1.5].map((inc) => (
+                <button
+                  key={inc}
+                  type="button"
+                  className={`month-pill-btn ${inclinePct === inc ? 'is-selected' : ''}`}
+                  onClick={() => setInclinePct(inc)}
+                  aria-pressed={inclinePct === inc}
+                >
+                  {inc.toFixed(1)}% Incline
+                </button>
+              ))}
+            </div>
+          </Col>
+
+          <Col md={5}>
+            <div className="p-3 bg-light rounded-2 border h-100">
+              <div className="small text-uppercase fw-bold text-muted mb-1">Stealth Mode Belt Target</div>
+              <div className="h2 fw-bold text-primary mb-1">{beltMph.toFixed(1)} mph</div>
+              <div className="small mb-2">
+                <strong>Forerunner 945 Timer:</strong> {formatClock(totalTimeSec)} ({Math.round(totalTimeSec / 60)} min)
+              </div>
+              <div className="small text-muted">
+                Set treadmill to <strong>{beltMph.toFixed(1)} mph @ {inclinePct.toFixed(1)}%</strong> incline. Track strictly by time and use <em>Calibrate &amp; Save</em> at finish to prevent footpod drift.
+              </div>
+            </div>
+          </Col>
+        </Row>
+      </Card.Body>
+    </Card>
+  );
+};
+
+/**
+ * 100% Certified Gluten-Free Celiac-Safe Fueling & Long-Run Carb Planner
+ */
+export const CeliacFuelingPlanner = () => {
+  const [runType, setRunType] = useState('hm'); // '8mi' | '10mi' | 'hm'
+
+  const plans = {
+    '8mi': {
+      title: '8-Mile Aerobic Long Run (~78 min)',
+      carbsPerHr: '45–50 g/hr',
+      fluidPerHr: '16–20 oz electrolyte/hr',
+      cues: [
+        { mile: 'Pre-Run (-60m)', item: 'GF oatmeal or banana + 1 tbsp almond butter + 12 oz water', carbs: '35–45g GF' },
+        { mile: 'Mile 3.5 (~34m)', item: '1× Certified GF Gel (Maurten 100 or GU GF) + 4–6 oz water', carbs: '22–25g GF' },
+        { mile: 'Mile 6.0 (~58m)', item: '3× Certified GF Energy Chews + electrolyte sip', carbs: '20g GF' },
+        { mile: 'Post-Run (+20m)', item: 'Celiac-safe whey/pea protein + rice cakes or berries (3:1 carb:protein)', carbs: '45g + 20g Pro' },
+      ],
+    },
+    '10mi': {
+      title: '10-Mile Endurance Build (~95 min)',
+      carbsPerHr: '55–60 g/hr',
+      fluidPerHr: '18–22 oz electrolyte/hr',
+      cues: [
+        { mile: 'Pre-Run (-75m)', item: 'GF toast/rice bowl + honey + banana + pinch of sea salt', carbs: '50–60g GF' },
+        { mile: 'Mile 3.0 (~28m)', item: '1× Certified GF Gel (Maurten / Huma / GU GF) + water', carbs: '25g GF' },
+        { mile: 'Mile 6.0 (~56m)', item: '1× Certified GF Gel + 6 oz Skratch / LMNT electrolyte', carbs: '25g GF' },
+        { mile: 'Mile 8.5 (~80m)', item: '1× Certified GF Gel (caffeine optional) + water', carbs: '25g GF' },
+        { mile: 'Post-Run (+25m)', item: 'GF recovery shake + eggs/potatoes or GF rice & chicken', carbs: '60g + 25g Pro' },
+      ],
+    },
+    hm: {
+      title: 'Sub-2:00 Half Marathon (13.1 mi • 1:59:59)',
+      carbsPerHr: '60–70 g/hr',
+      fluidPerHr: '20–24 oz electrolyte/hr',
+      cues: [
+        { mile: 'Race Morning (-2h)', item: 'Certified GF oats or GF bagel + banana + honey + electrolytes (zero wheat/barley/rye/malt)', carbs: '70–85g GF' },
+        { mile: 'Start Line (-15m)', item: 'Half GF gel or 2 GF chews + small sip water', carbs: '15g GF' },
+        { mile: 'Mile 3.5 (~32m)', item: 'Gel #1: Certified GF Maurten 100 / Huma + aid-station water', carbs: '25g GF' },
+        { mile: 'Mile 7.0 (~64m)', item: 'Gel #2: Certified GF Gel + electrolyte cup (stay ahead of drift)', carbs: '25g GF' },
+        { mile: 'Mile 10.0 (~91m)', item: 'Gel #3: Certified GF Gel (caffeine boost for final 5K kick)', carbs: '25g GF' },
+        { mile: 'Finish (+20m)', item: 'Bring own 100% GF recovery pack (skip unverified finish-line pretzels/beer)', carbs: '65g + 25g Pro' },
+      ],
+    },
+  };
+
+  const active = plans[runType];
+
+  return (
+    <Card className="shadow-sm border-0 mb-3 metro-flat-card">
+      <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+        <span className="fw-bold small">🌾🚫 Celiac-Safe Race &amp; Long-Run Fueling Timeline</span>
+        <Badge bg="success">100% Certified Gluten-Free</Badge>
+      </Card.Header>
+      <Card.Body className="p-3">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div className="d-flex flex-wrap gap-1" role="group" aria-label="Select fueling distance">
+            {[
+              { id: '8mi', label: '8 mi Long Run' },
+              { id: '10mi', label: '10 mi Build' },
+              { id: 'hm', label: '13.1 mi Half Marathon' },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`month-pill-btn ${runType === opt.id ? 'is-selected' : ''}`}
+                onClick={() => setRunType(opt.id)}
+                aria-pressed={runType === opt.id}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <div className="small text-muted">
+            Target: <strong>{active.carbsPerHr}</strong> • <strong>{active.fluidPerHr}</strong>
+          </div>
+        </div>
+
+        <Table responsive hover size="sm" className="mb-2 align-middle small">
+          <thead className="bg-light">
+            <tr>
+              <th>Checkpoint</th>
+              <th>100% Gluten-Free Fueling Cue</th>
+              <th>Intake</th>
+            </tr>
+          </thead>
+          <tbody>
+            {active.cues.map((c) => (
+              <tr key={c.mile}>
+                <td className="fw-bold text-primary text-nowrap">{c.mile}</td>
+                <td>{c.item}</td>
+                <td className="text-nowrap fw-semibold">{c.carbs}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+        <div className="small text-muted">
+          <strong>Celiac Guardrail:</strong> Zero wheat, barley, rye, or malt. Carry self-sealed certified GF gels (Maurten, Huma, GU GF, Skratch) — never rely on unverified race-course handouts.
+        </div>
+      </Card.Body>
+    </Card>
+  );
+};
+
+/**
+ * 48-Hour Hybrid Cycling Guardrail Calendar (Specialized Allez & Peloton)
+ */
+export const HybridCyclingGuardrail = ({ calendar }) => {
+  if (!calendar || !Array.isArray(calendar.days) || calendar.days.length === 0) return null;
+
+  return (
+    <Card className="shadow-sm border-0 mb-3 metro-flat-card">
+      <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+        <span className="fw-bold small">🚴 48-Hour Hard-Leg Cycling Guardrail (Peloton &amp; Allez)</span>
+        <Badge bg="light" text="dark">{calendar.bike_name}: {calendar.bike_base_miles.toLocaleString()} mi base</Badge>
+      </Card.Header>
+      <Card.Body className="p-3">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small">
+          <span><strong>Status:</strong> {calendar.return_status}</span>
+          <span className="text-muted"><strong>Evening Cutoff:</strong> {calendar.evening_cutoff}</span>
+        </div>
+
+        <div className="cycling-guardrail-grid mb-2" role="list" aria-label="7-day cycling clearance calendar">
+          {calendar.days.map((d) => (
+            <div key={d.date} role="listitem" className={`cycling-day-tile clearance-${d.clearance}`}>
+              <div className="d-flex justify-content-between align-items-center">
+                <span className="fw-bold small">{d.day} {d.short_date.split(' ')[1]}</span>
+                {d.is_today && <span className="tile-badge-pill">TODAY</span>}
+              </div>
+              <div className="fw-bold my-1" style={{ fontSize: '0.82rem' }}>{d.label}</div>
+              <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.22 }}>
+                {d.recommendation}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="small text-muted">
+          <strong>Garmin Sync Rule:</strong> {calendar.peloton_sync_note}
+        </div>
+      </Card.Body>
+    </Card>
+  );
+};

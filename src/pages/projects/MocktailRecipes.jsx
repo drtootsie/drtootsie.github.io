@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card, Badge } from 'react-bootstrap';
+import { useMetroPreferences } from '../../context/MetroThemeContext';
 
 export const MOCKTAIL_RECIPES = [
   {
@@ -90,63 +91,88 @@ export const MOCKTAIL_RECIPES = [
 
 const CATEGORIES = ["All", "Citrus & Bright", "Herbal & Crisp", "Spiced & Cozy"];
 
+const CATEGORY_ACCENT = {
+  'Citrus & Bright': '#006b5e',
+  'Herbal & Crisp': '#0b6a0b',
+  'Spiced & Cozy': '#b03200',
+};
+
 const MocktailRecipes = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const { lightCanvas, toggleLightCanvas } = useMetroPreferences();
 
   const filteredRecipes = activeCategory === "All"
     ? MOCKTAIL_RECIPES
     : MOCKTAIL_RECIPES.filter((r) => r.category === activeCategory);
 
   return (
-    <Container className="py-5">
-      <Row className="mb-4">
-        <Col>
-          <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-            <h1 className="display-4 fw-bold mb-0">Mocktail Recipes</h1>
-            <Badge bg="success" className="fs-6">100% Gluten-Free &amp; Zero-Proof</Badge>
+    <Container className="py-4 py-md-5 px-0 px-md-2">
+      <section className={`metro-shell mb-4 ${lightCanvas ? 'is-light-canvas' : ''}`} aria-label="Mocktail Recipes Filter Bar">
+        <div className="metro-header">
+          <div>
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <span className="metro-readiness-pill tier-green">100% Gluten-Free &amp; Zero-Proof</span>
+            </div>
+            <h1 className="metro-title">
+              Mocktail <strong>Recipes</strong>
+            </h1>
+            <p className="metro-subtitle">
+              Craft non-alcoholic blends built from naturally gluten-free juices, fresh herbs, and sparkling mixers.
+            </p>
           </div>
-          <p className="lead text-muted">
-            Craft non-alcoholic blends built from naturally gluten-free juices, fresh herbs, and sparkling mixers.
-          </p>
-          <div className="d-flex flex-wrap gap-2 mt-3">
-            {CATEGORIES.map((category) => (
-              <Button
-                key={category}
-                size="sm"
-                variant={activeCategory === category ? "primary" : "outline-secondary"}
-                onClick={() => setActiveCategory(category)}
-              >
-                {category}
-              </Button>
-            ))}
+          <div className="metro-toolbar">
+            <button
+              type="button"
+              className="metro-ctrl-btn"
+              onClick={toggleLightCanvas}
+              aria-pressed={lightCanvas}
+            >
+              {lightCanvas ? '🌙 Dark Canvas' : '☀️ Light Canvas'}
+            </button>
           </div>
-          <hr />
-        </Col>
-      </Row>
-      <Row className="g-4">
-        {filteredRecipes.map((recipe) => (
-          <Col key={recipe.title} md={6} lg={4}>
-            <Card className="h-100 border-0 shadow-sm">
-              <Card.Body className="d-flex flex-column">
-                <div className="d-flex justify-content-between align-items-center mb-2">
-                  <Badge bg="info" text="dark">{recipe.category}</Badge>
-                  <small className="text-muted">⏱ {recipe.prepTime}</small>
-                </div>
-                <Card.Title className="fw-bold">{recipe.title}</Card.Title>
-                <Card.Text className="text-muted">{recipe.description}</Card.Text>
-                <h6 className="fw-semibold mt-2">Ingredients</h6>
-                <ul className="small mb-3">
-                  {recipe.ingredients.map((ing, i) => (
-                    <li key={i}>{ing}</li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-2 border-top small text-secondary">
-                  <strong>Method:</strong> {recipe.method}
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
+        </div>
+        <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter mocktail recipes by flavor category">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`metro-ctrl-btn ${activeCategory === category ? 'is-active' : ''}`}
+              onClick={() => setActiveCategory(category)}
+              aria-pressed={activeCategory === category}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <Row className="g-3">
+        {filteredRecipes.map((recipe) => {
+          const accent = CATEGORY_ACCENT[recipe.category] || '#005a9e';
+          return (
+            <Col key={recipe.title} md={6} lg={4}>
+              <Card className="h-100 shadow-sm metro-flat-card" style={{ borderTop: `5px solid ${accent}` }}>
+                <Card.Body className="d-flex flex-column">
+                  <div className="d-flex justify-content-between align-items-center mb-2">
+                    <Badge bg="" style={{ backgroundColor: accent, color: '#ffffff' }}>{recipe.category}</Badge>
+                    <small className="text-muted">⏱ {recipe.prepTime}</small>
+                  </div>
+                  <Card.Title className="fw-bold">{recipe.title}</Card.Title>
+                  <Card.Text className="text-muted small">{recipe.description}</Card.Text>
+                  <h2 className="h6 fw-semibold mt-2">Ingredients</h2>
+                  <ul className="small mb-3">
+                    {recipe.ingredients.map((ing, i) => (
+                      <li key={i}>{ing}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-2 border-top small text-secondary">
+                    <strong>Method:</strong> {recipe.method}
+                  </div>
+                </Card.Body>
+              </Card>
+            </Col>
+          );
+        })}
       </Row>
     </Container>
   );

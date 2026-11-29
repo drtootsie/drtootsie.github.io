@@ -235,6 +235,12 @@ describe('Resume & Blog Data Integrity', () => {
     expect(fitnessStats.pr_shelf.length).toBeGreaterThanOrEqual(4);
     expect(fitnessStats.race_projection).toBeTruthy();
     expect(fitnessStats.race_projection.goal_time_str).toBe('1:59:59');
+    expect(fitnessStats.weekly_compliance).toBeTruthy();
+    expect(fitnessStats.weekly_compliance.days).toHaveLength(7);
+    expect(fitnessStats.fitness_form_curve).toBeTruthy();
+    expect(fitnessStats.fitness_form_curve.points.length).toBeGreaterThanOrEqual(15);
+    expect(fitnessStats.cycling_guardrail_calendar).toBeTruthy();
+    expect(fitnessStats.cycling_guardrail_calendar.days).toHaveLength(7);
 
     const cname = fs.readFileSync(path.join(REPO_ROOT, 'public/CNAME'), 'utf-8').trim();
     expect(cname.length).toBeGreaterThan(3);

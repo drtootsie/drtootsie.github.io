@@ -111,16 +111,23 @@ async function run() {
       await page.getByRole('button', { name: /Dark Canvas/i }).click();
       await page.getByRole('button', { name: /Front Faces/i }).click();
 
-      // 1. Tap At-Risk Sentinel tile -> inspect charts + What-If ACWR Simulator
+      // 1. Tap At-Risk Sentinel tile -> verify URL deep link (?view=at_risk) + browser Back + simulator
       await page.getByRole('button', { name: /Open At-Risk Sentinel/i }).click();
       await page.getByText(/At-Risk Stats & Recovery Progress/i).waitFor({ state: 'visible' });
+      assert.ok(page.url().includes('view=at_risk'), `Expected URL deep link ?view=at_risk, got ${page.url()}`);
       await page.getByText(/Interactive.*What-If.*ACWR Load Simulator/i).waitFor({ state: 'visible' });
       await page.getByRole('button', { name: /After 3 Easy Deload Days/i }).click();
       await page.getByRole('button', { name: /5 mi/i }).click();
       await assertCleanA11y(page, 'Endurance Lab At-Risk Sentinel & What-If Simulator');
 
-      // 2. Jump to Today's Mission -> tap pillar chip + switch to Full Telemetry
-      await page.getByRole('button', { name: /Today's Mission/i }).click();
+      // Browser Back returns to Start Screen
+      await page.goBack();
+      await page.getByRole('button', { name: /Open Today's Mission/i }).waitFor({ state: 'visible' });
+
+      // 2. Jump to Today's Mission -> verify 7-Day Compliance + Treadmill Converter + Full Telemetry
+      await page.getByRole('button', { name: /Open Today's Mission/i }).click();
+      await page.getByText(/7-Day Planned vs\. Actual Compliance/i).waitFor({ state: 'visible' });
+      await page.getByText(/Dual-Option Treadmill/i).waitFor({ state: 'visible' });
       const firstChip = page.locator('.status-chip-btn').first();
       await firstChip.click();
       await page.locator('.status-chip-btn.is-selected').waitFor({ state: 'visible' });
@@ -128,17 +135,21 @@ async function run() {
       await page.getByRole('progressbar').first().waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'Endurance Lab Today Mission & Full Telemetry');
 
-      // 3. Jump to Trends & Tracker -> Speed Trends + Monthly Tracker
+      // 3. Jump to Trends & Tracker -> CTL/ATL/TSB + 48h Cycling Guardrail + Speed Trends + Monthly Tracker
       await page.getByRole('button', { name: /Trends & Tracker/i }).click();
+      await page.getByText(/Fitness \/ Fatigue \/ Form Curve/i).waitFor({ state: 'visible' });
+      await page.getByText(/48-Hour Hard-Leg Cycling Guardrail/i).waitFor({ state: 'visible' });
       await page.getByText(/Multi-Sport Tracking/i).waitFor({ state: 'visible' });
       await page.getByRole('button', { name: /Recent 12 Runs/i }).click();
       await page.getByRole('button', { name: /Cycling \(mph\)/i }).click();
       await page.getByRole('button', { name: /^Nov$/i }).click();
       await assertCleanA11y(page, 'Endurance Lab Trends & Monthly Tracker');
 
-      // 4. Jump to Race & Split Planner
+      // 4. Jump to Race & Split Planner -> Celiac-Safe Fueling + Treadmill Converter
       await page.getByRole('button', { name: /Race & Split Planner/i }).click();
       await page.getByText(/Sub-2:00 Half Marathon Pace & Split Planner/i).waitFor({ state: 'visible' });
+      await page.getByText(/Celiac-Safe Race & Long-Run Fueling Timeline/i).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /10 mi Build/i }).click();
       await page.getByRole('button', { name: /Even Splits/i }).click();
       await assertCleanA11y(page, 'Endurance Lab Race & Split Planner');
 

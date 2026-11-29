@@ -1,0 +1,349 @@
+/* ==========================================================================
+   Site-Wide Windows 8 / Metro Live Tiles Design System
+   Shared across PepperPancoast.com — strictly WCAG 2.1 AA (>= 6.3:1 on tiles)
+   ========================================================================== */
+
+:root {
+  --metro-cobalt: #005a9e;
+  --metro-teal: #006b5e;
+  --metro-crimson: #a4262c;
+  --metro-emerald: #0b6a0b;
+  --metro-purple: #4b2078;
+  --metro-orange: #b03200;
+  --metro-slate: #252f3f;
+  --metro-indigo: #2b3a8c;
+  --metro-plum: #7a1c5b;
+}
+
+/* Windows 8 Start Bar Navbar Styling */
+.metro-navbar {
+  background-color: #0b1117 !important;
+  border-bottom: 2px solid #005a9e;
+}
+
+.metro-navbar .navbar-brand {
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.metro-brand-grid {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 7px);
+  grid-template-rows: repeat(2, 7px);
+  gap: 2px;
+}
+
+.metro-brand-grid span {
+  display: block;
+  border-radius: 1px;
+}
+
+.metro-brand-grid span:nth-child(1) { background: #38bdf8; }
+.metro-brand-grid span:nth-child(2) { background: #4ade80; }
+.metro-brand-grid span:nth-child(3) { background: #fb923c; }
+.metro-brand-grid span:nth-child(4) { background: #c084fc; }
+
+/* Extra calibrated tile colors */
+.metro-tile.tile-indigo { background-color: var(--metro-indigo); }
+.metro-tile.tile-plum { background-color: var(--metro-plum); }
+
+.metro-tile.tile-full {
+  grid-column: 1 / -1;
+  min-height: 120px;
+}
+
+/* Link & Static-Container Live Tile Variants */
+.metro-tile-link {
+  text-decoration: none;
+  color: #ffffff !important;
+}
+
+.metro-tile-link:hover {
+  color: #ffffff !important;
+}
+
+a.metro-ctrl-btn,
+a.metro-ctrl-btn:hover {
+  color: var(--metro-canvas-text);
+  text-decoration: none;
+}
+
+.metro-tile-container {
+  cursor: default;
+}
+
+.metro-tile-container:hover {
+  filter: none;
+}
+
+.metro-tile-container:active {
+  transform: none;
+}
+
+.metro-tile-static-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: inherit;
+  padding: 0.9rem 1rem 0.75rem;
+  color: #ffffff;
+}
+
+/* Metro Section Banner (Windows 8 App Header strip for non-Start pages) */
+.metro-page-banner {
+  background-color: #0f1419;
+  color: #ffffff;
+  border: 1px solid #2c3a4b;
+  border-left: 6px solid #005a9e;
+  border-radius: 2px;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.metro-page-banner.is-light-canvas {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  border-left-color: #005a9e;
+}
+
+.metro-page-banner p {
+  color: #cbd5e1;
+  margin-bottom: 0;
+}
+
+.metro-page-banner.is-light-canvas p {
+  color: #334155;
+}
+
+/* Metro Section Divider Label inside Start Screens */
+.metro-group-heading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--metro-canvas-subtext);
+  margin: 1.25rem 0 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Sync Freshness Pill */
+.metro-freshness-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background-color: var(--metro-btn-bg);
+  color: var(--metro-canvas-text);
+  border: 1px solid var(--metro-btn-border);
+}
+
+/* 7-Day Planned vs Actual Compliance Strip */
+.compliance-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 767.98px) {
+  .compliance-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.compliance-day-tile {
+  border-radius: 2px;
+  padding: 0.6rem 0.55rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 98px;
+}
+
+.compliance-day-tile.is-today {
+  box-shadow: 0 0 0 2px #005a9e;
+}
+
+.compliance-day-tile.status-green {
+  border-top: 4px solid #146c43;
+  background: #f0fdf4;
+}
+
+.compliance-day-tile.status-amber {
+  border-top: 4px solid #b45309;
+  background: #fffbeb;
+}
+
+.compliance-day-tile.status-red {
+  border-top: 4px solid #bb2d3b;
+  background: #fef2f2;
+}
+
+.compliance-day-tile.status-today_pending {
+  border-top: 4px solid #005a9e;
+  background: #eff6ff;
+}
+
+.compliance-day-tile.status-upcoming {
+  border-top: 4px solid #64748b;
+  background: #f8fafc;
+}
+
+/* 48-Hour Cycling Guardrail Calendar */
+.cycling-guardrail-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 767.98px) {
+  .cycling-guardrail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cycling-day-tile {
+  border-radius: 2px;
+  padding: 0.6rem 0.55rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 98px;
+}
+
+.cycling-day-tile.clearance-green_bike {
+  background-color: #0b6a0b;
+}
+
+.cycling-day-tile.clearance-easy_flush {
+  background-color: #b03200;
+}
+
+.cycling-day-tile.clearance-run_priority {
+  background-color: #005a9e;
+}
+
+/* Metro Light-Surface Card refinement for detail pages & Career Timeline */
+.metro-flat-card {
+  border-radius: 2px !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.metro-flat-card .card-header {
+  border-radius: 0 !important;
+}
+
+/* Swipe Hint Pill in Endurance Lab App Bar */
+.metro-swipe-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.metro-arrow-btn {
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.metro-arrow-btn:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Hero Live Tile Photo layout on Home */
+.home-hero-tile-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.home-hero-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 2px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.home-hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.metro-tile-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.36rem 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.metro-tile-cta-btn:hover {
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+}
+
+.metro-tile-cta-btn.is-solid {
+  background: #ffffff;
+  color: #005a9e;
+  border-color: #ffffff;
+}
+
+.metro-tile-cta-btn.is-solid:hover {
+  background: #e2e8f0;
+  color: #00447a;
+}
+
+/* Metro Tile Grid variant for 3-column News / Blog / Projects */
+.metro-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  grid-auto-rows: minmax(170px, auto);
+  grid-auto-flow: dense;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .metro-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(185px, auto);
+  }
+}
+
+/* Ensure tile-wide inside 1-col mobile grid doesn't overflow */
+@media (max-width: 767.98px) {
+  .metro-grid-3 .metro-tile.tile-wide,
+  .metro-grid-3 .metro-tile.tile-large {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 175px;
+  }
+}

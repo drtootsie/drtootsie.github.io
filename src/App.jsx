@@ -14,6 +14,8 @@ import GitHubProjects from './pages/projects/GitHubProjects';
 import Murdoku from './pages/projects/Murdoku';
 import EnduranceLab from './pages/projects/EnduranceLab';
 import './App.css';
+import './components/EnduranceLab/MetroTiles.css';
+import './styles/MetroSystem.css';
 
 function App() {
   return (

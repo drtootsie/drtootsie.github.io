@@ -704,3 +704,140 @@ export const MonthlyStackedBarChart = ({ months, selectedMonth, onSelectMonth })
     </div>
   );
 };
+
+/**
+ * Accessible responsive SVG Fitness (CTL 42d) / Fatigue (ATL 7d) / Form (TSB) Chart
+ * Helps time the April 17, 2027 Half Marathon taper into the +5 to +25 Race Fresh corridor.
+ */
+export const FitnessFormChart = ({ curve }) => {
+  const points = curve?.points || [];
+  const [selectedIdx, setSelectedIdx] = useState(() => Math.max(0, points.length - 1));
+
+  if (points.length === 0) return null;
+
+  const safeIdx = Math.min(selectedIdx, points.length - 1);
+  const activePt = points[safeIdx] || points[points.length - 1];
+
+  const width = 640;
+  const height = 220;
+  const pad = { top: 20, right: 24, bottom: 30, left: 44 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const allVals = points.flatMap((p) => [Number(p.ctl || 0), Number(p.atl || 0), Number(p.tsb || 0)]);
+  const yMin = Math.min(-25, Math.floor((Math.min(...allVals) - 5) / 10) * 10);
+  const yMax = Math.max(45, Math.ceil((Math.max(...allVals) + 5) / 10) * 10);
+
+  const xFor = (i) => (points.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (points.length - 1)) * plotW);
+  const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+  const ctlPoly = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.ctl).toFixed(1)}`).join(' ');
+  const atlPoly = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.atl).toFixed(1)}`).join(' ');
+  const tsbPoly = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.tsb).toFixed(1)}`).join(' ');
+
+  const yTicks = [yMin, 0, Math.round(yMax / 2), yMax];
+  const taperTop = yFor(Math.min(yMax, 25));
+  const taperBottom = yFor(Math.max(yMin, 5));
+
+  return (
+    <div className="endurance-chart-wrap">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        width="100%"
+        role="img"
+        aria-label={`Fitness CTL ${curve.current_ctl}, Fatigue ATL ${curve.current_atl}, Form TSB ${curve.current_tsb} trend chart`}
+        className="endurance-svg-chart"
+      >
+        {/* Race Fresh / Taper TSB Band (+5 to +25) */}
+        <rect
+          x={pad.left}
+          y={taperTop}
+          width={plotW}
+          height={Math.max(4, taperBottom - taperTop)}
+          fill="rgba(20, 108, 67, 0.12)"
+          rx="2"
+        />
+        <text x={pad.left + 6} y={Math.max(pad.top + 10, taperTop + 11)} fontSize="9" fontWeight="700" fill="#146c43">
+          Taper Freshness Band (+5 to +25 TSB)
+        </text>
+
+        {/* Horizontal grid + zero baseline */}
+        {yTicks.map((t) => {
+          const y = yFor(t);
+          const isZero = t === 0;
+          return (
+            <g key={t}>
+              <line
+                x1={pad.left}
+                x2={width - pad.right}
+                y1={y}
+                y2={y}
+                stroke={isZero ? '#64748b' : '#dee2e6'}
+                strokeWidth={isZero ? '1.1' : '0.8'}
+                strokeDasharray={isZero ? '4 3' : '2 2'}
+              />
+              <text x={pad.left - 7} y={y + 3.5} textAnchor="end" fontSize="9.5" fill="#495057" fontWeight={isZero ? '700' : '400'}>
+                {t}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Series Polylines */}
+        {points.length > 1 && (
+          <>
+            <polyline fill="none" stroke="#0a58ca" strokeWidth="2.4" strokeLinejoin="round" points={ctlPoly} />
+            <polyline fill="none" stroke="#b03200" strokeWidth="2.0" strokeDasharray="5 3" strokeLinejoin="round" points={atlPoly} />
+            <polyline fill="none" stroke="#146c43" strokeWidth="2.0" strokeLinejoin="round" points={tsbPoly} />
+          </>
+        )}
+
+        {/* Interactive inspection targets */}
+        {points.map((pt, i) => {
+          const cx = xFor(i);
+          const isSel = i === safeIdx;
+          const showX = i === 0 || i === points.length - 1 || i % Math.max(1, Math.floor(points.length / 5)) === 0;
+          return (
+            <g key={`${pt.date}-${i}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedIdx(i)}>
+              {isSel && (
+                <line x1={cx} x2={cx} y1={pad.top} y2={pad.top + plotH} stroke="#0a58ca" strokeWidth="1" strokeDasharray="3 2" />
+              )}
+              <circle cx={cx} cy={yFor(pt.ctl)} r={isSel ? 4.8 : 2.5} fill="#0a58ca" stroke="#fff" strokeWidth="1.2" />
+              <circle cx={cx} cy={yFor(pt.atl)} r={isSel ? 4.4 : 2.2} fill="#b03200" stroke="#fff" strokeWidth="1.1" />
+              <circle cx={cx} cy={yFor(pt.tsb)} r={isSel ? 4.4 : 2.2} fill="#146c43" stroke="#fff" strokeWidth="1.1" />
+              <rect x={cx - 8} y={pad.top} width="16" height={plotH} fill="transparent" />
+              {showX && (
+                <text
+                  x={cx}
+                  y={height - 9}
+                  textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}
+                  fontSize="9.5"
+                  fill="#495057"
+                >
+                  {pt.label}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+
+      <div className="d-flex flex-wrap gap-3 small px-1 mt-1">
+        <span><strong style={{ color: '#0a58ca' }}>● Fitness (CTL 42d):</strong> {curve.current_ctl}</span>
+        <span><strong style={{ color: '#b03200' }}>● Fatigue (ATL 7d):</strong> {curve.current_atl}</span>
+        <span><strong style={{ color: '#146c43' }}>● Form (TSB):</strong> {curve.current_tsb > 0 ? `+${curve.current_tsb}` : curve.current_tsb}</span>
+      </div>
+
+      {activePt && (
+        <div className="chart-inspector-bar" data-snapshot-mask>
+          <span>
+            <strong>{activePt.date}</strong> • Fitness <strong>{activePt.ctl}</strong> • Fatigue{' '}
+            <strong>{activePt.atl}</strong> • Form <strong>{activePt.tsb > 0 ? `+${activePt.tsb}` : activePt.tsb}</strong>
+            {activePt.load > 0 ? ` • Day Load ${activePt.load}` : ''}
+          </span>
+          <span className="text-muted">Tap any date to inspect</span>
+        </div>
+      )}
+    </div>
+  );
+};

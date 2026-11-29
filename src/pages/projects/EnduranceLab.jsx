@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Container, Row, Col, Card, Table, Badge, Alert, Button } from 'react-bootstrap';
 import fitnessData from '../../data/fitness_stats.json';
+import { useMetroPreferences, useLiveTileCycle } from '../../context/MetroThemeContext';
 import {
   AtRiskTrendChart,
   SpeedTrendChart,
   MonthlyStackedBarChart,
   MiniAcwrSparkline,
+  FitnessFormChart,
   MODALITY_COLORS,
 } from '../../components/EnduranceLab/EnduranceCharts';
 import {
@@ -15,6 +18,10 @@ import {
   TrainingBalancePanel,
   HalfMarathonPlanner,
   PrTrophyShelf,
+  WeeklyComplianceStrip,
+  TreadmillPaceConverter,
+  CeliacFuelingPlanner,
+  HybridCyclingGuardrail,
 } from '../../components/EnduranceLab/EnduranceTools';
 import '../../components/EnduranceLab/MetroTiles.css';
 
@@ -101,6 +108,21 @@ const shortTreadmillHeadline = (text) => {
   return s.length > 34 ? `${s.slice(0, 34)}…` : s;
 };
 
+const VALID_VIEW_IDS = new Set(APP_VIEWS.map((v) => v.id));
+
+const formatSyncFreshness = (isoTimestamp) => {
+  if (!isoTimestamp) return 'Live Sync';
+  const parsed = new Date(isoTimestamp);
+  if (Number.isNaN(parsed.getTime())) return 'Live Sync';
+  const diffMs = Date.now() - parsed.getTime();
+  const diffMin = Math.floor(diffMs / 60000);
+  if (diffMin >= 0 && diffMin < 2) return 'Synced just now';
+  if (diffMin >= 2 && diffMin < 60) return `Synced ${diffMin}m ago`;
+  const diffHrs = Math.floor(diffMin / 60);
+  if (diffHrs >= 1 && diffHrs < 24) return `Synced ${diffHrs}h ago`;
+  return `Synced ${parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+};
+
 const EnduranceLab = () => {
   const {
     athlete,
@@ -112,6 +134,9 @@ const EnduranceLab = () => {
     training_balance,
     pr_shelf,
     race_projection,
+    weekly_compliance,
+    fitness_form_curve,
+    cycling_guardrail_calendar,
     modality_tracking,
     speed_trends,
     monthly_tracker,
@@ -122,12 +147,81 @@ const EnduranceLab = () => {
     exported_at,
   } = fitnessData;
 
-  // Hub-and-Spoke navigation ('start' or one of APP_VIEWS ids)
-  const [activeView, setActiveView] = useState('start');
-  const [lightCanvas, setLightCanvas] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [flippedTiles, setFlippedTiles] = useState({});
+  // Hub-and-Spoke navigation synced to URL (?view=...) for native Browser Back + Deep Links
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawViewParam = searchParams.get('view');
+  const activeView = rawViewParam && VALID_VIEW_IDS.has(rawViewParam) ? rawViewParam : 'start';
+
+  const setActiveView = useCallback(
+    (nextView) => {
+      if (!nextView || nextView === 'start') {
+        const next = new URLSearchParams(searchParams);
+        next.delete('view');
+        setSearchParams(next);
+      } else if (VALID_VIEW_IDS.has(nextView)) {
+        const next = new URLSearchParams(searchParams);
+        next.set('view', nextView);
+        setSearchParams(next);
+      }
+    },
+    [searchParams, setSearchParams]
+  );
+
+  // Persisted Metro Canvas & Pause preferences (localStorage across the whole site)
+  const { lightCanvas, isPaused, toggleLightCanvas, togglePaused } = useMetroPreferences();
+  const { flippedTiles, anyTileFlipped, toggleAllTiles: handleFlipAllTiles } = useLiveTileCycle(
+    TILE_CYCLE_CONFIG,
+    activeView === 'start'
+  );
+
+  // Swipe & keyboard navigation between detail views
+  const touchStartRef = useRef(null);
+  const stepDetailView = useCallback(
+    (delta) => {
+      const idx = APP_VIEWS.findIndex((v) => v.id === activeView);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + APP_VIEWS.length) % APP_VIEWS.length;
+      setActiveView(APP_VIEWS[nextIdx].id);
+    },
+    [activeView, setActiveView]
+  );
+
+  useEffect(() => {
+    if (activeView === 'start' || typeof window === 'undefined') return undefined;
+    const onKeyDown = (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepDetailView(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepDetailView(-1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        setActiveView('start');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeView, stepDetailView, setActiveView]);
+
+  const handleDetailTouchStart = (e) => {
+    const t = e.touches && e.touches[0];
+    if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleDetailTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!start || !t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      stepDetailView(dx < 0 ? 1 : -1);
+    }
+  };
 
   // Detail-view interactive states
   const [pillarViewMode, setPillarViewMode] = useState('summary'); // 'summary' | 'full'
@@ -146,50 +240,8 @@ const EnduranceLab = () => {
   })();
   const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
 
-  // Detect prefers-reduced-motion safely on client
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return undefined;
-    }
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mq.matches);
-    const handler = (event) => setPrefersReducedMotion(event.matches);
-    if (typeof mq.addEventListener === 'function') {
-      mq.addEventListener('change', handler);
-      return () => mq.removeEventListener('change', handler);
-    }
-    return undefined;
-  }, []);
-
-  // Staggered Windows 8 Live Tile cycling (strictly paused under reduced-motion or manual Pause)
-  useEffect(() => {
-    if (activeView !== 'start' || isPaused || prefersReducedMotion) {
-      return undefined;
-    }
-    const timers = TILE_CYCLE_CONFIG.map((cfg, idx) =>
-      setInterval(() => {
-        setFlippedTiles((prev) => ({ ...prev, [cfg.id]: !prev[cfg.id] }));
-      }, cfg.ms + idx * 700)
-    );
-    return () => {
-      timers.forEach((t) => clearInterval(t));
-    };
-  }, [activeView, isPaused, prefersReducedMotion]);
-
-  const anyTileFlipped = Object.values(flippedTiles).some(Boolean);
-  const handleFlipAllTiles = () => {
-    const nextState = !anyTileFlipped;
-    const nextMap = {};
-    TILE_CYCLE_CONFIG.forEach((c) => {
-      nextMap[c.id] = nextState;
-    });
-    setFlippedTiles(nextMap);
-  };
-
   // Derived telemetry values
-  const lastUpdated = exported_at
-    ? new Date(exported_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-    : 'Live Sync';
+  const syncFreshnessLabel = formatSyncFreshness(exported_at);
 
   const pillars = goal_tracking?.pillars || [];
   const risks = goal_tracking?.risks || [];
@@ -266,8 +318,8 @@ const EnduranceLab = () => {
                 <span className={`metro-readiness-pill tier-${readinessTier}`}>
                   ● {today_mission?.readiness_label || 'Active Block'}
                 </span>
-                <span className="small" style={{ color: 'var(--metro-canvas-subtext)' }} data-snapshot-mask>
-                  Synced {lastUpdated}
+                <span className="metro-freshness-pill" data-snapshot-mask>
+                  🕒 {syncFreshnessLabel}
                 </span>
               </div>
               <h1 className="metro-title">
@@ -282,7 +334,7 @@ const EnduranceLab = () => {
               <button
                 type="button"
                 className={`metro-ctrl-btn ${isPaused ? 'is-active' : ''}`}
-                onClick={() => setIsPaused((p) => !p)}
+                onClick={togglePaused}
                 aria-pressed={isPaused}
               >
                 {isPaused ? '▶ Resume Live Tiles' : '⏸ Pause Live Tiles'}
@@ -298,7 +350,7 @@ const EnduranceLab = () => {
               <button
                 type="button"
                 className="metro-ctrl-btn"
-                onClick={() => setLightCanvas((l) => !l)}
+                onClick={toggleLightCanvas}
                 aria-pressed={lightCanvas}
               >
                 {lightCanvas ? '🌙 Dark Canvas' : '☀️ Light Canvas'}
@@ -723,7 +775,11 @@ const EnduranceLab = () => {
       {/* HUB-AND-SPOKE DETAIL APP VIEWS                                      */}
       {/* =================================================================== */}
       {activeView !== 'start' && (
-        <section aria-label={`${activeAppMeta.label} Detail View`}>
+        <section
+          aria-label={`${activeAppMeta.label} Detail View`}
+          onTouchStart={handleDetailTouchStart}
+          onTouchEnd={handleDetailTouchEnd}
+        >
           {/* Windows 8 App Header Bar */}
           <div className="metro-app-header" style={{ backgroundColor: activeAppMeta.headerBg }}>
             <div className="d-flex flex-wrap align-items-center gap-2">
@@ -738,9 +794,31 @@ const EnduranceLab = () => {
                 {activeAppMeta.icon} {activeAppMeta.label}
               </h1>
             </div>
-            <span className="small text-white" data-snapshot-mask>
-              Endurance Lab • Synced {lastUpdated}
-            </span>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+              <span className="small text-white" data-snapshot-mask>
+                🕒 {syncFreshnessLabel}
+              </span>
+              <div className="metro-swipe-controls" role="group" aria-label="Previous or next detail view">
+                <button
+                  type="button"
+                  className="metro-arrow-btn"
+                  onClick={() => stepDetailView(-1)}
+                  aria-label="Previous Endurance Lab view"
+                  title="Previous view (Left Arrow or Swipe)"
+                >
+                  ◀
+                </button>
+                <button
+                  type="button"
+                  className="metro-arrow-btn"
+                  onClick={() => stepDetailView(1)}
+                  aria-label="Next Endurance Lab view"
+                  title="Next view (Right Arrow or Swipe)"
+                >
+                  ▶
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Quick-Jump Metro App Strip */}
@@ -847,6 +925,12 @@ const EnduranceLab = () => {
                   )}
                 </Card.Body>
               </Card>
+
+              {/* 7-Day Planned vs. Actual Compliance Strip (Mon-Sun) */}
+              <WeeklyComplianceStrip compliance={weekly_compliance} />
+
+              {/* Dual-Option Treadmill <-> Outdoor Pace Converter */}
+              <TreadmillPaceConverter idPrefix="mission-tm" />
 
               {/* Readiness Pillars (At-a-Glance / Full Telemetry toggle) */}
               {goal_tracking && (
@@ -1110,6 +1194,31 @@ const EnduranceLab = () => {
           {/* --------------------------------------------------------------- */}
           {activeView === 'trends' && (
             <>
+              {/* Section A0: Fitness / Fatigue / Form Curve (CTL / ATL / TSB) */}
+              {fitness_form_curve && (
+                <Card className="shadow-sm border-0 mb-3 metro-flat-card">
+                  <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+                    <span className="fw-bold small">📊 Fitness / Fatigue / Form Curve (CTL 42d • ATL 7d • TSB)</span>
+                    <Badge
+                      bg={STATUS_VARIANT[fitness_form_curve.form_status] || 'primary'}
+                      text={fitness_form_curve.form_status === 'watch' ? 'dark' : 'white'}
+                    >
+                      {fitness_form_curve.form_zone}
+                    </Badge>
+                  </Card.Header>
+                  <Card.Body className="p-3">
+                    <div className="small text-muted mb-2">
+                      {fitness_form_curve.guidance} Target April 17, 2027 HM race-morning Form:{' '}
+                      <strong>{fitness_form_curve.taper_tsb_window} TSB</strong>.
+                    </div>
+                    <FitnessFormChart curve={fitness_form_curve} />
+                  </Card.Body>
+                </Card>
+              )}
+
+              {/* Section A1: 48-Hour Hybrid Cycling Guardrail (Peloton & Allez) */}
+              <HybridCyclingGuardrail calendar={cycling_guardrail_calendar} />
+
               {/* Section A: Multi-Sport Modality Tracking */}
               {modalityList.length > 0 && (
                 <Card className="shadow-sm border-0 mb-3">
@@ -1393,6 +1502,10 @@ const EnduranceLab = () => {
           {activeView === 'race' && (
             <>
               <HalfMarathonPlanner raceProjection={race_projection} />
+
+              <CeliacFuelingPlanner />
+
+              <TreadmillPaceConverter idPrefix="race-tm" />
 
               <Card className="shadow-sm border-0 mb-3">
                 <Card.Header className="bg-dark text-white fw-bold small py-2 px-3">

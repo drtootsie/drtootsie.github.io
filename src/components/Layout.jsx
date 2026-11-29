@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
 import { LinkContainer } from 'react-router-bootstrap';
+import { MetroThemeProvider } from '../context/MetroThemeContext';
 
 const Layout = () => {
   const [expanded, setExpanded] = useState(false);
@@ -15,7 +16,7 @@ const Layout = () => {
   const closeMenu = () => setExpanded(false);
 
   return (
-    <>
+    <MetroThemeProvider>
       <Navbar
         bg="dark"
         variant="dark"
@@ -24,11 +25,19 @@ const Layout = () => {
         expanded={expanded}
         onToggle={setExpanded}
         collapseOnSelect
-        className="flex-shrink-0 shadow-sm"
+        className="flex-shrink-0 shadow-sm metro-navbar"
       >
         <Container>
           <LinkContainer to="/" onClick={closeMenu}>
-            <Navbar.Brand className="fw-bold">Pancoast Adventures</Navbar.Brand>
+            <Navbar.Brand className="fw-bold">
+              <span className="metro-brand-grid" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+              </span>
+              Pancoast Adventures
+            </Navbar.Brand>
           </LinkContainer>
           <Navbar.Toggle aria-controls="basic-navbar-nav" aria-label="Toggle navigation" />
           <Navbar.Collapse id="basic-navbar-nav">
@@ -94,7 +103,7 @@ const Layout = () => {
           <span>&copy; {new Date().getFullYear()} Pepper Pancoast</span>
         </Container>
       </footer>
-    </>
+    </MetroThemeProvider>
   );
 };
 

@@ -1,25 +1,39 @@
 import React from 'react';
-import { Container, Row, Col, Image, Card, Button } from 'react-bootstrap';
+import { Container } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { useMetroPreferences, useLiveTileCycle } from '../context/MetroThemeContext';
+import LiveTile from '../components/Metro/LiveTile';
 
 const aiPrinciples = [
   {
+    id: 'ai-0',
     icon: '🧠',
+    color: 'cobalt',
+    kicker: 'Context Hygiene',
     title: 'Context Hygiene Over Prompt Bloat',
     text: 'Auditing real-world agent harnesses showed that giant always-on instruction monoliths silently burn context and dilute accuracy. Dynamically loading tools, skills, and domain context only when needed keeps agents fast and sharp.'
   },
   {
+    id: 'ai-1',
     icon: '🧭',
+    color: 'teal',
+    kicker: 'Engineering Rigor',
     title: 'Player-Coach AI Steering',
     text: 'AI should elevate engineering rigor—not accelerate "vibe-coding" debt. Codifying architecture guardrails, testing gates, and review standards into version-controlled steering scales senior judgment across the whole team.'
   },
   {
+    id: 'ai-2',
     icon: '⚖️',
+    color: 'purple',
+    kicker: 'Model Routing',
     title: 'Right-Sized Model Routing',
     text: 'Not every task needs a frontier reasoning model. Routing routine terminal checks, lookups, and drafts to fast, lightweight models—while reserving heavy reasoning for complex architecture and compliance—cuts latency and cost dramatically.'
   },
   {
+    id: 'ai-3',
     icon: '📱',
+    color: 'indigo',
+    kicker: 'Autonomous Agents',
     title: 'Asynchronous & Mobile-First Agents',
     text: 'The best AI workflows do not require babysitting a chat window. Short conversational prompts from a phone can delegate investigation, test verification, and daily telemetry briefings to autonomous background cloud agents.'
   }
@@ -27,123 +41,271 @@ const aiPrinciples = [
 
 const personalInterests = [
   {
+    id: 'int-0',
     icon: '🏃‍♂️',
+    color: 'emerald',
     title: 'Hybrid Endurance & Minimalist Running',
+    to: '/projects/endurance-lab',
     text: 'Training for 10-milers and half marathons in minimalist footwear alongside long rides, Garmin telemetry, and data-driven recovery.'
   },
   {
+    id: 'int-1',
     icon: '🤖',
+    color: 'slate',
     title: 'Personal AI & Home Lab',
+    to: '/blog',
     text: 'Tinkering with 24/7 cloud agents on lightweight VMs, self-hosted automation, and focused native Android utilities built for everyday life.'
   },
   {
+    id: 'int-2',
     icon: '🎲',
+    color: 'crimson',
     title: 'Board Games, Puzzles & Strategy',
+    to: '/projects/murdoku',
     text: 'Exploring strategy games, logic grids, and probability engines—fueling interactive apps on this site like Clue Investigator and Murdoku.'
   },
   {
+    id: 'int-3',
     icon: '📊',
+    color: 'cobalt',
     title: 'Sports Analytics & Fantasy',
+    to: '/projects/quakers-track',
     text: 'Combining athletics with automated data pipelines, from high school track & cross country analytics dashboards to dynasty fantasy leagues.'
   },
   {
+    id: 'int-4',
     icon: '🛠️',
+    color: 'orange',
     title: 'Dad-Built Family Tech',
+    to: '/hub',
     text: 'Building playful mini-games, interactive story studios, and practical everyday tools inspired by raising two curious young kids.'
   },
   {
+    id: 'int-5',
     icon: '👨‍💻',
+    color: 'plum',
     title: 'Hands-On Systems Tinkering',
+    to: '/projects',
     text: 'Staying close to the code every week—shipping experiments across React, Python, Kotlin/Android, and AWS cloud architecture.'
   }
 ];
 
+const ABOUT_CYCLE_CONFIG = [
+  ...aiPrinciples.map((p, i) => ({ id: p.id, ms: 7000 + i * 1500 })),
+  ...personalInterests.map((p, i) => ({ id: p.id, ms: 8000 + (i % 3) * 1800 })),
+];
+
 const About = () => {
+  const { lightCanvas, isPaused, toggleLightCanvas, togglePaused } = useMetroPreferences();
+  const { flippedTiles, anyTileFlipped, toggleAllTiles } = useLiveTileCycle(ABOUT_CYCLE_CONFIG, true);
+
   return (
     <Container className="py-3 py-md-5 px-0 px-md-2">
-      <Row className="align-items-center mb-4 mb-md-5">
-        <Col md={5} className="text-center mb-3 mb-md-0">
-          <Image src="./images/bio-photo.jpg" roundedCircle fluid style={{ maxHeight: '240px', width: 'auto' }} className="shadow" alt="Pepper Pancoast" />
-        </Col>
-        <Col md={7}>
-          <h1 className="display-5 fw-bold mb-3">Hello, I&apos;m Pepper.</h1>
-          <p className="lead text-muted mb-4">
-            Engineering Leader, AI Systems Tinkerer, and Nerd at heart.
-          </p>
-          <p className="fs-5">
-            Born and raised in Hanford, CA, I&apos;ve journeyed through life to settle in Lee&apos;s Summit, MO (Kansas City area) with my wife, our two young kids, and our puggle.
-          </p>
-          <p>
-            Becoming a dad has only amplified my love for building things—whether that&apos;s crafting playful games and interactive stories for family life, shipping practical mobile tools for safe Celiac living, or diving deep into endurance training and home-lab automation.
-          </p>
-          <p className="mt-3 text-muted">
-            Professionally, I serve as the <strong>Senior Director of Engineering at Netsmart</strong>, where I lead global, multi-disciplinary teams across the CareConnect and CareFabric interoperability platforms. My background spans from Electrical Engineering to directing international cloud, healthcare interoperability, and AI-native engineering teams.
-          </p>
-        </Col>
-      </Row>
-
-      <Row className="mb-5">
-        <Col>
-          <h3 className="fw-bold border-bottom pb-2 mb-4">My Philosophy</h3>
-          <p className="fs-5">
-            I believe in the power of <strong>continuous learning</strong> and <strong>pragmatic innovation</strong>.
-            Technology is a tool to solve human problems, and the best solutions come from diverse teams feeling empowered to experiment, measure, and iterate quickly.
-            Leading with empathy, clarity, and hands-on curiosity is just as important as writing clean code.
-          </p>
-        </Col>
-      </Row>
-
-      <Row className="mb-5">
-        <Col>
-          <div className="d-flex justify-content-between align-items-baseline flex-wrap gap-2 border-bottom pb-2 mb-4">
-            <h3 className="fw-bold mb-0">How I Work With AI</h3>
-            <Button as={Link} to="/blog" variant="link" className="p-0 text-decoration-none fw-semibold">
-              Read the full AI write-ups &rarr;
-            </Button>
+      <section
+        className={`metro-shell ${lightCanvas ? 'is-light-canvas' : ''}`}
+        aria-label="About Pepper Pancoast Live Tiles"
+      >
+        <div className="metro-header">
+          <div>
+            <div className="tile-kicker" style={{ color: 'var(--metro-canvas-subtext)' }}>
+              People Hub • Bio &amp; Principles
+            </div>
+            <h1 className="metro-title">
+              Hello, I&apos;m <strong>Pepper.</strong>
+            </h1>
+            <p className="metro-subtitle">
+              Engineering Leader, AI Systems Tinkerer, and Nerd at heart.
+            </p>
           </div>
-          <p className="text-secondary mb-4">
-            I treat AI as an applied systems engineering discipline—both across enterprise engineering teams and in my own 24/7 personal AI lab. Here are the patterns that actually hold up in daily practice:
-          </p>
-          <Row className="g-4">
-            {aiPrinciples.map((item, idx) => (
-              <Col md={6} key={idx}>
-                <Card className="h-100 border-0 shadow-sm bg-white">
-                  <Card.Body>
-                    <div className="d-flex align-items-center mb-2">
-                      <span className="fs-3 me-2">{item.icon}</span>
-                      <Card.Title className="fw-bold mb-0 h5">{item.title}</Card.Title>
-                    </div>
-                    <Card.Text className="text-secondary mb-0">
-                      {item.text}
-                    </Card.Text>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-        </Col>
-      </Row>
 
-      <Row>
-        <Col>
-          <h3 className="fw-bold border-bottom pb-2 mb-4">Personal Interests</h3>
-        </Col>
-      </Row>
-      <Row className="g-4">
-        {personalInterests.map((interest, idx) => (
-          <Col md={4} key={idx}>
-            <Card className="h-100 border-0 shadow-sm bg-light">
-              <Card.Body className="text-center">
-                <div className="display-4 mb-2">{interest.icon}</div>
-                <Card.Title className="fw-bold">{interest.title}</Card.Title>
-                <Card.Text className="text-secondary">
-                  {interest.text}
-                </Card.Text>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
+          <div className="metro-toolbar" role="group" aria-label="About live tile controls">
+            <button
+              type="button"
+              className={`metro-ctrl-btn ${isPaused ? 'is-active' : ''}`}
+              onClick={togglePaused}
+              aria-pressed={isPaused}
+            >
+              {isPaused ? '▶ Resume Live Tiles' : '⏸ Pause Live Tiles'}
+            </button>
+            <button
+              type="button"
+              className={`metro-ctrl-btn ${anyTileFlipped ? 'is-active' : ''}`}
+              onClick={toggleAllTiles}
+              aria-pressed={anyTileFlipped}
+            >
+              {anyTileFlipped ? '↺ Front Faces' : '↻ Peek Back Faces'}
+            </button>
+            <button
+              type="button"
+              className="metro-ctrl-btn"
+              onClick={toggleLightCanvas}
+              aria-pressed={lightCanvas}
+            >
+              {lightCanvas ? '🌙 Dark Canvas' : '☀️ Light Canvas'}
+            </button>
+          </div>
+        </div>
+
+        {/* Bio + Philosophy Hero Tiles */}
+        <div className="metro-grid mb-3">
+          <LiveTile as="div" size="large" color="cobalt" ariaLabel="Pepper Pancoast Story">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Hanford, CA → Kansas City</span>
+              <span className="tile-badge-pill">Dad &amp; Builder</span>
+            </div>
+            <div className="tile-body">
+              <div className="home-hero-tile-layout mb-2">
+                <div className="home-hero-avatar">
+                  <img src="./images/bio-photo.jpg" alt="Pepper Pancoast" />
+                </div>
+                <div style={{ flex: '1 1 180px' }}>
+                  <div className="tile-detail" style={{ marginTop: 0 }}>
+                    Born and raised in Hanford, CA, I&apos;ve journeyed through life to settle in Lee&apos;s Summit, MO (Kansas City area) with my wife, our two young kids, and our puggle.
+                  </div>
+                </div>
+              </div>
+              <div className="tile-detail">
+                Becoming a dad has only amplified my love for building things—whether that&apos;s crafting playful games and interactive stories for family life, shipping practical mobile tools for safe Celiac living, or diving deep into endurance training and home-lab automation.
+              </div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Personal Story</span>
+            </div>
+          </LiveTile>
+
+          <LiveTile as="div" size="wide" color="slate" ariaLabel="Netsmart Engineering Leadership">
+            <div className="tile-top-row">
+              <span className="tile-kicker">Professional Leadership</span>
+              <span className="tile-badge-pill">Netsmart</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>
+                Senior Director of Engineering
+              </div>
+              <div className="tile-detail">
+                Leading global, multi-disciplinary teams across the CareConnect and CareFabric interoperability platforms—spanning Electrical Engineering roots to cloud architecture and AI-native delivery.
+              </div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Healthcare Interoperability</span>
+            </div>
+          </LiveTile>
+
+          <LiveTile as="div" size="wide" color="teal" ariaLabel="Engineering Philosophy">
+            <div className="tile-top-row">
+              <span className="tile-kicker">My Philosophy</span>
+              <span className="tile-badge-pill">Pragmatic Innovation</span>
+            </div>
+            <div className="tile-body">
+              <div className="tile-kpi-sm" style={{ fontSize: '1.12rem' }}>
+                Continuous Learning &amp; Empathy
+              </div>
+              <div className="tile-detail">
+                Technology is a tool to solve human problems, and the best solutions come from diverse teams feeling empowered to experiment, measure, and iterate quickly.
+              </div>
+            </div>
+            <div className="tile-footer">
+              <span className="tile-label">Leadership Ethos</span>
+            </div>
+          </LiveTile>
+        </div>
+
+        {/* How I Work With AI Live Tiles */}
+        <div className="metro-group-heading">
+          <span>How I Work With AI</span>
+          <Link to="/blog" className="metro-ctrl-btn text-decoration-none">
+            Read the full AI write-ups →
+          </Link>
+        </div>
+        <div className="metro-grid mb-3">
+          {aiPrinciples.map((item) => (
+            <LiveTile
+              key={item.id}
+              as="button"
+              onClick={toggleAllTiles}
+              size="wide"
+              color={item.color}
+              flipped={Boolean(flippedTiles[item.id])}
+              ariaLabel={`${item.title}: ${item.text}`}
+              front={
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">{item.kicker}</span>
+                    <span aria-hidden="true" style={{ fontSize: '1.35rem' }}>{item.icon}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm" style={{ fontSize: '1.2rem' }}>{item.title}</div>
+                    <div className="tile-detail">Applied systems engineering pattern</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">AI Systems</span>
+                    <span className="tile-tap-hint">Tap to flip ↻</span>
+                  </div>
+                </>
+              }
+              back={
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">{item.title}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-detail" style={{ marginTop: 0 }}>{item.text}</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">{item.kicker}</span>
+                  </div>
+                </>
+              }
+            />
+          ))}
+        </div>
+
+        {/* Personal Interests Live Tiles */}
+        <div className="metro-group-heading">
+          <span>Personal Interests &amp; Live Apps</span>
+        </div>
+        <div className="metro-grid-3">
+          {personalInterests.map((interest) => (
+            <LiveTile
+              key={interest.id}
+              as="link"
+              to={interest.to}
+              size="small"
+              color={interest.color}
+              flipped={Boolean(flippedTiles[interest.id])}
+              ariaLabel={`${interest.title}: ${interest.text}`}
+              front={
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">Interest</span>
+                    <span aria-hidden="true" style={{ fontSize: '1.6rem' }}>{interest.icon}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>{interest.title}</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Explore App</span>
+                    <span className="tile-tap-hint">Open →</span>
+                  </div>
+                </>
+              }
+              back={
+                <>
+                  <div className="tile-top-row">
+                    <span className="tile-kicker">{interest.title}</span>
+                  </div>
+                  <div className="tile-body">
+                    <div className="tile-detail" style={{ marginTop: 0 }}>{interest.text}</div>
+                  </div>
+                  <div className="tile-footer">
+                    <span className="tile-label">Launch →</span>
+                  </div>
+                </>
+              }
+            />
+          ))}
+        </div>
+      </section>
     </Container>
   );
 };
