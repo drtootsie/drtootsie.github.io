@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "synced_at": "2026-11-29T03:20:49Z",
-  "sync_date": "2026-11-29",
+  "synced_at": "2026-11-30T00:01:11Z",
+  "sync_date": "2026-11-30",
   "market_lens": {
     "focus": "Post-Acute Care, Behavioral Health / SUD, Human Services & Cloud-Native QHIN (TEFCA)",
     "disclaimer": "100% public regulatory analysis synthesized from Federal Register, ASTP/ONC, CMS, SAMHSA, OCR, HL7 FHIR IGs, and Sequoia RCE sources. Personal engineering leadership radar.",
@@ -49,6 +49,30 @@
       "urgency": "critical",
       "deadline": "2027-01-01",
       "deadline_label": "Jan 1, 2027 — Payer FHIR APIs Go-Live",
+      "due_dates": [
+        {
+          "date": "Jan 1, 2026",
+          "milestone": "Prior Auth Operational SLAs (72h urgent / 7d standard) & explicit denial reasons",
+          "status": "Active"
+        },
+        {
+          "date": "Mar 31, 2026",
+          "milestone": "First public annual prior-authorization metrics report published by payers",
+          "status": "Active"
+        },
+        {
+          "date": "Jan 1, 2027",
+          "milestone": "All 4 Payer FHIR R4 APIs live (Patient, Provider, Payer-to-Payer, Prior Auth)",
+          "status": "Imminent"
+        },
+        {
+          "date": "CY 2027",
+          "milestone": "MIPS & Promoting Interoperability ePA electronic attestation begins for providers",
+          "status": "Upcoming"
+        }
+      ],
+      "tweet_summary": "Replaces fax-and-portal prior auth chaos with real-time in-EHR CDS Hooks + FHIR APIs (CRD/DTR/PAS), 72h urgent / 7d standard payer SLAs, and automated clinical data exchange between patients, providers, and payers.",
+      "highlight_badge": "CDS Hooks + PAS Workflow",
       "personas": [
         "Payer & Prior Auth",
         "Post-Acute & LTPAC",
@@ -57,6 +81,188 @@
       ],
       "executive_summary": "Mandates that Medicare Advantage, Medicaid/CHIP, and FFE payers operationalize four FHIR R4 APIs (Patient Access, Provider Access, Payer-to-Payer, and Prior Authorization) by January 1, 2027, building on 2026 operational SLAs (72-hour urgent / 7-day standard decisions and specific denial reasons) and CY 2027 MIPS/Promoting Interoperability ePA attestation.",
       "market_positioning": "Post-acute (home health, SNF, hospice) and behavioral health providers suffer disproportionate prior-auth delays and manual fax overhead. Positioning a cloud-native EHR + QHIN interoperability fabric with turnkey Da Vinci CRD/DTR/PAS connectors turns a regulatory mandate into measurable cash-flow acceleration and clinician burden reduction—bridging providers directly to Medicaid MCOs and MA plans.",
+      "functional_example": {
+        "title": "Real-Time Home Health / SNF Prior Auth via CDS Hooks (CRD) → DTR → PAS",
+        "scenario": "A hospital discharge planner or behavioral health clinician orders post-acute home health services or residential SUD treatment for a Medicare Advantage / Medicaid MCO member inside their EHR.",
+        "before_state": "Clinician signs order → admin staff manually checks payer portal 2 days later → faxes 45 pages of clinical notes → waits 7–14 days for vague denial or phone peer-to-peer → delayed discharge and lost bed days.",
+        "after_state": "On order-sign, EHR fires a CDS Hook to the payer's CRD server → instant card says 'PA required' and launches SMART DTR app → DTR auto-fills QuestionnaireResponse from EHR FHIR data → PAS $submit sends FHIR Claim Bundle (bridged to X12 278 if required) → near-real-time ClaimResponse approval or explicit denial reason.",
+        "business_outcome": "Eliminates manual portal lookups and fax queues, enforces 72h urgent / 7d standard payer SLAs, and accelerates post-acute intake and revenue cycle conversion."
+      },
+      "workflow_diagram": {
+        "title": "End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)",
+        "subtitle": "How CDS Hooks servers, SMART DTR apps, FHIR PAS APIs, and legacy X12 278 bridges work together in real time",
+        "actors": [
+          {
+            "id": "ehr",
+            "name": "Provider EHR",
+            "role": "Order Entry & Clinical Data",
+            "tone": "cobalt"
+          },
+          {
+            "id": "crd",
+            "name": "Payer CDS Hooks Server",
+            "role": "Coverage Requirements (CRD)",
+            "tone": "purple"
+          },
+          {
+            "id": "dtr",
+            "name": "SMART DTR App",
+            "role": "Auto-Populated Docs (DTR)",
+            "tone": "teal"
+          },
+          {
+            "id": "pas",
+            "name": "Payer PAS FHIR API",
+            "role": "Prior Auth ($submit) + X12 278",
+            "tone": "crimson"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Provider EHR",
+            "to": "Payer CDS Hooks Server",
+            "protocol": "CDS Hooks (order-sign / order-select)",
+            "action": "Check Coverage & PA Rules",
+            "payload": "ServiceRequest + Coverage + Patient prefetch",
+            "detail": "The moment a clinician selects a post-acute or specialty service, the EHR calls the payer's CDS Hooks endpoint with prefetched FHIR context."
+          },
+          {
+            "step": 2,
+            "from": "Payer CDS Hooks Server",
+            "to": "Provider EHR",
+            "protocol": "CDS Hooks Response Card",
+            "action": "Return Coverage Guidance + SMART Launch Link",
+            "payload": "CDS Card + coverage-information extension",
+            "detail": "Within seconds, the CDS server tells the clinician whether PA is required, lists covered alternatives, and attaches a 1-click SMART link to launch DTR."
+          },
+          {
+            "step": 3,
+            "from": "SMART DTR App",
+            "to": "Provider EHR",
+            "protocol": "SMART on FHIR v2 + CQL",
+            "action": "Auto-Extract Clinical Evidence",
+            "payload": "Questionnaire + CQL → QuestionnaireResponse",
+            "detail": "DTR fetches payer Questionnaire & CQL rules, queries EHR FHIR resources (Condition, Observation, DocumentReference), and pre-fills 80%+ of answers automatically."
+          },
+          {
+            "step": 4,
+            "from": "Provider EHR",
+            "to": "Payer PAS FHIR API",
+            "protocol": "FHIR R4 Claim/$submit (OAuth2 JWT)",
+            "action": "Submit Structured Prior Auth Bundle",
+            "payload": "PAS Bundle (Claim + QuestionnaireResponse + Coverage)",
+            "detail": "EHR or intermediary submits a Da Vinci PAS Bundle over HTTPS. Where HIPAA X12 278 is required, a payer/clearinghouse gateway maps PAS FHIR ↔ X12 278 transparently."
+          },
+          {
+            "step": 5,
+            "from": "Payer PAS FHIR API",
+            "to": "Provider EHR",
+            "protocol": "FHIR ClaimResponse / Subscription",
+            "action": "Return Approval, Pended Status, or Specific Denial Reason",
+            "payload": "ClaimResponse (disposition + preAuthRef + reviewAction)",
+            "detail": "Payer returns an immediate automated approval or pends for clinical review (enforced 72h urgent / 7d standard SLA) and pushes status updates back into the EHR."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "CMS-0057-F Payer Mandate + CY 2027 MIPS / Promoting Interoperability + ASTP/ONC HTI-4",
+        "criteria": [
+          "CMS Payer Mandate: Patient Access, Provider Access, Payer-to-Payer, and Prior Authorization FHIR R4 APIs by Jan 1, 2027",
+          "Recommended Implementation Guides: HL7 Da Vinci CRD (STU 2), DTR (STU 2), PAS (STU 2), PDex (STU 2), and US Core",
+          "Provider Incentive Alignment: New CY 2027 MIPS / Promoting Interoperability Electronic Prior Authorization attestation measure",
+          "HIPAA Administrative Simplification: HHS enforcement discretion permits FHIR PAS alongside X12 278 clearinghouse translation"
+        ],
+        "applies_to": "Medicare Advantage (MA), Medicaid & CHIP FFS/MCOs, QHP Issuers on FFEs (payers); MIPS clinicians & CAH/acute hospitals (provider ePA measure)",
+        "verification": "ASTP/ONC Inferno Da Vinci PAS Test Kit — v0.16.0 (2026-11-03)",
+        "enforcement": "CMS civil monetary penalties / contract compliance audits on payers; MIPS payment adjustment impact for non-attesting providers"
+      },
+      "impacted_integrations": [
+        {
+          "system": "CDS Hooks Server (CRD)",
+          "protocol": "HTTPS JSON / CDS Hooks 2.0",
+          "impact_level": "High — New Real-Time Surface",
+          "details": "EHR order-entry UI must host a CDS Hooks client capable of firing order-select/order-sign hooks and rendering payer cards without slowing clinician order signing."
+        },
+        {
+          "system": "X12 278 & Clearinghouse EDI",
+          "protocol": "X12 278 ↔ FHIR PAS Bundle",
+          "impact_level": "High — Dual-Rail Translation",
+          "details": "Legacy clearinghouse X12 278 batch/realtime pipes must bridge to Da Vinci PAS FHIR Claim/$submit & ClaimResponse payloads (or operate under CMS PAS enforcement discretion)."
+        },
+        {
+          "system": "IHE XDR / Direct & Fax Attachment Queues",
+          "protocol": "Direct XDR / Fax → DTR QuestionnaireResponse",
+          "impact_level": "High — Replacement",
+          "details": "Unstructured C-CDA pushes over XDR or eFax attachments for medical necessity are replaced by structured FHIR DocumentReference + QuestionnaireResponse payloads inside PAS Bundles."
+        },
+        {
+          "system": "Provider Access Bulk FHIR & Patient Attribution",
+          "protocol": "FHIR Bulk Data ($export) + Da Vinci ATR",
+          "impact_level": "Medium — Attribution & Opt-Out",
+          "details": "Payers must expose claims, clinical USCDI, and prior-auth history for attributed patients with mandatory patient opt-out enforcement and SMART Backend Services auth."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Claim",
+          "profile": "PAS Claim Profile",
+          "role": "Carries the prior authorization request, requested service/item, provider, and clinical references inside $submit"
+        },
+        {
+          "resource": "ClaimResponse",
+          "profile": "PAS ClaimResponse Profile",
+          "role": "Returns payer determination (approved, denied with specific reason, or pended) and pre-auth tracking number"
+        },
+        {
+          "resource": "Questionnaire & QuestionnaireResponse",
+          "profile": "SDC / DTR Profiles",
+          "role": "Encodes payer medical-necessity rules and auto-extracted EHR clinical answers"
+        },
+        {
+          "resource": "Coverage",
+          "profile": "US Core / Da Vinci Coverage",
+          "role": "Identifies member plan, subscriber ID, and payer endpoint routing context"
+        },
+        {
+          "resource": "ServiceRequest",
+          "profile": "US Core ServiceRequest",
+          "role": "Represents the ordered post-acute, imaging, or behavioral health service triggering CRD"
+        },
+        {
+          "resource": "Bundle",
+          "profile": "PAS Request / Response Bundle",
+          "role": "Wraps Claim, Patient, Coverage, Practitioner, and supporting clinical artifacts into an atomic transaction"
+        }
+      ],
+      "comparison": {
+        "title": "Da Vinci FHIR Prior Auth (CMS-0057-F) vs. Legacy Fax / Portal / X12 278",
+        "left_label": "Legacy Prior Auth (Fax / Portals / X12 278)",
+        "right_label": "CMS-0057-F FHIR Prior Auth (CRD / DTR / PAS)",
+        "takeaway": "Moves prior authorization from an asynchronous back-office fax chase into an automated, in-workflow EHR transaction with enforceable turnaround SLAs.",
+        "rows": [
+          {
+            "dimension": "Discovery ('Is PA Needed?')",
+            "left": "Manual lookup across dozens of payer web portals or static PDF fee schedules",
+            "right": "Instant real-time answer inside EHR via CDS Hooks (CRD) at order-select/order-sign"
+          },
+          {
+            "dimension": "Clinical Documentation",
+            "left": "Staff manually prints/faxes 30–60 pages of progress notes or sends unstructured XDR attachments",
+            "right": "SMART DTR app runs CQL rules against EHR FHIR APIs to auto-populate QuestionnaireResponse"
+          },
+          {
+            "dimension": "Submission & Status",
+            "left": "Fragmented portals, phone hold queues, or sparse X12 278 transactions lacking clinical attachments",
+            "right": "Standardized FHIR Claim/$submit Bundle with real-time or subscribed ClaimResponse updates"
+          },
+          {
+            "dimension": "Turnaround & Denial Clarity",
+            "left": "Unpredictable 7–14+ day waits with vague 'not medically necessary' letters",
+            "right": "Enforced 72-hour urgent / 7-day standard SLAs plus mandatory specific denial reasons"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "Claim",
@@ -77,7 +283,7 @@
       },
       "source_label": "CMS-0057-F Fact Sheet & Final Rule",
       "source_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
-      "days_to_deadline": 33
+      "days_to_deadline": 32
     },
     {
       "id": "hti-5-final",
@@ -88,6 +294,25 @@
       "urgency": "critical",
       "deadline": "2026-12-28",
       "deadline_label": "Dec 28, 2026 — Effective Date (Jan 1, 2027 Phase-In)",
+      "due_dates": [
+        {
+          "date": "Dec 28, 2026",
+          "milestone": "HTI-5 Final Rule effective date (14 legacy certification criteria officially retired)",
+          "status": "Imminent"
+        },
+        {
+          "date": "Jan 1, 2027",
+          "milestone": "Streamlined ONC Health IT Certification baseline & Real-World Testing cycle phase-in",
+          "status": "Imminent"
+        },
+        {
+          "date": "Annual SVAP",
+          "milestone": "Ongoing voluntary advancement to newer US Core & USCDI versions under 39 preserved criteria",
+          "status": "Ongoing"
+        }
+      ],
+      "tweet_summary": "Cuts 14 legacy EHR certification checkboxes to reduce compliance drag while locking in all 39 core FHIR R4 API, USCDI, electronic prior auth, RTPB, and Information Blocking requirements.",
+      "highlight_badge": "39 Core FHIR Criteria Preserved",
       "personas": [
         "Behavioral Health & SUD",
         "Post-Acute & LTPAC",
@@ -96,6 +321,174 @@
       ],
       "executive_summary": "Streamlines the ONC Health IT Certification Program by retiring 14 legacy or redundant criteria while explicitly preserving 39 core interoperability criteria—keeping FHIR APIs, electronic prior authorization, real-time prescription benefit (RTPB), and modern e-prescribing fully intact.",
       "market_positioning": "HTI-5 validates a focused platform investment thesis: stop burning engineering cycles maintaining legacy checkbox certification overhead and reallocate capacity into modern FHIR R4 APIs, US Core/USCDI parity, and AI-ready clinical data pipelines where federal momentum remains locked in.",
+      "functional_example": {
+        "title": "Automated ONC Certification Lifecycle: Dropping Legacy Checkbox Tests for Continuous Inferno FHIR CI",
+        "scenario": "An EHR / platform engineering organization prepares its annual ONC-ACB certification renewal and Real-World Testing (RWT) plan across outpatient, behavioral health, and post-acute modules.",
+        "before_state": "Teams spend 2–3 sprints per year maintaining brittle legacy certification artifacts (retired clinical quality/UI criteria and manual audit evidence) alongside FHIR API upkeep.",
+        "after_state": "HTI-5 retires 14 redundant criteria. Engineering redirects capacity into automated Inferno US Core and SMART v2 CI pipelines on §170.315(g)(10) FHIR endpoints, keeping CHPL listings compliant while shipping faster.",
+        "business_outcome": "Lowers annual certification maintenance cost while keeping 100% federal alignment on FHIR R4 APIs, ePA, RTPB, and Information Blocking enforcement."
+      },
+      "workflow_diagram": {
+        "title": "HTI-5 Streamlined Certification & Continuous Inferno Verification Flow",
+        "subtitle": "Separating retired legacy criteria from the 39 preserved FHIR & interoperability mandates",
+        "actors": [
+          {
+            "id": "ehr",
+            "name": "Certified Health IT / EHR",
+            "role": "FHIR R4 & SMART v2 Server",
+            "tone": "cobalt"
+          },
+          {
+            "id": "inferno",
+            "name": "ASTP/ONC Inferno Suite",
+            "role": "Automated Conformance Runner",
+            "tone": "teal"
+          },
+          {
+            "id": "acb",
+            "name": "ONC-ACB & CHPL",
+            "role": "Certification & Real-World Testing",
+            "tone": "purple"
+          },
+          {
+            "id": "apps",
+            "name": "Patient / Provider / AI Apps",
+            "role": "Authorized API Consumers",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Certified Health IT / EHR",
+            "to": "ASTP/ONC Inferno Suite",
+            "protocol": "CI/CD Webhook + CapabilityStatement",
+            "action": "Validate 39 Preserved Interop Criteria",
+            "payload": "GET /metadata + US Core & SMART v2 profiles",
+            "detail": "Automated regression pipeline runs Inferno Core & US Core test kits against §170.315(g)(10) standardized FHIR endpoints on every release."
+          },
+          {
+            "step": 2,
+            "from": "ASTP/ONC Inferno Suite",
+            "to": "Certified Health IT / EHR",
+            "protocol": "OAuth 2.0 / PKCE / Bulk $export",
+            "action": "Verify Granular Scopes, Token Refresh & Bulk Data",
+            "payload": "patient/*.rs, user/*.rs, system/*.rs + NDJSON",
+            "detail": "Inferno proves single-patient USCDI reads, multi-patient Bulk FHIR export, and SMART App Launch v2 security without manual paper checklists."
+          },
+          {
+            "step": 3,
+            "from": "Certified Health IT / EHR",
+            "to": "ONC-ACB & CHPL",
+            "protocol": "Attestation & Real-World Testing (RWT)",
+            "action": "Retire 14 Dropped Criteria & Publish RWT Metrics",
+            "payload": "CHPL Listing Update + Annual RWT Results",
+            "detail": "Vendor streamlines CHPL scope by sunsetting retired criteria while continuing mandatory Real-World Testing for FHIR, Direct/XDR, and eRx."
+          },
+          {
+            "step": 4,
+            "from": "Patient / Provider / AI Apps",
+            "to": "Certified Health IT / EHR",
+            "protocol": "Information Blocking Safe Harbor + FHIR R4",
+            "action": "Consume Standardized Clinical APIs",
+            "payload": "Zero-friction US Core clinical & med data",
+            "detail": "External apps, payers, and clinical AI pipelines access clean FHIR R4 resources under unchanged Information Blocking protections."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "ASTP/ONC Health IT Certification Program (45 CFR Part 170 — HTI-5 Final Rule)",
+        "criteria": [
+          "Retires 14 legacy/redundant certification criteria to cut administrative & maintenance burden",
+          "Preserves 39 core interoperability criteria verbatim — including §170.315(g)(10) Standardized API for Patient & Population Services",
+          "Preserves HTI-4 additions intact: electronic Prior Authorization (ePA), Real-Time Prescription Benefit (RTPB), and NCPDP SCRIPT 2023011",
+          "Maintains Information Blocking rules (45 CFR Part 171) and USCDI baseline enforcement with zero rollback"
+        ],
+        "applies_to": "Certified EHR developers, Health IT Modules listed on CHPL, and healthcare providers using CEHRT for CMS programs",
+        "verification": "ASTP/ONC Inferno Core & US Core Test Kits — Active ASTP/ONC Suite",
+        "enforcement": "ONC Direct Review, CHPL certification suspension/ban, and HHS OIG Information Blocking civil monetary penalties (up to $1M/violation for Health IT developers)"
+      },
+      "impacted_integrations": [
+        {
+          "system": "Standardized FHIR R4 API (§170.315(g)(10))",
+          "protocol": "FHIR R4 + SMART App Launch v2 + Bulk Data",
+          "impact_level": "High — Core Preserved Pillar",
+          "details": "Remains the non-negotiable centerpiece of ONC certification; must pass continuous Inferno US Core and granular scope validation."
+        },
+        {
+          "system": "IHE XDR / Direct & C-CDA Transitions (§170.315(b)(1)/(h))",
+          "protocol": "Direct Messaging / IHE XDR / C-CDA R2.1",
+          "impact_level": "Medium — Maintained for Real-World Exchange",
+          "details": "Core Transitions of Care exchange remains active in clinical networks even as legacy peripheral certification checkboxes are retired."
+        },
+        {
+          "system": "e-Prescribing, RTPB & ePA Interfaces",
+          "protocol": "NCPDP SCRIPT 2023011 / RTPB v13 / Da Vinci PAS",
+          "impact_level": "High — Explicitly Preserved",
+          "details": "HTI-5 intentionally spares modern pharmacy and prior-auth interfaces from deregulation; delivery roadmaps must remain funded."
+        },
+        {
+          "system": "Legacy Retired Checkbox Criteria",
+          "protocol": "Deprecated ONC 2015-era Legacy Modules",
+          "impact_level": "Low — Decommission Opportunity",
+          "details": "14 retired criteria can be pruned from annual ONC-ACB test plans, freeing QA and platform capacity for FHIR/TEFCA modernization."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "CapabilityStatement",
+          "profile": "US Core Server CapabilityStatement",
+          "role": "Publishes supported FHIR R4 resources, search parameters, and SMART OAuth endpoints at /metadata"
+        },
+        {
+          "resource": "Patient",
+          "profile": "US Core Patient",
+          "role": "Core demographic identity anchor required across single-patient and Bulk Data queries"
+        },
+        {
+          "resource": "DocumentReference",
+          "profile": "US Core DocumentReference",
+          "role": "Exposes clinical notes, discharge summaries, and unstructured C-CDA/PDF attachments"
+        },
+        {
+          "resource": "MedicationRequest",
+          "profile": "US Core MedicationRequest",
+          "role": "Powers medication reconciliation, eRx parity, and RTPB/ePA workflows"
+        },
+        {
+          "resource": "Condition",
+          "profile": "US Core Condition",
+          "role": "Captures structured problem lists and encounter diagnoses for USCDI compliance"
+        }
+      ],
+      "comparison": {
+        "title": "HTI-5 Streamlined Certification vs. Legacy 2015 Edition Cures Overhead",
+        "left_label": "Pre-HTI-5 Certification Scope",
+        "right_label": "HTI-5 Streamlined Baseline (Dec 2026+)",
+        "takeaway": "Deregulation does NOT mean FHIR pullback—HTI-5 removes legacy compliance clutter while keeping FHIR APIs, ePA, and Information Blocking firmly enforced.",
+        "rows": [
+          {
+            "dimension": "Total Certification Burden",
+            "left": "53+ criteria including aging legacy UI/reporting checkboxes",
+            "right": "39 focused core interoperability criteria (14 legacy criteria retired)"
+          },
+          {
+            "dimension": "FHIR R4 & SMART v2 APIs",
+            "left": "Mandatory under §170.315(g)(10)",
+            "right": "100% preserved & elevated as the primary federal interoperability rail"
+          },
+          {
+            "dimension": "ePA, RTPB & eRx (HTI-4)",
+            "left": "Newly finalized alongside legacy maintenance workload",
+            "right": "Explicitly preserved intact with freed engineering bandwidth to ship"
+          },
+          {
+            "dimension": "Information Blocking",
+            "left": "Active OIG enforcement on Health IT developers & HINs",
+            "right": "Unchanged — strict enforcement continues for FHIR access & data portability"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "CapabilityStatement",
@@ -114,7 +507,7 @@
       },
       "source_label": "ASTP/ONC Health IT Certification Program",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-certification-program",
-      "days_to_deadline": 29
+      "days_to_deadline": 28
     },
     {
       "id": "part-2-hipaa-2026",
@@ -125,6 +518,25 @@
       "urgency": "critical",
       "deadline": "2026-02-16",
       "deadline_label": "Feb 16, 2026 — Active OCR Enforcement",
+      "due_dates": [
+        {
+          "date": "Apr 16, 2024",
+          "milestone": "HHS OCR / SAMHSA 42 CFR Part 2 Final Rule effective date",
+          "status": "Active"
+        },
+        {
+          "date": "Feb 16, 2026",
+          "milestone": "Mandatory compliance deadline: Single TPO consent, HIPAA breach notice & OCR civil enforcement",
+          "status": "Active"
+        },
+        {
+          "date": "Ongoing 2026+",
+          "milestone": "Continuous OCR complaint audits, Notice of Privacy Practices updates, and DS4P segmentation",
+          "status": "Ongoing"
+        }
+      ],
+      "tweet_summary": "Aligns Substance Use Disorder (SUD) privacy with HIPAA so one patient consent unlocks whole-person Treatment/Payment/Ops exchange—while enforcing strict DS4P tagging, counseling-note separation, and OCR penalties.",
+      "highlight_badge": "Single TPO Consent + DS4P",
       "personas": [
         "Behavioral Health & SUD",
         "QHIN & TEFCA Network",
@@ -132,6 +544,174 @@
       ],
       "executive_summary": "Aligns Substance Use Disorder (SUD) privacy rules with HIPAA Privacy, Breach Notification, and OCR civil enforcement. Enables a single broad patient consent for all future Treatment, Payment, and Healthcare Operations (TPO) while preserving strict prohibitions on legal-proceeding disclosure without a court order.",
       "market_positioning": "This is the single biggest differentiator for behavioral health & SUD platforms. General acute-care networks still struggle with granular SUD segmentation; combining single-TPO consent workflows with FHIR Consent + HL7 DS4P security labels unlocks whole-person exchange across TEFCA without forcing providers to wall off records.",
+      "functional_example": {
+        "title": "Single-TPO Consent Capture & Automated DS4P Security Tagging Across HIE / TEFCA",
+        "scenario": "A patient enters an outpatient MAT/SUD clinic, signs a single broad TPO consent, and later visits an acute hospital ED whose EHR queries the behavioral health network via TEFCA or Direct XDR.",
+        "before_state": "SUD clinics had to capture a new recipient-specific consent form for every single hospital, lab, or payer—leading most organizations to completely block SUD records from HIE/TEFCA exchange.",
+        "after_state": "Clinic stores one FHIR Consent resource for TPO. When the ED queries for active meds/diagnoses, the Policy Enforcement Point checks valid Consent, stamps HL7 DS4P tags (ETH/SUD) + redisclosure notice on shared FHIR/C-CDA payloads, strips separated SUD counseling notes, and logs a FHIR AuditEvent.",
+        "business_outcome": "Prevents dangerous medication interactions (e.g., methadone/buprenorphine) in the ED while protecting the provider from HIPAA/OCR breach penalties and unauthorized legal-proceeding disclosures."
+      },
+      "workflow_diagram": {
+        "title": "42 CFR Part 2 Consent Enforcement & HL7 DS4P Data Segmentation Flow",
+        "subtitle": "How FHIR Consent, DS4P meta.security labels, and Policy Enforcement Points gate FHIR, C-CDA, and XDR exchange",
+        "actors": [
+          {
+            "id": "bh",
+            "name": "BH / SUD EHR",
+            "role": "Single TPO Consent & Counseling Notes",
+            "tone": "cobalt"
+          },
+          {
+            "id": "pep",
+            "name": "Consent & DS4P Engine",
+            "role": "Policy Enforcement Point (PEP)",
+            "tone": "crimson"
+          },
+          {
+            "id": "hie",
+            "name": "TEFCA QHIN / Direct XDR",
+            "role": "Tagged Clinical Transport",
+            "tone": "purple"
+          },
+          {
+            "id": "ed",
+            "name": "Receiving ED / Payer",
+            "role": "HIPAA Covered Entity Recipient",
+            "tone": "teal"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "BH / SUD EHR",
+            "to": "Consent & DS4P Engine",
+            "protocol": "FHIR Consent (TPO Scope)",
+            "action": "Register Single Broad TPO Consent",
+            "payload": "Consent (status=active, category=42CFRPart2, provision=TPO)",
+            "detail": "Patient signs one electronic TPO consent covering future HIPAA covered-entity sharing; SUD counseling notes remain segregated under separate explicit consent."
+          },
+          {
+            "step": 2,
+            "from": "Receiving ED / Payer",
+            "to": "Consent & DS4P Engine",
+            "protocol": "TEFCA FHIR Query / IHE XCA",
+            "action": "Request Clinical Summary for Treatment",
+            "payload": "PurposeOfUse=TREAT + Patient Demographics",
+            "detail": "Hospital ED or MCO queries for active medications and conditions; legal/subpoena requests without a court order are automatically hard-denied."
+          },
+          {
+            "step": 3,
+            "from": "Consent & DS4P Engine",
+            "to": "TEFCA QHIN / Direct XDR",
+            "protocol": "HL7 DS4P Labeling + Redaction",
+            "action": "Segment Counseling Notes & Stamp Security Tags",
+            "payload": "meta.security=[R, ETH, SUD] + Redisclosure Notice",
+            "detail": "PEP verifies active TPO consent, excludes psychotherapy/SUD counseling notes, attaches DS4P confidentiality codes on FHIR resources or C-CDA headers, and embeds Part 2 redisclosure notice."
+          },
+          {
+            "step": 4,
+            "from": "TEFCA QHIN / Direct XDR",
+            "to": "Receiving ED / Payer",
+            "protocol": "FHIR Bundle / XDR C-CDA + AuditEvent",
+            "action": "Deliver Protected Record & Log Accounting of Disclosures",
+            "payload": "Tagged Bundle + Provenance + AuditEvent",
+            "detail": "Receiving HIPAA entity ingests safe medication/diagnosis data under HIPAA redisclosure rules while an immutable AuditEvent satisfies OCR accounting & breach-audit mandates."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "HHS OCR & SAMHSA 42 CFR Part 2 Final Rule (89 FR 12472) + HIPAA Privacy/Security/Breach Rules",
+        "criteria": [
+          "Single broad TPO Consent support with electronic revocation propagation and recipient notice of Part 2 applicability",
+          "Strict segregation of SUD Counseling Notes (mirrors HIPAA Psychotherapy Notes — requires separate specific consent)",
+          "Prohibition on use/disclosure of Part 2 records in civil, criminal, administrative, or legislative proceedings without patient consent or court order",
+          "HIPAA Breach Notification Rule & updated Patient Notice of Privacy Practices (NPP) alignment enforced by HHS OCR"
+        ],
+        "applies_to": "Federally assisted SUD programs (Part 2 programs), Qualified Service Organizations (QSOs), HIEs/QHINs acting as intermediaries, and receiving HIPAA covered entities",
+        "verification": "HL7 DS4P / FHIR Consent IG Validation (Policy Engine audit tests, C-CDA DS4P header checks, OCR compliance readiness)",
+        "enforcement": "Full HHS OCR civil monetary penalties matching HIPAA tiers (up to ~$2.1M+ per violation category/year) plus criminal enforcement authority"
+      },
+      "impacted_integrations": [
+        {
+          "system": "IHE XDR / Direct & C-CDA Document Push",
+          "protocol": "Direct XDR + C-CDA R2.1 w/ HL7 DS4P Header",
+          "impact_level": "High — Mandatory Tagging & Notice",
+          "details": "Outbound XDR transitions of care containing SUD data must carry C-CDA confidentialityCode='R', DS4P obligation/refrain policies, and the Part 2 redisclosure notice."
+        },
+        {
+          "system": "IHE XCA & TEFCA QHIN Document/FHIR Queries",
+          "protocol": "XCA Query / Facilitated FHIR + PurposeOfUse",
+          "impact_level": "High — Consent-Gated Routing",
+          "details": "QHIN gateways must inspect SAML/UDAP PurposeOfUse (TREAT vs. LEGAL/OPERATIONS) and enforce active FHIR Consent before releasing Part 2 records."
+        },
+        {
+          "system": "HL7 v2 ADT / Lab (ORU) Interfaces",
+          "protocol": "HL7 v2.5.1 ADT / ORU Feeds",
+          "impact_level": "Medium — Downstream Leakage Risk",
+          "details": "Automated ADT admit/discharge notifications and toxicology ORU lab results from Part 2 units must be filtered or consent-checked to prevent inadvertent untagged disclosure."
+        },
+        {
+          "system": "FHIR REST APIs & Bulk Data ($export)",
+          "protocol": "FHIR R4 meta.security + Provenance",
+          "impact_level": "High — Resource-Level Filtering",
+          "details": "FHIR servers must filter restricted SUD counseling notes out of default US Core reads and stamp meta.security labels (ETH, SUD, PSY) on returned resources."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Consent",
+          "profile": "FHIR R4 Consent (Part 2 TPO)",
+          "role": "Stores patient's single broad TPO authorization, scope exceptions, and revocation timestamp"
+        },
+        {
+          "resource": "AuditEvent",
+          "profile": "BALP / FHIR AuditEvent",
+          "role": "Immutable disclosure log required for OCR breach investigations and patient accounting of disclosures"
+        },
+        {
+          "resource": "Provenance",
+          "profile": "US Core / DS4P Provenance",
+          "role": "Tracks originating Part 2 program identity and legal redisclosure restrictions across hops"
+        },
+        {
+          "resource": "DocumentReference",
+          "profile": "US Core DocumentReference",
+          "role": "Holds DS4P securityLabel metadata distinguishing general clinical summaries from segregated SUD counseling notes"
+        },
+        {
+          "resource": "Bundle",
+          "profile": "DS4P Tagged FHIR Bundle",
+          "role": "Carries tagged clinical resources alongside mandatory Part 2 redisclosure notice metadata"
+        }
+      ],
+      "comparison": {
+        "title": "2026 Aligned 42 CFR Part 2 vs. Legacy Pre-2024 Part 2 Rules",
+        "left_label": "Legacy 42 CFR Part 2",
+        "right_label": "2026 HIPAA-Aligned 42 CFR Part 2",
+        "takeaway": "Eliminates the recipient-by-recipient consent bottleneck for care coordination while raising enforcement stakes to full HIPAA/OCR civil penalty levels.",
+        "rows": [
+          {
+            "dimension": "TPO Consent Model",
+            "left": "Separate, granular consent naming every specific recipient for each redisclosure",
+            "right": "Single broad consent authorizes all future Treatment, Payment, and Healthcare Operations (TPO)"
+          },
+          {
+            "dimension": "Redisclosure by Receiving Hospitals/Payers",
+            "left": "Strictly prohibited without a brand-new patient consent naming the next entity",
+            "right": "HIPAA covered entities & BAs may redisclose for TPO under standard HIPAA rules (still barred from legal proceedings)"
+          },
+          {
+            "dimension": "SUD Counseling Notes",
+            "left": "Not formally separated as a distinct HIPAA-parallel category",
+            "right": "Explicitly segregated like HIPAA Psychotherapy Notes — requires its own separate consent"
+          },
+          {
+            "dimension": "Enforcement & Breach Notification",
+            "left": "Rarely enforced criminal-only statutory penalties; no formal breach notification rule",
+            "right": "Active HHS OCR civil monetary penalties & full HIPAA Breach Notification obligations (live Feb 16, 2026)"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "Consent",
@@ -150,7 +730,7 @@
       },
       "source_label": "HHS OCR 42 CFR Part 2 Fact Sheet",
       "source_url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html",
-      "days_to_deadline": -286
+      "days_to_deadline": -287
     },
     {
       "id": "tefca-facilitated-fhir",
@@ -161,6 +741,25 @@
       "urgency": "high",
       "deadline": "2027-06-30",
       "deadline_label": "2026–2027 Facilitated FHIR Expansion",
+      "due_dates": [
+        {
+          "date": "2025–2026",
+          "milestone": "QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs",
+          "status": "Active"
+        },
+        {
+          "date": "Q4 2026 – Q2 2027",
+          "milestone": "Expanded Treatment, Individual Access (IAS) & Health Care Operations FHIR queries",
+          "status": "Upcoming"
+        },
+        {
+          "date": "Jun 30, 2027",
+          "milestone": "Broad QHIN-to-QHIN Facilitated FHIR maturity target alongside IHE XCA coexistence",
+          "status": "Upcoming"
+        }
+      ],
+      "tweet_summary": "Upgrades nationwide TEFCA exchange from heavy C-CDA document dumps to granular FHIR R4 queries across QHINs—using UDAP trust certificates and the RCE Directory so you connect once instead of managing thousands of bilateral OAuth/BAA links.",
+      "highlight_badge": "Facilitated vs. Standard FHIR",
       "personas": [
         "QHIN & TEFCA Network",
         "Behavioral Health & SUD",
@@ -169,6 +768,189 @@
       ],
       "executive_summary": "Advances nationwide Trusted Exchange Framework and Common Agreement (TEFCA) exchange beyond legacy IHE XCA/C-CDA document retrieval toward dynamic, granular Facilitated FHIR R4 API queries across designated Qualified Health Information Networks (QHINs) for Treatment, Individual Access, and Health Care Operations.",
       "market_positioning": "As a designated cloud-native AWS QHIN, CareConnect sits at the exact nexus connecting historically siloed community-based behavioral health and post-acute providers to acute hospital systems, state HIEs, and federal agencies. Leading on Facilitated FHIR + 360X closed-loop referrals turns compliance connectivity into an enterprise network-effect moat.",
+      "functional_example": {
+        "title": "Cross-QHIN Facilitated FHIR Query for a Behavioral Health / Post-Acute Admission",
+        "scenario": "A community post-acute or behavioral health clinician admits a new patient and needs their recent hospital medications, allergies, and lab observations from a distant health system connected to a different QHIN.",
+        "before_state": "With standard point-to-point FHIR, the provider would need a bilateral legal agreement, manual OAuth client registration, and custom endpoint mapping with every hospital—or fall back to downloading 15 giant C-CDA XML files via IHE XCA.",
+        "after_state": "Using TEFCA Facilitated FHIR, the EHR authenticates once to its QHIN via HL7 UDAP X.509 certificates. The QHIN looks up the hospital in the shared RCE Directory, coordinates UDAP token exchange through the Responding QHIN, and returns clean, granular US Core FHIR resources (MedicationRequest, Condition, Observation) directly into the chart.",
+        "business_outcome": "Gives community behavioral health and LTPAC providers instant nationwide, granular clinical data without signing 1,000 bilateral BAAs or writing brittle C-CDA parsers."
+      },
+      "workflow_diagram": {
+        "title": "TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)",
+        "subtitle": "How Facilitated FHIR bridges Initiating & Responding Participants across separate QHINs without bilateral OAuth setup",
+        "actors": [
+          {
+            "id": "init_p",
+            "name": "Initiating Participant EHR",
+            "role": "Queries Patient Data",
+            "tone": "cobalt"
+          },
+          {
+            "id": "init_q",
+            "name": "Initiating QHIN",
+            "role": "UDAP Proxy & RCE Directory Lookup",
+            "tone": "purple"
+          },
+          {
+            "id": "resp_q",
+            "name": "Responding QHIN",
+            "role": "Trust Validation & Policy Routing",
+            "tone": "teal"
+          },
+          {
+            "id": "resp_p",
+            "name": "Responding Participant FHIR Server",
+            "role": "US Core FHIR R4 Responder",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Initiating Participant EHR",
+            "to": "Initiating QHIN",
+            "protocol": "HL7 UDAP / B2B JWT + Exchange Purpose",
+            "action": "Submit Cross-Network FHIR Request",
+            "payload": "GET /Patient?$match + TEFCA Purpose (T-TREAT)",
+            "detail": "Participant authenticates once to its home QHIN under the TEFCA Common Agreement; no bilateral contract or manual client ID with the remote hospital is required."
+          },
+          {
+            "step": 2,
+            "from": "Initiating QHIN",
+            "to": "Responding QHIN",
+            "protocol": "RCE Directory + UDAP Dynamic Client Reg",
+            "action": "Discover Endpoint & Establish Automated Trust",
+            "payload": "RCE Organization/Endpoint + X.509 TEFCA Trust Anchor",
+            "detail": "Initiating QHIN resolves the target hospital's FHIR endpoint via the nationwide RCE Directory and dynamically registers/exchanges OAuth tokens using TEFCA PKI certificates."
+          },
+          {
+            "step": 3,
+            "from": "Responding QHIN",
+            "to": "Responding Participant FHIR Server",
+            "protocol": "Facilitated FHIR R4 Proxy / Pass-Through",
+            "action": "Execute Granular US Core FHIR Search",
+            "payload": "GET /MedicationRequest?patient=123&status=active",
+            "detail": "Responding QHIN enforces TEFCA SOP policy (Treatment, IAS, Health Care Ops), verifies Part 2/consent guardrails, and queries the hospital's FHIR R4 server for only the needed resources."
+          },
+          {
+            "step": 4,
+            "from": "Responding Participant FHIR Server",
+            "to": "Initiating Participant EHR",
+            "protocol": "US Core FHIR Bundle (JSON)",
+            "action": "Return Structured Resources (Zero C-CDA Bloat)",
+            "payload": "Bundle (MedicationRequest, Condition, Observation)",
+            "detail": "Structured FHIR resources flow back through the QHIN trust fabric straight into the clinician's reconciliation screen—with automatic IHE XCA fallback if a responder is not yet FHIR-enabled."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "ASTP/ONC & Sequoia RCE — TEFCA Common Agreement v2.x & QHIN Technical Framework (QTF v2.x)",
+        "criteria": [
+          "QHIN Designation & Onboarding: Must pass RCE legal Common Agreement, HITRUST/security audits, and QTF technical conformance",
+          "Facilitated FHIR SOP Compliance: Mandatory support for HL7 UDAP Security (Dynamic Client Registration, Tiered OAuth / B2B JWTs) and RCE Directory sync",
+          "Mandatory Exchange Purpose (XP) SOPs: Treatment (T-TREAT), Individual Access Services (IAS), plus expanding Payment & Health Care Operations SOPs",
+          "Coexistence Mandate: QHINs must maintain IHE XCA/XDR document exchange alongside Facilitated FHIR so legacy hospital networks remain reachable"
+        ],
+        "applies_to": "Designated QHINs, TEFCA Participants (EHRs, HIEs, health systems, payers), and Subparticipants (clinics, BH/SUD, post-acute providers)",
+        "verification": "Sequoia RCE QTF Conformance Suite, UDAP PKI Interop Testing, and annual QHIN technical/security attestations",
+        "enforcement": "RCE contractual governance under Common Agreement (corrective action plans, suspension, or QHIN revocation) + CMS TEFCA-aligned incentive signals"
+      },
+      "impacted_integrations": [
+        {
+          "system": "IHE XCA / XDS.b Document Query (Legacy TEFCA Rail)",
+          "protocol": "SOAP / SAML / IHE XCA (XCPD + XCA-Q + XCA-R)",
+          "impact_level": "High — Coexistence & Gradual Offload",
+          "details": "Facilitated FHIR runs side-by-side with IHE XCA. QHIN orchestration layers route FHIR-capable responders to Facilitated FHIR and gracefully fall back to XCA/C-CDA for legacy hospitals."
+        },
+        {
+          "system": "IHE XDR / Direct & 360X Push Workflows",
+          "protocol": "Direct XDR / 360X Closed-Loop Referrals",
+          "impact_level": "Medium — Complementary Push Rail",
+          "details": "While Facilitated FHIR excels at pull/query use cases, IHE XDR and 360X remain essential for directed push referrals and discharge notifications between acute and post-acute/BH care teams."
+        },
+        {
+          "system": "HL7 UDAP Security & RCE PKI Trust Store",
+          "protocol": "UDAP Dynamic Client Registration + X.509 mTLS / JWT",
+          "impact_level": "High — Core Security Replacement",
+          "details": "Replaces manual OAuth portal registrations with automated certificate-chain validation against the TEFCA RCE root trust anchor."
+        },
+        {
+          "system": "RCE Directory & Enterprise MPI ($match)",
+          "protocol": "FHIR Organization / Endpoint + Patient/$match",
+          "impact_level": "High — Discovery & Identity",
+          "details": "Replaces static endpoint tables with live RCE Directory synchronization and probabilistic FHIR Patient/$match across QHIN boundaries."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Patient",
+          "profile": "US Core Patient + $match",
+          "role": "Supports cross-QHIN demographic discovery ($match) to locate the patient without a shared national ID"
+        },
+        {
+          "resource": "Organization & Endpoint",
+          "profile": "TEFCA RCE Directory Profiles",
+          "role": "Publishes nationwide QHIN/Participant FHIR base URLs, UDAP metadata, and supported Exchange Purposes"
+        },
+        {
+          "resource": "DocumentReference",
+          "profile": "US Core DocumentReference",
+          "role": "Bridges C-CDA/PDF clinical summaries into FHIR workflows during hybrid XCA-to-FHIR transitions"
+        },
+        {
+          "resource": "Condition",
+          "profile": "US Core Condition",
+          "role": "Delivers discrete active problems and diagnoses instead of buried C-CDA narrative sections"
+        },
+        {
+          "resource": "MedicationRequest",
+          "profile": "US Core MedicationRequest",
+          "role": "Provides real-time active medication lists for safe post-acute and behavioral health intake"
+        },
+        {
+          "resource": "Encounter",
+          "profile": "US Core Encounter",
+          "role": "Reveals recent ED visits and inpatient hospitalizations to prevent readmissions"
+        }
+      ],
+      "comparison": {
+        "title": "TEFCA Facilitated FHIR vs. Standard Point-to-Point FHIR",
+        "left_label": "Standard Point-to-Point FHIR (US Core / SMART)",
+        "right_label": "TEFCA Facilitated FHIR (QHIN-Orchestrated)",
+        "takeaway": "Standard FHIR defines the data format and REST API, but leaves trust, legal contracts, endpoint discovery, and OAuth onboarding up to every bilateral pair. Facilitated FHIR wraps standard FHIR R4 in nationwide QHIN trust, UDAP automated registration, and the RCE Directory so you connect ONCE to reach the entire country.",
+        "rows": [
+          {
+            "dimension": "Legal & Trust Onboarding",
+            "left": "Bilateral BAA/DUA & custom app approval required with every single health system or EHR vendor",
+            "right": "Single TEFCA Common Agreement & Participant Terms cover nationwide exchange across all QHINs"
+          },
+          {
+            "dimension": "Authentication & Client Registration",
+            "left": "Manual OAuth 2.0 client_id/secret registration in each hospital's developer portal (high N×N toil)",
+            "right": "Automated HL7 UDAP Dynamic Client Registration using X.509 TEFCA trust-community certificates & B2B JWTs"
+          },
+          {
+            "dimension": "Endpoint Discovery",
+            "left": "Fragmented vendor endpoint lists (e.g., separate Epic/Cerner JSON lists) with stale URLs",
+            "right": "Authoritative, centrally governed RCE Directory (FHIR Organization & Endpoint) synced across QHINs"
+          },
+          {
+            "dimension": "Network Routing & Intermediaries",
+            "left": "Direct client-to-server HTTPS calls; caller must handle every responder's quirks and outages",
+            "right": "QHINs act as trusted intermediaries/proxies facilitating discovery, routing, audit logging, and XCA fallback"
+          },
+          {
+            "dimension": "Patient Matching",
+            "left": "Caller usually must already know the patient's local FHIR Patient.id or prompt patient portal login",
+            "right": "Standardized cross-network demographic lookup (FHIR Patient/$match + QHIN MPI / RCE SOPs)"
+          },
+          {
+            "dimension": "Permitted Use & Policy Governance",
+            "left": "Varies by vendor portal (mostly patient-mediated apps under §170.315(g)(10))",
+            "right": "Enforced TEFCA Exchange Purpose SOPs (Treatment, Individual Access, Health Care Ops, Payment, Public Health)"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "Patient",
@@ -189,7 +971,7 @@
       },
       "source_label": "Sequoia RCE — TEFCA & QTF Specifications",
       "source_url": "https://rce.sequoiaproject.org/tefca/",
-      "days_to_deadline": 213
+      "days_to_deadline": 212
     },
     {
       "id": "pacio-post-acute",
@@ -200,12 +982,204 @@
       "urgency": "high",
       "deadline": "2027-01-01",
       "deadline_label": "STU 1 Published — Active 2026–2027 Adoption",
+      "due_dates": [
+        {
+          "date": "2025–2026",
+          "milestone": "HL7 PACIO Transitions of Care (ToC STU 1), PFE STU 2 & ADI STU 2 published",
+          "status": "Active"
+        },
+        {
+          "date": "2026–2027",
+          "milestone": "CMS IMPACT Act & HL7 Connectathon multi-EHR acute-to-LTPAC adoption wave",
+          "status": "Upcoming"
+        },
+        {
+          "date": "Ongoing SVAP",
+          "milestone": "Alignment with USCDI v4/v5 Functional Status, Mobility & Advance Directive data elements",
+          "status": "Ongoing"
+        }
+      ],
+      "tweet_summary": "Replaces 80-page hospital discharge faxes with structured FHIR R4 Transitions of Care, MDS/OASIS cognitive & mobility scores (PFE), and Advance Directives (ADI) built specifically for SNF, home health, and hospice.",
+      "highlight_badge": "PACIO ToC + 360X Workflow",
       "personas": [
         "Post-Acute & LTPAC",
         "QHIN & TEFCA Network"
       ],
       "executive_summary": "Standardizes acute-to-post-acute handoffs under the IMPACT Act via three core FHIR R4 Implementation Guides: Transitions of Care (ToC STU 1), Personal Functioning & Engagement (PFE mapping MDS/OASIS cognitive and mobility assessments), and Advance Healthcare Directive Interoperability (ADI, including mental health directives).",
       "market_positioning": "Hospital-to-SNF and hospital-to-home-health transitions remain the #1 readmission failure point in U.S. healthcare. Pairing PACIO ToC/PFE structured FHIR profiles with 360X closed-loop referral workflows positions post-acute platforms (SNF, home health, hospice, senior living) as the preferred network partner for value-based ACOs and health systems.",
+      "functional_example": {
+        "title": "Acute Hospital-to-SNF / Home Health Discharge Using PACIO ToC, PFE & 360X",
+        "scenario": "An 81-year-old hip-replacement patient discharges from an acute hospital to a Skilled Nursing Facility (SNF) and later transitions to Home Health with specific mobility goals and a living will.",
+        "before_state": "Hospital faxes an 85-page discharge packet; SNF admission nurse spends 45 minutes manually re-typing medications, fall risk, BIMS cognitive scores, and advance directives—causing medication errors and avoidable 30-day readmissions.",
+        "after_state": "Hospital emits a structured PACIO ToC FHIR Bundle containing PFE functional/mobility Observations (LOINC-coded from IRF-PAI/MDS/OASIS) and ADI Advance Directives via 360X/Direct XDR or TEFCA FHIR. The SNF EHR auto-ingests discrete goals, mobility baselines, and code status in seconds.",
+        "business_outcome": "Cuts post-acute intake time by 50%+, prevents discharge med/mobility gaps, and drives lower 30-day hospital readmission rates for ACO and Medicare Advantage contracts."
+      },
+      "workflow_diagram": {
+        "title": "Acute-to-Post-Acute Closed-Loop Transition Workflow (PACIO ToC + PFE + ADI)",
+        "subtitle": "Structured functional status, mobility assessments, and advance directives traveling seamlessly from Hospital to SNF & Home Health",
+        "actors": [
+          {
+            "id": "hosp",
+            "name": "Acute Hospital EHR",
+            "role": "Discharge & IRF-PAI / Assessments",
+            "tone": "cobalt"
+          },
+          {
+            "id": "net",
+            "name": "360X / Direct XDR / TEFCA",
+            "role": "Closed-Loop Referral Transport",
+            "tone": "purple"
+          },
+          {
+            "id": "snf",
+            "name": "SNF / Home Health EHR",
+            "role": "MDS / OASIS Discrete Ingestion",
+            "tone": "teal"
+          },
+          {
+            "id": "aco",
+            "name": "Care Team & Patient Portal",
+            "role": "Longitudinal Goals & ADI Access",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Acute Hospital EHR",
+            "to": "360X / Direct XDR / TEFCA",
+            "protocol": "PACIO ToC FHIR Bundle + 360X Referral",
+            "action": "Assemble Structured Discharge Package",
+            "payload": "Composition + PFE Observations + ADI DocumentReference",
+            "detail": "At discharge, the hospital bundles structured mobility/self-care scores (PFE), reconciled meds, active problems, and signed Advance Directives (ADI)."
+          },
+          {
+            "step": 2,
+            "from": "360X / Direct XDR / TEFCA",
+            "to": "SNF / Home Health EHR",
+            "protocol": "360X Closed-Loop / IHE XDR / FHIR",
+            "action": "Route Referral & Confirm Bed Acceptance",
+            "payload": "360X Acceptance + PACIO ToC Bundle",
+            "detail": "Closed-loop referral transport delivers the PACIO payload and sends an automated acceptance receipt back to the hospital discharge planner."
+          },
+          {
+            "step": 3,
+            "from": "SNF / Home Health EHR",
+            "to": "SNF / Home Health EHR",
+            "protocol": "LOINC / SNOMED Mapping (MDS & OASIS)",
+            "action": "Pre-Populate Intake Assessments & Care Plan",
+            "payload": "Observation (GG0130/GG0170) → Goal + CarePlan",
+            "detail": "Receiving LTPAC EHR maps incoming PACIO PFE observations directly into MDS 3.0 / OASIS-E baseline fields without re-keying PDFs."
+          },
+          {
+            "step": 4,
+            "from": "SNF / Home Health EHR",
+            "to": "Care Team & Patient Portal",
+            "protocol": "US Core / PACIO FHIR R4 API",
+            "action": "Share Updated Progress & Advance Directives",
+            "payload": "Updated CarePlan + Verified ADI Composition",
+            "detail": "If the patient returns to the ED or transitions to Home Health, longitudinal mobility gains and verified mental/medical advance directives remain immediately queryable."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "CMS IMPACT Act Interoperability Alignment + HL7 PACIO STU Implementation Guides + USCDI v4/v5",
+        "criteria": [
+          "HL7 PACIO Transitions of Care (ToC STU 1): Standardized Composition/Bundle structure for cross-setting discharge summaries",
+          "HL7 PACIO Personal Functioning & Engagement (PFE): LOINC/ICF-coded Observations aligned to CMS DEL (MDS 3.0, OASIS-E, IRF-PAI, LCDS)",
+          "HL7 PACIO Advance Directive Interoperability (ADI): Structured patient-authored living wills, healthcare agents, and psychiatric/mental health advance directives",
+          "USCDI v4/v5 Parity: Directly implements federal Functional Status, Disability Status, Mental/Cognitive Status, and Care Plan elements"
+        ],
+        "applies_to": "SNFs, Home Health Agencies (HHAs), Hospice, Inpatient Rehab Facilities (IRFs), LTCHs, Senior Living, and Acute Discharge Networks",
+        "verification": "HL7 PACIO ToC IG (STU 1) & HL7 FHIR Connectathon Reference Implementations / Touchstone",
+        "enforcement": "Voluntary STU adoption accelerating via CMS IMPACT Act standardized assessment rules (DEL), ACO preferred-network contracts, and state HIE incentives"
+      },
+      "impacted_integrations": [
+        {
+          "system": "360X Closed-Loop Referrals & IHE XDR / Direct",
+          "protocol": "Direct XDR + 360X Referral Metadata",
+          "impact_level": "High — Primary Post-Acute Transport",
+          "details": "Upgrades legacy unstructured C-CDA referral packets over Direct/XDR to carry discrete PACIO ToC FHIR Bundles and closed-loop status confirmations."
+        },
+        {
+          "system": "CMS MDS 3.0 / OASIS-E Assessment Engines",
+          "protocol": "CMS Data Element Library (DEL) ↔ FHIR PFE",
+          "impact_level": "High — Bi-Directional Mapping",
+          "details": "Maps Section GG self-care/mobility and BIMS/PHQ-2/9 items directly to PACIO PFE FHIR Observations to eliminate redundant clinician data entry."
+        },
+        {
+          "system": "TEFCA QHIN & Regional HIE Query Gateways",
+          "protocol": "Facilitated FHIR / IHE XCA",
+          "impact_level": "Medium — Longitudinal Visibility",
+          "details": "Enables acute EDs and primary care doctors to pull post-acute PFE progress and verified Advance Directives (ADI) on demand."
+        },
+        {
+          "system": "eFax & Discharge Portal Scrapers",
+          "protocol": "Fax / PDF OCR → Structured FHIR Bundle",
+          "impact_level": "High — Sunset / Replacement",
+          "details": "Replaces fragile OCR parsing of scanned hospital discharge packets with clean, machine-computable FHIR R4 resources."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Observation",
+          "profile": "PACIO PFE Observation",
+          "role": "Captures structured cognitive, mobility, self-care, and speech/swallow scores mapped to MDS/OASIS"
+        },
+        {
+          "resource": "Composition",
+          "profile": "PACIO ToC / ADI Composition",
+          "role": "Organizes the clinical transition summary or Advance Directive document sections"
+        },
+        {
+          "resource": "Goal & CarePlan",
+          "profile": "US Core / PACIO CarePlan",
+          "role": "Tracks measurable rehabilitation targets (e.g., walking 150 ft) across care settings"
+        },
+        {
+          "resource": "Bundle",
+          "profile": "PACIO ToC Document Bundle",
+          "role": "Packages Composition, Medications, PFE Observations, and ADI into one portable handoff payload"
+        },
+        {
+          "resource": "DocumentReference",
+          "profile": "PACIO ADI DocumentReference",
+          "role": "Indexes signed living wills, POLST/MOLST forms, and mental health advance directives"
+        },
+        {
+          "resource": "List",
+          "profile": "PACIO Section Lists",
+          "role": "Maintains clean problem, medication, and allergy reconciliation lists during handoff"
+        }
+      ],
+      "comparison": {
+        "title": "HL7 PACIO FHIR Transitions vs. Legacy Discharge Fax / Generic C-CDA",
+        "left_label": "Legacy Discharge Fax / Unstructured C-CDA",
+        "right_label": "HL7 PACIO FHIR (ToC + PFE + ADI)",
+        "takeaway": "Generic acute-care C-CDAs miss the functional mobility, cognitive, and advance-directive detail post-acute teams rely on every hour. PACIO makes LTPAC data discrete and computable.",
+        "rows": [
+          {
+            "dimension": "Functional & Mobility Data (MDS/OASIS)",
+            "left": "Buried in free-text PT/OT narrative notes or omitted completely",
+            "right": "LOINC-coded PFE Observations aligned 1:1 with CMS Section GG, BIMS, and OASIS items"
+          },
+          {
+            "dimension": "Advance Directives & POLST",
+            "left": "Scanned PDFs lost in filing cabinets; often unavailable during 2 AM ED transfers",
+            "right": "Structured, queryable ADI FHIR profiles including healthcare agents & mental health directives"
+          },
+          {
+            "dimension": "Intake Re-Keying Effort",
+            "left": "30–60 minutes of manual nurse chart abstraction per SNF/HHA admission",
+            "right": "Discrete FHIR Bundle ingestion pre-populates admission assessments & care plans"
+          },
+          {
+            "dimension": "Closed-Loop Referral Visibility",
+            "left": "Fire-and-forget fax with phone calls to confirm receipt",
+            "right": "Pairs natively with 360X / TEFCA for real-time bed acceptance and longitudinal updates"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "Observation",
@@ -226,7 +1200,7 @@
       },
       "source_label": "HL7 PACIO Project & FHIR IGs",
       "source_url": "https://pacioproject.org/",
-      "days_to_deadline": 33
+      "days_to_deadline": 32
     },
     {
       "id": "uscdi-plus-bh",
@@ -237,6 +1211,25 @@
       "urgency": "high",
       "deadline": "2027-09-30",
       "deadline_label": "Active Multi-State Pilots (2026–2027)",
+      "due_dates": [
+        {
+          "date": "2025–2026",
+          "milestone": "ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset",
+          "status": "Active"
+        },
+        {
+          "date": "2026–2027",
+          "milestone": "Multi-state CCBHC, Medicaid & HL7 FHIR Behavioral Health Profiles IG pilots",
+          "status": "Active"
+        },
+        {
+          "date": "Sep 30, 2027",
+          "milestone": "Target synthesis into federal voluntary BH certification criteria & state Medicaid RFPs",
+          "status": "Upcoming"
+        }
+      ],
+      "tweet_summary": "Extends federal USCDI with dedicated Behavioral Health FHIR profiles (PHQ-9/GAD-7/AUDIT-C, crisis safety plans, SUD episodes) so CCBHCs and behavioral EHRs integrate seamlessly with physical care.",
+      "highlight_badge": "CCBHC & Crisis Handoff Flow",
       "personas": [
         "Behavioral Health & SUD",
         "Human Services & SDOH",
@@ -244,6 +1237,179 @@
       ],
       "executive_summary": "Joint ASTP/ONC and SAMHSA initiative extending USCDI with a standardized Behavioral Health dataset (USCDI+ BH) and paired HL7 FHIR Behavioral Health Profiles IG—actively piloted across multiple state behavioral health and CCBHC ecosystems to close physical-behavioral data silos.",
       "market_positioning": "Behavioral health EHRs and CCBHCs have historically been left out of hospital-centric Meaningful Use incentives. Early alignment with USCDI+ BH and FHIR BH Profiles gives behavioral health platforms immediate credibility in state Medicaid/SAMHSA grants, crisis-response integrations, and whole-person value-based care contracts.",
+      "functional_example": {
+        "title": "Whole-Person CCBHC & 988 Crisis Safety Plan Sharing with Physical Care",
+        "scenario": "A Certified Community Behavioral Health Clinic (CCBHC) tracks a client's PHQ-9/AUDIT-C scores, safety/crisis plan, and MAT therapy—then coordinates care with a primary care clinic and mobile crisis unit.",
+        "before_state": "Hospital-centric USCDI v3 lacked structured crisis safety plans, psychiatric assessments, and SUD treatment episode tracking—leaving behavioral data trapped in custom PDF forms or proprietary EHR fields.",
+        "after_state": "CCBHC EHR stores standardized USCDI+ BH FHIR resources (Observation for PHQ-9/GAD-7/AUDIT-C, CarePlan for Crisis Safety Plans, Condition for SUD episodes), applies 42 CFR Part 2 DS4P tags, and shares them cleanly with Primary Care, State Medicaid, and Crisis responders via FHIR R4 / TEFCA.",
+        "business_outcome": "Qualifies behavioral health platforms for SAMHSA/Medicaid modernization funding and enables safe, real-time crisis intervention without exposing unconsented psychotherapy notes."
+      },
+      "workflow_diagram": {
+        "title": "USCDI+ BH Whole-Person & Crisis Coordination Workflow",
+        "subtitle": "Standardizing behavioral screenings, safety plans, and SUD episodes across CCBHCs, Primary Care, and Crisis Networks",
+        "actors": [
+          {
+            "id": "ccbhc",
+            "name": "CCBHC / BH EHR",
+            "role": "USCDI+ BH Capture & DS4P",
+            "tone": "cobalt"
+          },
+          {
+            "id": "fhir",
+            "name": "BH FHIR Profiles Server",
+            "role": "Consent-Gated USCDI+ BH API",
+            "tone": "purple"
+          },
+          {
+            "id": "crisis",
+            "name": "988 / Mobile Crisis / ED",
+            "role": "Real-Time Safety Plan View",
+            "tone": "crimson"
+          },
+          {
+            "id": "state",
+            "name": "State Medicaid / PCP",
+            "role": "Whole-Person Quality & Care",
+            "tone": "teal"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "CCBHC / BH EHR",
+            "to": "BH FHIR Profiles Server",
+            "protocol": "HL7 FHIR BH Profiles IG",
+            "action": "Persist Structured BH Assessments & Safety Plan",
+            "payload": "Observation (PHQ-9/AUDIT-C) + CarePlan (Safety Plan)",
+            "detail": "Clinician records validated screening scores, crisis de-escalation steps, and SUD treatment goals as interoperable FHIR R4 resources instead of flat PDFs."
+          },
+          {
+            "step": 2,
+            "from": "BH FHIR Profiles Server",
+            "to": "BH FHIR Profiles Server",
+            "protocol": "42 CFR Part 2 Consent + DS4P",
+            "action": "Apply Granular Privacy Segmentation",
+            "payload": "Consent (TPO) + meta.security=[ETH, PSY, SUD]",
+            "detail": "Automated policy layer separates protected counseling notes while authorizing consented crisis plans and medication lists for care coordination."
+          },
+          {
+            "step": 3,
+            "from": "988 / Mobile Crisis / ED",
+            "to": "BH FHIR Profiles Server",
+            "protocol": "TEFCA Facilitated FHIR / SMART v2",
+            "action": "Retrieve Active Crisis Safety Plan & Meds",
+            "payload": "GET /CarePlan?category=crisis-plan + MedicationRequest",
+            "detail": "During an acute crisis or ED visit, responders immediately see coping strategies, emergency contacts, and active psychotropic/MAT medications."
+          },
+          {
+            "step": 4,
+            "from": "BH FHIR Profiles Server",
+            "to": "State Medicaid / PCP",
+            "protocol": "Bulk FHIR / Direct XDR Summary",
+            "action": "Report Outcomes & Close Physical-BH Loop",
+            "payload": "Longitudinal PHQ-9 Trend + Condition + Procedure",
+            "detail": "Primary care teams and state Medicaid MCOs receive measurable behavioral outcome trends for CCBHC quality reporting and value-based care."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative + USCDI+ Behavioral Health",
+        "criteria": [
+          "USCDI+ BH Data Element Parity: Standardized behavioral screening tools (PHQ-9, GAD-7, AUDIT-C, DAST-10), safety/crisis plans, and SUD treatment episodes",
+          "HL7 FHIR Behavioral Health Profiles IG conformance layered cleanly atop US Core",
+          "Tight architectural pairing with 42 CFR Part 2 Single TPO Consent and HL7 DS4P security tagging",
+          "Aligned with SAMHSA CCBHC Certification Criteria and state Medicaid behavioral health HIT funding programs"
+        ],
+        "applies_to": "CCBHCs, Community Mental Health Centers (CMHCs), SUD treatment programs, state behavioral health agencies, and BH-focused EHR platforms",
+        "verification": "ASTP/ONC BHIT Pilot Profiles, HL7 FHIR Behavioral Health Profiles IG Validator & Connectathon testing",
+        "enforcement": "Pilot & grant-driven adoption (SAMHSA / CMS Medicaid Innovation) shaping future voluntary ONC BH certification criteria"
+      },
+      "impacted_integrations": [
+        {
+          "system": "State Behavioral Health & Medicaid Reporting Feeds",
+          "protocol": "Proprietary Flat Files → USCDI+ BH FHIR APIs",
+          "impact_level": "High — Modernization",
+          "details": "Replaces brittle state-specific CSV/XML CCBHC and TEDS extracts with standardized USCDI+ BH FHIR Observation, Condition, and Procedure profiles."
+        },
+        {
+          "system": "988 Crisis & Acute ED HIE / TEFCA Queries",
+          "protocol": "TEFCA FHIR / IHE XCA + DS4P",
+          "impact_level": "High — Safety-Critical Visibility",
+          "details": "Makes structured Crisis Safety Plans and psychotropic med lists discoverable across TEFCA while enforcing Part 2 consent rules."
+        },
+        {
+          "system": "Direct Messaging / IHE XDR Referrals",
+          "protocol": "Direct XDR + Structured FHIR/C-CDA",
+          "impact_level": "Medium — Whole-Person Handoffs",
+          "details": "Enriches behavioral-to-primary-care referral summaries with standardized screening scores and recovery goals."
+        },
+        {
+          "system": "Patient Intake & Measurement-Based Care Apps",
+          "protocol": "SMART on FHIR v2 + QuestionnaireResponse",
+          "impact_level": "Medium — Standardized Instruments",
+          "details": "Maps digital intake questionnaires directly into LOINC-coded FHIR QuestionnaireResponse and Observation resources."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Observation",
+          "profile": "US Core / BH Screening Observation",
+          "role": "Stores discrete PHQ-9, GAD-7, AUDIT-C, and substance use assessment scores with LOINC codes"
+        },
+        {
+          "resource": "CarePlan",
+          "profile": "BH Crisis / Safety & Recovery CarePlan",
+          "role": "Encodes structured crisis safety plans, triggers, coping strategies, and recovery milestones"
+        },
+        {
+          "resource": "Condition",
+          "profile": "US Core / BH Condition",
+          "role": "Represents mental health diagnoses, SUD episodes, and co-occurring physical conditions"
+        },
+        {
+          "resource": "QuestionnaireResponse",
+          "profile": "SDC / BH QuestionnaireResponse",
+          "role": "Captures raw patient-reported behavioral health screening responses"
+        },
+        {
+          "resource": "Procedure",
+          "profile": "US Core / BH Procedure",
+          "role": "Documents therapy modalities, MAT induction, and crisis stabilization interventions"
+        },
+        {
+          "resource": "Goal",
+          "profile": "US Core / BH Goal",
+          "role": "Tracks patient-centered recovery and stability outcomes over time"
+        }
+      ],
+      "comparison": {
+        "title": "USCDI+ Behavioral Health vs. Core Acute-Care USCDI",
+        "left_label": "Core Hospital-Centric USCDI",
+        "right_label": "USCDI+ Behavioral Health (BHIT)",
+        "takeaway": "Standard USCDI was built around acute hospitals and primary care. USCDI+ BH adds the clinical constructs behavioral health and CCBHC teams actually need for whole-person care.",
+        "rows": [
+          {
+            "dimension": "Behavioral Screenings & Outcomes",
+            "left": "Generic assessment container; inconsistent local coding for PHQ-9/AUDIT-C/DAST-10",
+            "right": "Explicitly standardized BH screening batteries and longitudinal outcome tracking"
+          },
+          {
+            "dimension": "Crisis & Safety Planning",
+            "left": "Not modeled as a first-class interoperable construct",
+            "right": "Dedicated interoperable Safety / Crisis Plan & psychiatric advance directive support"
+          },
+          {
+            "dimension": "SUD & Privacy Integration",
+            "left": "Basic HIPAA assumptions without Part 2 counseling-note separation",
+            "right": "Purpose-built alongside 42 CFR Part 2 TPO Consent and HL7 DS4P segmentation"
+          },
+          {
+            "dimension": "Target Ecosystem",
+            "left": "Acute hospitals and ambulatory physicians (MIPS/PI)",
+            "right": "CCBHCs, CMHCs, SUD clinics, crisis networks, and state Medicaid BH programs"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "Observation",
@@ -263,7 +1429,7 @@
       },
       "source_label": "ASTP/ONC Behavioral Health IT Initiative",
       "source_url": "https://www.healthit.gov/topic/behavioral-health",
-      "days_to_deadline": 305
+      "days_to_deadline": 304
     },
     {
       "id": "hti-4-epa",
@@ -274,6 +1440,25 @@
       "urgency": "high",
       "deadline": "2028-01-01",
       "deadline_label": "Finalized 2025 — Rolling Certification Updates",
+      "due_dates": [
+        {
+          "date": "2025",
+          "milestone": "ASTP/ONC HTI-4 Final Rule published (NCPDP SCRIPT 2023011, RTPB v13 & ePA criteria)",
+          "status": "Active"
+        },
+        {
+          "date": "Dec 28, 2026",
+          "milestone": "Explicitly preserved intact by HTI-5 Final Rule (zero rollback on ePA/RTPB/eRx)",
+          "status": "Imminent"
+        },
+        {
+          "date": "Jan 1, 2028",
+          "milestone": "Rolling ONC Health IT Certification transition deadline for updated eRx/RTPB/ePA modules",
+          "status": "Upcoming"
+        }
+      ],
+      "tweet_summary": "Brings real-time drug co-pay & formulary checks (RTPB), modern NCPDP SCRIPT 2023011 e-prescribing, and electronic Prior Auth directly into the EHR—stopping pharmacy counter sticker shock and med abandonment.",
+      "highlight_badge": "Point-of-Prescribing RTPB + ePA",
       "personas": [
         "Payer & Prior Auth",
         "Behavioral Health & SUD",
@@ -281,6 +1466,169 @@
       ],
       "executive_summary": "Adopts NCPDP SCRIPT v2023011 for electronic prescribing, establishes certification criteria for Real-Time Prescription Benefit (RTPB) tools, and codifies provider-side Electronic Prior Authorization (ePA) capabilities—explicitly preserved intact under HTI-5.",
       "market_positioning": "Medication adherence in behavioral health (psychotropics, MAT/MOUD) and post-acute transitions fails rapidly when patients hit surprise pharmacy denials or unaffordable co-pays. Embedding RTPB + ePA directly at the point of prescribing prevents abandonment and strengthens value-based quality scores.",
+      "functional_example": {
+        "title": "Point-of-Prescribing Cost Transparency (RTPB) & Automated Drug ePA for Psychotropic / MAT Meds",
+        "scenario": "A psychiatric nurse practitioner prescribes a long-acting injectable antipsychotic or buprenorphine product for a Medicaid/MA behavioral health patient during an outpatient visit.",
+        "before_state": "Clinician signs eRx blindly → patient arrives at pharmacy → told drug costs $420 or needs PA → patient leaves empty-handed → pharmacy faxes clinic days later → patient relapses or misses doses.",
+        "after_state": "Before signing, EHR fires an NCPDP RTPB v13 query → instantly shows patient's exact out-of-pocket co-pay, preferred covered alternatives, and a PA flag. If PA is still needed, clinician clicks once to submit electronic Prior Auth via NCPDP SCRIPT 2023011 / Da Vinci PAS before the patient leaves.",
+        "business_outcome": "Drastically lowers first-fill prescription abandonment in behavioral health and post-acute discharge medication reconciliation while eliminating pharmacy callback faxes."
+      },
+      "workflow_diagram": {
+        "title": "HTI-4 Point-of-Prescribing RTPB + ePA + NCPDP SCRIPT 2023011 Flow",
+        "subtitle": "Real-time pharmacy benefit pricing, formulary alternatives, and electronic PA before the script leaves the EHR",
+        "actors": [
+          {
+            "id": "ehr",
+            "name": "Provider EHR (eRx)",
+            "role": "Medication Selection & Signing",
+            "tone": "cobalt"
+          },
+          {
+            "id": "rtpb",
+            "name": "PBM / Payer RTPB v13",
+            "role": "Real-Time Price & PA Check",
+            "tone": "purple"
+          },
+          {
+            "id": "epa",
+            "name": "ePA Gateway (SCRIPT / PAS)",
+            "role": "Electronic Prior Auth Engine",
+            "tone": "crimson"
+          },
+          {
+            "id": "pharm",
+            "name": "Retail / Specialty Pharmacy",
+            "role": "SCRIPT 2023011 Dispensing",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Provider EHR (eRx)",
+            "to": "PBM / Payer RTPB v13",
+            "protocol": "NCPDP RTPB Standard v13",
+            "action": "Query Patient-Specific Drug Benefit",
+            "payload": "MedicationRequest + Coverage + Selected Pharmacy",
+            "detail": "Prior to signing, EHR sends a sub-second RTPB request to the patient's PBM/payer for exact formulary tier and out-of-pocket cost."
+          },
+          {
+            "step": 2,
+            "from": "PBM / Payer RTPB v13",
+            "to": "Provider EHR (eRx)",
+            "protocol": "RTPB v13 Response",
+            "action": "Display Co-Pay, Alternatives & PA Flag",
+            "payload": "Exact Co-Pay + Preferred Alternatives + PA Required Flag",
+            "detail": "Clinician and patient immediately see cost and covered alternatives at the point of care—preventing surprise denials at the pharmacy counter."
+          },
+          {
+            "step": 3,
+            "from": "Provider EHR (eRx)",
+            "to": "ePA Gateway (SCRIPT / PAS)",
+            "protocol": "NCPDP SCRIPT 2023011 ePA / Da Vinci PAS",
+            "action": "Submit In-Workflow Electronic Prior Auth",
+            "payload": "PAInitiation / FHIR Claim + Clinical Answers",
+            "detail": "If the chosen medication requires PA, the EHR launches prospective electronic PA immediately instead of waiting for a post-hoc pharmacy rejection."
+          },
+          {
+            "step": 4,
+            "from": "Provider EHR (eRx)",
+            "to": "Retail / Specialty Pharmacy",
+            "protocol": "NCPDP SCRIPT v2023011",
+            "action": "Transmit Clean eRx with Fill/Cancel Visibility",
+            "payload": "NewRx + RxFill / CancelRx + Approved PA Ref",
+            "detail": "Approved prescription flows to pharmacy over SCRIPT 2023011 with structured medication-history, cancel, and dispense-status (RxFill) tracking."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "ASTP/ONC HTI-4 Final Rule (45 CFR Part 170) — Preserved by HTI-5",
+        "criteria": [
+          "§170.315(b)(3) Electronic Prescribing: Upgrades mandatory certification standard from SCRIPT 2017071 to NCPDP SCRIPT v2023011",
+          "New Real-Time Prescription Benefit (RTPB) criterion adopting NCPDP RTPB Standard v13 for patient-specific drug cost transparency",
+          "Provider-side Electronic Prior Authorization (ePA) criteria supporting Da Vinci CRD/DTR/PAS (medical) and NCPDP SCRIPT ePA (pharmacy)",
+          "Fully preserved in HTI-5 Final Rule so provider EHR certification roadmaps align with CMS-0057-F payer APIs"
+        ],
+        "applies_to": "Certified EHR developers, e-Prescribing module vendors, PBMs/intermediaries (e.g., Surescripts/CoverMyMeds), and Medicare Part D / MIPS prescribers",
+        "verification": "Da Vinci PAS (v0.16.0 (2026-11-03)) + NCPDP SCRIPT 2023011 / RTPB v13 ONC-ACB certification test tooling",
+        "enforcement": "ONC Health IT Certification compliance (CHPL) + CMS Part D eRx and MIPS/Promoting Interoperability alignment"
+      },
+      "impacted_integrations": [
+        {
+          "system": "e-Prescribing Intermediaries (Surescripts / Pharmacy)",
+          "protocol": "NCPDP SCRIPT 2017071 → 2023011",
+          "impact_level": "High — Mandatory Schema Upgrade",
+          "details": "Requires upgrading NewRx, RxChange, CancelRx, RxFill, and medication history XML schemas to SCRIPT v2023011."
+        },
+        {
+          "system": "PBM Real-Time Prescription Benefit (RTPB) Hubs",
+          "protocol": "NCPDP RTPB v13",
+          "impact_level": "High — New Synchronous UI Call",
+          "details": "Prescribing screens must execute sub-second RTPB calls and display cash/co-pay prices and therapeutic alternatives without blocking clinician workflow."
+        },
+        {
+          "system": "Electronic Prior Auth Gateways (Pharmacy & Medical)",
+          "protocol": "NCPDP SCRIPT ePA + Da Vinci PAS FHIR",
+          "impact_level": "High — Dual Pharmacy/Medical ePA",
+          "details": "Bridges pharmacy-benefit ePA (NCPDP) and medical-benefit ePA (FHIR CRD/DTR/PAS) under one unified EHR task queue."
+        },
+        {
+          "system": "EHR Medication Reconciliation & PDMP / EPCS",
+          "protocol": "FHIR MedicationRequest + EPCS",
+          "impact_level": "Medium — Dispense Feedback Loop",
+          "details": "Feeds RxFill and CancelRx events back into EHR medication lists and discharge summaries (including C-CDA / XDR med sections)."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "MedicationRequest",
+          "profile": "US Core MedicationRequest",
+          "role": "Represents the clinical medication order triggering RTPB pricing checks and ePA"
+        },
+        {
+          "resource": "Coverage",
+          "profile": "US Core / Da Vinci Coverage",
+          "role": "Supplies PBM BIN/PCN/Group and medical coverage routing identifiers"
+        },
+        {
+          "resource": "Claim",
+          "profile": "Da Vinci PAS Claim",
+          "role": "Submits medical-benefit drug prior authorizations (e.g., infused/specialty meds) to payer FHIR APIs"
+        },
+        {
+          "resource": "Task",
+          "profile": "FHIR Workflow Task",
+          "role": "Tracks pending pharmacy or medical ePA actions, clinician follow-ups, and dispense notifications"
+        }
+      ],
+      "comparison": {
+        "title": "HTI-4 Modern eRx (RTPB + SCRIPT 2023011 + ePA) vs. Legacy Blind e-Prescribing",
+        "left_label": "Legacy eRx (SCRIPT 2017071 + Phone/Fax PA)",
+        "right_label": "HTI-4 Point-of-Care RTPB + ePA + SCRIPT 2023011",
+        "takeaway": "Shifts cost and coverage checks upstream from the pharmacy counter to the exam room, cutting prescription abandonment and back-office rework.",
+        "rows": [
+          {
+            "dimension": "Out-of-Pocket Cost Visibility",
+            "left": "Unknown until patient arrives at pharmacy counter; generic formulary icons are often stale",
+            "right": "Real-time patient-specific co-pay, deductible impact, and lower-cost alternatives via RTPB v13"
+          },
+          {
+            "dimension": "Prior Authorization Trigger",
+            "left": "Reactive — pharmacy rejects claim and faxes clinic 1–3 days later",
+            "right": "Prospective — PA flag surfaces before signing and initiates electronic PA in-workflow"
+          },
+          {
+            "dimension": "Dispense & Cancellation Loop",
+            "left": "Limited visibility into whether patient ever picked up or cancelled a discontinued med",
+            "right": "Enhanced SCRIPT 2023011 CancelRx, RxFill, and structured allergy/med-history parity"
+          },
+          {
+            "dimension": "HTI-5 Regulatory Durability",
+            "left": "Aging standard scheduled for deprecation",
+            "right": "Explicitly protected and preserved by ASTP/ONC HTI-5 Final Rule"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "MedicationRequest",
@@ -298,7 +1646,7 @@
       },
       "source_label": "ASTP/ONC HTI-4 Final Rule Overview",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-electronic-prescribing",
-      "days_to_deadline": 398
+      "days_to_deadline": 397
     },
     {
       "id": "us-core-uscdi",
@@ -309,6 +1657,25 @@
       "urgency": "watch",
       "deadline": "2027-01-01",
       "deadline_label": "Continuous Annual USCDI / SVAP Cadence",
+      "due_dates": [
+        {
+          "date": "Jan 1, 2026",
+          "milestone": "USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs",
+          "status": "Active"
+        },
+        {
+          "date": "Annual SVAP (2026–2027)",
+          "milestone": "Voluntary SVAP advancement to USCDI v4/v5 & HL7 US Core v7/v8 (SDOH, Functional & Disability Status)",
+          "status": "Ongoing"
+        },
+        {
+          "date": "Ongoing",
+          "milestone": "Annual ASTP/ONC USCDI updates expanding whole-person, SDOH & AI-ready clinical baselines",
+          "status": "Ongoing"
+        }
+      ],
+      "tweet_summary": "Expands the federal FHIR baseline with SDOH screenings, Functional & Disability Status, Care Goals, and granular SMART v2 scopes—turning community & human services data into computable healthcare assets.",
+      "highlight_badge": "SMART v2 Granular SDOH Flow",
       "personas": [
         "Human Services & SDOH",
         "Post-Acute & LTPAC",
@@ -317,6 +1684,179 @@
       ],
       "executive_summary": "Expands the federal baseline data classes across USCDI v4 and v5—adding structured Functional Status, Disability Status, Mental/Cognitive Status, SDOH Assessments/Problems/Goals, and Patient Demographics implemented via HL7 US Core FHIR R4 profiles and Standards Version Advancement Process (SVAP).",
       "market_positioning": "Human services, IDD, child/family services, and community behavioral providers sit on the richest Social Determinants of Health (SDOH) data in healthcare. Standardizing SDOH and Functional Status into US Core FHIR lets community-based care platforms monetize and prove whole-person outcomes with Medicaid states and MCOs.",
+      "functional_example": {
+        "title": "Granular SMART on FHIR v2 SDOH & Functional Status Exchange for Whole-Person Care",
+        "scenario": "A community human-services / behavioral health case manager screens a Medicaid member for housing instability and food insecurity, creates a community referral, and shares SDOH progress with the MCO.",
+        "before_state": "SMART v1 only allowed all-or-nothing Observation access, and US Core v3.1.1 lacked standardized SDOH screening, disability status, and functional status profiles—blocking fine-grained community care apps.",
+        "after_state": "Case manager logs Gravity-aligned SDOH screening (Observation?category=sdoh), goals (Goal), and community referrals (ServiceRequest). MCO care-management app authorizes via SMART v2 with strict granular scope (patient/Observation.rs?category=sdoh) and pulls only SDOH records—zero over-sharing.",
+        "business_outcome": "Enables least-privilege whole-person care coordination across Medicaid 1115 waivers, CBOs, and health systems while passing automated Inferno US Core v7/v8 certification tests."
+      },
+      "workflow_diagram": {
+        "title": "US Core v7/v8 + SMART on FHIR v2 Granular SDOH Exchange Flow",
+        "subtitle": "How category-scoped SMART v2 tokens and Gravity/USCDI v4–v5 profiles unlock least-privilege SDOH & Functional Status sharing",
+        "actors": [
+          {
+            "id": "cbo",
+            "name": "Human Services / BH EHR",
+            "role": "SDOH & Functional Capture",
+            "tone": "cobalt"
+          },
+          {
+            "id": "auth",
+            "name": "SMART v2 Auth Server",
+            "role": "Granular Category Scopes",
+            "tone": "purple"
+          },
+          {
+            "id": "fhir",
+            "name": "US Core v7/v8 FHIR API",
+            "role": "Inferno-Validated Resource Server",
+            "tone": "teal"
+          },
+          {
+            "id": "mco",
+            "name": "Medicaid MCO / Care App",
+            "role": "Whole-Person Care Analytics",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Human Services / BH EHR",
+            "to": "US Core v7/v8 FHIR API",
+            "protocol": "US Core Screening & Assessment Profile",
+            "action": "Store SDOH, Functional & Disability Data",
+            "payload": "Observation (category=sdoh) + Goal + ServiceRequest",
+            "detail": "Standardized PRAPARE/AHC-HRSN screenings, housing/food goals, and functional/disability statuses are stored as discrete US Core FHIR resources."
+          },
+          {
+            "step": 2,
+            "from": "Medicaid MCO / Care App",
+            "to": "SMART v2 Auth Server",
+            "protocol": "SMART App Launch v2 (OAuth 2.0 + PKCE)",
+            "action": "Request Least-Privilege SDOH Scope",
+            "payload": "scope=patient/Observation.rs?category=sdoh patient/Goal.rs",
+            "detail": "Instead of requesting every lab and sensitive clinical note, the partner app requests strictly scoped access to SDOH Observations and Goals."
+          },
+          {
+            "step": 3,
+            "from": "SMART v2 Auth Server",
+            "to": "US Core v7/v8 FHIR API",
+            "protocol": "Scoped Access Token (JWT)",
+            "action": "Enforce Category-Level Resource Filtering",
+            "payload": "Authorized GET /Observation?patient=123&category=sdoh",
+            "detail": "FHIR server validates token claims and returns only authorized SDOH/Functional observations—blocking unrelated clinical or sensitive categories."
+          },
+          {
+            "step": 4,
+            "from": "US Core v7/v8 FHIR API",
+            "to": "Medicaid MCO / Care App",
+            "protocol": "US Core FHIR R4 JSON + Bulk $export",
+            "action": "Deliver Whole-Person Outcomes & Referral Status",
+            "payload": "Bundle (SDOH Observation + ServiceRequest + CareTeam)",
+            "detail": "MCO tracks closed-loop housing/nutrition interventions and verifies Medicaid 1115 waiver outcomes automatically."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "ASTP/ONC §170.315(g)(10) + Standards Version Advancement Process (SVAP) + HL7 US Core",
+        "criteria": [
+          "Mandatory Baseline: USCDI v3 + HL7 US Core v6.1.0 + SMART App Launch v2 (granular category scopes + PKCE)",
+          "Voluntary SVAP Upgrade Path: USCDI v4 (Health Status Assessments, SDOH, Facility/Specimen) & USCDI v5 (US Core v7/v8)",
+          "Must pass all MustSupport element, search parameter, and granular scope assertions in the official Inferno US Core Test Kit",
+          "Annual Real-World Testing (RWT) reporting on FHIR API usage, uptime, and partner adoption"
+        ],
+        "applies_to": "All ONC-certified EHRs, Health IT Modules, Patient Portals, and Payer/QHIN FHIR servers adopting US Core profiles",
+        "verification": "ASTP/ONC Inferno US Core Test Kit — v1.2.0 (2026-10-27)",
+        "enforcement": "ONC Health IT Certification maintenance, CHPL public transparency, and Information Blocking compliance"
+      },
+      "impacted_integrations": [
+        {
+          "system": "SMART on FHIR Patient & Provider Apps",
+          "protocol": "SMART App Launch v2 (PKCE + Granular Scopes)",
+          "impact_level": "High — Scope & Auth Upgrade",
+          "details": "OAuth servers must parse and enforce granular query-constrained scopes (e.g., Observation.rs?category=sdoh) rather than coarse *.read scopes."
+        },
+        {
+          "system": "C-CDA Companion Guide & Direct / IHE XDR",
+          "protocol": "C-CDA R2.1 Companion Guide ↔ US Core FHIR",
+          "impact_level": "Medium — Cross-Format Parity",
+          "details": "USCDI v4/v5 data elements (SDOH, Functional Status, Clinical Notes) must stay synchronized between FHIR APIs and C-CDA documents sent via XDR/XCA."
+        },
+        {
+          "system": "Community-Based Organization (CBO) Referral Platforms",
+          "protocol": "Gravity Project SDOH FHIR IG + ServiceRequest",
+          "impact_level": "High — Closed-Loop Social Care",
+          "details": "Connects EHRs to food banks, housing navigators, and Medicaid 1115 social-care networks using standardized ServiceRequest and Task profiles."
+        },
+        {
+          "system": "Bulk FHIR Population Analytics ($export)",
+          "protocol": "FHIR Bulk Data Access (NDJSON)",
+          "impact_level": "Medium — Population Health Parity",
+          "details": "Population exports for ACOs and Medicaid MCOs expand to include structured SDOH, Specimen, and Functional Status resources."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Patient",
+          "profile": "US Core Patient v7/v8",
+          "role": "Expanded demographics including tribal affiliation, pronouns, and interpreter needed"
+        },
+        {
+          "resource": "Observation",
+          "profile": "US Core Screening & Assessment",
+          "role": "Unified profile for SDOH, Functional Status, Disability Status, and Mental/Cognitive Status"
+        },
+        {
+          "resource": "Condition",
+          "profile": "US Core Condition Problems & Health Concerns",
+          "role": "Captures SDOH health concerns (e.g., food insecurity) alongside clinical diagnoses"
+        },
+        {
+          "resource": "Goal",
+          "profile": "US Core Goal",
+          "role": "Tracks social and functional outcomes alongside clinical care goals"
+        },
+        {
+          "resource": "ServiceRequest",
+          "profile": "US Core ServiceRequest",
+          "role": "Orders community SDOH referrals, behavioral assessments, and diagnostic services"
+        },
+        {
+          "resource": "CareTeam & Specimen",
+          "profile": "US Core CareTeam / Specimen",
+          "role": "Identifies cross-setting community care members and structured lab specimen context"
+        }
+      ],
+      "comparison": {
+        "title": "US Core v7/v8 (USCDI v4–v5 + SMART v2) vs. Legacy US Core v3.1.1 (SMART v1)",
+        "left_label": "Legacy US Core v3.1.1 / USCDI v1",
+        "right_label": "Modern US Core v7–v8 / USCDI v4–v5",
+        "takeaway": "Evolves FHIR from a basic hospital chart viewer into a fine-grained, least-privilege whole-person clinical and social data platform.",
+        "rows": [
+          {
+            "dimension": "OAuth Authorization Granularity",
+            "left": "Coarse resource scopes (patient/Observation.read exposes ALL observations at once)",
+            "right": "SMART v2 granular category scopes (e.g., patient/Observation.rs?category=sdoh) + mandatory PKCE"
+          },
+          {
+            "dimension": "SDOH & Functional/Disability Status",
+            "left": "Largely absent — trapped in custom free-text notes",
+            "right": "First-class Screening & Assessment Observation profiles aligned with Gravity & PACIO"
+          },
+          {
+            "dimension": "Health Insurance & Coverage",
+            "left": "Excluded from USCDI v1 baseline",
+            "right": "Standardized Coverage resource supporting eligibility, prior auth, and care navigation"
+          },
+          {
+            "dimension": "Upgrade Velocity",
+            "left": "Multi-year wait for major federal rulemaking",
+            "right": "Predictable annual USCDI & SVAP cadence backed by open-source Inferno Test Kits"
+          }
+        ]
+      },
       "engineering_impact": {
         "fhir_resources": [
           "Patient",
@@ -337,7 +1877,7 @@
       },
       "source_label": "HL7 US Core Implementation Guide",
       "source_url": "https://hl7.org/fhir/us/core/",
-      "days_to_deadline": 33
+      "days_to_deadline": 32
     }
   ],
   "tracked_releases": [
@@ -524,5 +2064,5 @@
       "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards"
     }
   ],
-  "content_hash": "b608f29701b5d206"
+  "content_hash": "9177855ed4936b85"
 }
