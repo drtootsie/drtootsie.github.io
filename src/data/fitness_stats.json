@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-11-30T11:05:42.156245Z",
-  "exported_at_ct": "2026-11-30 05:05 AM CST",
+  "exported_at": "2026-11-30T18:31:07.208493Z",
+  "exported_at_ct": "2026-11-30 12:31 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -10,7 +10,7 @@
   },
   "scorecard": {
     "vo2_max": 45.8,
-    "resting_heart_rate_bpm": 62,
+    "resting_heart_rate_bpm": 63,
     "aerobic_efficiency_factor": 1.0,
     "ef_trend_4wk": "-0.30%",
     "total_runs_2026": 87,
@@ -36,9 +36,9 @@
     "days_to_race": 138,
     "goal": "Sub-2:00:00 Half Marathon (9:09/mi)",
     "primary_shoe": "Whitin Barefoot",
-    "readiness_tier": "amber",
-    "readiness_label": "Controlled Load",
-    "readiness_guidance": "Keep effort strictly aerobic (<145 bpm) and complete daily heel drops.",
+    "readiness_tier": "red",
+    "readiness_label": "Recovery Priority",
+    "readiness_guidance": "Swap impact run for easy TM Z1/Z2 or 25lb Kettlebell Armor.",
     "today": {
       "day": "Monday",
       "is_hard": false,
@@ -131,7 +131,7 @@
   "goal_tracking": {
     "overall_status": "Watch \u2014 Manage Active Risks",
     "status_level": "warning",
-    "summary": "1/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
+    "summary": "1/7 goal pillars on track toward Sub-2:00:00; address 4 active guardrail flag(s) to stay ahead of schedule.",
     "pillar_counts": {
       "on_track": 1,
       "watch": 5,
@@ -140,9 +140,9 @@
     },
     "risk_counts": {
       "high": 1,
-      "medium": 1,
+      "medium": 2,
       "low": 1,
-      "total": 3
+      "total": 4
     },
     "active_goal": {
       "block_id": "half_marathon_spring_2027",
@@ -248,6 +248,14 @@
         "title": "Elevated Tendon Load (ACWR 1.35)",
         "metric": "ACWR 1.35 (guardrail \u2264 1.30)",
         "mitigation": "Hold weekly mileage flat and prioritize flat terrain in Whitin Barefoot."
+      },
+      {
+        "id": "risk_readiness_low",
+        "severity": "medium",
+        "category": "Recovery & Readiness",
+        "title": "Autonomic Recovery Priority (Readiness 57/100)",
+        "metric": "Readiness 57/100 (RHR +4 bpm vs 7d avg)",
+        "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
       },
       {
         "id": "risk_sleep_sync_stale",
