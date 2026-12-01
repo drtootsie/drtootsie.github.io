@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-01T06:06:16.903104Z",
-  "exported_at_ct": "2026-12-01 12:06 AM CST",
+  "exported_at": "2026-12-01T11:06:06.993360Z",
+  "exported_at_ct": "2026-12-01 05:06 AM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -36,9 +36,9 @@
     "days_to_race": 137,
     "goal": "Sub-2:00:00 Half Marathon (9:09/mi)",
     "primary_shoe": "Whitin Barefoot",
-    "readiness_tier": "red",
-    "readiness_label": "Recovery Priority",
-    "readiness_guidance": "Swap impact run for easy TM Z1/Z2 or 25lb Kettlebell Armor.",
+    "readiness_tier": "amber",
+    "readiness_label": "Controlled Load",
+    "readiness_guidance": "Keep effort strictly aerobic (<145 bpm) and complete daily heel drops.",
     "today": {
       "day": "Tuesday",
       "is_hard": true,
