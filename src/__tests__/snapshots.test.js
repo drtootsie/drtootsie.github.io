@@ -23,8 +23,9 @@ import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
 import FhirRadar from '../pages/projects/FhirRadar';
+import FhirRadarDetail from '../pages/projects/FhirRadarDetail';
 
-function renderRouteHtml(routePath, Component) {
+function renderRouteHtml(routePath, Component, routePattern) {
   const prevStorage = globalThis.localStorage;
   const prevWindow = globalThis.window;
   globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -41,7 +42,7 @@ function renderRouteHtml(routePath, Component) {
             Route,
             { path: '/', element: React.createElement(Layout) },
             React.createElement(Route, {
-              path: routePath === '/' ? '' : routePath.slice(1),
+              path: routePattern || (routePath === '/' ? '' : routePath.slice(1)),
               element: React.createElement(Component),
             })
           )
@@ -85,12 +86,24 @@ describe('Website Resilient Skeleton Snapshots (Auto-Synced Data Routes)', () =>
   const dynamicRoutes = [
     ['Endurance Lab (/projects/endurance-lab)', '/projects/endurance-lab', EnduranceLab],
     ['FHIR Regulatory Radar (/projects/fhir-radar)', '/projects/fhir-radar', FhirRadar],
+    [
+      'FHIR Radar Deep Dive — CMS-0057-F (/projects/fhir-radar/cms-0057-f)',
+      '/projects/fhir-radar/cms-0057-f',
+      FhirRadarDetail,
+      'projects/fhir-radar/:ruleId',
+    ],
+    [
+      'FHIR Radar Deep Dive — TEFCA Facilitated FHIR (/projects/fhir-radar/tefca-facilitated-fhir)',
+      '/projects/fhir-radar/tefca-facilitated-fhir',
+      FhirRadarDetail,
+      'projects/fhir-radar/:ruleId',
+    ],
     ['Quakers Track (/projects/quakers-track)', '/projects/quakers-track', MosesBrownTrack],
   ];
 
-  for (const [label, routePath, Component] of dynamicRoutes) {
+  for (const [label, routePath, Component, routePattern] of dynamicRoutes) {
     it(`matches data-resilient structural skeleton for ${label}`, () => {
-      const rawHtml = renderRouteHtml(routePath, Component);
+      const rawHtml = renderRouteHtml(routePath, Component, routePattern);
       const skeleton = extractStructuralSkeleton(rawHtml, { maskDynamicText: true });
       expect(skeleton).toMatchSnapshot();
     });

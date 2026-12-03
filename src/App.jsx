@@ -14,6 +14,7 @@ import GitHubProjects from './pages/projects/GitHubProjects';
 import Murdoku from './pages/projects/Murdoku';
 import EnduranceLab from './pages/projects/EnduranceLab';
 import FhirRadar from './pages/projects/FhirRadar';
+import FhirRadarDetail from './pages/projects/FhirRadarDetail';
 import './App.css';
 import './components/EnduranceLab/MetroTiles.css';
 import './styles/MetroSystem.css';
@@ -36,6 +37,7 @@ function App() {
             <Route path="endurance-lab" element={<EnduranceLab />} />
             <Route path="fitness" element={<EnduranceLab />} />
             <Route path="fhir-radar" element={<FhirRadar />} />
+            <Route path="fhir-radar/:ruleId" element={<FhirRadarDetail />} />
             <Route path="convert" element={<PlaylistConverter />} />
             <Route path="story-time" element={<StoryTime />} />
             <Route path="mocktail-recipes" element={<MocktailRecipes />} />

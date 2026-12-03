@@ -19,6 +19,7 @@ import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
 import FhirRadar from '../pages/projects/FhirRadar';
+import FhirRadarDetail from '../pages/projects/FhirRadarDetail';
 
 afterEach(() => {
   cleanup();
@@ -36,13 +37,15 @@ const ROUTES = [
   ['/projects/quakers-track', MosesBrownTrack],
   ['/projects/endurance-lab', EnduranceLab],
   ['/projects/fhir-radar', FhirRadar],
+  ['/projects/fhir-radar/cms-0057-f', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
+  ['/projects/fhir-radar/tefca-facilitated-fhir', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
   ['/projects/kids-corner', KidsCorner],
   ['/projects/convert', PlaylistConverter],
   ['/projects/story-time', StoryTime],
   ['/projects/mocktail-recipes', MocktailRecipes],
 ];
 
-function renderRoute(routePath, Component) {
+function renderRoute(routePath, Component, routePattern) {
   return render(
     React.createElement(
       MemoryRouter,
@@ -54,7 +57,7 @@ function renderRoute(routePath, Component) {
           Route,
           { path: '/', element: React.createElement(Layout) },
           React.createElement(Route, {
-            path: routePath === '/' ? '' : routePath.slice(1),
+            path: routePattern || (routePath === '/' ? '' : routePath.slice(1)),
             element: React.createElement(Component),
           })
         )
@@ -64,9 +67,9 @@ function renderRoute(routePath, Component) {
 }
 
 describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
-  for (const [routePath, Component] of ROUTES) {
+  for (const [routePath, Component, routePattern] of ROUTES) {
     it(`has no axe-core violations on ${routePath}`, async () => {
-      const { container } = renderRoute(routePath, Component);
+      const { container } = renderRoute(routePath, Component, routePattern);
       const results = await axe(container, {
         runOnly: {
           type: 'tag',

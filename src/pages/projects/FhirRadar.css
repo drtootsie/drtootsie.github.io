@@ -1,0 +1,451 @@
+/* ==========================================================================
+   FHIR & Interop Regulatory Radar — Executive Healthcare Cloud Aesthetic
+   Strictly WCAG 2.1 AA calibrated (>= 6.3:1 on solid fills, >= 7:1 on light cards)
+   ========================================================================== */
+
+.fhir-navy-heading {
+  color: var(--exec-navy, #0b2545);
+}
+
+.fhir-kicker-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--exec-primary, #0052a3);
+}
+
+.fhir-subtle-text {
+  color: #334155;
+}
+
+.fhir-code-chip {
+  display: inline-block;
+  padding: 0.16rem 0.52rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0f172a;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+/* Executive Filter Panel */
+.fhir-filter-panel {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* Clickable Main Page Requirement Cards */
+.fhir-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 991.98px) {
+  .fhir-tile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fhir-req-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  color: #0f172a;
+  text-decoration: none;
+  border: 1px solid #dbe4f0;
+  border-left-width: 5px;
+  border-radius: 12px;
+  padding: 1.35rem 1.4rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  height: 100%;
+}
+
+.fhir-req-tile:hover,
+.fhir-req-tile:focus-visible {
+  color: #0f172a;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.1);
+  border-color: #0052a3;
+  outline: 2px solid #0052a3;
+  outline-offset: 2px;
+}
+
+.fhir-req-tile.urgency-critical {
+  border-left-color: #a4262c;
+}
+
+.fhir-req-tile.urgency-high {
+  border-left-color: #0052a3;
+}
+
+.fhir-req-tile.urgency-watch {
+  border-left-color: #006b5e;
+}
+
+.fhir-tile-tweet {
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: #1e293b;
+  margin: 0.65rem 0 0.9rem;
+}
+
+/* Due Dates Compact Strip inside Main Cards */
+.fhir-due-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.fhir-due-box-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #334155;
+  margin-bottom: 0.45rem;
+}
+
+.fhir-due-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fhir-due-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+  line-height: 1.38;
+  color: #0f172a;
+}
+
+.fhir-due-date-pill {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.74rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.fhir-due-date-pill.status-imminent {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.fhir-due-date-pill.status-active {
+  background-color: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.fhir-due-date-pill.status-upcoming {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.fhir-due-date-pill.status-ongoing {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.fhir-tile-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e2e8f0;
+  margin-top: auto;
+}
+
+.fhir-tile-cta {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0052a3;
+  white-space: nowrap;
+}
+
+.fhir-req-tile:hover .fhir-tile-cta {
+  text-decoration: underline;
+}
+
+/* Executive Section Cards */
+.fhir-exec-panel {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  height: 100%;
+}
+
+.fhir-exec-panel-header {
+  background-color: #0b2545;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 0.85rem 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.fhir-exec-panel-body {
+  padding: 1.15rem;
+}
+
+/* Detail Page Top Action Buttons */
+.fhir-detail-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #0b2545;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.fhir-detail-back-link:hover,
+.fhir-detail-back-link:focus-visible {
+  background-color: #edf4fc;
+  border-color: #0052a3;
+  color: #0052a3;
+  text-decoration: none;
+}
+
+.fhir-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0052a3;
+  background-color: #ffffff;
+  border: 1.5px solid #0052a3;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.fhir-action-pill:hover,
+.fhir-action-pill:focus-visible {
+  background-color: #0052a3;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.fhir-tweet-callout {
+  background-color: #f0f6ff;
+  border-left: 5px solid #0052a3;
+  border-top: 1px solid #cbdcf2;
+  border-right: 1px solid #cbdcf2;
+  border-bottom: 1px solid #cbdcf2;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  color: #0f172a;
+}
+
+/* Visual Workflow Diagram */
+.fhir-diagram-wrap {
+  background-color: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 1.35rem;
+}
+
+.fhir-actor-lane {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 767.98px) {
+  .fhir-actor-lane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .fhir-actor-lane {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fhir-actor-node {
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 78px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.fhir-actor-node.tone-cobalt {
+  background-color: #0052a3;
+}
+.fhir-actor-node.tone-purple {
+  background-color: #4b2078;
+}
+.fhir-actor-node.tone-teal {
+  background-color: #006b5e;
+}
+.fhir-actor-node.tone-crimson {
+  background-color: #a4262c;
+}
+.fhir-actor-node.tone-emerald {
+  background-color: #0b6a0b;
+}
+
+.fhir-actor-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.fhir-actor-role {
+  font-size: 0.75rem;
+  color: #f1f5f9;
+  margin-top: 0.25rem;
+}
+
+.fhir-sequence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  position: relative;
+}
+
+.fhir-sequence-step {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-left: 4px solid #0052a3;
+  border-radius: 8px;
+  padding: 0.9rem 1.05rem;
+}
+
+.fhir-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #0b2545;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.fhir-protocol-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #4b2078;
+  background-color: #f3e8ff;
+  border: 1px solid #d8b4fe;
+  border-radius: 999px;
+  padding: 0.14rem 0.58rem;
+}
+
+.fhir-before-card {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #a4262c;
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  color: #0f172a;
+}
+
+.fhir-after-card {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-left: 4px solid #0b6a0b;
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  color: #0f172a;
+}
+
+/* Comparison Table (e.g., Facilitated FHIR vs Standard FHIR) */
+.fhir-comparison-table th {
+  font-size: 0.84rem;
+  vertical-align: middle;
+}
+
+.fhir-comparison-table td {
+  font-size: 0.88rem;
+  vertical-align: top;
+  color: #0f172a;
+}
+
+.fhir-comparison-highlight {
+  background-color: #f0fdf4 !important;
+}
+
+/* Impacted Integration Cards */
+.fhir-integration-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.fhir-impact-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.fhir-impact-badge.level-high {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.fhir-impact-badge.level-medium {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.fhir-impact-badge.level-low {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
