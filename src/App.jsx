@@ -17,6 +17,7 @@ import FhirRadar from './pages/projects/FhirRadar';
 import './App.css';
 import './components/EnduranceLab/MetroTiles.css';
 import './styles/MetroSystem.css';
+import './styles/ExecutiveTheme.css';
 
 function App() {
   return (

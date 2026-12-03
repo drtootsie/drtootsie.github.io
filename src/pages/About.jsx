@@ -1,252 +1,224 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
+import { Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { useMetroPreferences } from '../context/MetroThemeContext';
-import LiveTile from '../components/Metro/LiveTile';
 
 const aiPrinciples = [
   {
     id: 'ai-0',
-    icon: '🧠',
-    accent: 'cobalt',
-    kicker: 'Context Hygiene',
+    kicker: 'Context Architecture',
     title: 'Context Hygiene Over Prompt Bloat',
-    text: 'Auditing real-world agent harnesses showed that giant always-on instruction monoliths silently burn context and dilute accuracy. Dynamically loading tools, skills, and domain context only when needed keeps agents fast and sharp.'
+    text: 'Auditing real-world agent harnesses showed that giant always-on instruction monoliths burn context budgets and dilute precision. Dynamically loading domain skills, schemas, and MCP tools only when relevant keeps systems fast, deterministic, and accurate.',
   },
   {
     id: 'ai-1',
-    icon: '🧭',
-    accent: 'teal',
-    kicker: 'Engineering Rigor',
+    kicker: 'Governed Delivery',
     title: 'Player-Coach AI Steering',
-    text: 'AI should elevate engineering rigor—not accelerate "vibe-coding" debt. Codifying architecture guardrails, testing gates, and review standards into version-controlled steering scales senior judgment across the whole team.'
+    text: 'AI should elevate engineering rigor—not accelerate "vibe-coding" technical debt. Codifying architectural boundaries, automated regression gates, and WCAG 2.1 AA standards into version-controlled steering scales senior judgment across teams.',
   },
   {
     id: 'ai-2',
-    icon: '⚖️',
-    accent: 'purple',
-    kicker: 'Model Routing',
+    kicker: 'Operational Economics',
     title: 'Right-Sized Model Routing',
-    text: 'Not every task needs a frontier reasoning model. Routing routine terminal checks, lookups, and drafts to fast, lightweight models—while reserving heavy reasoning for complex architecture and compliance—cuts latency and cost dramatically.'
+    text: 'Not every task requires a frontier reasoning model. Routing routine triage, lookups, and telemetry checks to fast, cost-efficient models—while reserving deep reasoning for architecture and regulatory analysis—cuts latency and cost dramatically.',
   },
   {
     id: 'ai-3',
-    icon: '📱',
-    accent: 'orange',
-    kicker: 'Autonomous Agents',
-    title: 'Asynchronous & Mobile-First Agents',
-    text: 'The best AI workflows do not require babysitting a chat window. Short conversational prompts from a phone can delegate investigation, test verification, and daily telemetry briefings to autonomous background cloud agents.'
-  }
+    kicker: 'Autonomous Pipelines',
+    title: 'Asynchronous & Audit-Ready Workflows',
+    text: 'High-leverage AI workflows do not require babysitting a chat prompt. Event-driven background agents can investigate incidents, verify regulatory feeds, run test suites, and deliver concise executive briefings asynchronously.',
+  },
 ];
 
-const personalInterests = [
+const personalPursuits = [
   {
     id: 'int-0',
-    icon: '🏃‍♂️',
-    accent: 'emerald',
-    title: 'Hybrid Endurance & Minimalist Running',
+    kicker: 'Endurance & Biometrics',
+    title: 'Endurance Telemetry Lab',
     to: '/projects/endurance-lab',
-    text: 'Training for 10-milers and half marathons in minimalist footwear alongside long rides, Garmin telemetry, and data-driven recovery.'
+    text: 'Training for 10-milers and sub-2:00 half marathons alongside road cycling, Garmin physiological telemetry, and ACWR load modeling.',
+    cta: 'Open Telemetry Lab',
   },
   {
     id: 'int-1',
-    icon: '🤖',
-    accent: 'slate',
-    title: 'Personal AI & Home Lab',
-    to: '/blog',
-    text: 'Tinkering with 24/7 cloud agents on lightweight VMs, self-hosted automation, and focused native Android utilities built for everyday life.'
+    kicker: 'Regulatory Intelligence',
+    title: 'FHIR & Interop Regulatory Radar',
+    to: '/projects/fhir-radar',
+    text: 'Tracking ASTP/ONC HTI mandates, CMS-0057-F Prior Auth, 42 CFR Part 2, and TEFCA Facilitated FHIR with live Federal Register & Inferno feeds.',
+    cta: 'Open FHIR Radar',
   },
   {
     id: 'int-2',
-    icon: '🎲',
-    accent: 'crimson',
-    title: 'Board Games, Puzzles & Strategy',
-    to: '/projects/murdoku',
-    text: 'Exploring strategy games, logic grids, and probability engines—fueling interactive apps on this site like Clue Investigator and Murdoku.'
+    kicker: 'Sports Data Pipelines',
+    title: 'Athletics & Track Analytics',
+    to: '/projects/quakers-track',
+    text: 'Combining distance running with automated Python and React data pipelines for track & cross-country performance analytics.',
+    cta: 'View Track Analytics',
   },
   {
     id: 'int-3',
-    icon: '📊',
-    accent: 'cobalt',
-    title: 'Sports Analytics & Fantasy',
-    to: '/projects/quakers-track',
-    text: 'Combining athletics with automated data pipelines, from high school track & cross country analytics dashboards to dynasty fantasy leagues.'
+    kicker: 'Deduction & Probability',
+    title: 'Logic Grid & Strategy Engines',
+    to: '/projects/murdoku',
+    text: 'Building constraint-satisfaction puzzle engines and real-time board game probability solvers in React.',
+    cta: 'Try Murdoku',
   },
   {
     id: 'int-4',
-    icon: '🛠️',
-    accent: 'orange',
-    title: 'Dad-Built Family Tech',
+    kicker: 'Everyday Health & Family Tech',
+    title: 'Practical Family & Celiac Utilities',
     to: '/hub',
-    text: 'Building playful mini-games, interactive story studios, and practical everyday tools inspired by raising two curious young kids.'
+    text: 'Shipping hands-on mobile and web tools—from CameraX barcode OCR for safe gluten-free living to interactive creative studios for my kids.',
+    cta: 'Explore Family Hub',
   },
   {
     id: 'int-5',
-    icon: '👨‍💻',
-    accent: 'purple',
-    title: 'Hands-On Systems Tinkering',
+    kicker: 'Hands-On Builder',
+    title: 'Open-Source & Systems Tinkering',
     to: '/projects',
-    text: 'Staying close to the code every week—shipping experiments across React, Python, Kotlin/Android, and AWS cloud architecture.'
-  }
+    text: 'Staying close to the code every week across AWS, Python, React, and native Kotlin/Android to evaluate emerging engineering workflows firsthand.',
+    cta: 'Browse Projects',
+  },
 ];
 
 const About = () => {
-  const { lightCanvas, toggleLightCanvas } = useMetroPreferences();
-
   return (
-    <Container className="py-3 py-md-5 px-0 px-md-2">
-      <section
-        className={`metro-shell ${lightCanvas ? 'is-light-canvas' : ''}`}
-        aria-label="About Pepper Pancoast Tiles"
-      >
-        <div className="metro-header">
-          <div>
-            <div className="tile-kicker" style={{ color: 'var(--metro-canvas-subtext)' }}>
-              Bio &amp; Principles
-            </div>
-            <h1 className="metro-title">
-              Hello, I&apos;m <strong>Pepper.</strong>
-            </h1>
-            <p className="metro-subtitle">
-              Engineering Leader, AI Systems Tinkerer, and Nerd at heart.
-            </p>
-          </div>
-
-          <div className="metro-toolbar" role="group" aria-label="About theme toggle">
-            <button
-              type="button"
-              className="metro-ctrl-btn"
-              onClick={toggleLightCanvas}
-              aria-pressed={lightCanvas}
-            >
-              {lightCanvas ? '🌙 Dark Canvas' : '☀️ Light Canvas'}
-            </button>
-          </div>
+    <div className="about-page">
+      <section className="exec-page-hero">
+        <div className="exec-container">
+          <span className="exec-eyebrow">Background &amp; Leadership Philosophy</span>
+          <h1 className="exec-page-title">About Pepper Pancoast</h1>
+          <p className="exec-page-subtitle">
+            Healthcare technology executive, player-coach systems builder, and endurance athlete based in the Kansas City area.
+          </p>
         </div>
+      </section>
 
-        {/* Bio + Philosophy Minimalist Tiles */}
-        <div className="metro-grid is-minimal mb-3">
-          <LiveTile as="div" size="large" color="cobalt">
-            <div className="tile-top-row">
-              <span className="tile-kicker">Hanford, CA → Kansas City</span>
-              <span className="tile-badge-pill">Dad &amp; Builder</span>
+      {/* Narrative Biography */}
+      <section className="exec-section">
+        <div className="exec-container">
+          <div className="exec-about-grid">
+            <div className="exec-prose">
+              <h2 className="h3 fw-bold mb-3" style={{ color: 'var(--exec-navy)' }}>
+                From Electrical Engineering to National Healthcare Cloud Scale
+              </h2>
+              <p>
+                Originally from Hanford, California, I came to Missouri to study{' '}
+                <strong>Electrical Engineering at the University of Missouri–Columbia</strong> and fell in
+                love with building large-scale software systems that make a measurable impact in healthcare.
+                Today, my wife and I live in <strong>Lee&apos;s Summit, Missouri</strong> (Kansas City metro)
+                with our two young kids and our puggle.
+              </p>
+              <p>
+                Over the past 12+ years across <strong>Cerner Corporation</strong> and{' '}
+                <strong>Netsmart</strong>, I have grown from a hands-on platform engineer into a{' '}
+                <strong>Senior Director of Engineering</strong> leading global teams across the US and India.
+                At Netsmart, my organization builds and operates CareFabric and CareConnect—connecting
+                thousands of behavioral health, post-acute, and human services organizations to national
+                interoperability frameworks including TEFCA, Carequality, and FHIR R4.
+              </p>
+              <p className="mb-0">
+                My leadership philosophy centers on <strong>pragmatic innovation, high ownership, and staying close to the craft</strong>.
+                Whether architecting multi-region cloud resiliency, translating complex ONC/CMS mandates into
+                clean engineering roadmaps, or building governed agentic AI workflows on the weekend, I believe
+                leaders make better strategic decisions when they deeply understand how modern systems are built,
+                tested, and operated.
+              </p>
             </div>
-            <div className="tile-body">
-              <div className="home-hero-tile-layout mb-2">
-                <div className="home-hero-avatar">
-                  <img src="./images/bio-photo.jpg" alt="Pepper Pancoast" />
+
+            <div className="text-center">
+              <div className="exec-hero-portrait mb-3">
+                <img src="./images/bio-photo.jpg" alt="Pepper Pancoast" />
+              </div>
+              <div className="exec-glance-card text-start">
+                <div className="exec-glance-item">
+                  <div className="exec-glance-label">Roots</div>
+                  <div className="exec-glance-value">Hanford, CA → Lee&apos;s Summit, MO</div>
                 </div>
-                <div style={{ flex: '1 1 180px' }}>
-                  <div className="tile-detail" style={{ marginTop: 0 }}>
-                    Born and raised in Hanford, CA, I&apos;ve journeyed through life to settle in Lee&apos;s Summit, MO (Kansas City area) with my wife, our two young kids, and our puggle.
+                <div className="exec-glance-item">
+                  <div className="exec-glance-label">Alma Mater</div>
+                  <div className="exec-glance-value">University of Missouri (B.S. Electrical Engineering)</div>
+                </div>
+                <div className="exec-glance-item">
+                  <div className="exec-glance-label">Off the Clock</div>
+                  <div className="exec-glance-value">
+                    Distance Running, Road Cycling, Family Tech Builds &amp; Sci-Fi Reading
                   </div>
                 </div>
               </div>
-              <div className="tile-detail">
-                Becoming a dad has only amplified my love for building things—whether that&apos;s crafting playful games and interactive stories for family life, shipping practical mobile tools for safe Celiac living, or diving deep into endurance training and home-lab automation.
-              </div>
             </div>
-            <div className="tile-footer">
-              <span className="tile-label">Personal Story</span>
-            </div>
-          </LiveTile>
-
-          <LiveTile as="div" size="wide" color="surface" accent="slate">
-            <div className="tile-top-row">
-              <span className="tile-kicker">Professional Leadership</span>
-              <span className="tile-badge-pill">Netsmart</span>
-            </div>
-            <div className="tile-body">
-              <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>
-                Senior Director of Engineering
-              </div>
-              <div className="tile-detail">
-                Leading global, multi-disciplinary teams across the CareConnect and CareFabric interoperability platforms—spanning Electrical Engineering roots to cloud architecture and AI-native delivery.
-              </div>
-            </div>
-            <div className="tile-footer">
-              <span className="tile-label">Healthcare Interoperability</span>
-            </div>
-          </LiveTile>
-
-          <LiveTile as="div" size="wide" color="surface" accent="teal">
-            <div className="tile-top-row">
-              <span className="tile-kicker">My Philosophy</span>
-              <span className="tile-badge-pill">Pragmatic Innovation</span>
-            </div>
-            <div className="tile-body">
-              <div className="tile-kpi-sm" style={{ fontSize: '1.12rem' }}>
-                Continuous Learning &amp; Empathy
-              </div>
-              <div className="tile-detail">
-                Technology is a tool to solve human problems, and the best solutions come from diverse teams feeling empowered to experiment, measure, and iterate quickly.
-              </div>
-            </div>
-            <div className="tile-footer">
-              <span className="tile-label">Leadership Ethos</span>
-            </div>
-          </LiveTile>
-        </div>
-
-        {/* How I Work With AI (Clean Readable Tiles — No Tap-to-Flip) */}
-        <div className="metro-group-heading">
-          <span>How I Work With AI</span>
-          <Link to="/blog" className="metro-ctrl-btn text-decoration-none">
-            Read the full AI write-ups →
-          </Link>
-        </div>
-        <div className="metro-grid is-minimal mb-3">
-          {aiPrinciples.map((item) => (
-            <LiveTile
-              key={item.id}
-              as="div"
-              size="wide"
-              color="surface"
-              accent={item.accent}
-            >
-              <div className="tile-top-row">
-                <span className="tile-kicker">{item.kicker}</span>
-                <span aria-hidden="true" style={{ fontSize: '1.25rem' }}>{item.icon}</span>
-              </div>
-              <div className="tile-body">
-                <div className="tile-kpi-sm" style={{ fontSize: '1.12rem' }}>{item.title}</div>
-                <div className="tile-detail">{item.text}</div>
-              </div>
-            </LiveTile>
-          ))}
-        </div>
-
-        {/* Personal Interests & Apps */}
-        <div className="metro-group-heading">
-          <span>Personal Interests &amp; Live Apps</span>
-        </div>
-        <div className="metro-grid-3">
-          {personalInterests.map((interest) => (
-            <LiveTile
-              key={interest.id}
-              as="link"
-              to={interest.to}
-              size="small"
-              color="surface"
-              accent={interest.accent}
-            >
-              <div className="tile-top-row">
-                <span className="tile-kicker">Interest</span>
-                <span aria-hidden="true" style={{ fontSize: '1.4rem' }}>{interest.icon}</span>
-              </div>
-              <div className="tile-body">
-                <div className="tile-kpi-sm" style={{ fontSize: '1.1rem' }}>{interest.title}</div>
-                <div className="tile-detail">{interest.text}</div>
-              </div>
-              <div className="tile-footer">
-                <span className="tile-label">Explore</span>
-                <span className="tile-tap-hint">Open →</span>
-              </div>
-            </LiveTile>
-          ))}
+          </div>
         </div>
       </section>
-    </Container>
+
+      {/* How I Lead & Work With AI */}
+      <section className="exec-section-alt">
+        <div className="exec-container">
+          <div className="exec-section-header">
+            <span className="exec-eyebrow">AI Engineering Playbook</span>
+            <div>
+              <h2 className="exec-section-title">How I Work With AI</h2>
+            </div>
+            <p className="exec-section-lead">
+              Practical lessons from deploying multi-agent harnesses in both enterprise healthcare engineering and personal cloud automation.
+            </p>
+          </div>
+
+          <Row className="g-4">
+            {aiPrinciples.map((item) => (
+              <Col xs={12} md={6} key={item.id}>
+                <div className="exec-card">
+                  <div>
+                    <div className="exec-card-kicker">{item.kicker}</div>
+                    <h3 className="exec-card-title">{item.title}</h3>
+                    <p className="exec-card-desc mb-0">{item.text}</p>
+                  </div>
+                </div>
+              </Col>
+            ))}
+          </Row>
+
+          <div className="text-center mt-4 pt-2">
+            <Link to="/blog" className="exec-btn-secondary">
+              Read Detailed AI &amp; Architecture Notes →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Labs & Pursuits */}
+      <section className="exec-section">
+        <div className="exec-container">
+          <div className="exec-section-header">
+            <span className="exec-eyebrow">Live Labs &amp; Personal Builds</span>
+            <div>
+              <h2 className="exec-section-title">Beyond the Office</h2>
+            </div>
+            <p className="exec-section-lead">
+              Hands-on applications, telemetry cockpits, and weekend experiments hosted on this site.
+            </p>
+          </div>
+
+          <Row className="g-4">
+            {personalPursuits.map((item) => (
+              <Col xs={12} md={6} lg={4} key={item.id}>
+                <div className="exec-card">
+                  <div>
+                    <div className="exec-card-kicker">{item.kicker}</div>
+                    <h3 className="exec-card-title">{item.title}</h3>
+                    <p className="exec-card-desc">{item.text}</p>
+                  </div>
+                  <div>
+                    <Link to={item.to} className="exec-card-link">
+                      {item.cta} →
+                    </Link>
+                  </div>
+                </div>
+              </Col>
+            ))}
+          </Row>
+        </div>
+      </section>
+    </div>
   );
 };
 

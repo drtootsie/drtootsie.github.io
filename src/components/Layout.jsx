@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, Link, NavLink, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
 import { LinkContainer } from 'react-router-bootstrap';
 import { MetroThemeProvider } from '../context/MetroThemeContext';
+import resumeData from '../data/resume.json';
+
+const FULL_BLEED_ROUTES = new Set(['/', '/about', '/blog', '/projects']);
 
 const Layout = () => {
   const [expanded, setExpanded] = useState(false);
@@ -14,99 +17,121 @@ const Layout = () => {
   }, [location.pathname, location.hash]);
 
   const closeMenu = () => setExpanded(false);
+  const isFullBleed = FULL_BLEED_ROUTES.has(location.pathname);
 
   return (
     <MetroThemeProvider>
       <Navbar
-        bg="dark"
-        variant="dark"
+        bg="white"
+        variant="light"
         expand="lg"
         sticky="top"
         expanded={expanded}
         onToggle={setExpanded}
         collapseOnSelect
-        className="flex-shrink-0 shadow-sm metro-navbar"
+        className="flex-shrink-0 exec-navbar"
       >
-        <Container>
-          <LinkContainer to="/" onClick={closeMenu}>
-            <Navbar.Brand className="fw-bold">
-              <span className="metro-brand-grid" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-              </span>
-              Pancoast Adventures
-            </Navbar.Brand>
-          </LinkContainer>
-          <Navbar.Toggle aria-controls="basic-navbar-nav" aria-label="Toggle navigation" />
-          <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="me-auto">
-              <LinkContainer to="/" onClick={closeMenu}>
-                <Nav.Link>Home</Nav.Link>
-              </LinkContainer>
-              <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
-                <Nav.Link>Endurance Lab 👟</Nav.Link>
-              </LinkContainer>
-              <LinkContainer to="/projects/fhir-radar" onClick={closeMenu}>
-                <Nav.Link>FHIR Radar 🩺</Nav.Link>
-              </LinkContainer>
-              <LinkContainer to="/hub" onClick={closeMenu}>
-                <Nav.Link>Family Hub 🚀</Nav.Link>
-              </LinkContainer>
+        <Container className="exec-container">
+          <Navbar.Brand as={Link} to="/" onClick={closeMenu} className="exec-brand">
+            <span className="exec-brand-mark" aria-hidden="true">PP</span>
+            <span>Pepper Pancoast</span>
+            <span className="exec-brand-role d-none d-xl-inline">Engineering Executive</span>
+          </Navbar.Brand>
+          <Navbar.Toggle aria-controls="executive-navbar-nav" aria-label="Toggle navigation" />
+          <Navbar.Collapse id="executive-navbar-nav">
+            <Nav className="ms-auto align-items-lg-center gap-lg-1">
+              <Nav.Link as={NavLink} to="/" end onClick={closeMenu}>
+                Home
+              </Nav.Link>
+              <Nav.Link as={NavLink} to="/projects/fhir-radar" onClick={closeMenu}>
+                FHIR Radar
+              </Nav.Link>
+              <Nav.Link as={NavLink} to="/projects" end onClick={closeMenu}>
+                Projects
+              </Nav.Link>
+              <Nav.Link as={NavLink} to="/blog" onClick={closeMenu}>
+                Blog
+              </Nav.Link>
+              <Nav.Link as={NavLink} to="/about" onClick={closeMenu}>
+                About
+              </Nav.Link>
 
-              <NavDropdown title="Projects & Tools 🛠️" id="projects-dropdown">
-                <LinkContainer to="/projects/clue" onClick={closeMenu}>
-                  <NavDropdown.Item>Clue Investigator</NavDropdown.Item>
-                </LinkContainer>
-                <LinkContainer to="/projects/murdoku" onClick={closeMenu}>
-                  <NavDropdown.Item>Murdoku 🧩</NavDropdown.Item>
-                </LinkContainer>
-                <LinkContainer to="/projects/kids-corner" onClick={closeMenu}>
-                  <NavDropdown.Item>Kids Corner 🎈</NavDropdown.Item>
-                </LinkContainer>
-                <LinkContainer to="/projects/story-time" onClick={closeMenu}>
-                  <NavDropdown.Item>AI Story Studio ✨</NavDropdown.Item>
+              <NavDropdown title="Labs" id="labs-dropdown" align="end">
+                <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
+                  <NavDropdown.Item>Endurance Telemetry Lab</NavDropdown.Item>
                 </LinkContainer>
                 <LinkContainer to="/projects/quakers-track" onClick={closeMenu}>
-                  <NavDropdown.Item>Quakers Track 🏃‍♂️</NavDropdown.Item>
-                </LinkContainer>
-                <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
-                  <NavDropdown.Item>Endurance Lab 👟</NavDropdown.Item>
-                </LinkContainer>
-                <LinkContainer to="/projects/fhir-radar" onClick={closeMenu}>
-                  <NavDropdown.Item>FHIR Regulatory Radar 🩺</NavDropdown.Item>
+                  <NavDropdown.Item>Quakers Track Analytics</NavDropdown.Item>
                 </LinkContainer>
                 <LinkContainer to="/projects/convert" onClick={closeMenu}>
-                  <NavDropdown.Item>Playlist Converter 🎵</NavDropdown.Item>
+                  <NavDropdown.Item>Playlist Converter</NavDropdown.Item>
                 </LinkContainer>
                 <NavDropdown.Divider />
-                <LinkContainer to="/projects/mocktail-recipes" onClick={closeMenu}>
-                  <NavDropdown.Item>Mocktail Recipes</NavDropdown.Item>
+                <LinkContainer to="/projects/murdoku" onClick={closeMenu}>
+                  <NavDropdown.Item>Murdoku Logic Grid</NavDropdown.Item>
                 </LinkContainer>
-                <LinkContainer to="/projects" onClick={closeMenu}>
-                  <NavDropdown.Item>GitHub Work</NavDropdown.Item>
+                <LinkContainer to="/projects/clue" onClick={closeMenu}>
+                  <NavDropdown.Item>Clue Deduction Engine</NavDropdown.Item>
+                </LinkContainer>
+                <NavDropdown.Divider />
+                <LinkContainer to="/hub" onClick={closeMenu}>
+                  <NavDropdown.Item>Family Hub</NavDropdown.Item>
+                </LinkContainer>
+                <LinkContainer to="/projects/story-time" onClick={closeMenu}>
+                  <NavDropdown.Item>AI Story Studio</NavDropdown.Item>
+                </LinkContainer>
+                <LinkContainer to="/projects/kids-corner" onClick={closeMenu}>
+                  <NavDropdown.Item>Kids Corner</NavDropdown.Item>
+                </LinkContainer>
+                <LinkContainer to="/projects/mocktail-recipes" onClick={closeMenu}>
+                  <NavDropdown.Item>Gluten-Free Mocktails</NavDropdown.Item>
                 </LinkContainer>
               </NavDropdown>
 
-              <LinkContainer to="/blog" onClick={closeMenu}>
-                <Nav.Link>Blog</Nav.Link>
-              </LinkContainer>
-              <LinkContainer to="/about" onClick={closeMenu}>
-                <Nav.Link>About</Nav.Link>
-              </LinkContainer>
+              <div className="ms-lg-2 mt-2 mt-lg-0">
+                <a
+                  href={`mailto:${resumeData.basics.email}`}
+                  className="exec-nav-cta"
+                  onClick={closeMenu}
+                >
+                  Contact
+                </a>
+              </div>
             </Nav>
           </Navbar.Collapse>
         </Container>
       </Navbar>
+
       <main className="flex-grow-1">
-        <Container className="mt-3 mt-md-4 px-3">
+        {isFullBleed ? (
           <Outlet />
-        </Container>
+        ) : (
+          <Container className="mt-3 mt-md-4 px-3">
+            <Outlet />
+          </Container>
+        )}
       </main>
-      <footer className="footer mt-auto py-3 bg-dark text-white">
-        <Container className="text-center small">
-          <span>&copy; {new Date().getFullYear()} Pepper Pancoast</span>
+
+      <footer className="footer mt-auto py-4 exec-footer">
+        <Container className="exec-container">
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+            <div>
+              <strong className="text-white">Pepper Pancoast</strong>
+              <span className="ms-2">• Senior Director of Engineering • Kansas City, MO</span>
+            </div>
+            <div className="d-flex flex-wrap justify-content-center gap-3">
+              <Link to="/projects/fhir-radar">FHIR Radar</Link>
+              <Link to="/projects">Projects</Link>
+              <Link to="/blog">Blog</Link>
+              <Link to="/about">About</Link>
+              {resumeData.basics.profiles.map((p) => (
+                <a key={p.network} href={p.url} target="_blank" rel="noopener noreferrer">
+                  {p.network}
+                </a>
+              ))}
+            </div>
+            <div>&copy; {new Date().getFullYear()} Pepper Pancoast</div>
+          </div>
         </Container>
       </footer>
     </MetroThemeProvider>

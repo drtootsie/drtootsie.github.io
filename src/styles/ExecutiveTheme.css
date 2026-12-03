@@ -1,0 +1,864 @@
+/* ==========================================================================
+   Executive Portfolio Design System (PepperPancoast.com)
+   Clean, high-trust Healthcare Cloud / VP Engineering aesthetic
+   Strictly calibrated for WCAG 2.1 AA/AAA contrast (>= 6.3:1) & mobile clarity
+   ========================================================================== */
+
+:root {
+  --exec-navy: #0b2545;
+  --exec-navy-deep: #081a30;
+  --exec-primary: #0052a3;
+  --exec-primary-hover: #003d7a;
+  --exec-accent: #0284c7;
+  --exec-text: #1e293b;
+  --exec-text-muted: #475569;
+  --exec-bg: #ffffff;
+  --exec-bg-alt: #f8fafc;
+  --exec-hero-start: #f4f7fb;
+  --exec-hero-end: #e8eef6;
+  --exec-border: #e2e8f0;
+  --exec-pill-bg: #edf4fc;
+  --exec-pill-text: #0b3d75;
+  --exec-pill-border: #cbdcf2;
+  --exec-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --exec-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--exec-text);
+  background-color: var(--exec-bg);
+  line-height: 1.65;
+}
+
+.exec-container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   Sticky Executive Header & Navigation
+   ========================================================================== */
+.exec-navbar {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--exec-border);
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.exec-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--exec-navy) !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.exec-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--exec-navy) 0%, var(--exec-primary) 100%);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+}
+
+.exec-brand-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--exec-text-muted);
+  border-left: 1px solid #cbd5e1;
+  padding-left: 0.6rem;
+  letter-spacing: 0.01em;
+}
+
+.exec-navbar .navbar-nav .nav-link,
+.exec-navbar .navbar-nav .dropdown-toggle {
+  color: #1e293b !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.75rem !important;
+  position: relative;
+}
+
+.exec-navbar .navbar-nav .nav-link:hover,
+.exec-navbar .navbar-nav .nav-link.active,
+.exec-navbar .navbar-nav .dropdown-toggle:hover {
+  color: var(--exec-primary) !important;
+}
+
+@media (min-width: 992px) {
+  .exec-navbar .navbar-nav > .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--exec-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+  }
+
+  .exec-navbar .navbar-nav > .nav-link:hover::after,
+  .exec-navbar .navbar-nav > .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+
+.exec-navbar .dropdown-menu {
+  border: 1px solid var(--exec-border);
+  border-radius: 10px;
+  box-shadow: var(--exec-shadow-md);
+  padding: 0.45rem;
+}
+
+.exec-navbar .dropdown-item {
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--exec-text);
+  padding: 0.45rem 0.75rem;
+}
+
+.exec-navbar .dropdown-item:hover,
+.exec-navbar .dropdown-item:focus,
+.exec-navbar .dropdown-item.active {
+  background-color: var(--exec-pill-bg);
+  color: var(--exec-pill-text);
+}
+
+.exec-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 1.05rem;
+  border-radius: 999px;
+  background-color: var(--exec-primary);
+  color: #ffffff !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--exec-primary);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.exec-nav-cta:hover {
+  background-color: var(--exec-primary-hover);
+  border-color: var(--exec-primary-hover);
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Section Rhythm & Headings (paulsnider.net Executive Cadence)
+   ========================================================================== */
+.exec-section {
+  padding: 4.5rem 0;
+  background-color: var(--exec-bg);
+}
+
+.exec-section-alt {
+  padding: 4.5rem 0;
+  background-color: var(--exec-bg-alt);
+  border-top: 1px solid var(--exec-border);
+  border-bottom: 1px solid var(--exec-border);
+}
+
+.exec-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.75rem;
+}
+
+.exec-section-header.is-left {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+}
+
+.exec-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--exec-primary);
+  margin-bottom: 0.45rem;
+}
+
+.exec-section-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--exec-navy);
+  margin-bottom: 0.85rem;
+  position: relative;
+  display: inline-block;
+}
+
+.exec-section-title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3.5px;
+  border-radius: 999px;
+  background-color: var(--exec-primary);
+  margin: 0.6rem auto 0;
+}
+
+.exec-section-header.is-left .exec-section-title::after {
+  margin-left: 0;
+}
+
+.exec-section-lead {
+  color: var(--exec-text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Executive Hero Section
+   ========================================================================== */
+.exec-hero {
+  padding: 4.5rem 0 3.75rem;
+  background: linear-gradient(135deg, var(--exec-hero-start) 0%, var(--exec-hero-end) 100%);
+  border-bottom: 1px solid #dbe4f0;
+}
+
+.exec-hero-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.exec-hero-copy {
+  flex: 1 1 58%;
+}
+
+.exec-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--exec-pill-text);
+  border: 1px solid var(--exec-pill-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.exec-hero-title {
+  font-size: 3.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--exec-navy);
+  margin-bottom: 0.65rem;
+}
+
+.exec-hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--exec-primary);
+  line-height: 1.35;
+  margin-bottom: 1.1rem;
+}
+
+.exec-hero-summary {
+  font-size: 1.08rem;
+  color: #334155;
+  max-width: 640px;
+  margin-bottom: 1.65rem;
+}
+
+.exec-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.exec-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.72rem 1.6rem;
+  border-radius: 999px;
+  background-color: var(--exec-primary);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.96rem;
+  border: 2px solid var(--exec-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.exec-btn-primary:hover {
+  background-color: var(--exec-primary-hover);
+  border-color: var(--exec-primary-hover);
+  color: #ffffff !important;
+}
+
+.exec-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--exec-primary) !important;
+  font-weight: 600;
+  font-size: 0.96rem;
+  border: 2px solid var(--exec-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.exec-btn-secondary:hover {
+  background-color: var(--exec-primary);
+  color: #ffffff !important;
+}
+
+.exec-hero-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+}
+
+.exec-hero-social a {
+  color: var(--exec-navy);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.exec-hero-social a:hover {
+  color: var(--exec-primary);
+  border-bottom-color: var(--exec-primary);
+}
+
+.exec-hero-portrait-wrap {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.exec-hero-portrait {
+  width: 268px;
+  height: 268px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow: 0 14px 34px rgba(11, 37, 69, 0.16);
+  margin: 0 auto;
+  background-color: #ffffff;
+}
+
+.exec-hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Executive Impact Metrics Strip
+   ========================================================================== */
+.exec-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.75rem;
+}
+
+.exec-metric-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-top: 3px solid var(--exec-primary);
+  border-radius: 10px;
+  padding: 1.15rem 1.2rem;
+  box-shadow: var(--exec-shadow-sm);
+}
+
+.exec-metric-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--exec-navy);
+  line-height: 1.2;
+}
+
+.exec-metric-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--exec-primary);
+  margin-top: 0.25rem;
+}
+
+.exec-metric-detail {
+  font-size: 0.85rem;
+  color: var(--exec-text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   Executive Narrative + At-a-Glance Sidebar
+   ========================================================================== */
+.exec-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.exec-prose p {
+  font-size: 1.03rem;
+  color: #334155;
+  margin-bottom: 1.1rem;
+}
+
+.exec-glance-card {
+  background-color: var(--exec-bg-alt);
+  border: 1px solid var(--exec-border);
+  border-radius: 12px;
+  padding: 1.6rem;
+  box-shadow: var(--exec-shadow-sm);
+}
+
+.exec-glance-item {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--exec-border);
+}
+
+.exec-glance-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.exec-glance-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--exec-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.exec-glance-value {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--exec-navy);
+}
+
+/* ==========================================================================
+   Elevated Executive Cards (Skills, Projects, Principles, Blog)
+   ========================================================================== */
+.exec-card {
+  background-color: #ffffff;
+  border: 1px solid var(--exec-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--exec-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.exec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--exec-shadow-md);
+  border-color: #bfdbfe;
+}
+
+.exec-card-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--exec-primary);
+}
+
+.exec-card-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--exec-navy);
+  margin: 0.35rem 0 0.55rem;
+  line-height: 1.3;
+}
+
+.exec-card-desc {
+  font-size: 0.95rem;
+  color: var(--exec-text-muted);
+  margin-bottom: 1rem;
+}
+
+.exec-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--exec-pill-bg);
+  color: var(--exec-pill-text);
+  border: 1px solid var(--exec-pill-border);
+}
+
+.exec-pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: #ffffff;
+  color: var(--exec-primary);
+  border: 1px solid var(--exec-primary);
+  cursor: pointer;
+}
+
+.exec-pill-toggle:hover {
+  background-color: var(--exec-primary);
+  color: #ffffff;
+}
+
+.exec-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--exec-primary);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.exec-card-link:hover {
+  color: var(--exec-primary-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Executive Vertical Career Timeline
+   ========================================================================== */
+.exec-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.exec-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.45rem;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.exec-timeline-item {
+  position: relative;
+  margin-bottom: 1.15rem;
+}
+
+.exec-timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.exec-timeline-dot {
+  position: absolute;
+  left: -1.68rem;
+  top: 1.2rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--exec-primary);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--exec-primary);
+}
+
+.exec-timeline-card {
+  width: 100%;
+  text-align: left;
+  background-color: #ffffff;
+  border: 1px solid var(--exec-border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  box-shadow: var(--exec-shadow-sm);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.exec-timeline-card:hover {
+  border-color: #93c5fd;
+  box-shadow: var(--exec-shadow-md);
+}
+
+/* ==========================================================================
+   Page Hero Banner (Blog, About, Projects Subpages)
+   ========================================================================== */
+.exec-page-hero {
+  padding: 3.25rem 0 2.6rem;
+  background: linear-gradient(135deg, var(--exec-hero-start) 0%, var(--exec-hero-end) 100%);
+  border-bottom: 1px solid #dbe4f0;
+}
+
+.exec-page-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--exec-navy);
+  margin-bottom: 0.5rem;
+}
+
+.exec-page-subtitle {
+  font-size: 1.08rem;
+  color: #334155;
+  max-width: 720px;
+  margin-bottom: 0;
+}
+
+/* Blog Search & Category Controls */
+.exec-blog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.exec-search-input {
+  min-width: 260px;
+  flex: 1 1 280px;
+  max-width: 420px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.94rem;
+  color: var(--exec-text);
+  background-color: #ffffff;
+}
+
+.exec-search-input:focus {
+  outline: 2px solid var(--exec-primary);
+  outline-offset: 1px;
+  border-color: var(--exec-primary);
+}
+
+.exec-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.exec-filter-btn {
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 0.36rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exec-filter-btn:hover {
+  border-color: var(--exec-primary);
+  color: var(--exec-primary);
+}
+
+.exec-filter-btn.is-active {
+  background-color: var(--exec-primary);
+  border-color: var(--exec-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Executive Contact Banner & Footer
+   ========================================================================== */
+.exec-contact-banner {
+  background: linear-gradient(135deg, var(--exec-navy) 0%, #123766 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--exec-shadow-md);
+}
+
+.exec-contact-banner p {
+  color: #dbeafe;
+}
+
+.exec-btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.68rem 1.45rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--exec-navy) !important;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 2px solid #ffffff;
+}
+
+.exec-btn-light:hover {
+  background-color: #e2e8f0;
+  border-color: #e2e8f0;
+  color: var(--exec-navy-deep) !important;
+}
+
+.exec-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.68rem 1.35rem;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+}
+
+.exec-btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff !important;
+}
+
+.exec-footer {
+  background-color: var(--exec-navy-deep);
+  color: #cbd5e1;
+  border-top: 1px solid #1e3a5f;
+}
+
+.exec-footer a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.exec-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Mobile Refinements (360px - 991px)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .exec-hero-grid {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 1.75rem;
+  }
+
+  .exec-hero-summary {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .exec-btn-row,
+  .exec-hero-social {
+    justify-content: center;
+  }
+
+  .exec-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exec-about-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .exec-hero {
+    padding: 2.5rem 0 2.25rem;
+  }
+
+  .exec-hero-portrait {
+    width: 156px;
+    height: 156px;
+    border-width: 4px;
+  }
+
+  .exec-hero-title {
+    font-size: 2.2rem;
+  }
+
+  .exec-hero-subtitle {
+    font-size: 1.12rem;
+  }
+
+  .exec-section,
+  .exec-section-alt {
+    padding: 2.75rem 0;
+  }
+
+  .exec-section-title {
+    font-size: 1.65rem;
+  }
+
+  .exec-page-hero {
+    padding: 2.2rem 0 1.85rem;
+  }
+
+  .exec-page-title {
+    font-size: 1.9rem;
+  }
+
+  .exec-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 1.85rem;
+  }
+
+  .exec-metric-card {
+    padding: 0.9rem;
+  }
+
+  .exec-metric-value {
+    font-size: 1.3rem;
+  }
+
+  .exec-contact-banner {
+    padding: 1.75rem 1.35rem;
+  }
+}
