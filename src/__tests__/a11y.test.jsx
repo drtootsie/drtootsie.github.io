@@ -77,9 +77,24 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
     });
   }
 
-  it('has no axe-core violations on Home minimalist tiles in Light Canvas', async () => {
+  it('has no axe-core violations on Home executive layout when expanding Career Timeline & Blog search', async () => {
     const { container, getByRole } = renderRoute('/', Home);
-    fireEvent.click(getByRole('button', { name: /Light Canvas/i }));
+    fireEvent.click(getByRole('button', { name: /Expand All/i }));
+    const results = await axe(container, {
+      runOnly: {
+        type: 'tag',
+        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+      },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations when filtering Blog articles by category and search query', async () => {
+    const { container, getByRole } = renderRoute('/blog', Blog);
+    fireEvent.click(getByRole('button', { name: /Healthcare & FHIR/i }));
+    fireEvent.change(getByRole('searchbox', { name: /Search blog articles/i }), {
+      target: { value: 'FHIR' },
+    });
     const results = await axe(container, {
       runOnly: {
         type: 'tag',
