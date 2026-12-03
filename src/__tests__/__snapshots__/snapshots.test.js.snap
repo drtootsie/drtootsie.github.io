@@ -72,6 +72,118 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 </footer>"
 `;
 
+exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Radar Deep Dive — CMS-0057-F (/projects/fhir-radar/cms-0057-f) 1`] = `
+"<nav>
+  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Home -> /
+  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Projects -> /projects
+  [link] Blog -> /blog
+  [link] About -> /about
+  [link] Labs -> #
+  [link] Contact -> mailto:peptz7@gmail.com
+</nav>
+<main>
+  <section label="CMS-0057-F Regulatory Deep Dive">
+    [link] ← All FHIR Regulations -> /projects/fhir-radar
+    [button] 📋 Copy Jira Brief
+    [link] Official Source ↗ -> https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f
+    <h1> CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs)
+  </section>
+  <section>
+    <h2> Functional Example & Workflow Diagram
+    <h3> Real-Time Home Health / SNF Prior Auth via CDS Hooks (CRD) → DTR → PAS
+    <h3> End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)
+    [col] Dimension
+    [col] Legacy Prior Auth (Fax / Portals / X12 <NUM>)
+    [col] CMS-<NUM>-F FHIR Prior Auth (CRD / DTR / PAS)
+    [col] Discovery (&#x27;Is PA Needed?&#x27;)
+    [col] Clinical Documentation
+    [col] Submission & Status
+    [col] Turnaround & Denial Clarity
+    <h3> Specific Certification & Regulatory Criteria
+    <h2> Impacted Integrations & Legacy Bridges (<NUM>)
+    <h3> CDS Hooks Server (CRD)
+    <h3> X12 <NUM> & Clearinghouse EDI
+    <h3> IHE XDR / Direct & Fax Attachment Queues
+    <h3> Provider Access Bulk FHIR & Patient Attribution
+    [col] FHIR R4 Resource
+    [col] Profile / IG
+    [col] Functional Role
+    <nav label="Adjacent regulations navigation">
+      [link] ← Back to Radar Grid -> /projects/fhir-radar
+      [link] All <NUM> Regulations -> /projects/fhir-radar
+      [link] ASTP/ONC HTI-<NUM> → -> /projects/fhir-radar/hti-5-final
+    </nav>
+  </section>
+</main>
+<footer>
+  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Projects -> /projects
+  [link] Blog -> /blog
+  [link] About -> /about
+  [link] LinkedIn -> https://www.linkedin.com/in/pepper-pancoast-a3527963/
+  [link] GitHub -> https://github.com/drtootsie
+</footer>"
+`;
+
+exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Radar Deep Dive — TEFCA Facilitated FHIR (/projects/fhir-radar/tefca-facilitated-fhir) 1`] = `
+"<nav>
+  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Home -> /
+  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Projects -> /projects
+  [link] Blog -> /blog
+  [link] About -> /about
+  [link] Labs -> #
+  [link] Contact -> mailto:peptz7@gmail.com
+</nav>
+<main>
+  <section label="TEFCA QTF / FHIR Regulatory Deep Dive">
+    [link] ← All FHIR Regulations -> /projects/fhir-radar
+    [button] 📋 Copy Jira Brief
+    [link] Official Source ↗ -> https://rce.sequoiaproject.org/tefca/
+    <h1> TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution
+  </section>
+  <section>
+    <h2> Functional Example & Workflow Diagram
+    <h3> Cross-QHIN Facilitated FHIR Query for a Behavioral Health / Post-Acute Admission
+    <h3> TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)
+    [col] Dimension
+    [col] Standard Point-to-Point FHIR (US Core / SMART)
+    [col] TEFCA Facilitated FHIR (QHIN-Orchestrated)
+    [col] Legal & Trust Onboarding
+    [col] Authentication & Client Registration
+    [col] Endpoint Discovery
+    [col] Network Routing & Intermediaries
+    [col] Patient Matching
+    [col] Permitted Use & Policy Governance
+    <h3> Specific Certification & Regulatory Criteria
+    <h2> Impacted Integrations & Legacy Bridges (<NUM>)
+    <h3> IHE XCA / XDS.b Document Query (Legacy TEFCA Rail)
+    <h3> IHE XDR / Direct & 360X Push Workflows
+    <h3> HL7 UDAP Security & RCE PKI Trust Store
+    <h3> RCE Directory & Enterprise MPI ($match)
+    [col] FHIR R4 Resource
+    [col] Profile / IG
+    [col] Functional Role
+    <nav label="Adjacent regulations navigation">
+      [link] ← <NUM> CFR Part <NUM> -> /projects/fhir-radar/part-2-hipaa-2026
+      [link] All <NUM> Regulations -> /projects/fhir-radar
+      [link] HL7 PACIO / IMPACT → -> /projects/fhir-radar/pacio-post-acute
+    </nav>
+  </section>
+</main>
+<footer>
+  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Projects -> /projects
+  [link] Blog -> /blog
+  [link] About -> /about
+  [link] LinkedIn -> https://www.linkedin.com/in/pepper-pancoast-a3527963/
+  [link] GitHub -> https://github.com/drtootsie
+</footer>"
+`;
+
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Regulatory Radar (/projects/fhir-radar) 1`] = `
 "<nav>
   [link] PP Pepper Pancoast Engineering Executive -> /
@@ -86,49 +198,34 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 <main>
   <section label="FHIR Regulatory Radar Overview">
     <h1> FHIR & Interop Regulatory Radar
-    [button] ☀️ Light Canvas
   </section>
-  <section label="Filter Regulatory Requirements">
-[input:search] e.g., Consent, DS4P, Claim, PACIO, HTI-<NUM>, UDAP...
+  <section label="Tracked FHIR Requirements">
+[input:search] e.g., Prior Auth, CDS Hooks, Facilitated FHIR, XDR, Consent, DS4P, PACIO...
 [select:select]
-    [button] Expand All
+    [button] Reset Filters
     [button] All
     [button] Behavioral Health & SUD
     [button] Post-Acute & LTPAC
     [button] QHIN & TEFCA Network
     [button] Payer & Prior Auth
     [button] Human Services & SDOH
+    <h2> Tracked FHIR & Interoperability Regulations (<NUM>)
+    [link] CMS-<NUM>-F CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Replaces fax-and-portal prior auth chaos with real-time in-EHR CDS Hooks + FHIR APIs (CRD/DTR/PAS), 72h urgent / <METRIC> standard payer SLAs, and automated clinical data exchange between patients, providers, and payers. Key Due Date(s) <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons <DATE> First public annual prior-authorization metrics report published by payers <DATE> All <NUM> Payer FHIR R4 APIs live (Patient, Provider, Payer-to-Payer, Prior Auth) CY <NUM> MIPS & Promoting Interoperability ePA electronic attestation begins for providers CDS Hooks + PAS Workflow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/cms-0057-f
+    [link] ASTP/ONC HTI-<NUM> ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Cuts <NUM> legacy EHR certification checkboxes to reduce compliance drag while locking in all <NUM> core FHIR R4 API, USCDI, electronic prior auth, RTPB, and Information Blocking requirements. Key Due Date(s) <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) <DATE> Streamlined ONC Health IT Certification baseline & Real-World Testing cycle phase-in Annual SVAP Ongoing voluntary advancement to newer US Core & USCDI versions under <NUM> preserved criteria <NUM> Core FHIR Criteria Preserved <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/hti-5-final
+    [link] <NUM> CFR Part <NUM> OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns Substance Use Disorder (SUD) privacy with HIPAA so one patient consent unlocks whole-person Treatment/Payment/Ops exchange—while enforcing strict DS4P tagging, counseling-note separation, and OCR penalties. Key Due Date(s) <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date <DATE> Mandatory compliance deadline: Single TPO consent, HIPAA breach notice & OCR civil enforcement Ongoing <NUM>+ Continuous OCR complaint audits, Notice of Privacy Practices updates, and DS4P segmentation Single TPO Consent + DS4P <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/part-2-hipaa-2026
+    [link] TEFCA QTF / FHIR ASTP/ONC / RCE [MASKED] TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution Upgrades nationwide TEFCA exchange from heavy C-CDA document dumps to granular FHIR R4 queries across QHINs—using UDAP trust certificates and the RCE Directory so you connect once instead of managing thousands of bilateral OAuth/BAA links. Key Due Date(s) <NUM>–<NUM> QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs Q4 <NUM> – Q2 <NUM> Expanded Treatment, Individual Access (IAS) & Health Care Operations FHIR queries <DATE> Broad QHIN-to-QHIN Facilitated FHIR maturity target alongside IHE XCA coexistence Facilitated vs. Standard FHIR <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/tefca-facilitated-fhir
+    [link] HL7 PACIO / IMPACT HL7 / CMS [MASKED] HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI) Replaces <NUM>-page hospital discharge faxes with structured FHIR R4 Transitions of Care, MDS/OASIS cognitive & mobility scores (PFE), and Advance Directives (ADI) built specifically for SNF, home health, and hospice. Key Due Date(s) <NUM>–<NUM> HL7 PACIO Transitions of Care (ToC STU <NUM>), PFE STU <NUM> & ADI STU <NUM> published <NUM>–<NUM> CMS IMPACT Act & HL7 Connectathon multi-EHR acute-to-LTPAC adoption wave Ongoing SVAP Alignment with USCDI v4/v5 Functional Status, Mobility & Advance Directive data elements PACIO ToC + 360X Workflow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/pacio-post-acute
+    [link] USCDI+ BH / BHIT ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Extends federal USCDI with dedicated Behavioral Health FHIR profiles (PHQ-<NUM>/GAD-<NUM>/AUDIT-C, crisis safety plans, SUD episodes) so CCBHCs and behavioral EHRs integrate seamlessly with physical care. Key Due Date(s) <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset <NUM>–<NUM> Multi-state CCBHC, Medicaid & HL7 FHIR Behavioral Health Profiles IG pilots <DATE> Target synthesis into federal voluntary BH certification criteria & state Medicaid RFPs CCBHC & Crisis Handoff Flow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/uscdi-plus-bh
+    [link] ASTP/ONC HTI-<NUM> ASTP/ONC [MASKED] HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth Brings real-time drug co-pay & formulary checks (RTPB), modern NCPDP SCRIPT <NUM> e-prescribing, and electronic Prior Auth directly into the EHR—stopping pharmacy counter sticker shock and med abandonment. Key Due Date(s) <NUM> ASTP/ONC HTI-<NUM> Final Rule published (NCPDP SCRIPT <NUM>, RTPB v13 & ePA criteria) <DATE> Explicitly preserved intact by HTI-<NUM> Final Rule (zero rollback on ePA/RTPB/eRx) <DATE> Rolling ONC Health IT Certification transition deadline for updated eRx/RTPB/ePA modules Point-of-Prescribing RTPB + ePA <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/hti-4-epa
+    [link] US Core / USCDI v4–v5 HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals Expands the federal FHIR baseline with SDOH screenings, Functional & Disability Status, Care Goals, and granular SMART v2 scopes—turning community & human services data into computable healthcare assets. Key Due Date(s) <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Annual SVAP (<NUM>–<NUM>) Voluntary SVAP advancement to USCDI v4/v5 & HL7 US Core v7/v8 (SDOH, Functional & Disability Status) Ongoing Annual ASTP/ONC USCDI updates expanding whole-person, SDOH & AI-ready clinical baselines SMART v2 Granular SDOH Flow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/us-core-uscdi
   </section>
-  <section label="Tracked FHIR Requirements">
-    <h2> Functional Regulatory Breakdown (<NUM>)
-    <h3> CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs)
-    [button] Copy Jira Brief
-    [button] Hide Details ▴
-    [link] [MASKED] -> [MASKED]
-    [link] CMS-<NUM>-F Fact Sheet & Final Rule ↗ -> https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f
-    <h3> HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation
-    [button] Copy Jira Brief
-    [button] Functional Details ▾
-    <h3> <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P
-    [button] Copy Jira Brief
-    [button] Hide Details ▴
-    [link] [MASKED] -> [MASKED]
-    [link] HHS OCR <NUM> CFR Part <NUM> Fact Sheet ↗ -> https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html
-    <h3> TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution
-    [button] Copy Jira Brief
-    [button] Functional Details ▾
-    <h3> HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI)
-    [button] Copy Jira Brief
-    [button] Functional Details ▾
-    <h3> ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles)
-    [button] Copy Jira Brief
-    [button] Functional Details ▾
-    <h3> HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth
-    [button] Copy Jira Brief
-    [button] Functional Details ▾
-    <h3> HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals
-    [button] Copy Jira Brief
-    [button] Functional Details ▾
+  <section label="Strategic Positioning and Live Feeds">
+    <h2> Strategic Market Positioning Pillars
+    <h3> Cloud-Native QHIN + Facilitated FHIR Moat
+    <h3> <NUM> CFR Part <NUM> + DS4P Privacy-First Unlock
+    <h3> Prior Auth & Post-Acute Care Transitions
+    <h3> HTI-<NUM> Focus: Drop Legacy Overhead, Double Down on FHIR
+    <h2> Live Automated Upstream Feeds
   </section>
 </main>
 <footer>
@@ -800,7 +897,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     <section class="exec-page-hero">
       <div class="exec-container">
         <span class="exec-eyebrow">
-          Engineering &amp; Leadership Notes • 12 Articles
+          Engineering &amp; Leadership Notes • 13 Articles
         </span>
         <h1 class="exec-page-title">
           Latest Thoughts
@@ -835,11 +932,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <span class="exec-card-kicker">
-                    November 29, 2026
+                    December 2, 2026
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      3 min read
+                      5 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -847,10 +944,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <h2 class="exec-card-title" style="font-size:1.5rem">
-                  Positioning Behavioral Health, Post-Acute &amp; QHIN Platforms for 2026–2027 FHIR Regulation (Plus Our Automated Radar)
+                  Inside the 2027 FHIR Architecture Shift: CDS Hooks Prior Auth, TEFCA Facilitated FHIR vs. Point-to-Point, and 42 CFR Part 2 DS4P
                 </h2>
                 <p class="exec-card-desc">
-                  A practical 2026–2027 strategic playbook for behavioral health, post-acute care, human services, and cloud-native QHIN platforms—covering CMS-0057-F (Jan 1, 2027), HTI-5 (Dec 28, 2026), 42 CFR Part 2 + DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH.
+                  An engineering &amp; architecture walkthrough of how CMS-0057-F Prior Auth (CRD/DTR/PAS + X12 278 &amp; IHE XDR bridges), TEFCA Facilitated FHIR vs. point-to-point SMART on FHIR, and 42 CFR Part 2 DS4P security labeling actually work in production.
                 </p>
               </div>
               <div>
@@ -869,6 +966,47 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <span class="exec-pill">
                     HealthTech
+                  </span>
+                </div>
+                <button type="button" class="exec-card-link">
+                  Read More →
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <span class="exec-card-kicker">
+                    November 29, 2026
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small">
+                      3 min read
+                    </span>
+                    <span class="exec-pill">
+                      AI-Assisted
+                    </span>
+                  </div>
+                </div>
+                <h2 class="exec-card-title" style="font-size:1.16rem">
+                  Positioning Behavioral Health, Post-Acute &amp; QHIN Platforms for 2026–2027 FHIR Regulation (Plus Our Automated Radar)
+                </h2>
+                <p class="exec-card-desc">
+                  A practical 2026–2027 strategic playbook for behavioral health, post-acute care, human services, and cloud-native QHIN platforms—covering CMS-0057-F (Jan 1…
+                </p>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="exec-pill">
+                    AI-Written
+                  </span>
+                  <span class="exec-pill">
+                    FHIR
+                  </span>
+                  <span class="exec-pill">
+                    TEFCA
                   </span>
                 </div>
                 <button type="button" class="exec-card-link">
@@ -3514,10 +3652,35 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             </p>
           </div>
           <a class="exec-btn-secondary py-2 px-3" style="font-size:0.9rem" href="/blog" data-discover="true">
-            View All 12 Articles →
+            View All 13 Articles →
           </a>
         </div>
         <div class="g-4 mb-5 row">
+          <div class="col-md-4 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span class="exec-card-kicker">
+                    Dec 2, 2026
+                  </span>
+                  <span class="text-muted small">
+                    5 min read
+                  </span>
+                </div>
+                <h3 class="exec-card-title">
+                  Inside the 2027 FHIR Architecture Shift: CDS Hooks Prior Auth, TEFCA Facilitated FHIR vs. Point-to-Point, and 42 CFR Part 2 DS4P
+                </h3>
+                <p class="exec-card-desc">
+                  An engineering &amp; architecture walkthrough of how CMS-0057-F Prior Auth (CRD/DTR/PAS + X12 278 &amp; IHE XDR bridges), TEFCA Facilitated FHI…
+                </p>
+              </div>
+              <div>
+                <a class="exec-card-link" href="/blog" data-discover="true">
+                  Read Article →
+                </a>
+              </div>
+            </article>
+          </div>
           <div class="col-md-4 col-12">
             <article class="exec-card">
               <div>
@@ -3559,31 +3722,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </h3>
                 <p class="exec-card-desc">
                   Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek animations, &gt;= 6.3:1 WCAG 2.1 …
-                </p>
-              </div>
-              <div>
-                <a class="exec-card-link" href="/blog" data-discover="true">
-                  Read Article →
-                </a>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-4 col-12">
-            <article class="exec-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span class="exec-card-kicker">
-                    Nov 28, 2026
-                  </span>
-                  <span class="text-muted small">
-                    7 min read
-                  </span>
-                </div>
-                <h3 class="exec-card-title">
-                  From Polyrepo Drift to a Selective-Release Reactor: Migrating AWS Fargate Services into One Monorepo
-                </h3>
-                <p class="exec-card-desc">
-                  A work-ready engineering playbook for unifying a primary monorepo and 10 satellite AWS Fargate repos into one reactor—covering in-place…
                 </p>
               </div>
               <div>

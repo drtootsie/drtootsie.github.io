@@ -17,7 +17,9 @@ const Layout = () => {
   }, [location.pathname, location.hash]);
 
   const closeMenu = () => setExpanded(false);
-  const isFullBleed = FULL_BLEED_ROUTES.has(location.pathname);
+  const isFullBleed =
+    FULL_BLEED_ROUTES.has(location.pathname) ||
+    location.pathname.startsWith('/projects/fhir-radar');
 
   return (
     <MetroThemeProvider>
@@ -40,21 +42,21 @@ const Layout = () => {
           <Navbar.Toggle aria-controls="executive-navbar-nav" aria-label="Toggle navigation" />
           <Navbar.Collapse id="executive-navbar-nav">
             <Nav className="ms-auto align-items-lg-center gap-lg-1">
-              <Nav.Link as={NavLink} to="/" end onClick={closeMenu}>
+              <NavLink to="/" end className="nav-link" onClick={closeMenu}>
                 Home
-              </Nav.Link>
-              <Nav.Link as={NavLink} to="/projects/fhir-radar" onClick={closeMenu}>
+              </NavLink>
+              <NavLink to="/projects/fhir-radar" className="nav-link" onClick={closeMenu}>
                 FHIR Radar
-              </Nav.Link>
-              <Nav.Link as={NavLink} to="/projects" end onClick={closeMenu}>
+              </NavLink>
+              <NavLink to="/projects" end className="nav-link" onClick={closeMenu}>
                 Projects
-              </Nav.Link>
-              <Nav.Link as={NavLink} to="/blog" onClick={closeMenu}>
+              </NavLink>
+              <NavLink to="/blog" className="nav-link" onClick={closeMenu}>
                 Blog
-              </Nav.Link>
-              <Nav.Link as={NavLink} to="/about" onClick={closeMenu}>
+              </NavLink>
+              <NavLink to="/about" className="nav-link" onClick={closeMenu}>
                 About
-              </Nav.Link>
+              </NavLink>
 
               <NavDropdown title="Labs" id="labs-dropdown" align="end">
                 <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>

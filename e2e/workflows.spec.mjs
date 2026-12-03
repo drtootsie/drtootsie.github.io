@@ -223,6 +223,7 @@ async function run() {
 
       // Mocktail Recipes filtering workflow
       await page.goto(`${BASE_URL}/#/projects/mocktail-recipes`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: /Citrus & Bright/i }).waitFor({ state: 'visible' });
       const allCardsCount = await page.locator('.card').count();
       assert.ok(allCardsCount >= 6, `Expected >= 6 mocktail cards, got ${allCardsCount}`);
 
@@ -266,8 +267,29 @@ async function run() {
       await assertCleanA11y(page, 'Playlist Converter converted output');
     });
 
+    // Workflow 7: FHIR Regulatory Radar Card Grid -> Click into Deep-Dive Pages (Prior Auth CDS Hooks & Facilitated vs Standard FHIR)
+    await runWorkflow('7/7 FHIR Regulatory Radar Cards -> Deep-Dive Workflow Diagrams, XDR Integrations & Facilitated vs Standard FHIR', async () => {
+      await page.goto(`${BASE_URL}/#/projects/fhir-radar`, { waitUntil: 'networkidle' });
+      await page.getByRole('heading', { name: /FHIR & Interop Regulatory Radar/i }).waitFor({ state: 'visible' });
+
+      // Click into CMS-0057-F card from the main page
+      await page.getByRole('link', { name: /CMS-0057-F/i }).click();
+      await page.getByRole('heading', { name: /CMS Interoperability & Prior Authorization/i }).waitFor({ state: 'visible' });
+      await page.getByText(/End-to-End Electronic Prior Auth Workflow/i).waitFor({ state: 'visible' });
+      await page.getByText(/Payer CDS Hooks Server/i).first().waitFor({ state: 'visible' });
+      await page.getByText(/IHE XDR \/ Direct/i).first().waitFor({ state: 'visible' });
+      await assertCleanA11y(page, 'FHIR Radar Detail — CMS-0057-F');
+
+      // Return to card grid and click TEFCA Facilitated FHIR card
+      await page.getByRole('link', { name: /All FHIR Regulations/i }).click();
+      await page.getByRole('link', { name: /TEFCA QTF \/ FHIR/i }).click();
+      await page.getByRole('heading', { name: /TEFCA Facilitated FHIR/i }).waitFor({ state: 'visible' });
+      await page.getByText(/TEFCA Facilitated FHIR vs\. Standard Point-to-Point FHIR/i).waitFor({ state: 'visible' });
+      await assertCleanA11y(page, 'FHIR Radar Detail — TEFCA Facilitated FHIR');
+    });
+
     assert.equal(pageErrors.length, 0, `Unexpected page errors during workflows: ${pageErrors.join('; ')}`);
-    console.log('✅ All 6 Playwright end-to-end user workflows + interactive WCAG 2.1 AA checks passed!');
+    console.log('✅ All 7 Playwright end-to-end user workflows + interactive WCAG 2.1 AA checks passed!');
   } finally {
     await browser.close();
   }

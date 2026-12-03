@@ -21,6 +21,7 @@ import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
 import FhirRadar from '../pages/projects/FhirRadar';
+import FhirRadarDetail from '../pages/projects/FhirRadarDetail';
 import resume from '../data/resume.json';
 import posts from '../data/posts.json';
 import trackStats from '../data/track_stats.json';
@@ -282,13 +283,26 @@ describe('Resume & Blog Data Integrity', () => {
     expect(mocktailSrc).not.toContain('Coming Soon');
     expect(mocktailSrc).toContain('100% Gluten-Free');
 
-    // Validates FHIR & Interop Regulatory Radar data schema
+    // Validates FHIR & Interop Regulatory Radar data schema (cards + deep-dive pages)
     expect(fhirRadar.schema_version).toBe('1.0.0');
     expect(Array.isArray(fhirRadar.requirements)).toBe(true);
     expect(fhirRadar.requirements.length).toBeGreaterThanOrEqual(8);
     expect(fhirRadar.requirements.some((r) => r.id === 'cms-0057-f')).toBe(true);
     expect(fhirRadar.requirements.some((r) => r.id === 'part-2-hipaa-2026')).toBe(true);
     expect(fhirRadar.requirements.some((r) => r.id === 'hti-5-final')).toBe(true);
+    expect(fhirRadar.requirements.some((r) => r.id === 'tefca-facilitated-fhir')).toBe(true);
+    for (const req of fhirRadar.requirements) {
+      expect(typeof req.tweet_summary === 'string' && req.tweet_summary.length > 30).toBe(true);
+      expect(Array.isArray(req.due_dates) && req.due_dates.length >= 2).toBe(true);
+      expect(Array.isArray(req.workflow_diagram?.steps) && req.workflow_diagram.steps.length >= 4).toBe(true);
+      expect(Array.isArray(req.impacted_integrations) && req.impacted_integrations.length >= 3).toBe(true);
+      expect(Array.isArray(req.certification_requirements?.criteria) && req.certification_requirements.criteria.length >= 3).toBe(true);
+      expect(Array.isArray(req.fhir_resource_details) && req.fhir_resource_details.length >= 4).toBe(true);
+      expect(Array.isArray(req.comparison?.rows) && req.comparison.rows.length >= 4).toBe(true);
+    }
+    const tefcaRule = fhirRadar.requirements.find((r) => r.id === 'tefca-facilitated-fhir');
+    expect(tefcaRule.comparison.title).toContain('Facilitated FHIR');
+    expect(tefcaRule.comparison.title).toContain('Standard');
     expect(Array.isArray(fhirRadar.personas)).toBe(true);
     expect(fhirRadar.personas).toContain('Behavioral Health & SUD');
     expect(fhirRadar.personas).toContain('Post-Acute & LTPAC');
@@ -308,6 +322,8 @@ describe('Route Render Smoke Checks (SSR)', () => {
     ['/projects/quakers-track', MosesBrownTrack],
     ['/projects/endurance-lab', EnduranceLab],
     ['/projects/fhir-radar', FhirRadar],
+    ['/projects/fhir-radar/cms-0057-f', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
+    ['/projects/fhir-radar/tefca-facilitated-fhir', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
     ['/projects/kids-corner', KidsCorner],
     ['/projects/convert', PlaylistConverter],
     ['/projects/story-time', StoryTime],
@@ -320,7 +336,7 @@ describe('Route Render Smoke Checks (SSR)', () => {
     globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
     globalThis.window = globalThis;
     try {
-      for (const [routePath, Component] of routes) {
+      for (const [routePath, Component, routePattern] of routes) {
         const html = renderToString(
           React.createElement(
             MemoryRouter,
@@ -332,7 +348,7 @@ describe('Route Render Smoke Checks (SSR)', () => {
                 Route,
                 { path: '/', element: React.createElement(Layout) },
                 React.createElement(Route, {
-                  path: routePath === '/' ? '' : routePath.slice(1),
+                  path: routePattern || (routePath === '/' ? '' : routePath.slice(1)),
                   element: React.createElement(Component),
                 })
               )
@@ -340,6 +356,15 @@ describe('Route Render Smoke Checks (SSR)', () => {
           )
         );
         expect(html.length, `Route ${routePath} rendered empty markup`).toBeGreaterThan(200);
+        if (routePath === '/projects/fhir-radar/cms-0057-f') {
+          expect(html).toContain('CDS Hooks');
+          expect(html).toContain('XDR');
+          expect(html).toContain('Certification Requirements');
+        }
+        if (routePath === '/projects/fhir-radar/tefca-facilitated-fhir') {
+          expect(html).toContain('Facilitated FHIR');
+          expect(html).toContain('Standard Point-to-Point FHIR');
+        }
         if (routePath === '/') {
           expect(html).toContain('Career Timeline');
           expect(html).toContain('Expand All');

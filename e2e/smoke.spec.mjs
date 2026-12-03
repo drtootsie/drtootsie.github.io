@@ -16,6 +16,8 @@ const ROUTES = [
   '/#/projects/quakers-track',
   '/#/projects/endurance-lab',
   '/#/projects/fhir-radar',
+  '/#/projects/fhir-radar/cms-0057-f',
+  '/#/projects/fhir-radar/tefca-facilitated-fhir',
   '/#/projects/kids-corner',
   '/#/projects/convert',
   '/#/projects/story-time',
@@ -83,7 +85,16 @@ async function run() {
 
     // Mobile viewport (375x812) horizontal-overflow + WCAG 2.1 AA audit on core routes
     await page.setViewportSize({ width: 375, height: 812 });
-    for (const route of ['/', '/#/projects/endurance-lab', '/#/projects/fhir-radar', '/#/about', '/#/blog', '/#/hub']) {
+    for (const route of [
+      '/',
+      '/#/projects/endurance-lab',
+      '/#/projects/fhir-radar',
+      '/#/projects/fhir-radar/cms-0057-f',
+      '/#/projects/fhir-radar/tefca-facilitated-fhir',
+      '/#/about',
+      '/#/blog',
+      '/#/hub',
+    ]) {
       currentRoute = `mobile:${route}`;
       await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(200);
