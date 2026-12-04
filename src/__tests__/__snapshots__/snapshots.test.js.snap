@@ -37,7 +37,7 @@ exports[`Cross-Framework Snapshot Portability (React vs Angular vs Vue) > normal
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Endurance Lab (/projects/endurance-lab) 1`] = `
 "<nav>
-  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] FHIR Radar -> /projects/fhir-radar
   [link] Projects -> /projects
@@ -74,7 +74,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Radar Deep Dive — CMS-0057-F (/projects/fhir-radar/cms-0057-f) 1`] = `
 "<nav>
-  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] FHIR Radar -> /projects/fhir-radar
   [link] Projects -> /projects
@@ -131,7 +131,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Radar Deep Dive — TEFCA Facilitated FHIR (/projects/fhir-radar/tefca-facilitated-fhir) 1`] = `
 "<nav>
-  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] FHIR Radar -> /projects/fhir-radar
   [link] Projects -> /projects
@@ -190,7 +190,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Regulatory Radar (/projects/fhir-radar) 1`] = `
 "<nav>
-  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] FHIR Radar -> /projects/fhir-radar
   [link] Projects -> /projects
@@ -244,7 +244,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Gaming DNA Lab (/projects/gaming-dna) 1`] = `
 "<nav>
-  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] FHIR Radar -> /projects/fhir-radar
   [link] Projects -> /projects
@@ -289,7 +289,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Quakers Track (/projects/quakers-track) 1`] = `
 "<nav>
-  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] FHIR Radar -> /projects/fhir-radar
   [link] Projects -> /projects
@@ -354,14 +354,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -493,14 +490,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -896,14 +890,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -1554,14 +1545,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -1819,14 +1807,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -2377,14 +2362,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -2998,14 +2980,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -3045,21 +3024,21 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 </nav>
 <main class="flex-grow-1">
   <div class="home-page">
-    <section class="exec-hero" aria-label="Executive Introduction">
+    <section class="exec-hero" aria-label="Introduction">
       <div class="exec-container">
         <div class="exec-hero-grid">
           <div class="exec-hero-copy">
-            <div class="exec-hero-badge">
-              Senior Director of Engineering • Netsmart
+            <div class="exec-hero-eyebrow">
+              Kansas City · Healthcare Cloud &amp; Interoperability
             </div>
             <h1 class="exec-hero-title">
               Pepper Pancoast
             </h1>
             <p class="exec-hero-subtitle">
-              Healthcare Cloud Platforms, National Interoperability &amp; AI-Native Engineering
+              Senior Director of Engineering at Netsmart
             </p>
             <p class="exec-hero-summary">
-              Engineering executive leading global US and India platform teams across
+              I lead the US and India engineering teams behind
               <strong>
                 CareFabric
               </strong>
@@ -3067,14 +3046,14 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <strong>
                 CareConnect
               </strong>
-              —powering mission-critical AWS cloud infrastructure, national clinical data exchange (FHIR R4, TEFCA/QHIN, Carequality), and governed multi-agent AI engineering workflows.
+              . We run Netsmart&#x27;s shared AWS cloud infrastructure, national clinical data exchange (FHIR R4, TEFCA/QHIN, Carequality), and practical AI developer tooling.
             </p>
             <div class="exec-btn-row">
               <button type="button" class="exec-btn-primary">
                 Contact Me
               </button>
               <button type="button" class="exec-btn-secondary">
-                View Experience
+                Experience
               </button>
               <a class="exec-btn-secondary" href="/projects/fhir-radar" data-discover="true">
                 FHIR Regulatory Radar →
@@ -3088,10 +3067,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 GitHub ↗
               </a>
               <span class="text-muted">
-                •
+                ·
               </span>
-              <span style="color:#475569;font-weight:500">
-                Kansas City Metropolitan Area
+              <span style="color:var(--exec-text-muted);font-weight:500">
+                Lee&#x27;s Summit, MO
               </span>
             </div>
           </div>
@@ -3099,9 +3078,12 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             <div class="exec-hero-portrait">
               <img src="./images/bio-photo.jpg" alt="Pepper Pancoast"/>
             </div>
+            <div class="exec-hero-caption">
+              B.S. Electrical Engineering, Mizzou
+            </div>
           </div>
         </div>
-        <div class="exec-metrics-grid" role="region" aria-label="Executive Impact Highlights">
+        <div class="exec-metrics-grid" role="region" aria-label="Scale and Scope">
           <div class="exec-metric-card">
             <div class="exec-metric-value">
               12+ Years
@@ -3153,51 +3135,47 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       <div class="exec-container">
         <div class="exec-section-header">
           <span class="exec-eyebrow">
-            Leadership &amp; Strategy
+            Background
           </span>
           <div>
             <h2 class="exec-section-title">
-              Executive Profile
+              What I Work On
             </h2>
           </div>
           <p class="exec-section-lead">
-            Building resilient healthcare cloud backbones and governed AI engineering systems at national scale.
+            Building reliable healthcare infrastructure, keeping teams focused, and shipping practical software.
           </p>
         </div>
         <div class="exec-about-grid">
           <div class="exec-prose">
             <p>
-              As
+              At
               <strong>
-                Senior Director of Engineering at Netsmart
+                Netsmart
               </strong>
-              , I lead a global organization of ~30 engineers, architects, and engineering managers across the United States and India. My teams own the architecture, reliability, and delivery of
+              , I run an organization of about 30 engineers, architects, and engineering managers across the US and India. Together we own
               <strong>
                 CareFabric
               </strong>
-              (Netsmart&#x27;s shared AWS cloud services backbone) and
+              , the shared AWS services layer, and
               <strong>
                 CareConnect
               </strong>
-              (our national healthcare interoperability engine).
+              , our national health information exchange engine.
             </p>
             <p>
-              Prior to Netsmart, I spent a decade at
+              Before Netsmart, I spent a decade at
               <strong>
-                Cerner Corporation
+                Cerner
               </strong>
-              growing from platform software engineer to international engineering manager across enterprise clinical systems. Today, our platforms power synchronous clinical routing, Kafka/MSK event streaming, Master Patient Index (MPI), Certified FHIR R4 APIs, and the nation&#x27;s first Designated QHIN built fully on AWS—processing
+              , starting as a platform engineer and moving into international engineering management. Today my teams handle synchronous clinical routing, Kafka/MSK event streaming, Master Patient Index (MPI), Certified FHIR R4 APIs, and the first Designated QHIN built fully on AWS, handling
               <strong>
-                6.5B+ clinical queries per year
+                6.5B+ clinical queries a year
               </strong>
-              across behavioral health, post-acute, and acute care networks.
+              across behavioral health, post-acute, and acute care.
             </p>
             <p class="mb-0">
-              Beyond core platform scale and six-figure AWS FinOps modernization, I focus heavily on
-              <strong>
-                governed AI-native software delivery
-              </strong>
-              : designing multi-agent MCP harnesses, context-hygiene guardrails, and right-sized model routing that cut diagnostic and PR-triage toil by over 90% while strengthening automated quality and accessibility gates.
+              Outside of uptime and AWS cost discipline, I spend time building internal AI tooling that actually holds up in production: MCP workflows, automated code review and test gates, and model routing that takes repetitive diagnostic and PR-triage work off engineers&#x27; plates.
             </p>
           </div>
           <aside class="exec-glance-card" aria-label="Executive At a Glance">
@@ -3249,7 +3227,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       <div class="exec-container">
         <div class="exec-section-header">
           <span class="exec-eyebrow">
-            Domain &amp; Technical Depth
+            Technical Scope
           </span>
           <div>
             <h2 class="exec-section-title">
@@ -3257,103 +3235,97 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             </h2>
           </div>
           <p class="exec-section-lead">
-            Bridging federal healthcare interoperability standards, cloud-native distributed systems, and executive engineering operations.
+            Federal interoperability standards, AWS distributed systems, and engineering operations.
           </p>
         </div>
         <div class="g-4 row">
           <div class="col-md-4 col-12">
-            <div class="exec-card">
-              <div>
-                <div class="exec-card-kicker">
-                  Pillar 01
-                </div>
-                <h3 class="exec-card-title">
-                  Healthcare Interoperability
-                </h3>
-                <div class="d-flex flex-wrap gap-2 mt-3">
-                  <span class="exec-pill">
-                    FHIR (HL7 R4)
-                  </span>
-                  <span class="exec-pill">
-                    TEFCA / QHIN
-                  </span>
-                  <span class="exec-pill">
-                    Carequality
-                  </span>
-                  <span class="exec-pill">
-                    HL7 v2 &amp; C-CDA
-                  </span>
-                  <span class="exec-pill">
-                    ONC HTI-1 &amp; HTI-4
-                  </span>
-                  <button type="button" class="exec-pill-toggle">
-                    +3 more
-                  </button>
-                </div>
+            <div class="exec-skill-col">
+              <div class="exec-card-kicker">
+                01
+              </div>
+              <h3 class="exec-card-title">
+                Healthcare Interoperability
+              </h3>
+              <div class="exec-skill-list">
+                <span class="exec-skill-tag">
+                  FHIR (HL7 R4)
+                </span>
+                <span class="exec-skill-tag">
+                  TEFCA / QHIN
+                </span>
+                <span class="exec-skill-tag">
+                  Carequality
+                </span>
+                <span class="exec-skill-tag">
+                  HL7 v2 &amp; C-CDA
+                </span>
+                <span class="exec-skill-tag">
+                  ONC HTI-1 &amp; HTI-4
+                </span>
+                <button type="button" class="exec-pill-toggle">
+                  +3 more
+                </button>
               </div>
             </div>
           </div>
           <div class="col-md-4 col-12">
-            <div class="exec-card">
-              <div>
-                <div class="exec-card-kicker">
-                  Pillar 02
-                </div>
-                <h3 class="exec-card-title">
-                  Cloud &amp; Platform Architecture
-                </h3>
-                <div class="d-flex flex-wrap gap-2 mt-3">
-                  <span class="exec-pill">
-                    CareFabric &amp; CareConnect
-                  </span>
-                  <span class="exec-pill">
-                    AWS Cloud Architecture
-                  </span>
-                  <span class="exec-pill">
-                    Apache Kafka (AWS MSK)
-                  </span>
-                  <span class="exec-pill">
-                    OpenSearch
-                  </span>
-                  <span class="exec-pill">
-                    Event-Driven Microservices
-                  </span>
-                  <button type="button" class="exec-pill-toggle">
-                    +3 more
-                  </button>
-                </div>
+            <div class="exec-skill-col">
+              <div class="exec-card-kicker">
+                02
+              </div>
+              <h3 class="exec-card-title">
+                Cloud &amp; Platform Architecture
+              </h3>
+              <div class="exec-skill-list">
+                <span class="exec-skill-tag">
+                  CareFabric &amp; CareConnect
+                </span>
+                <span class="exec-skill-tag">
+                  AWS Cloud Architecture
+                </span>
+                <span class="exec-skill-tag">
+                  Apache Kafka (AWS MSK)
+                </span>
+                <span class="exec-skill-tag">
+                  OpenSearch
+                </span>
+                <span class="exec-skill-tag">
+                  Event-Driven Microservices
+                </span>
+                <button type="button" class="exec-pill-toggle">
+                  +3 more
+                </button>
               </div>
             </div>
           </div>
           <div class="col-md-4 col-12">
-            <div class="exec-card">
-              <div>
-                <div class="exec-card-kicker">
-                  Pillar 03
-                </div>
-                <h3 class="exec-card-title">
-                  Leadership &amp; AI Strategy
-                </h3>
-                <div class="d-flex flex-wrap gap-2 mt-3">
-                  <span class="exec-pill">
-                    Global Engineering Leadership
-                  </span>
-                  <span class="exec-pill">
-                    Agentic AI &amp; MCP Workflows
-                  </span>
-                  <span class="exec-pill">
-                    Context Engineering &amp; Model Routing
-                  </span>
-                  <span class="exec-pill">
-                    Cloud FinOps Optimization
-                  </span>
-                  <span class="exec-pill">
-                    Multi-Region BCDR
-                  </span>
-                  <button type="button" class="exec-pill-toggle">
-                    +2 more
-                  </button>
-                </div>
+            <div class="exec-skill-col">
+              <div class="exec-card-kicker">
+                03
+              </div>
+              <h3 class="exec-card-title">
+                Leadership &amp; AI Strategy
+              </h3>
+              <div class="exec-skill-list">
+                <span class="exec-skill-tag">
+                  Global Engineering Leadership
+                </span>
+                <span class="exec-skill-tag">
+                  Agentic AI &amp; MCP Workflows
+                </span>
+                <span class="exec-skill-tag">
+                  Context Engineering &amp; Model Routing
+                </span>
+                <span class="exec-skill-tag">
+                  Cloud FinOps Optimization
+                </span>
+                <span class="exec-skill-tag">
+                  Multi-Region BCDR
+                </span>
+                <button type="button" class="exec-pill-toggle">
+                  +2 more
+                </button>
               </div>
             </div>
           </div>
@@ -3364,15 +3336,15 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       <div class="exec-container">
         <div class="exec-section-header">
           <span class="exec-eyebrow">
-            Systems &amp; Applied AI
+            Projects &amp; Tools
           </span>
           <div>
             <h2 class="exec-section-title">
-              Featured Initiatives &amp; Builds
+              Selected Work
             </h2>
           </div>
           <p class="exec-section-lead">
-            Enterprise interoperability platforms, governed multi-agent engineering harnesses, and live technical tools.
+            Production interoperability platforms, developer workflows, and side projects I maintain.
           </p>
         </div>
         <div class="g-4 row">
@@ -3720,7 +3692,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
           <div class="exec-section-header is-left mb-0">
             <span class="exec-eyebrow">
-              Engineering Perspectives
+              Notes
             </span>
             <div>
               <h2 class="exec-section-title">
@@ -3728,7 +3700,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </h2>
             </div>
             <p class="exec-section-lead">
-              Notes on FHIR regulatory strategy, agentic software factories, and systems engineering.
+              Notes on FHIR regulation, engineering leadership, and practical AI tooling.
             </p>
           </div>
           <a class="exec-btn-secondary py-2 px-3" style="font-size:0.9rem" href="/blog" data-discover="true">
@@ -3815,14 +3787,14 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <div class="exec-contact-banner" id="contact">
           <div class="align-items-center g-4 row">
             <div class="col-lg-7 col-12">
-              <span class="text-uppercase fw-bold small" style="letter-spacing:0.08em;color:#93c5fd">
+              <span class="text-uppercase fw-bold small" style="letter-spacing:0.08em;color:#fde68a;font-family:var(--exec-font-mono)">
                 Connect
               </span>
-              <h2 class="h3 fw-bold text-white mt-1 mb-2">
-                Get In Touch
+              <h2 class="exec-contact-title mt-1 mb-2">
+                Say Hello
               </h2>
               <p class="mb-0">
-                Interested in healthcare cloud architecture, national FHIR/TEFCA interoperability, governed AI engineering workflows, or executive collaboration in Kansas City and beyond?
+                Always happy to compare notes on healthcare cloud architecture, FHIR/TEFCA interoperability, or engineering leadership in Kansas City.
               </p>
             </div>
             <div class="col-lg-5 col-12">
@@ -3887,14 +3859,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -4148,14 +4117,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -4559,14 +4525,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">
@@ -5019,14 +4982,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 "<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
-      <span class="exec-brand-mark" aria-hidden="true">
-        PP
-      </span>
       <span>
         Pepper Pancoast
       </span>
       <span class="exec-brand-role d-none d-xl-inline">
-        Engineering Executive
+        Kansas City
       </span>
     </a>
     <button aria-controls="executive-navbar-nav" aria-label="Toggle navigation" type="button" class="navbar-toggler collapsed">

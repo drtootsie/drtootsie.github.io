@@ -37,9 +37,8 @@ const Layout = () => {
       >
         <Container className="exec-container">
           <Navbar.Brand as={Link} to="/" onClick={closeMenu} className="exec-brand">
-            <span className="exec-brand-mark" aria-hidden="true">PP</span>
             <span>Pepper Pancoast</span>
-            <span className="exec-brand-role d-none d-xl-inline">Engineering Executive</span>
+            <span className="exec-brand-role d-none d-xl-inline">Kansas City</span>
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="executive-navbar-nav" aria-label="Toggle navigation" />
           <Navbar.Collapse id="executive-navbar-nav">
@@ -61,6 +60,7 @@ const Layout = () => {
               </NavLink>
 
               <NavDropdown title="Labs" id="labs-dropdown" align="end">
+                <NavDropdown.Header>Telemetry &amp; Tools</NavDropdown.Header>
                 <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
                   <NavDropdown.Item>Endurance Telemetry Lab</NavDropdown.Item>
                 </LinkContainer>
@@ -74,6 +74,7 @@ const Layout = () => {
                   <NavDropdown.Item>Playlist Converter</NavDropdown.Item>
                 </LinkContainer>
                 <NavDropdown.Divider />
+                <NavDropdown.Header>Games &amp; Puzzles</NavDropdown.Header>
                 <LinkContainer to="/projects/murdoku" onClick={closeMenu}>
                   <NavDropdown.Item>Murdoku Logic Grid</NavDropdown.Item>
                 </LinkContainer>
@@ -81,6 +82,7 @@ const Layout = () => {
                   <NavDropdown.Item>Clue Deduction Engine</NavDropdown.Item>
                 </LinkContainer>
                 <NavDropdown.Divider />
+                <NavDropdown.Header>Family</NavDropdown.Header>
                 <LinkContainer to="/hub" onClick={closeMenu}>
                   <NavDropdown.Item>Family Hub</NavDropdown.Item>
                 </LinkContainer>

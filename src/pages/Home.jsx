@@ -65,22 +65,22 @@ const Home = () => {
       {/* ================================================================= */}
       {/* EXECUTIVE SPLIT HERO                                              */}
       {/* ================================================================= */}
-      <section className="exec-hero" aria-label="Executive Introduction">
+      <section className="exec-hero" aria-label="Introduction">
         <div className="exec-container">
           <div className="exec-hero-grid">
             <div className="exec-hero-copy">
-              <div className="exec-hero-badge">
-                Senior Director of Engineering • Netsmart
+              <div className="exec-hero-eyebrow">
+                Kansas City · Healthcare Cloud &amp; Interoperability
               </div>
               <h1 className="exec-hero-title">{resumeData.basics.name}</h1>
               <p className="exec-hero-subtitle">
-                Healthcare Cloud Platforms, National Interoperability &amp; AI-Native Engineering
+                Senior Director of Engineering at Netsmart
               </p>
               <p className="exec-hero-summary">
-                Engineering executive leading global US and India platform teams across{' '}
-                <strong>CareFabric</strong> and <strong>CareConnect</strong>—powering mission-critical AWS
-                cloud infrastructure, national clinical data exchange (FHIR R4, TEFCA/QHIN, Carequality),
-                and governed multi-agent AI engineering workflows.
+                I lead the US and India engineering teams behind{' '}
+                <strong>CareFabric</strong> and <strong>CareConnect</strong>. We run Netsmart&apos;s
+                shared AWS cloud infrastructure, national clinical data exchange (FHIR R4, TEFCA/QHIN,
+                Carequality), and practical AI developer tooling.
               </p>
 
               <div className="exec-btn-row">
@@ -96,7 +96,7 @@ const Home = () => {
                   className="exec-btn-secondary"
                   onClick={() => scrollToSection('experience')}
                 >
-                  View Experience
+                  Experience
                 </button>
                 <Link to="/projects/fhir-radar" className="exec-btn-secondary">
                   FHIR Regulatory Radar →
@@ -114,9 +114,9 @@ const Home = () => {
                     {profile.network} ↗
                   </a>
                 ))}
-                <span className="text-muted">•</span>
-                <span style={{ color: '#475569', fontWeight: 500 }}>
-                  Kansas City Metropolitan Area
+                <span className="text-muted">·</span>
+                <span style={{ color: 'var(--exec-text-muted)', fontWeight: 500 }}>
+                  Lee&apos;s Summit, MO
                 </span>
               </div>
             </div>
@@ -125,11 +125,12 @@ const Home = () => {
               <div className="exec-hero-portrait">
                 <img src="./images/bio-photo.jpg" alt={resumeData.basics.name} />
               </div>
+              <div className="exec-hero-caption">B.S. Electrical Engineering, Mizzou</div>
             </div>
           </div>
 
-          {/* Executive Impact Strip */}
-          <div className="exec-metrics-grid" role="region" aria-label="Executive Impact Highlights">
+          {/* Editorial Impact Ledger */}
+          <div className="exec-metrics-grid" role="region" aria-label="Scale and Scope">
             {(resumeData.impactMetrics || []).map((metric) => (
               <div className="exec-metric-card" key={metric.label}>
                 <div className="exec-metric-value">{metric.value}</div>
@@ -142,41 +143,41 @@ const Home = () => {
       </section>
 
       {/* ================================================================= */}
-      {/* EXECUTIVE PROFILE & LEADERSHIP SCOPE                              */}
+      {/* ABOUT & LEADERSHIP SCOPE                                          */}
       {/* ================================================================= */}
       <section className="exec-section" id="overview">
         <div className="exec-container">
           <div className="exec-section-header">
-            <span className="exec-eyebrow">Leadership &amp; Strategy</span>
+            <span className="exec-eyebrow">Background</span>
             <div>
-              <h2 className="exec-section-title">Executive Profile</h2>
+              <h2 className="exec-section-title">What I Work On</h2>
             </div>
             <p className="exec-section-lead">
-              Building resilient healthcare cloud backbones and governed AI engineering systems at national scale.
+              Building reliable healthcare infrastructure, keeping teams focused, and shipping practical software.
             </p>
           </div>
 
           <div className="exec-about-grid">
             <div className="exec-prose">
               <p>
-                As <strong>Senior Director of Engineering at Netsmart</strong>, I lead a global organization
-                of ~30 engineers, architects, and engineering managers across the United States and India.
-                My teams own the architecture, reliability, and delivery of <strong>CareFabric</strong> (Netsmart&apos;s
-                shared AWS cloud services backbone) and <strong>CareConnect</strong> (our national healthcare
-                interoperability engine).
+                At <strong>Netsmart</strong>, I run an organization of about 30 engineers, architects,
+                and engineering managers across the US and India. Together we own <strong>CareFabric</strong>,
+                the shared AWS services layer, and <strong>CareConnect</strong>, our national health
+                information exchange engine.
               </p>
               <p>
-                Prior to Netsmart, I spent a decade at <strong>Cerner Corporation</strong> growing from platform
-                software engineer to international engineering manager across enterprise clinical systems. Today,
-                our platforms power synchronous clinical routing, Kafka/MSK event streaming, Master Patient Index (MPI),
-                Certified FHIR R4 APIs, and the nation&apos;s first Designated QHIN built fully on AWS—processing{' '}
-                <strong>6.5B+ clinical queries per year</strong> across behavioral health, post-acute, and acute care networks.
+                Before Netsmart, I spent a decade at <strong>Cerner</strong>, starting as a platform
+                engineer and moving into international engineering management. Today my teams handle
+                synchronous clinical routing, Kafka/MSK event streaming, Master Patient Index (MPI),
+                Certified FHIR R4 APIs, and the first Designated QHIN built fully on AWS, handling{' '}
+                <strong>6.5B+ clinical queries a year</strong> across behavioral health, post-acute,
+                and acute care.
               </p>
               <p className="mb-0">
-                Beyond core platform scale and six-figure AWS FinOps modernization, I focus heavily on{' '}
-                <strong>governed AI-native software delivery</strong>: designing multi-agent MCP harnesses,
-                context-hygiene guardrails, and right-sized model routing that cut diagnostic and PR-triage toil
-                by over 90% while strengthening automated quality and accessibility gates.
+                Outside of uptime and AWS cost discipline, I spend time building internal AI tooling
+                that actually holds up in production: MCP workflows, automated code review and test
+                gates, and model routing that takes repetitive diagnostic and PR-triage work off
+                engineers&apos; plates.
               </p>
             </div>
 
@@ -216,12 +217,12 @@ const Home = () => {
       <section className="exec-section-alt" id="skills">
         <div className="exec-container">
           <div className="exec-section-header">
-            <span className="exec-eyebrow">Domain &amp; Technical Depth</span>
+            <span className="exec-eyebrow">Technical Scope</span>
             <div>
               <h2 className="exec-section-title">Core Expertise</h2>
             </div>
             <p className="exec-section-lead">
-              Bridging federal healthcare interoperability standards, cloud-native distributed systems, and executive engineering operations.
+              Federal interoperability standards, AWS distributed systems, and engineering operations.
             </p>
           </div>
 
@@ -235,26 +236,24 @@ const Home = () => {
 
               return (
                 <Col xs={12} md={4} key={skillCategory.name}>
-                  <div className="exec-card">
-                    <div>
-                      <div className="exec-card-kicker">Pillar 0{index + 1}</div>
-                      <h3 className="exec-card-title">{skillCategory.name}</h3>
-                      <div className="d-flex flex-wrap gap-2 mt-3">
-                        {shownKeywords.map((keyword) => (
-                          <span className="exec-pill" key={keyword}>
-                            {keyword}
-                          </span>
-                        ))}
-                        {extraCount > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => toggleSkillCategory(index)}
-                            className="exec-pill-toggle"
-                          >
-                            {isExpanded ? 'Show less' : `+${extraCount} more`}
-                          </button>
-                        )}
-                      </div>
+                  <div className="exec-skill-col">
+                    <div className="exec-card-kicker">0{index + 1}</div>
+                    <h3 className="exec-card-title">{skillCategory.name}</h3>
+                    <div className="exec-skill-list">
+                      {shownKeywords.map((keyword) => (
+                        <span className="exec-skill-tag" key={keyword}>
+                          {keyword}
+                        </span>
+                      ))}
+                      {extraCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => toggleSkillCategory(index)}
+                          className="exec-pill-toggle"
+                        >
+                          {isExpanded ? 'Show less' : `+${extraCount} more`}
+                        </button>
+                      )}
                     </div>
                   </div>
                 </Col>
@@ -270,12 +269,12 @@ const Home = () => {
       <section className="exec-section" id="featured-work">
         <div className="exec-container">
           <div className="exec-section-header">
-            <span className="exec-eyebrow">Systems &amp; Applied AI</span>
+            <span className="exec-eyebrow">Projects &amp; Tools</span>
             <div>
-              <h2 className="exec-section-title">Featured Initiatives &amp; Builds</h2>
+              <h2 className="exec-section-title">Selected Work</h2>
             </div>
             <p className="exec-section-lead">
-              Enterprise interoperability platforms, governed multi-agent engineering harnesses, and live technical tools.
+              Production interoperability platforms, developer workflows, and side projects I maintain.
             </p>
           </div>
 
@@ -441,12 +440,12 @@ const Home = () => {
         <div className="exec-container">
           <div className="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
             <div className="exec-section-header is-left mb-0">
-              <span className="exec-eyebrow">Engineering Perspectives</span>
+              <span className="exec-eyebrow">Notes</span>
               <div>
                 <h2 className="exec-section-title">Recent Writing</h2>
               </div>
               <p className="exec-section-lead">
-                Notes on FHIR regulatory strategy, agentic software factories, and systems engineering.
+                Notes on FHIR regulation, engineering leadership, and practical AI tooling.
               </p>
             </div>
             <Link to="/blog" className="exec-btn-secondary py-2 px-3" style={{ fontSize: '0.9rem' }}>
@@ -490,20 +489,20 @@ const Home = () => {
             })}
           </Row>
 
-          {/* Executive Contact Callout */}
+          {/* Editorial Contact Callout */}
           <div className="exec-contact-banner" id="contact">
             <Row className="align-items-center g-4">
               <Col xs={12} lg={7}>
                 <span
                   className="text-uppercase fw-bold small"
-                  style={{ letterSpacing: '0.08em', color: '#93c5fd' }}
+                  style={{ letterSpacing: '0.08em', color: '#fde68a', fontFamily: 'var(--exec-font-mono)' }}
                 >
                   Connect
                 </span>
-                <h2 className="h3 fw-bold text-white mt-1 mb-2">Get In Touch</h2>
+                <h2 className="exec-contact-title mt-1 mb-2">Say Hello</h2>
                 <p className="mb-0">
-                  Interested in healthcare cloud architecture, national FHIR/TEFCA interoperability,
-                  governed AI engineering workflows, or executive collaboration in Kansas City and beyond?
+                  Always happy to compare notes on healthcare cloud architecture, FHIR/TEFCA
+                  interoperability, or engineering leadership in Kansas City.
                 </p>
               </Col>
               <Col xs={12} lg={5}>
