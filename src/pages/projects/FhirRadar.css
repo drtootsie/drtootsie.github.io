@@ -339,6 +339,36 @@
   margin-top: 0.25rem;
 }
 
+.fhir-mermaid-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.fhir-mermaid-svg {
+  display: flex;
+  justify-content: center;
+  min-width: 560px;
+}
+
+.fhir-mermaid-svg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.fhir-mermaid-source {
+  background-color: #0b2545;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
 .fhir-sequence-list {
   display: flex;
   flex-direction: column;

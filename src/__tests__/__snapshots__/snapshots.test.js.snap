@@ -94,6 +94,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h2> Functional Example & Workflow Diagram
     <h3> Real-Time Home Health / SNF Prior Auth via CDS Hooks (CRD) → DTR → PAS
     <h3> End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)
+    [button] Mermaid Source
+    [button] Copy Mermaid
     [col] Dimension
     [col] Legacy Prior Auth (Fax / Portals / X12 <NUM>)
     [col] CMS-<NUM>-F FHIR Prior Auth (CRD / DTR / PAS)
@@ -149,6 +151,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h2> Functional Example & Workflow Diagram
     <h3> Cross-QHIN Facilitated FHIR Query for a Behavioral Health / Post-Acute Admission
     <h3> TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)
+    [button] Mermaid Source
+    [button] Copy Mermaid
     [col] Dimension
     [col] Standard Point-to-Point FHIR (US Core / SMART)
     [col] TEFCA Facilitated FHIR (QHIN-Orchestrated)
