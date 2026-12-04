@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Row, Col, Badge, Button, Modal } from 'react-bootstrap';
+import { useSearchParams } from 'react-router-dom';
 import blogPosts from '../data/posts.json';
 
 const CATEGORY_GROUPS = [
@@ -15,12 +16,41 @@ const estimateReadMinutes = (content) => {
 };
 
 const Blog = () => {
-  const [selectedPost, setSelectedPost] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedPost, setSelectedPost] = useState(() => {
+    const postParam = searchParams.get('post');
+    return postParam ? blogPosts.find((p) => String(p.id) === String(postParam)) || null : null;
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
 
-  const handleClose = () => setSelectedPost(null);
-  const handleShow = (post) => setSelectedPost(post);
+  useEffect(() => {
+    const postParam = searchParams.get('post');
+    if (postParam) {
+      const matched = blogPosts.find((p) => String(p.id) === String(postParam));
+      if (matched && matched.id !== selectedPost?.id) {
+        setSelectedPost(matched);
+      }
+    } else if (selectedPost) {
+      setSelectedPost(null);
+    }
+  }, [searchParams, selectedPost]);
+
+  const handleClose = () => {
+    setSelectedPost(null);
+    if (searchParams.has('post')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('post');
+      setSearchParams(next, { replace: true });
+    }
+  };
+
+  const handleShow = (post) => {
+    setSelectedPost(post);
+    const next = new URLSearchParams(searchParams);
+    next.set('post', String(post.id));
+    setSearchParams(next);
+  };
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -42,10 +72,10 @@ const Blog = () => {
     <div className="blog-page">
       <section className="exec-page-hero">
         <div className="exec-container">
-          <span className="exec-eyebrow">Engineering &amp; Leadership Notes • {blogPosts.length} Articles</span>
+          <span className="exec-eyebrow">Notes · {blogPosts.length} Articles</span>
           <h1 className="exec-page-title">Latest Thoughts</h1>
           <p className="exec-page-subtitle">
-            Perspectives on healthcare interoperability, governed AI software delivery, cloud platform architecture, and continuous learning.
+            Notes on healthcare interoperability, cloud architecture, engineering leadership, and practical AI tooling.
           </p>
         </div>
       </section>
@@ -138,7 +168,7 @@ const Blog = () => {
                       <div>
                         <div className="d-flex flex-wrap gap-1 mb-3">
                           {(post.tags || []).slice(0, isLead ? 5 : 3).map((tag) => (
-                            <span className="exec-pill" key={tag}>
+                            <span className="exec-skill-tag" key={tag}>
                               {tag}
                             </span>
                           ))}

@@ -15,10 +15,10 @@ const PLATFORM_PROJECTS = [
   },
   {
     name: 'drtootsie.github.io',
-    category: 'Portfolio & Telemetry Suite',
+    category: 'Site & Telemetry',
     status: 'Public Repo',
     description:
-      'Executive engineering portfolio, FHIR Regulatory Radar, Garmin Endurance Telemetry Lab, automated Playwright WCAG 2.1 AA accessibility & visual regression gates, and interactive React web labs.',
+      'This site: FHIR Regulatory Radar, Garmin Endurance Lab, Gaming DNA Lab, Playwright WCAG 2.1 AA gates, and weekend React builds.',
     url: 'https://github.com/drtootsie/drtootsie.github.io',
     tech: ['React', 'Vite', 'Bootstrap', 'Vitest', 'Playwright', 'axe-core'],
   },
@@ -34,10 +34,10 @@ const PLATFORM_PROJECTS = [
   },
   {
     name: 'GlutenShield — Celiac Safety Mobile App',
-    category: 'Native Android & OCR',
+    category: 'Android & OCR',
     status: 'Android Build',
     description:
-      'Native Android utility built for real-world Celiac safety—combining CameraX barcode scanning, on-device ML Kit OCR, and AI-assisted menu & ingredient auditing.',
+      'Native Android utility for Celiac safety combining CameraX barcode scanning, on-device ML Kit OCR, and ingredient auditing.',
     liveUrl: './glutenshield/privacy.html',
     liveLabel: 'Privacy & App Overview',
     tech: ['Kotlin', 'Jetpack Compose', 'CameraX', 'ML Kit OCR', 'Android'],
@@ -124,10 +124,10 @@ const GitHubProjects = () => {
     <div className="projects-page">
       <section className="exec-page-hero">
         <div className="exec-container">
-          <span className="exec-eyebrow">Engineering Portfolio &amp; Open Source</span>
+          <span className="exec-eyebrow">Code &amp; Side Projects</span>
           <h1 className="exec-page-title">Projects &amp; Technical Labs</h1>
           <p className="exec-page-subtitle">
-            Healthcare interoperability tools, automated CI/CD web platforms, native Android utilities, and interactive React experiments.
+            Healthcare interoperability tools, automated web pipelines, Android utilities, and React experiments.
           </p>
         </div>
       </section>
@@ -158,7 +158,7 @@ const GitHubProjects = () => {
                   <div>
                     <div className="d-flex flex-wrap gap-1 mb-3">
                       {project.tech.map((t) => (
-                        <span className="exec-pill" key={t}>
+                        <span className="exec-skill-tag" key={t}>
                           {t}
                         </span>
                       ))}
@@ -223,7 +223,7 @@ const GitHubProjects = () => {
                   <div>
                     <div className="d-flex flex-wrap gap-1 mb-3">
                       {lab.tech.map((t) => (
-                        <span className="exec-pill" key={t}>
+                        <span className="exec-skill-tag" key={t}>
                           {t}
                         </span>
                       ))}
