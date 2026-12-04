@@ -18,6 +18,7 @@ import MocktailRecipes from '../pages/projects/MocktailRecipes';
 import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
+import GamingDnaLab from '../pages/projects/GamingDnaLab';
 import FhirRadar from '../pages/projects/FhirRadar';
 import FhirRadarDetail from '../pages/projects/FhirRadarDetail';
 
@@ -36,6 +37,7 @@ const ROUTES = [
   ['/projects/murdoku', Murdoku],
   ['/projects/quakers-track', MosesBrownTrack],
   ['/projects/endurance-lab', EnduranceLab],
+  ['/projects/gaming-dna', GamingDnaLab],
   ['/projects/fhir-radar', FhirRadar],
   ['/projects/fhir-radar/cms-0057-f', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
   ['/projects/fhir-radar/tefca-facilitated-fhir', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
@@ -181,5 +183,20 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
       },
     });
     expect(results).toHaveNoViolations();
+  });
+
+  it('has no axe-core violations when switching tabs and filtering in GamingDnaLab', async () => {
+    const { container, getByRole } = renderRoute('/projects/gaming-dna', GamingDnaLab);
+    fireEvent.click(getByRole('tab', { name: /Lifetime Library/i }));
+    const resultsLib = await axe(container, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    });
+    expect(resultsLib).toHaveNoViolations();
+
+    fireEvent.click(getByRole('tab', { name: /Wishlist/i }));
+    const resultsWish = await axe(container, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    });
+    expect(resultsWish).toHaveNoViolations();
   });
 });

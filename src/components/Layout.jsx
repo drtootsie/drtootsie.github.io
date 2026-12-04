@@ -19,7 +19,9 @@ const Layout = () => {
   const closeMenu = () => setExpanded(false);
   const isFullBleed =
     FULL_BLEED_ROUTES.has(location.pathname) ||
-    location.pathname.startsWith('/projects/fhir-radar');
+    location.pathname.startsWith('/projects/fhir-radar') ||
+    location.pathname.startsWith('/projects/gaming-dna') ||
+    location.pathname.startsWith('/projects/games');
 
   return (
     <MetroThemeProvider>
@@ -61,6 +63,9 @@ const Layout = () => {
               <NavDropdown title="Labs" id="labs-dropdown" align="end">
                 <LinkContainer to="/projects/endurance-lab" onClick={closeMenu}>
                   <NavDropdown.Item>Endurance Telemetry Lab</NavDropdown.Item>
+                </LinkContainer>
+                <LinkContainer to="/projects/gaming-dna" onClick={closeMenu}>
+                  <NavDropdown.Item>Gaming DNA &amp; Discovery Lab</NavDropdown.Item>
                 </LinkContainer>
                 <LinkContainer to="/projects/quakers-track" onClick={closeMenu}>
                   <NavDropdown.Item>Quakers Track Analytics</NavDropdown.Item>

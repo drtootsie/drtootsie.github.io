@@ -15,6 +15,7 @@ const ROUTES = [
   '/#/projects/murdoku',
   '/#/projects/quakers-track',
   '/#/projects/endurance-lab',
+  '/#/projects/gaming-dna',
   '/#/projects/fhir-radar',
   '/#/projects/fhir-radar/cms-0057-f',
   '/#/projects/fhir-radar/tefca-facilitated-fhir',
@@ -88,6 +89,7 @@ async function run() {
     for (const route of [
       '/',
       '/#/projects/endurance-lab',
+      '/#/projects/gaming-dna',
       '/#/projects/fhir-radar',
       '/#/projects/fhir-radar/cms-0057-f',
       '/#/projects/fhir-radar/tefca-facilitated-fhir',

@@ -70,6 +70,14 @@ const INTERACTIVE_LABS = [
     tech: ['Garmin Telemetry', 'SVG Charts', 'ACWR Modeling'],
   },
   {
+    name: 'Gaming DNA & Discovery Lab',
+    category: 'Cross-Platform Telemetry & Recs',
+    description:
+      '505+ synced Nintendo & Xbox titles, playtime-weighted DNA pillars, and a 60-title curated discovery engine with anti-bloat guardrails.',
+    to: '/projects/gaming-dna',
+    tech: ['Nintendo & Xbox Sync', 'Recommendation Engine', 'React'],
+  },
+  {
     name: 'Quakers Track Analytics',
     category: 'Sports Analytics',
     description:

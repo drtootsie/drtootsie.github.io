@@ -288,8 +288,45 @@ async function run() {
       await assertCleanA11y(page, 'FHIR Radar Detail — TEFCA Facilitated FHIR');
     });
 
+    // Workflow 8: Gaming DNA & Discovery Lab Pillar Filtering -> Wishlist/Played Toggles -> Lifetime Library Tab + A11y
+    await runWorkflow('8/8 Gaming DNA & Discovery Lab Pillar Filter, Wishlist/Played Toggles & Lifetime Library', async () => {
+      await page.goto(`${BASE_URL}/#/projects/gaming-dna`, { waitUntil: 'networkidle' });
+      await page.getByRole('heading', { name: /Gaming DNA & Discovery Lab/i }).waitFor({ state: 'visible' });
+      await assertCleanA11y(page, 'Gaming DNA Lab Discovery initial');
+
+      // Filter by Synergy Dungeon Crawlers pillar card
+      const synergyCard = page.getByRole('button', { name: /Synergy Dungeon Crawlers/i });
+      await synergyCard.click();
+      assert.equal(await synergyCard.getAttribute('aria-pressed'), 'true');
+      await assertCleanA11y(page, 'Gaming DNA Lab filtered by pillar');
+
+      // Clear pillar filter
+      await page.getByRole('button', { name: /Clear Pillar Filter/i }).click();
+
+      // Toggle Wishlist & Mark Played on first visible card
+      const firstCard = page.locator('.gdna-rec-card').first();
+      const firstTitle = (await firstCard.locator('.gdna-rec-title').innerText()).trim();
+      await firstCard.getByRole('button', { name: /Wishlist/i }).click();
+      await firstCard.getByRole('button', { name: /^Mark Played:/i }).click();
+      await page.getByText(/Hidden Locally \(1\)/i).waitFor({ state: 'visible' });
+
+      // Restore from Hidden Locally
+      await page.getByRole('button', { name: /Manage Hidden/i }).click();
+      await page.getByRole('button', { name: `Restore ${firstTitle}` }).click();
+
+      // Switch to Lifetime Library tab and search Halo
+      await page.getByRole('tab', { name: /Lifetime Library/i }).click();
+      await page.getByLabel(/Search synced game library/i).fill('Halo');
+      await page.locator('.gdna-lib-row').getByText('Halo 5: Guardians', { exact: true }).waitFor({ state: 'visible' });
+      await assertCleanA11y(page, 'Gaming DNA Lab Lifetime Library tab');
+
+      // Switch to Wishlist tab
+      await page.getByRole('tab', { name: /Wishlist/i }).click();
+      await assertCleanA11y(page, 'Gaming DNA Lab Wishlist tab');
+    });
+
     assert.equal(pageErrors.length, 0, `Unexpected page errors during workflows: ${pageErrors.join('; ')}`);
-    console.log('✅ All 7 Playwright end-to-end user workflows + interactive WCAG 2.1 AA checks passed!');
+    console.log('✅ All 8 Playwright end-to-end user workflows + interactive WCAG 2.1 AA checks passed!');
   } finally {
     await browser.close();
   }

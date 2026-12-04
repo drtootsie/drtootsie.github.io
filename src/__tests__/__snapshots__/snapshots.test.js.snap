@@ -242,6 +242,51 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 </footer>"
 `;
 
+exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Gaming DNA Lab (/projects/gaming-dna) 1`] = `
+"<nav>
+  [link] PP Pepper Pancoast Engineering Executive -> /
+  [link] Home -> /
+  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Projects -> /projects
+  [link] Blog -> /blog
+  [link] About -> /about
+  [link] Labs -> #
+  [link] Contact -> mailto:peptz7@gmail.com
+</nav>
+<main>
+  <section label="Gaming DNA Overview">
+    <h1> Gaming DNA & Discovery Lab
+  </section>
+  <section label="Gaming DNA Pillars">
+    <h2> <NUM> Core Gaming DNA Pillars
+    [button] 🌟 Nintendo Craft & Timed Hits [MASKED] [MASKED] Handcrafted dense worlds, active timed-hit combat, clever puzzle-box dungeons, witty writing. DNA Anchors: Paper Mario: The Thousand-Year Door • Pikmin <NUM> • The Legend of Zelda: Link&#x27;s Awakening • Cadence of Hyrule [MASKED]
+    [button] ⚡ Kinetic <NUM> FPS Flow [MASKED] [MASKED] Razor-sharp <NUM> FPS movement, instant dodge-roll i-frames, aggressive parry counters, zero sluggishness. DNA Anchors: Dead Cells • Metroid Dread • Halo • Left <NUM> Dead [MASKED]
+    [button] 🎲 Synergy Dungeon Crawlers [MASKED] [MASKED] Room-by-room dungeon clearing, wild item/relic stacking, manual aim/melee skill, zero fluff. DNA Anchors: Enter the Gungeon • The Binding of Isaac: Rebirth • UnderMine • Wizard of Legend • Cult of the Lamb [MASKED]
+    [button] 🏈 Pure On-Field Arcade Sports [MASKED] [MASKED] <NUM>% on-the-field/ice action, manual hitting & passing, fast <NUM>–<METRIC> matches, zero GM spreadsheets. DNA Anchors: Super Blood Hockey • Retro Bowl [MASKED]
+    [button] Hide Guardrails
+  </section>
+  <section label="Interactive Gaming Workspace">
+    [tab] 🎯 Discovery Picks [MASKED]
+    [tab] 📚 Lifetime Library [MASKED]
+    [tab] ⭐ Wishlist [MASKED]
+[input:search] Title, anchor (Dead Cells, Hades), or tag...
+[select:select]
+[select:select]
+[select:select]
+    [button] Couch Co-op
+    [button] Under $<NUM> Sale
+  </section>
+</main>
+<footer>
+  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Projects -> /projects
+  [link] Blog -> /blog
+  [link] About -> /about
+  [link] LinkedIn -> https://www.linkedin.com/in/pepper-pancoast-a3527963/
+  [link] GitHub -> https://github.com/drtootsie
+</footer>"
+`;
+
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Quakers Track (/projects/quakers-track) 1`] = `
 "<nav>
   [link] PP Pepper Pancoast Engineering Executive -> /
@@ -2711,6 +2756,37 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <a class="exec-card-link" href="/projects/endurance-lab" data-discover="true">
+                  Launch Lab →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="exec-card">
+              <div>
+                <span class="exec-card-kicker">
+                  Cross-Platform Telemetry &amp; Recs
+                </span>
+                <h3 class="exec-card-title">
+                  Gaming DNA &amp; Discovery Lab
+                </h3>
+                <p class="exec-card-desc">
+                  505+ synced Nintendo &amp; Xbox titles, playtime-weighted DNA pillars, and a 60-title curated discovery engine with anti-bloat guardrails.
+                </p>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="exec-pill">
+                    Nintendo &amp; Xbox Sync
+                  </span>
+                  <span class="exec-pill">
+                    Recommendation Engine
+                  </span>
+                  <span class="exec-pill">
+                    React
+                  </span>
+                </div>
+                <a class="exec-card-link" href="/projects/gaming-dna" data-discover="true">
                   Launch Lab →
                 </a>
               </div>

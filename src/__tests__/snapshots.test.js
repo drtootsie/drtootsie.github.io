@@ -22,6 +22,7 @@ import MocktailRecipes from '../pages/projects/MocktailRecipes';
 import GitHubProjects from '../pages/projects/GitHubProjects';
 import Murdoku from '../pages/projects/Murdoku';
 import EnduranceLab from '../pages/projects/EnduranceLab';
+import GamingDnaLab from '../pages/projects/GamingDnaLab';
 import FhirRadar from '../pages/projects/FhirRadar';
 import FhirRadarDetail from '../pages/projects/FhirRadarDetail';
 
@@ -85,6 +86,7 @@ describe('Website Resilient Skeleton Snapshots (Auto-Synced Data Routes)', () =>
   // without breaking when live VO2/ACWR numbers or MileSplit meet dates update.
   const dynamicRoutes = [
     ['Endurance Lab (/projects/endurance-lab)', '/projects/endurance-lab', EnduranceLab],
+    ['Gaming DNA Lab (/projects/gaming-dna)', '/projects/gaming-dna', GamingDnaLab],
     ['FHIR Regulatory Radar (/projects/fhir-radar)', '/projects/fhir-radar', FhirRadar],
     [
       'FHIR Radar Deep Dive — CMS-0057-F (/projects/fhir-radar/cms-0057-f)',
