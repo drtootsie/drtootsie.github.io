@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Row, Col, Badge, Button } from 'react-bootstrap';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import blogPosts from '../data/posts.json';
+import BlogArticleRenderer from '../components/Blog/BlogArticleRenderer';
 
 const CATEGORY_GROUPS = [
   { id: 'all', label: 'All Articles' },
@@ -123,9 +124,7 @@ const Blog = () => {
               </div>
             )}
 
-            <div style={{ whiteSpace: 'pre-line', lineHeight: 1.8, fontSize: '1.04rem', color: '#1e293b' }}>
-              {selectedPost.content}
-            </div>
+            <BlogArticleRenderer post={selectedPost} />
 
             <hr className="my-5" />
 
@@ -223,114 +222,7 @@ const Blog = () => {
                 const readMins = estimateReadMinutes(post.content);
                 const isLead = idx === 0 && activeCategory === 'all' && !searchQuery.trim();
 
-                if (activePostId) {
-    if (!selectedPost) {
-      return (
-        <div className="blog-page">
-          <section className="exec-section">
-            <div className="exec-container text-center py-5">
-              <h1 className="h4 fw-bold mb-2">Article not found</h1>
-              <p className="text-muted small mb-3">
-                That post may have moved or the URL id is invalid.
-              </p>
-              <Link to="/blog" className="btn btn-outline-primary btn-sm rounded-pill px-3">
-                ← Back to Blog
-              </Link>
-            </div>
-          </section>
-        </div>
-      );
-    }
-
-    const postIndex = blogPosts.findIndex((p) => String(p.id) === String(selectedPost.id));
-    const newerPost = postIndex > 0 ? blogPosts[postIndex - 1] : null;
-    const olderPost = postIndex >= 0 && postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null;
-    const dateLabel = new Date(selectedPost.date).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      timeZone: 'UTC',
-    });
-
-    return (
-      <div className="blog-page">
-        <section className="exec-page-hero">
-          <div className="exec-container" style={{ maxWidth: '820px' }}>
-            <div className="mb-3">
-              <Link to="/blog" className="exec-card-link" style={{ textDecoration: 'none' }}>
-                ← Back to Blog
-              </Link>
-            </div>
-            <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-              <span className="exec-eyebrow mb-0">
-                {dateLabel} · {estimateReadMinutes(selectedPost.content)} min read
-              </span>
-              {selectedPost.aiAuthored && (
-                <Badge bg="primary-subtle" text="primary-emphasis" className="border border-primary-subtle fw-semibold">
-                  AI-Assisted Note
-                </Badge>
-              )}
-            </div>
-            <h1 className="exec-page-title" style={{ fontSize: 'clamp(1.65rem, 3vw, 2.35rem)' }}>
-              {selectedPost.title}
-            </h1>
-            <div className="d-flex flex-wrap gap-1 mt-3">
-              {(selectedPost.tags || []).map((tag) => (
-                <span className="exec-skill-tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="exec-section">
-          <article className="exec-container" style={{ maxWidth: '820px' }}>
-            {selectedPost.aiAuthored && (
-              <div
-                className="alert alert-light border d-flex align-items-start gap-2 py-2 px-3 mb-4 small text-secondary"
-                role="note"
-              >
-                <span>
-                  {selectedPost.aiNote ||
-                    'Drafted with AI assistance directly from real engineering architecture sessions and notes.'}
-                </span>
-              </div>
-            )}
-
-            <div style={{ whiteSpace: 'pre-line', lineHeight: 1.8, fontSize: '1.04rem', color: '#1e293b' }}>
-              {selectedPost.content}
-            </div>
-
-            <hr className="my-5" />
-
-            <nav aria-label="Article navigation" className="d-flex justify-content-between align-items-center flex-wrap gap-3">
-              <div>
-                {newerPost ? (
-                  <Link to={`/blog/${newerPost.id}`} className="exec-card-link" style={{ textDecoration: 'none' }}>
-                    ← Newer: {newerPost.title.slice(0, 44)}{newerPost.title.length > 44 ? '…' : ''}
-                  </Link>
-                ) : (
-                  <Link to="/blog" className="exec-card-link" style={{ textDecoration: 'none' }}>
-                    ← All Articles
-                  </Link>
-                )}
-              </div>
-              <div>
-                {olderPost && (
-                  <Link to={`/blog/${olderPost.id}`} className="exec-card-link" style={{ textDecoration: 'none' }}>
-                    Older: {olderPost.title.slice(0, 44)}{olderPost.title.length > 44 ? '…' : ''} →
-                  </Link>
-                )}
-              </div>
-            </nav>
-          </article>
-        </section>
-      </div>
-    );
-  }
-
-  return (
+                return (
                   <Col xs={12} md={isLead ? 12 : 6} lg={isLead ? 12 : 4} key={post.id}>
                     <article className="exec-card">
                       <div>

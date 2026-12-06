@@ -914,3 +914,294 @@ body {
     padding: 1.75rem 1.35rem;
   }
 }
+
+/* ==========================================================================
+   Editorial Blog Article Reader (TL;DR, TOC, Headings, Code, Mermaid)
+   ========================================================================== */
+.blog-article-body {
+  color: var(--exec-text);
+  font-size: 1.05rem;
+  line-height: 1.78;
+}
+
+.blog-tldr-card {
+  background: linear-gradient(135deg, #f3efe8 0%, #eef2f7 100%);
+  border: 1px solid var(--exec-border);
+  border-left: 4px solid var(--exec-primary);
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--exec-shadow-sm);
+}
+
+.blog-tldr-eyebrow {
+  font-family: var(--exec-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--exec-primary);
+  margin-bottom: 0.55rem;
+}
+
+.blog-tldr-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--exec-navy);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.blog-tldr-list li + li {
+  margin-top: 0.4rem;
+}
+
+.blog-toc-card {
+  background-color: var(--exec-surface);
+  border: 1px solid var(--exec-border);
+  border-radius: 10px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--exec-shadow-sm);
+}
+
+.blog-toc-title {
+  font-family: var(--exec-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--exec-text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.blog-toc-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.35rem 1.5rem;
+  color: var(--exec-text-muted);
+  font-size: 0.92rem;
+}
+
+.blog-toc-link {
+  background: none;
+  border: none;
+  padding: 0.15rem 0;
+  text-align: left;
+  color: var(--exec-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.blog-toc-link:hover,
+.blog-toc-link:focus-visible {
+  color: var(--exec-primary-hover);
+  text-decoration: underline;
+}
+
+.blog-h2 {
+  font-family: var(--exec-font-serif);
+  font-weight: 600;
+  font-size: clamp(1.38rem, 2.2vw, 1.7rem);
+  color: var(--exec-navy);
+  margin-top: 2.35rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--exec-border);
+  letter-spacing: -0.015em;
+  scroll-margin-top: 90px;
+}
+
+.blog-h3 {
+  font-family: var(--exec-font-sans);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--exec-navy);
+  margin-top: 1.6rem;
+  margin-bottom: 0.55rem;
+  scroll-margin-top: 90px;
+}
+
+.blog-p {
+  margin-bottom: 1.15rem;
+  color: var(--exec-text);
+}
+
+.blog-list {
+  margin-bottom: 1.2rem;
+  padding-left: 1.35rem;
+}
+
+.blog-list li {
+  margin-bottom: 0.45rem;
+}
+
+.blog-quote {
+  margin: 1.4rem 0;
+  padding: 0.85rem 1.2rem;
+  border-left: 3px solid var(--exec-primary);
+  background-color: var(--exec-bg-alt);
+  border-radius: 0 8px 8px 0;
+  color: var(--exec-navy);
+  font-style: italic;
+}
+
+.blog-inline-code {
+  font-family: var(--exec-font-mono);
+  font-size: 0.88em;
+  background-color: var(--exec-pill-bg);
+  color: var(--exec-navy);
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--exec-pill-border);
+}
+
+.blog-inline-link {
+  color: var(--exec-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-inline-link:hover {
+  color: var(--exec-primary-hover);
+}
+
+.blog-code-wrap {
+  margin: 1.4rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  background-color: var(--exec-navy-deep);
+  box-shadow: var(--exec-shadow-sm);
+}
+
+.blog-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  background-color: #192436;
+  border-bottom: 1px solid #283548;
+}
+
+.blog-code-lang {
+  font-family: var(--exec-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+}
+
+.blog-code-copy {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #f8fafc;
+  font-family: var(--exec-font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.blog-code-copy:hover {
+  background-color: #334155;
+}
+
+.blog-code-pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-family: var(--exec-font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #f1f5f9;
+}
+
+.blog-diagram-card {
+  margin: 1.6rem 0;
+  background-color: var(--exec-surface);
+  border: 1px solid var(--exec-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--exec-shadow-sm);
+}
+
+.blog-diagram-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--exec-bg-alt);
+  border-bottom: 1px solid var(--exec-border);
+}
+
+.blog-diagram-label {
+  font-family: var(--exec-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--exec-navy);
+}
+
+.blog-diagram-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.blog-diagram-btn {
+  background-color: var(--exec-surface);
+  border: 1px solid var(--exec-pill-border);
+  color: var(--exec-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.blog-diagram-btn:hover {
+  border-color: var(--exec-primary);
+  color: var(--exec-primary);
+}
+
+.blog-diagram-svg {
+  padding: 1.1rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.blog-diagram-svg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-diagram-fallback,
+.blog-diagram-source {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  font-family: var(--exec-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background-color: #f8fafc;
+  color: var(--exec-navy);
+  overflow-x: auto;
+  border-top: 1px solid var(--exec-border);
+}
+
+.blog-hr {
+  border: 0;
+  border-top: 1px solid var(--exec-border);
+  margin: 2rem 0;
+}
