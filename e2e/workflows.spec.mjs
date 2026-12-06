@@ -259,7 +259,7 @@ async function run() {
       await page.getByRole('button', { name: /Parse Playlist/i }).click();
 
       await page.getByText(/Songs Found \(2\)/i).waitFor({ state: 'visible', timeout: 5000 });
-      await page.getByRole('button', { name: /GENERATE YOUTUBE MUSIC LINKS/i }).click();
+      await page.getByRole('button', { name: /Convert Playlist/i }).click();
 
       const ytLinks = page.locator('a[href*="music.youtube.com"]');
       await ytLinks.first().waitFor({ state: 'visible', timeout: 5000 });

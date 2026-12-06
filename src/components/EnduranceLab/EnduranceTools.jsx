@@ -91,7 +91,7 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
                 <Form.Label htmlFor="acwr-miles-slider" className="fw-semibold small mb-0">
                   Planned Run Distance: <strong className="text-primary">{plannedMiles.toFixed(1)} mi</strong>
                 </Form.Label>
-                <div className="d-flex gap-1">
+                <div className="d-flex flex-wrap gap-2">
                   {[0, 3, 5, 8].map((preset) => (
                     <button
                       key={preset}
@@ -292,7 +292,7 @@ export const TrainingBalancePanel = ({ trainingBalance }) => {
     <Card className="shadow-sm border-0 mb-3">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
         <span className="fw-bold small">⚖️ 80/20 Aerobic vs. Anaerobic Balance &amp; Downhill Stress</span>
-        <div className="d-flex gap-1" role="group" aria-label="Select training balance time range">
+        <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select training balance time range">
           {['30d', '90d', 'ytd'].map((key) => (
             <button
               key={key}
@@ -479,7 +479,7 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
         )}
 
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div className="d-flex flex-wrap gap-1" role="group" aria-label="Select Half Marathon target finish time">
+          <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select Half Marathon target finish time">
             {[
               { label: '1:55:00', sec: 6900 },
               { label: '1:59:59 (Goal)', sec: 7199 },
@@ -498,7 +498,7 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
             ))}
           </div>
 
-          <div className="d-flex gap-1" role="group" aria-label="Select race pacing strategy">
+          <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select race pacing strategy">
             <button
               type="button"
               className={`month-pill-btn ${strategy === 'negative' ? 'is-selected' : ''}`}
@@ -695,7 +695,7 @@ export const TreadmillPaceConverter = ({ idPrefix = 'tm-conv' }) => {
           <Col md={7}>
             <div className="mb-2">
               <div className="small fw-semibold mb-1">Quick Outdoor Pace Presets</div>
-              <div className="d-flex flex-wrap gap-1" role="group" aria-label="Outdoor pace presets">
+              <div className="d-flex flex-wrap gap-2" role="group" aria-label="Outdoor pace presets">
                 {presets.map((p) => (
                   <button
                     key={p.sec}
@@ -828,7 +828,7 @@ export const CeliacFuelingPlanner = () => {
       </Card.Header>
       <Card.Body className="p-3">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div className="d-flex flex-wrap gap-1" role="group" aria-label="Select fueling distance">
+          <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select fueling distance">
             {[
               { id: '8mi', label: '8 mi Long Run' },
               { id: '10mi', label: '10 mi Build' },

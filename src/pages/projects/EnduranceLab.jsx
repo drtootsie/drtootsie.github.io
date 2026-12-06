@@ -325,7 +325,7 @@ const EnduranceLab = () => {
                 Endurance <strong>Lab</strong>
               </h1>
               <p className="metro-subtitle">
-                {scorecard.current_status} • Tap any Live Tile to drill into telemetry &amp; tools
+                {scorecard.current_status}
               </p>
             </div>
 
@@ -1413,7 +1413,7 @@ const EnduranceLab = () => {
                       ))}
                     </div>
 
-                    <div className="d-flex flex-wrap gap-1 justify-content-center my-2" role="group" aria-label="Select month to inspect">
+                    <div className="d-flex flex-wrap gap-2 justify-content-center my-2" role="group" aria-label="Select month to inspect">
                       {monthlyList.map((m) => (
                         <button
                           key={m.month}
@@ -1766,7 +1766,7 @@ const EnduranceLab = () => {
               <Card className="shadow-sm border-0 mb-3">
                 <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
                   <span className="fw-bold small">📝 Sanitized Activity Log ({filteredActivities.length} sessions)</span>
-                  <div className="d-flex gap-1" role="group" aria-label="Filter activity log date range">
+                  <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter activity log date range">
                     {['30d', '90d', 'ytd'].map((rng) => (
                       <button
                         key={rng}
@@ -1782,7 +1782,7 @@ const EnduranceLab = () => {
                 </Card.Header>
                 <Card.Body className="p-3">
                   {/* 1-Tap Modality Filter Chips */}
-                  <div className="d-flex flex-wrap gap-1 mb-3" role="group" aria-label="Filter activities by modality">
+                  <div className="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter activities by modality">
                     {[
                       { id: 'all', label: 'All' },
                       { id: 'outdoor_run', label: 'Outdoor Run' },

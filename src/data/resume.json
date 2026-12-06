@@ -157,65 +157,65 @@
   ],
   "projects": [
     {
-      "name": "FHIR & Interop Regulatory Radar",
-      "description": "Automated regulatory intelligence cockpit tracking ASTP/ONC (HTI-4/HTI-5), CMS-0057-F Prior Auth, 42 CFR Part 2/DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH with live Federal Register & Inferno feeds and one-click Jira AC export.",
+      "name": "FHIR Regulatory Radar",
+      "description": "Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.",
       "keywords": ["FHIR R4", "TEFCA / QHIN", "42 CFR Part 2", "CMS-0057-F", "Inferno"],
       "url": "/#/projects/fhir-radar",
       "linkLabel": "Live Radar"
     },
     {
-      "name": "AI-Augmented Engineering & Multi-Agent Workflows",
-      "description": "Designed and rolled out custom multi-agent AI engineering harnesses, on-demand MCP tool loading, context firewalls, and model-routing playbooks for automated PR triage, architecture spec discovery, and incident-to-coaching handoffs.",
+      "name": "Multi-Agent AI Workflows",
+      "description": "Custom MCP harnesses and model routing for automated PR triage and spec discovery.",
       "keywords": ["Agentic AI", "MCP", "Context Hygiene", "Python", "Developer Velocity"],
       "url": "#"
     },
     {
-      "name": "CareFabric & CareConnect Interoperability Modernization",
-      "description": "Directed the architectural evolution of CareFabric and CareConnect across national healthcare networks (TEFCA/QHIN, Carequality, FHIR R4, HTI-1/HTI-4) and multi-tenant AWS event pipelines.",
+      "name": "CareFabric & CareConnect",
+      "description": "National AWS cloud backbone and health data exchange across TEFCA, Carequality, and FHIR.",
       "keywords": ["CareFabric", "CareConnect", "FHIR R4", "TEFCA/QHIN", "AWS MSK"],
       "url": "#"
     },
     {
-      "name": "GlutenShield — Celiac Safety Mobile App",
-      "description": "Native Android utility designed for fast, real-world Celiac living—combining CameraX barcode scanning, on-device OCR, and AI-assisted menu/ingredient auditing for instant gluten safety checks.",
+      "name": "GlutenShield Android App",
+      "description": "Native Android CameraX barcode and on-device OCR utility for fast Celiac checks.",
       "keywords": ["Android", "Kotlin", "CameraX", "On-Device OCR", "HealthTech"],
       "url": "./glutenshield/privacy.html",
       "linkLabel": "Privacy Policy"
     },
     {
-      "name": "Personal AI Cloud Hub & Companion App Suite",
-      "description": "An always-on personal AI command hub running on a lightweight cloud micro VM, wired via an asynchronous task bus to decoupled native Android apps for fitness telemetry, daily briefings, and household automation.",
+      "name": "Personal AI Cloud Hub",
+      "description": "Always-on GCP micro-VM task bus powering decoupled Android telemetry and home tools.",
       "keywords": ["Cloud Agents", "GCP", "Android", "Python", "Automation"],
       "url": "/#/blog",
       "linkLabel": "Read Architecture"
     },
     {
-      "name": "Quakers Track Coaches Corner",
-      "description": "Collaborating with Coach Matty Bennett on a dedicated analytics and fantasy draft dashboard for Moses Brown Track & XC, utilizing React, Python/Playwright automation, and GitHub Actions.",
+      "name": "Quakers Track Analytics",
+      "description": "High school track and XC analytics dashboard built with Python, Playwright, and React.",
       "keywords": ["React", "Analytics", "Athletics", "Playwright", "GitHub Actions"],
       "url": "/#/projects/quakers-track"
     },
     {
-      "name": "Murdoku — Logic Deduction Puzzle",
-      "description": "Interactive murder-mystery logic grid puzzle game built in React with instant constraint validation, multiple difficulty templates, and automatic LocalStorage state persistence.",
+      "name": "Murdoku Logic Grid",
+      "description": "Interactive 9x9 deduction puzzle with live constraint validation and local state.",
       "keywords": ["React", "Logic Puzzle", "LocalStorage", "Game Design"],
       "url": "/#/projects/murdoku"
     },
     {
       "name": "AI Story Studio",
-      "description": "Interactive family storytelling studio built for sparking creative kids' adventures with customizable characters, themes, and animated visual scenes.",
+      "description": "Interactive family storytelling app generating custom kids adventures and scenes.",
       "keywords": ["React", "Creative AI", "Family Tech", "Interactive UI"],
       "url": "/#/projects/story-time"
     },
     {
-      "name": "Clue Investigator Tool",
-      "description": "An advanced logic-based tracking tool for the board game Clue, featuring a custom deduction engine and real-time strategic probability analysis.",
+      "name": "Clue Deduction Engine",
+      "description": "Rule-of-3 board game deduction matrix with real-time card probability tracking.",
       "keywords": ["React", "Logic Engine", "Game Strategy", "Bootstrap"],
       "url": "/#/projects/clue"
     },
     {
-      "name": "Personal Portfolio & Interactive Hub",
-      "description": "A modern, responsive portfolio and family web application suite built with React and Vite, featuring automated CI/CD pipelines via GitHub Actions.",
+      "name": "Portfolio & Family Hub",
+      "description": "Responsive React and Vite portfolio and family app suite with automated CI.",
       "keywords": ["React", "Vite", "GitHub Actions", "Bootstrap"],
       "url": "https://github.com/drtootsie/drtootsie.github.io"
     }

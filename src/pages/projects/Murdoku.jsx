@@ -171,15 +171,18 @@ const Murdoku = () => {
     };
 
     return (
-      <div 
-        key={index} 
+      <button
+        type="button"
+        key={index}
         className={`grid-cell ${furnitureKey ? 'furniture' : ''} ${isConflict ? 'conflict' : ''} ${selectedChar === charId ? 'selected-pos' : ''}`}
         style={borderStyle}
+        disabled={Boolean(furnitureKey)}
+        aria-label={`Row ${r + 1}, Column ${c + 1}${furnitureKey ? `, ${furnitureKey}` : ''}${char ? `, ${char.name}` : ''}`}
         onClick={() => handleCellClick(index)}
       >
         {furnitureKey && <span className="furniture-icon">{FURNITURE_ICONS[furnitureKey]}</span>}
         {char && <span className="char-icon">{char.icon}</span>}
-      </div>
+      </button>
     );
   };
 
@@ -234,28 +237,36 @@ const Murdoku = () => {
       </Container>
 
       {/* Mobile Floating Controls */}
-      <div className="mobile-clue-trigger d-lg-none" onClick={() => setShowClueOverlay(true)}>
+      <button
+        type="button"
+        className="mobile-clue-trigger d-lg-none border-0 bg-transparent p-0"
+        aria-label={`View clues (${clueStatus.filter(s => s === 'valid').length} of ${template.clues.length} solved)`}
+        onClick={() => setShowClueOverlay(true)}
+      >
         <Badge bg="primary" className="p-3 rounded-circle shadow-lg">
           <div className="fs-3">📋</div>
           {clueStatus.filter(s => s === 'valid').length}/{template.clues.length}
         </Badge>
-      </div>
+      </button>
 
       <div className="mobile-bottom-controls d-lg-none">
         <div className="suspect-scroller">
           {CHARACTERS.map(char => (
-            <div 
+            <button
+              type="button"
               key={char.id}
+              aria-pressed={selectedChar === char.id}
+              aria-label={`Select ${char.name}`}
               className={`mobile-suspect-item ${selectedChar === char.id ? 'active bg-' + char.color : ''} ${board.indexOf(char.id) !== -1 ? 'placed' : ''}`}
               onClick={() => setSelectedChar(char.id)}
             >
               <div className="icon">{char.icon}</div>
               <div className="name">{char.name.split(' ').pop()}</div>
-            </div>
+            </button>
           ))}
         </div>
         <div className="action-row px-2 pb-2 d-flex gap-2">
-        <Button variant="danger" className="flex-grow-1 fw-bold" onClick={checkSolution}>ACCUSE 👨‍⚖️</Button>
+        <Button variant="danger" className="flex-grow-1 fw-bold" onClick={checkSolution}>Accuse</Button>
         <Button variant="outline-secondary" aria-label="Reset scene" onClick={resetBoard}>🔄</Button>
         </div>
         </div>

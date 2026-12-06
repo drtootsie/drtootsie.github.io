@@ -14,6 +14,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
   cursor: pointer;
   font-size: 2rem;
   transition: all 0.2s ease;
@@ -87,8 +90,9 @@
 }
 
 .mobile-suspect-item {
-  flex: 0 0 60px;
-  height: 60px;
+  flex: 0 0 68px;
+  min-height: 60px;
+  padding: 0.25rem;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -97,6 +101,8 @@
   border: 2px solid #eee;
   transition: all 0.2s;
   background: white;
+  color: #212529;
+  cursor: pointer;
 }
 
 .mobile-suspect-item.active {
@@ -115,7 +121,7 @@
 }
 
 .mobile-suspect-item .name {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: bold;
 }
 

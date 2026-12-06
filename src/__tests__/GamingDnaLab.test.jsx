@@ -60,7 +60,7 @@ describe('GamingDnaLab', () => {
     expect(within(grid).getAllByRole('article')).toHaveLength(1);
 
     // Clear filters restores full recommendation list
-    fireEvent.click(screen.getByRole('button', { name: /Clear Filters/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Reset Filters/i }));
     expect(synergyBtn.getAttribute('aria-pressed')).toBe('false');
     expect(within(document.querySelector('.gdna-rec-grid')).getAllByRole('article').length).toBe(
       gamingData.recommendations.length
@@ -114,7 +114,7 @@ describe('GamingDnaLab', () => {
     expect(initialRows.length).toBe(30);
 
     // Load more increases rendered count to 60
-    const loadMoreBtn = screen.getByRole('button', { name: /Load More Games/i });
+    const loadMoreBtn = screen.getByRole('button', { name: /Load 30 More/i });
     fireEvent.click(loadMoreBtn);
     expect(document.querySelectorAll('.gdna-lib-row').length).toBe(60);
 

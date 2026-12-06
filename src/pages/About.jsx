@@ -6,26 +6,26 @@ const aiPrinciples = [
   {
     id: 'ai-0',
     kicker: 'Context',
-    title: 'Load Only What the Task Needs',
-    text: 'Giant always-on prompt files waste context and make models less accurate. Loading domain notes, schemas, and tools only when a task actually needs them keeps runs fast and predictable.',
+    title: 'Load Context On Demand',
+    text: 'Loading domain schemas and tools only when needed keeps runs fast and accurate.',
   },
   {
     id: 'ai-1',
     kicker: 'Review & Tests',
-    title: 'Keep Guardrails in the Repo',
-    text: 'AI should speed up good engineering habits, not skip them. Putting architectural boundaries, regression tests, and WCAG accessibility checks in CI keeps generated code honest.',
+    title: 'Keep Guardrails in CI',
+    text: 'Repo tests, architectural boundaries, and WCAG checks keep AI-generated code honest.',
   },
   {
     id: 'ai-2',
     kicker: 'Cost & Speed',
-    title: 'Match the Model to the Job',
-    text: 'Most day-to-day triage, log checks, and small edits do not need a frontier reasoning model. Routing routine work to fast models and saving heavy models for hard architecture keeps latency and cost down.',
+    title: 'Route Models by Task',
+    text: 'Sending routine edits to fast models and heavy architecture to reasoning models cuts latency and cost.',
   },
   {
     id: 'ai-3',
     kicker: 'Background Runs',
-    title: 'Let Workflows Run Without Babysitting',
-    text: 'Good automation does not need someone watching a chat window. Scheduled jobs and background agents can check feeds, run test suites, and leave a short summary waiting for you.',
+    title: 'Run Workflows Unattended',
+    text: 'Scheduled jobs and background agents check feeds, run suites, and leave concise summaries.',
   },
 ];
 
@@ -176,7 +176,7 @@ const About = () => {
 
           <div className="text-center mt-4 pt-2">
             <Link to="/blog" className="exec-btn-secondary">
-              Read Detailed AI &amp; Architecture Notes →
+              Read Blog →
             </Link>
           </div>
         </div>

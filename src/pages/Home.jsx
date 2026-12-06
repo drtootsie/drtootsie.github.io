@@ -6,12 +6,12 @@ import blogPosts from '../data/posts.json';
 
 const CORE_SKILL_LIMIT = 5;
 const EXECUTIVE_PROJECT_NAMES = new Set([
-  'FHIR & Interop Regulatory Radar',
-  'AI-Augmented Engineering & Multi-Agent Workflows',
-  'CareFabric & CareConnect Interoperability Modernization',
-  'Personal AI Cloud Hub & Companion App Suite',
-  'GlutenShield — Celiac Safety Mobile App',
-  'Quakers Track Coaches Corner',
+  'FHIR Regulatory Radar',
+  'Multi-Agent AI Workflows',
+  'CareFabric & CareConnect',
+  'Personal AI Cloud Hub',
+  'GlutenShield Android App',
+  'Quakers Track Analytics',
 ]);
 
 const estimateReadMinutes = (content) => {
@@ -77,10 +77,9 @@ const Home = () => {
                 Senior Director of Engineering at Netsmart
               </p>
               <p className="exec-hero-summary">
-                I lead the US and India engineering teams behind{' '}
-                <strong>CareFabric</strong> and <strong>CareConnect</strong>. We run Netsmart&apos;s
-                shared AWS cloud infrastructure, national clinical data exchange (FHIR R4, TEFCA/QHIN,
-                Carequality), and practical AI developer tooling.
+                I lead US and India engineering teams running Netsmart&apos;s{' '}
+                <strong>CareFabric</strong> AWS cloud, <strong>CareConnect</strong> national clinical
+                exchange, and practical AI developer tooling.
               </p>
 
               <div className="exec-btn-row">
@@ -160,32 +159,22 @@ const Home = () => {
           <div className="exec-about-grid">
             <div className="exec-prose">
               <p>
-                At <strong>Netsmart</strong>, I run an organization of about 30 engineers, architects,
-                and engineering managers across the US and India. Together we own <strong>CareFabric</strong>,
-                the shared AWS services layer, and <strong>CareConnect</strong>, our national health
-                information exchange engine.
+                At <strong>Netsmart</strong>, I lead ~30 engineers, architects, and managers across
+                the US and India owning <strong>CareFabric</strong> (shared AWS services) and{' '}
+                <strong>CareConnect</strong> (national health information exchange).
               </p>
               <p>
-                Before Netsmart, I spent a decade at <strong>Cerner</strong>, starting as a platform
-                engineer and moving into international engineering management. Today my teams handle
-                synchronous clinical routing, Kafka/MSK event streaming, Master Patient Index (MPI),
-                Certified FHIR R4 APIs, and the first Designated QHIN built fully on AWS, handling{' '}
-                <strong>6.5B+ clinical queries a year</strong> across behavioral health, post-acute,
-                and acute care.
+                After a decade at <strong>Cerner</strong>, my teams now run Kafka/MSK streaming,
+                MPI, Certified FHIR R4 APIs, and the first Designated QHIN built fully on
+                AWS—handling <strong>6.5B+ clinical queries a year</strong>.
               </p>
               <p className="mb-0">
-                Outside of uptime and AWS cost discipline, I spend time building internal AI tooling
-                that actually holds up in production: MCP workflows, automated code review and test
-                gates, and model routing that takes repetitive diagnostic and PR-triage work off
-                engineers&apos; plates.
+                Beyond uptime and AWS FinOps, I build practical AI workflows—MCP specs, automated
+                test gates, and model routing—to cut diagnostic and PR-triage toil.
               </p>
             </div>
 
             <aside className="exec-glance-card" aria-label="Executive At a Glance">
-              <div className="exec-glance-item">
-                <div className="exec-glance-label">Current Role</div>
-                <div className="exec-glance-value">Senior Director of Engineering, Netsmart</div>
-              </div>
               <div className="exec-glance-item">
                 <div className="exec-glance-label">Platforms Owned</div>
                 <div className="exec-glance-value">CareFabric Cloud &amp; CareConnect Interop</div>
@@ -292,9 +281,6 @@ const Home = () => {
                         <span className="exec-card-kicker">
                           {project.keywords?.[0] || 'Engineering'}
                         </span>
-                        {project.linkLabel && (
-                          <span className="exec-pill">{project.linkLabel}</span>
-                        )}
                       </div>
                       <h3 className="exec-card-title">{project.name}</h3>
                       <p className="exec-card-desc">{project.description}</p>
@@ -302,7 +288,7 @@ const Home = () => {
 
                     <div>
                       <div className="d-flex flex-wrap gap-1 mb-3">
-                        {(project.keywords || []).map((kw) => (
+                        {(project.keywords || []).slice(0, 3).map((kw) => (
                           <span className="exec-pill" key={kw}>
                             {kw}
                           </span>
@@ -337,11 +323,11 @@ const Home = () => {
                 className="rounded-pill px-4 fw-semibold"
                 onClick={() => setShowAllProjects((prev) => !prev)}
               >
-                {showAllProjects ? 'Show Featured Highlights' : `Show All ${curatedProjects.length} Featured Builds`}
+                {showAllProjects ? 'Featured Only' : 'Show All Builds'}
               </Button>
             )}
             <Link to="/projects" className="btn btn-link fw-semibold text-decoration-none">
-              View Full Repository &amp; Labs Directory →
+              All Projects →
             </Link>
           </div>
         </div>
@@ -407,7 +393,7 @@ const Home = () => {
                           text={isOpen ? 'white' : 'dark'}
                           className="border rounded-pill px-3 py-2 fw-semibold"
                         >
-                          {isOpen ? 'Hide Details ▴' : `View Impact (${job.highlights.length}) ▾`}
+                          {isOpen ? 'Hide ▴' : 'Details ▾'}
                         </Badge>
                       )}
                     </div>
@@ -449,7 +435,7 @@ const Home = () => {
               </p>
             </div>
             <Link to="/blog" className="exec-btn-secondary py-2 px-3" style={{ fontSize: '0.9rem' }}>
-              View All {blogPosts.length} Articles →
+              All Articles →
             </Link>
           </div>
 

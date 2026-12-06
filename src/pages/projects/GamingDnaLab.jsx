@@ -69,8 +69,9 @@ function hasGamePassTag(rec) {
 const GamingDnaLab = () => {
   const [activeTab, setActiveTab] = useState('discovery');
   const [prefs, setPrefs] = useState(getInitialPrefs);
-  const [showGuardrails, setShowGuardrails] = useState(true);
+  const [showGuardrails, setShowGuardrails] = useState(false);
   const [showHiddenDrawer, setShowHiddenDrawer] = useState(false);
+  const [expandedRecs, setExpandedRecs] = useState({});
 
   // Discovery filters
   const [recSearch, setRecSearch] = useState('');
@@ -248,6 +249,10 @@ const GamingDnaLab = () => {
     setLibVisibleCount(LIBRARY_PAGE_SIZE);
   };
 
+  const toggleRecDetails = (slug) => {
+    setExpandedRecs((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
+
   const toggleWishlist = (slug) => {
     setPrefs((prev) => {
       const exists = prev.wishlisted.includes(slug);
@@ -401,12 +406,9 @@ const GamingDnaLab = () => {
           <div className="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
             <div>
               <span className="exec-eyebrow">Playtime-Weighted Taste Profile</span>
-              <h2 className="h4 fw-bold mb-1" style={{ color: '#0b2545' }}>
+              <h2 className="h4 fw-bold mb-0" style={{ color: '#0b2545' }}>
                 4 Core Gaming DNA Pillars
               </h2>
-              <p className="small gdna-subtle-text mb-0">
-                Click any pillar card to filter both Discovery Picks and your Lifetime Library.
-              </p>
             </div>
             {recPillar !== 'all' && (
               <Button
@@ -464,13 +466,16 @@ const GamingDnaLab = () => {
                   <div className="gdna-pillar-meta-block">
                     {Array.isArray(pillar.anchors) && pillar.anchors.length > 0 && (
                       <div className="mb-1">
-                        <strong>DNA Anchors:</strong> {pillar.anchors.join(' • ')}
+                        <strong>Anchors:</strong> {pillar.anchors.slice(0, 3).join(' • ')}
                       </div>
                     )}
                     {Array.isArray(pillar.top_titles) && pillar.top_titles.length > 0 && (
                       <div data-snapshot-mask>
                         <strong>Top Synced:</strong>{' '}
-                        {pillar.top_titles.map((t) => `${t.title} (${t.hours}h)`).join(' • ')}
+                        {pillar.top_titles
+                          .slice(0, 2)
+                          .map((t) => `${t.title} (${t.hours}h)`)
+                          .join(' • ')}
                       </div>
                     )}
                   </div>
@@ -665,7 +670,7 @@ const GamingDnaLab = () => {
                   </button>
                   {hasRecFilters && (
                     <Button variant="outline-primary" size="sm" onClick={clearRecFilters}>
-                      Clear Filters
+                      Reset Filters
                     </Button>
                   )}
                   <span className="ms-auto small fw-semibold gdna-subtle-text" data-snapshot-mask>
@@ -725,18 +730,22 @@ const GamingDnaLab = () => {
                     No curated picks match your active filters.
                   </p>
                   <Button variant="primary" size="sm" onClick={clearRecFilters}>
-                    Reset Discovery Filters
+                    Reset Filters
                   </Button>
                 </div>
               ) : (
                 <div className="gdna-rec-grid" data-snapshot-mask>
                   {filteredRecs.map((rec) => {
                     const isWishlisted = wishlistedSet.has(rec.slug);
+                    const isExpanded = Boolean(expandedRecs[rec.slug]);
                     const pillarMeta = PILLAR_META[rec.primary_pillar_id] || {
                       label: rec.primary_pillar_name,
                       badgeClass: 'gdna-badge-neutral',
                     };
                     const showGamePass = hasGamePassTag(rec);
+                    const hasInlineGamePass = (rec.platforms || []).some((p) =>
+                      p.toLowerCase().includes('game pass')
+                    );
                     return (
                       <article
                         key={rec.slug}
@@ -747,49 +756,53 @@ const GamingDnaLab = () => {
                           <span className="gdna-match-badge">{rec.match_pct}% Match</span>
                         </div>
 
-                        <div className="d-flex flex-wrap gap-1 mb-2">
-                          <span className={`gdna-badge ${pillarMeta.badgeClass}`}>
-                            <span aria-hidden="true">{rec.primary_pillar_icon}</span>
-                            <span>{pillarMeta.label}</span>
-                          </span>
-                          {(rec.platforms || []).map((plat) => (
-                            <span key={plat} className={`gdna-badge ${platformBadgeClass(plat)}`}>
-                              {plat}
-                            </span>
-                          ))}
-                          {showGamePass && (
-                            <span className="gdna-badge gdna-badge-gamepass">Game Pass</span>
-                          )}
-                          {rec.coop && (
-                            <span className="gdna-badge gdna-badge-neutral">2–4P Co-op</span>
-                          )}
+                        <div className="small fw-semibold gdna-subtle-text mb-1">
+                          {pillarMeta.label} &bull; {(rec.platforms || []).join(', ')}
+                          {showGamePass && !hasInlineGamePass ? ' • Game Pass' : ''}
+                          {rec.coop ? ' • 2–4P Co-op' : ''}
                         </div>
 
-                        <div className="gdna-price-row">
-                          <span className="gdna-sale-price">
+                        <div
+                          className="small gdna-subtle-text mb-3"
+                          style={{ fontVariantNumeric: 'tabular-nums' }}
+                        >
+                          <strong className="text-dark">
                             Typical Sale ${Number(rec.sale_typical_usd ?? rec.price_usd).toFixed(2)}
-                          </span>
+                          </strong>
                           {rec.sale_typical_usd < rec.price_usd && (
-                            <span className="gdna-msrp-price">
+                            <span className="ms-2 text-decoration-line-through">
                               ${Number(rec.price_usd).toFixed(2)} MSRP
                             </span>
                           )}
-                          <span className="ms-auto fw-semibold gdna-subtle-text">{rec.session}</span>
+                          {rec.session && <span> &bull; {rec.session}</span>}
                         </div>
 
-                        <p className="gdna-rec-copy">
-                          <strong>Why It Matches Your DNA:</strong> {rec.why_it_fits}
-                        </p>
-
-                        <p className="small gdna-subtle-text mb-2">
-                          <strong>DNA Anchors:</strong> {(rec.dna_matches || []).join(' • ')}
-                        </p>
-
-                        <div className="gdna-watchout-box">
-                          <strong>Pacing / Watch-Out:</strong> {rec.watch_out}
-                        </div>
+                        {isExpanded && (
+                          <div className="mb-3">
+                            <p className="gdna-rec-copy">{rec.why_it_fits}</p>
+                            {Array.isArray(rec.dna_matches) && rec.dna_matches.length > 0 && (
+                              <p className="small gdna-subtle-text mb-2">
+                                <strong>DNA Anchors:</strong> {rec.dna_matches.join(' • ')}
+                              </p>
+                            )}
+                            {rec.watch_out && (
+                              <div className="gdna-watchout-box mb-0">
+                                <strong>Watch-Out:</strong> {rec.watch_out}
+                              </div>
+                            )}
+                          </div>
+                        )}
 
                         <div className="gdna-rec-footer">
+                          <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            className="gdna-action-btn"
+                            onClick={() => toggleRecDetails(rec.slug)}
+                          >
+                            {isExpanded ? 'Hide details ▴' : 'Why it fits ▾'}
+                          </button>
+
                           <button
                             type="button"
                             aria-pressed={isWishlisted}
@@ -929,7 +942,7 @@ const GamingDnaLab = () => {
                   </span>
                   {hasLibFilters && (
                     <Button variant="outline-primary" size="sm" onClick={clearLibFilters}>
-                      Clear Library Filters
+                      Reset Filters
                     </Button>
                   )}
                 </div>
@@ -941,7 +954,7 @@ const GamingDnaLab = () => {
                     No synced games match your current search or filter.
                   </p>
                   <Button variant="primary" size="sm" onClick={clearLibFilters}>
-                    Reset Library Filters
+                    Reset Filters
                   </Button>
                 </div>
               ) : (
@@ -1014,7 +1027,7 @@ const GamingDnaLab = () => {
                         variant="outline-primary"
                         onClick={() => setLibVisibleCount((c) => c + LIBRARY_PAGE_SIZE)}
                       >
-                        Load More Games ({filteredGames.length - visibleGames.length} remaining)
+                        Load 30 More
                       </Button>
                     </div>
                   )}
@@ -1061,6 +1074,7 @@ const GamingDnaLab = () => {
               ) : (
                 <div className="gdna-rec-grid">
                   {wishlistedRecs.map((rec) => {
+                    const isExpanded = Boolean(expandedRecs[rec.slug]);
                     const pillarMeta = PILLAR_META[rec.primary_pillar_id] || {
                       label: rec.primary_pillar_name,
                       badgeClass: 'gdna-badge-neutral',
@@ -1075,33 +1089,37 @@ const GamingDnaLab = () => {
                           <span className="gdna-match-badge">{rec.match_pct}% Match</span>
                         </div>
 
-                        <div className="d-flex flex-wrap gap-1 mb-2">
-                          <span className={`gdna-badge ${pillarMeta.badgeClass}`}>
-                            <span aria-hidden="true">{rec.primary_pillar_icon}</span>
-                            <span>{pillarMeta.label}</span>
-                          </span>
-                          {(rec.platforms || []).map((plat) => (
-                            <span key={plat} className={`gdna-badge ${platformBadgeClass(plat)}`}>
-                              {plat}
-                            </span>
-                          ))}
+                        <div className="small fw-semibold gdna-subtle-text mb-1">
+                          {pillarMeta.label} &bull; {(rec.platforms || []).join(', ')}
                         </div>
 
-                        <div className="gdna-price-row">
-                          <span className="gdna-sale-price">
+                        <div
+                          className="small gdna-subtle-text mb-3"
+                          style={{ fontVariantNumeric: 'tabular-nums' }}
+                        >
+                          <strong className="text-dark">
                             Typical Sale ${Number(rec.sale_typical_usd ?? rec.price_usd).toFixed(2)}
-                          </span>
+                          </strong>
                           {rec.sale_typical_usd < rec.price_usd && (
-                            <span className="gdna-msrp-price">
+                            <span className="ms-2 text-decoration-line-through">
                               ${Number(rec.price_usd).toFixed(2)} MSRP
                             </span>
                           )}
-                          <span className="ms-auto fw-semibold gdna-subtle-text">{rec.session}</span>
+                          {rec.session && <span> &bull; {rec.session}</span>}
                         </div>
 
-                        <p className="gdna-rec-copy">{rec.why_it_fits}</p>
+                        {isExpanded && <p className="gdna-rec-copy">{rec.why_it_fits}</p>}
 
                         <div className="gdna-rec-footer">
+                          <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            className="gdna-action-btn"
+                            onClick={() => toggleRecDetails(rec.slug)}
+                          >
+                            {isExpanded ? 'Hide details ▴' : 'Why it fits ▾'}
+                          </button>
+
                           <button
                             type="button"
                             className="gdna-action-btn"

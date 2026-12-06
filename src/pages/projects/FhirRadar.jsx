@@ -97,9 +97,8 @@ const FhirRadar = () => {
           </div>
 
           <p className="exec-page-lead">
-            Automated public intelligence across ASTP/ONC, CMS, SAMHSA, OCR, HL7 FHIR IGs, and TEFCA
-            QHINs. Click any regulation below for system sequence diagrams, certification rules,
-            XDR/CDS Hooks integrations, and architectural comparisons.
+            Automated public intelligence tracking ASTP/ONC, CMS, SAMHSA, HL7 FHIR, and TEFCA
+            QHINs.
           </p>
 
           <div className="exec-metrics-grid">
@@ -229,10 +228,6 @@ const FhirRadar = () => {
             <h2 className="h4 fw-bold mb-0 fhir-navy-heading">
               Tracked FHIR &amp; Interoperability Regulations ({filteredRequirements.length})
             </h2>
-            <span className="small fhir-subtle-text">
-              Click any regulation card for workflow diagrams, certification criteria &amp; Jira AC
-              export
-            </span>
           </div>
 
           {filteredRequirements.length === 0 ? (
@@ -255,8 +250,7 @@ const FhirRadar = () => {
               {filteredRequirements.map((req) => {
                 const meta = URGENCY_META[req.urgency] || URGENCY_META.watch;
                 const dueDates = req.due_dates || [];
-                const resourceCount = (req.engineering_impact?.fhir_resources || []).length;
-                const integrationCount = (req.impacted_integrations || []).length;
+                const nextMilestone = dueDates[0];
 
                 return (
                   <Link
@@ -265,57 +259,41 @@ const FhirRadar = () => {
                     className={`fhir-req-tile urgency-${req.urgency || 'watch'}`}
                   >
                     <div>
-                      {/* Top Metadata Badges */}
+                      {/* Layer 1: Kicker + 1 Countdown Pill */}
                       <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                        <div className="d-flex flex-wrap align-items-center gap-1">
-                          <Badge bg={meta.bg}>{req.code}</Badge>
-                          <Badge bg="dark">{req.agency}</Badge>
-                        </div>
-                        <Badge bg="light" text="dark" className="border" data-snapshot-mask>
+                        <span className="fhir-kicker-label">
+                          {req.code} &bull; {req.agency}
+                        </span>
+                        <Badge bg={meta.bg} data-snapshot-mask>
                           {formatCountdown(req)}
                         </Badge>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="h5 fw-bold fhir-navy-heading mb-0">{req.title}</h3>
-
-                      {/* Tweet-Length Summary of Purpose */}
-                      <p className="fhir-tile-tweet">
+                      {/* Layer 2: Title + 1-line Summary */}
+                      <h3 className="h5 fw-bold fhir-navy-heading mb-1">{req.title}</h3>
+                      <p className="fhir-tile-tweet mb-3">
                         {req.tweet_summary || req.executive_summary}
                       </p>
-
-                      {/* Due Dates Box */}
-                      <div className="fhir-due-box">
-                        <div className="fhir-due-box-label">Key Due Date(s)</div>
-                        {dueDates.length > 0 ? (
-                          <ul className="fhir-due-list">
-                            {dueDates.map((d) => (
-                              <li key={`${req.id}-${d.date}`} className="fhir-due-item">
-                                <span className={`fhir-due-date-pill ${statusClass(d.status)}`}>
-                                  {d.date}
-                                </span>
-                                <span>{d.milestone}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <div className="small text-dark">{req.deadline_label}</div>
-                        )}
-                      </div>
                     </div>
 
-                    {/* Card Footer: Deep-Dive Preview Chips & CTA */}
+                    {/* Layer 3: Next Milestone + Inspect CTA */}
                     <div className="fhir-tile-footer">
-                      <div className="d-flex flex-wrap align-items-center gap-1">
-                        {req.highlight_badge && (
-                          <span className="fhir-protocol-pill">{req.highlight_badge}</span>
+                      <div className="fhir-due-item">
+                        {nextMilestone ? (
+                          <>
+                            <span
+                              className={`fhir-due-date-pill ${statusClass(nextMilestone.status)}`}
+                            >
+                              {nextMilestone.date}
+                            </span>
+                            <span>{nextMilestone.milestone}</span>
+                          </>
+                        ) : (
+                          <span>{req.deadline_label}</span>
                         )}
-                        <span className="fhir-code-chip">
-                          {resourceCount} FHIR &bull; {integrationCount} Integrations
-                        </span>
                       </div>
                       <span className="fhir-tile-cta" aria-hidden="true">
-                        Deep Dive &amp; Diagram &rarr;
+                        Inspect &rarr;
                       </span>
                     </div>
                   </Link>

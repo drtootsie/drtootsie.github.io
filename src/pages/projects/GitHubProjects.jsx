@@ -4,58 +4,58 @@ import { Link } from 'react-router-dom';
 
 const PLATFORM_PROJECTS = [
   {
-    name: 'FHIR & Interop Regulatory Radar',
+    name: 'FHIR Regulatory Radar',
     category: 'Healthcare Interoperability',
     status: 'Live App',
     description:
-      'Automated regulatory intelligence cockpit tracking ASTP/ONC (HTI-4/HTI-5), CMS-0057-F Prior Auth, 42 CFR Part 2/DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH with live Federal Register & Inferno feeds and one-click Jira AC export.',
+      'Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.',
     internalTo: '/projects/fhir-radar',
     ctaLabel: 'Open Live Radar',
     tech: ['FHIR R4', 'TEFCA / QHIN', 'CMS-0057-F', '42 CFR Part 2', 'React', 'Python'],
   },
   {
-    name: 'drtootsie.github.io',
+    name: 'Personal Portfolio Site',
     category: 'Site & Telemetry',
     status: 'Public Repo',
     description:
-      'This site: FHIR Regulatory Radar, Garmin Endurance Lab, Gaming DNA Lab, Playwright WCAG 2.1 AA gates, and weekend React builds.',
+      'React site hosting FHIR Radar, Endurance Lab, Gaming DNA, and WCAG gates.',
     url: 'https://github.com/drtootsie/drtootsie.github.io',
     tech: ['React', 'Vite', 'Bootstrap', 'Vitest', 'Playwright', 'axe-core'],
   },
   {
-    name: 'turn-based-besties',
+    name: 'Turn-Based Besties Hub',
     category: 'Automated Media Pipeline',
     status: 'Public Repo',
     description:
-      'Official podcast companion hub for Turn-Based Besties featuring daily GitHub Actions RSS ingestion, episode search, and automated Playwright end-to-end verification.',
+      'Podcast companion with daily GitHub Actions RSS sync and Playwright checks.',
     url: 'https://github.com/turnbasedbesties/turn-based-besties',
     liveUrl: 'https://turnbasedbesties.github.io/turn-based-besties/',
     tech: ['React', 'Vite', 'GitHub Actions', 'RSS Automation', 'Playwright'],
   },
   {
-    name: 'GlutenShield — Celiac Safety Mobile App',
+    name: 'GlutenShield Android App',
     category: 'Android & OCR',
     status: 'Android Build',
     description:
-      'Native Android utility for Celiac safety combining CameraX barcode scanning, on-device ML Kit OCR, and ingredient auditing.',
+      'Native Kotlin app with CameraX barcode scanning and on-device OCR for Celiac safety.',
     liveUrl: './glutenshield/privacy.html',
     liveLabel: 'Privacy & App Overview',
     tech: ['Kotlin', 'Jetpack Compose', 'CameraX', 'ML Kit OCR', 'Android'],
   },
   {
-    name: 'antigravity-bedtime-bridge',
+    name: 'Bedtime Bridge App',
     category: 'Mobile & Cloud Telemetry',
     status: 'Private Repo',
     description:
-      'Android sleep & morning circadian telemetry companion app featuring zero-network synthesized wake audio, physical barcode wake missions, and automated JUnit + APK CI.',
+      'Android circadian wake companion with synthesized audio, barcode missions, and APK CI.',
     tech: ['Kotlin', 'Jetpack Compose', 'Coroutines', 'GitHub Actions'],
   },
   {
-    name: 'monarch-view-poa',
+    name: 'Monarch View POA',
     category: 'Community Web Platform',
     status: 'Prototype',
     description:
-      'Community-first neighborhood POA portal with resident FAQs, architectural review workflows, neighborhood bulletins, and an authenticated board administration suite.',
+      'Community-first neighborhood portal with resident FAQs, ARC workflows, and board tools.',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
   },
 ];
@@ -65,15 +65,15 @@ const INTERACTIVE_LABS = [
     name: 'Endurance Telemetry Lab',
     category: 'Biometrics & Training Load',
     description:
-      'Sanitized Garmin & Health Connect performance cockpit modeling VO2 Max, ACWR tendon load, 80/20 intensity balance, and Sub-2:00 Half Marathon pacing.',
+      'Sanitized Garmin performance cockpit modeling VO2 Max, ACWR load, and half-marathon pacing.',
     to: '/projects/endurance-lab',
     tech: ['Garmin Telemetry', 'SVG Charts', 'ACWR Modeling'],
   },
   {
-    name: 'Gaming DNA & Discovery Lab',
+    name: 'Gaming DNA Lab',
     category: 'Cross-Platform Telemetry & Recs',
     description:
-      '505+ synced Nintendo & Xbox titles, playtime-weighted DNA pillars, and a 60-title curated discovery engine with anti-bloat guardrails.',
+      '505+ synced Nintendo and Xbox titles paired with an anti-bloat discovery engine.',
     to: '/projects/gaming-dna',
     tech: ['Nintendo & Xbox Sync', 'Recommendation Engine', 'React'],
   },
@@ -81,7 +81,7 @@ const INTERACTIVE_LABS = [
     name: 'Quakers Track Analytics',
     category: 'Sports Analytics',
     description:
-      'Automated track & cross-country analytics dashboard built with Coach Matty Bennett using Python scrapers, GitHub Actions, and React.',
+      'Automated high school track and XC dashboard powered by Python and React.',
     to: '/projects/quakers-track',
     tech: ['Python', 'Playwright', 'React', 'Analytics'],
   },
@@ -89,7 +89,7 @@ const INTERACTIVE_LABS = [
     name: 'Murdoku Logic Grid',
     category: 'Constraint Solver',
     description:
-      'Interactive 9×9 deduction puzzle engine with real-time rule validation, multiple mystery templates, and persistent state.',
+      'Interactive 9×9 deduction puzzle with real-time rule validation and mystery templates.',
     to: '/projects/murdoku',
     tech: ['React', 'Constraint Logic', 'State Persistence'],
   },
@@ -97,23 +97,23 @@ const INTERACTIVE_LABS = [
     name: 'Clue Deduction Engine',
     category: 'Probability & Inference',
     description:
-      'Multi-player Rule-of-3 inference matrix and turn logger that automatically deduces hidden cards and envelope probabilities.',
+      'Multi-player Rule-of-3 inference matrix deducing hidden cards and envelope probabilities.',
     to: '/projects/clue',
     tech: ['Inference Matrix', 'Vitest', 'React'],
   },
   {
-    name: 'ebook-scout & Playlist Converter',
+    name: 'Media & Playlist Tools',
     category: 'API Integrations',
     description:
-      'Lightweight media utilities integrating Gutendex/Open Library APIs for e-book discovery and parsing music playlists into instant YouTube Music links.',
+      'Utilities for Gutendex e-book discovery and converting playlists to YouTube Music.',
     to: '/projects/convert',
     tech: ['Python', 'REST APIs', 'React'],
   },
   {
-    name: 'Family Hub & AI Story Studio',
+    name: 'Family Story Studio',
     category: 'Creative Family Apps',
     description:
-      'Kid-friendly interactive story generator, puzzle games, and 100% gluten-free mocktail recipe explorer built for family evenings.',
+      'Kid-friendly story generator, mini-games, and gluten-free mocktail recipe explorer.',
     to: '/hub',
     tech: ['Creative AI', 'Interactive UI', 'React'],
   },

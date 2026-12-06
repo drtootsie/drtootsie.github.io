@@ -77,7 +77,7 @@ const MosesBrownTrack = () => {
             </div>
             <div className="tile-body">
               <div className="tile-kpi-sm" style={{ fontSize: '1.15rem' }}>{selectedMeet}</div>
-              <div className="tile-detail">Switch tabs below to inspect meet-by-meet results &amp; records</div>
+              <div className="tile-detail">Meet-by-meet results &amp; season records</div>
             </div>
             <div className="tile-footer"><span className="tile-label">Moses Brown Quakers</span></div>
           </LiveTile>

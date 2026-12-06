@@ -114,7 +114,7 @@ const PlaylistConverter = () => {
                     onClick={convertToYouTube} 
                     disabled={isConverting}
                   >
-                    {isConverting ? <Spinner animation="border" size="sm" className="me-2" /> : '🚀 GENERATE YOUTUBE MUSIC LINKS'}
+                    {isConverting ? <Spinner animation="border" size="sm" className="me-2" /> : 'Convert Playlist'}
                   </Button>
                 </div>
               )}

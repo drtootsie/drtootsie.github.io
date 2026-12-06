@@ -214,14 +214,14 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [button] Payer & Prior Auth
     [button] Human Services & SDOH
     <h2> Tracked FHIR & Interoperability Regulations (<NUM>)
-    [link] CMS-<NUM>-F CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Replaces fax-and-portal prior auth chaos with real-time in-EHR CDS Hooks + FHIR APIs (CRD/DTR/PAS), 72h urgent / <METRIC> standard payer SLAs, and automated clinical data exchange between patients, providers, and payers. Key Due Date(s) <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons <DATE> First public annual prior-authorization metrics report published by payers <DATE> All <NUM> Payer FHIR R4 APIs live (Patient, Provider, Payer-to-Payer, Prior Auth) CY <NUM> MIPS & Promoting Interoperability ePA electronic attestation begins for providers CDS Hooks + PAS Workflow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/cms-0057-f
-    [link] ASTP/ONC HTI-<NUM> ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Cuts <NUM> legacy EHR certification checkboxes to reduce compliance drag while locking in all <NUM> core FHIR R4 API, USCDI, electronic prior auth, RTPB, and Information Blocking requirements. Key Due Date(s) <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) <DATE> Streamlined ONC Health IT Certification baseline & Real-World Testing cycle phase-in Annual SVAP Ongoing voluntary advancement to newer US Core & USCDI versions under <NUM> preserved criteria <NUM> Core FHIR Criteria Preserved <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/hti-5-final
-    [link] <NUM> CFR Part <NUM> OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns Substance Use Disorder (SUD) privacy with HIPAA so one patient consent unlocks whole-person Treatment/Payment/Ops exchange—while enforcing strict DS4P tagging, counseling-note separation, and OCR penalties. Key Due Date(s) <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date <DATE> Mandatory compliance deadline: Single TPO consent, HIPAA breach notice & OCR civil enforcement Ongoing <NUM>+ Continuous OCR complaint audits, Notice of Privacy Practices updates, and DS4P segmentation Single TPO Consent + DS4P <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/part-2-hipaa-2026
-    [link] TEFCA QTF / FHIR ASTP/ONC / RCE [MASKED] TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution Upgrades nationwide TEFCA exchange from heavy C-CDA document dumps to granular FHIR R4 queries across QHINs—using UDAP trust certificates and the RCE Directory so you connect once instead of managing thousands of bilateral OAuth/BAA links. Key Due Date(s) <NUM>–<NUM> QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs Q4 <NUM> – Q2 <NUM> Expanded Treatment, Individual Access (IAS) & Health Care Operations FHIR queries <DATE> Broad QHIN-to-QHIN Facilitated FHIR maturity target alongside IHE XCA coexistence Facilitated vs. Standard FHIR <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/tefca-facilitated-fhir
-    [link] HL7 PACIO / IMPACT HL7 / CMS [MASKED] HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI) Replaces <NUM>-page hospital discharge faxes with structured FHIR R4 Transitions of Care, MDS/OASIS cognitive & mobility scores (PFE), and Advance Directives (ADI) built specifically for SNF, home health, and hospice. Key Due Date(s) <NUM>–<NUM> HL7 PACIO Transitions of Care (ToC STU <NUM>), PFE STU <NUM> & ADI STU <NUM> published <NUM>–<NUM> CMS IMPACT Act & HL7 Connectathon multi-EHR acute-to-LTPAC adoption wave Ongoing SVAP Alignment with USCDI v4/v5 Functional Status, Mobility & Advance Directive data elements PACIO ToC + 360X Workflow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/pacio-post-acute
-    [link] USCDI+ BH / BHIT ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Extends federal USCDI with dedicated Behavioral Health FHIR profiles (PHQ-<NUM>/GAD-<NUM>/AUDIT-C, crisis safety plans, SUD episodes) so CCBHCs and behavioral EHRs integrate seamlessly with physical care. Key Due Date(s) <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset <NUM>–<NUM> Multi-state CCBHC, Medicaid & HL7 FHIR Behavioral Health Profiles IG pilots <DATE> Target synthesis into federal voluntary BH certification criteria & state Medicaid RFPs CCBHC & Crisis Handoff Flow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/uscdi-plus-bh
-    [link] ASTP/ONC HTI-<NUM> ASTP/ONC [MASKED] HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth Brings real-time drug co-pay & formulary checks (RTPB), modern NCPDP SCRIPT <NUM> e-prescribing, and electronic Prior Auth directly into the EHR—stopping pharmacy counter sticker shock and med abandonment. Key Due Date(s) <NUM> ASTP/ONC HTI-<NUM> Final Rule published (NCPDP SCRIPT <NUM>, RTPB v13 & ePA criteria) <DATE> Explicitly preserved intact by HTI-<NUM> Final Rule (zero rollback on ePA/RTPB/eRx) <DATE> Rolling ONC Health IT Certification transition deadline for updated eRx/RTPB/ePA modules Point-of-Prescribing RTPB + ePA <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/hti-4-epa
-    [link] US Core / USCDI v4–v5 HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals Expands the federal FHIR baseline with SDOH screenings, Functional & Disability Status, Care Goals, and granular SMART v2 scopes—turning community & human services data into computable healthcare assets. Key Due Date(s) <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Annual SVAP (<NUM>–<NUM>) Voluntary SVAP advancement to USCDI v4/v5 & HL7 US Core v7/v8 (SDOH, Functional & Disability Status) Ongoing Annual ASTP/ONC USCDI updates expanding whole-person, SDOH & AI-ready clinical baselines SMART v2 Granular SDOH Flow <NUM> FHIR • <NUM> Integrations Deep Dive & Diagram → -> /projects/fhir-radar/us-core-uscdi
+    [link] CMS-<NUM>-F • CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Replaces fax-and-portal prior auth chaos with real-time in-EHR CDS Hooks + FHIR APIs (CRD/DTR/PAS), 72h urgent / <METRIC> standard payer SLAs, and automated clinical data exchange between patients, providers, and payers. <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons Inspect → -> /projects/fhir-radar/cms-0057-f
+    [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Cuts <NUM> legacy EHR certification checkboxes to reduce compliance drag while locking in all <NUM> core FHIR R4 API, USCDI, electronic prior auth, RTPB, and Information Blocking requirements. <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) Inspect → -> /projects/fhir-radar/hti-5-final
+    [link] <NUM> CFR Part <NUM> • OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns Substance Use Disorder (SUD) privacy with HIPAA so one patient consent unlocks whole-person Treatment/Payment/Ops exchange—while enforcing strict DS4P tagging, counseling-note separation, and OCR penalties. <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date Inspect → -> /projects/fhir-radar/part-2-hipaa-2026
+    [link] TEFCA QTF / FHIR • ASTP/ONC / RCE [MASKED] TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution Upgrades nationwide TEFCA exchange from heavy C-CDA document dumps to granular FHIR R4 queries across QHINs—using UDAP trust certificates and the RCE Directory so you connect once instead of managing thousands of bilateral OAuth/BAA links. <NUM>–<NUM> QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs Inspect → -> /projects/fhir-radar/tefca-facilitated-fhir
+    [link] HL7 PACIO / IMPACT • HL7 / CMS [MASKED] HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI) Replaces <NUM>-page hospital discharge faxes with structured FHIR R4 Transitions of Care, MDS/OASIS cognitive & mobility scores (PFE), and Advance Directives (ADI) built specifically for SNF, home health, and hospice. <NUM>–<NUM> HL7 PACIO Transitions of Care (ToC STU <NUM>), PFE STU <NUM> & ADI STU <NUM> published Inspect → -> /projects/fhir-radar/pacio-post-acute
+    [link] USCDI+ BH / BHIT • ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Extends federal USCDI with dedicated Behavioral Health FHIR profiles (PHQ-<NUM>/GAD-<NUM>/AUDIT-C, crisis safety plans, SUD episodes) so CCBHCs and behavioral EHRs integrate seamlessly with physical care. <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset Inspect → -> /projects/fhir-radar/uscdi-plus-bh
+    [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth Brings real-time drug co-pay & formulary checks (RTPB), modern NCPDP SCRIPT <NUM> e-prescribing, and electronic Prior Auth directly into the EHR—stopping pharmacy counter sticker shock and med abandonment. <NUM> ASTP/ONC HTI-<NUM> Final Rule published (NCPDP SCRIPT <NUM>, RTPB v13 & ePA criteria) Inspect → -> /projects/fhir-radar/hti-4-epa
+    [link] US Core / USCDI v4–v5 • HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals Expands the federal FHIR baseline with SDOH screenings, Functional & Disability Status, Care Goals, and granular SMART v2 scopes—turning community & human services data into computable healthcare assets. <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Inspect → -> /projects/fhir-radar/us-core-uscdi
   </section>
   <section label="Strategic Positioning and Live Feeds">
     <h2> Strategic Market Positioning Pillars
@@ -259,11 +259,11 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   </section>
   <section label="Gaming DNA Pillars">
     <h2> <NUM> Core Gaming DNA Pillars
-    [button] 🌟 Nintendo Craft & Timed Hits [MASKED] [MASKED] Handcrafted dense worlds, active timed-hit combat, clever puzzle-box dungeons, witty writing. DNA Anchors: Paper Mario: The Thousand-Year Door • Pikmin <NUM> • The Legend of Zelda: Link&#x27;s Awakening • Cadence of Hyrule [MASKED]
-    [button] ⚡ Kinetic <NUM> FPS Flow [MASKED] [MASKED] Razor-sharp <NUM> FPS movement, instant dodge-roll i-frames, aggressive parry counters, zero sluggishness. DNA Anchors: Dead Cells • Metroid Dread • Halo • Left <NUM> Dead [MASKED]
-    [button] 🎲 Synergy Dungeon Crawlers [MASKED] [MASKED] Room-by-room dungeon clearing, wild item/relic stacking, manual aim/melee skill, zero fluff. DNA Anchors: Enter the Gungeon • The Binding of Isaac: Rebirth • UnderMine • Wizard of Legend • Cult of the Lamb [MASKED]
-    [button] 🏈 Pure On-Field Arcade Sports [MASKED] [MASKED] <NUM>% on-the-field/ice action, manual hitting & passing, fast <NUM>–<METRIC> matches, zero GM spreadsheets. DNA Anchors: Super Blood Hockey • Retro Bowl [MASKED]
-    [button] Hide Guardrails
+    [button] 🌟 Nintendo Craft & Timed Hits [MASKED] [MASKED] Handcrafted dense worlds, active timed-hit combat, clever puzzle-box dungeons, witty writing. Anchors: Paper Mario: The Thousand-Year Door • Pikmin <NUM> • The Legend of Zelda: Link&#x27;s Awakening [MASKED]
+    [button] ⚡ Kinetic <NUM> FPS Flow [MASKED] [MASKED] Razor-sharp <NUM> FPS movement, instant dodge-roll i-frames, aggressive parry counters, zero sluggishness. Anchors: Dead Cells • Metroid Dread • Halo [MASKED]
+    [button] 🎲 Synergy Dungeon Crawlers [MASKED] [MASKED] Room-by-room dungeon clearing, wild item/relic stacking, manual aim/melee skill, zero fluff. Anchors: Enter the Gungeon • The Binding of Isaac: Rebirth • UnderMine [MASKED]
+    [button] 🏈 Pure On-Field Arcade Sports [MASKED] [MASKED] <NUM>% on-the-field/ice action, manual hitting & passing, fast <NUM>–<METRIC> matches, zero GM spreadsheets. Anchors: Super Blood Hockey • Retro Bowl [MASKED]
+    [button] Show Guardrails
   </section>
   <section label="Interactive Gaming Workspace">
     [tab] 🎯 Discovery Picks [MASKED]
@@ -641,10 +641,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Context
                 </div>
                 <h3 class="exec-card-title">
-                  Load Only What the Task Needs
+                  Load Context On Demand
                 </h3>
                 <p class="exec-card-desc mb-0">
-                  Giant always-on prompt files waste context and make models less accurate. Loading domain notes, schemas, and tools only when a task actually needs them keeps runs fast and predictable.
+                  Loading domain schemas and tools only when needed keeps runs fast and accurate.
                 </p>
               </div>
             </div>
@@ -656,10 +656,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Review &amp; Tests
                 </div>
                 <h3 class="exec-card-title">
-                  Keep Guardrails in the Repo
+                  Keep Guardrails in CI
                 </h3>
                 <p class="exec-card-desc mb-0">
-                  AI should speed up good engineering habits, not skip them. Putting architectural boundaries, regression tests, and WCAG accessibility checks in CI keeps generated code honest.
+                  Repo tests, architectural boundaries, and WCAG checks keep AI-generated code honest.
                 </p>
               </div>
             </div>
@@ -671,10 +671,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Cost &amp; Speed
                 </div>
                 <h3 class="exec-card-title">
-                  Match the Model to the Job
+                  Route Models by Task
                 </h3>
                 <p class="exec-card-desc mb-0">
-                  Most day-to-day triage, log checks, and small edits do not need a frontier reasoning model. Routing routine work to fast models and saving heavy models for hard architecture keeps latency and cost down.
+                  Sending routine edits to fast models and heavy architecture to reasoning models cuts latency and cost.
                 </p>
               </div>
             </div>
@@ -686,10 +686,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Background Runs
                 </div>
                 <h3 class="exec-card-title">
-                  Let Workflows Run Without Babysitting
+                  Run Workflows Unattended
                 </h3>
                 <p class="exec-card-desc mb-0">
-                  Good automation does not need someone watching a chat window. Scheduled jobs and background agents can check feeds, run test suites, and leave a short summary waiting for you.
+                  Scheduled jobs and background agents check feeds, run suites, and leave concise summaries.
                 </p>
               </div>
             </div>
@@ -697,7 +697,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </div>
         <div class="text-center mt-4 pt-2">
           <a class="exec-btn-secondary" href="/blog" data-discover="true">
-            Read Detailed AI &amp; Architecture Notes →
+            Read Blog →
           </a>
         </div>
       </div>
@@ -2440,10 +2440,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  FHIR &amp; Interop Regulatory Radar
+                  FHIR Regulatory Radar
                 </h3>
                 <p class="exec-card-desc">
-                  Automated regulatory intelligence cockpit tracking ASTP/ONC (HTI-4/HTI-5), CMS-0057-F Prior Auth, 42 CFR Part 2/DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH with live Federal Register &amp; Inferno feeds and one-click Jira AC export.
+                  Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.
                 </p>
               </div>
               <div>
@@ -2487,10 +2487,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  drtootsie.github.io
+                  Personal Portfolio Site
                 </h3>
                 <p class="exec-card-desc">
-                  This site: FHIR Regulatory Radar, Garmin Endurance Lab, Gaming DNA Lab, Playwright WCAG 2.1 AA gates, and weekend React builds.
+                  React site hosting FHIR Radar, Endurance Lab, Gaming DNA, and WCAG gates.
                 </p>
               </div>
               <div>
@@ -2534,10 +2534,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  turn-based-besties
+                  Turn-Based Besties Hub
                 </h3>
                 <p class="exec-card-desc">
-                  Official podcast companion hub for Turn-Based Besties featuring daily GitHub Actions RSS ingestion, episode search, and automated Playwright end-to-end verification.
+                  Podcast companion with daily GitHub Actions RSS sync and Playwright checks.
                 </p>
               </div>
               <div>
@@ -2581,10 +2581,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  GlutenShield — Celiac Safety Mobile App
+                  GlutenShield Android App
                 </h3>
                 <p class="exec-card-desc">
-                  Native Android utility for Celiac safety combining CameraX barcode scanning, on-device ML Kit OCR, and ingredient auditing.
+                  Native Kotlin app with CameraX barcode scanning and on-device OCR for Celiac safety.
                 </p>
               </div>
               <div>
@@ -2625,10 +2625,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  antigravity-bedtime-bridge
+                  Bedtime Bridge App
                 </h3>
                 <p class="exec-card-desc">
-                  Android sleep &amp; morning circadian telemetry companion app featuring zero-network synthesized wake audio, physical barcode wake missions, and automated JUnit + APK CI.
+                  Android circadian wake companion with synthesized audio, barcode missions, and APK CI.
                 </p>
               </div>
               <div>
@@ -2666,10 +2666,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  monarch-view-poa
+                  Monarch View POA
                 </h3>
                 <p class="exec-card-desc">
-                  Community-first neighborhood POA portal with resident FAQs, architectural review workflows, neighborhood bulletins, and an authenticated board administration suite.
+                  Community-first neighborhood portal with resident FAQs, ARC workflows, and board tools.
                 </p>
               </div>
               <div>
@@ -2718,7 +2718,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Endurance Telemetry Lab
                 </h3>
                 <p class="exec-card-desc">
-                  Sanitized Garmin &amp; Health Connect performance cockpit modeling VO2 Max, ACWR tendon load, 80/20 intensity balance, and Sub-2:00 Half Marathon pacing.
+                  Sanitized Garmin performance cockpit modeling VO2 Max, ACWR load, and half-marathon pacing.
                 </p>
               </div>
               <div>
@@ -2746,10 +2746,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Cross-Platform Telemetry &amp; Recs
                 </span>
                 <h3 class="exec-card-title">
-                  Gaming DNA &amp; Discovery Lab
+                  Gaming DNA Lab
                 </h3>
                 <p class="exec-card-desc">
-                  505+ synced Nintendo &amp; Xbox titles, playtime-weighted DNA pillars, and a 60-title curated discovery engine with anti-bloat guardrails.
+                  505+ synced Nintendo and Xbox titles paired with an anti-bloat discovery engine.
                 </p>
               </div>
               <div>
@@ -2780,7 +2780,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Quakers Track Analytics
                 </h3>
                 <p class="exec-card-desc">
-                  Automated track &amp; cross-country analytics dashboard built with Coach Matty Bennett using Python scrapers, GitHub Actions, and React.
+                  Automated high school track and XC dashboard powered by Python and React.
                 </p>
               </div>
               <div>
@@ -2814,7 +2814,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Murdoku Logic Grid
                 </h3>
                 <p class="exec-card-desc">
-                  Interactive 9×9 deduction puzzle engine with real-time rule validation, multiple mystery templates, and persistent state.
+                  Interactive 9×9 deduction puzzle with real-time rule validation and mystery templates.
                 </p>
               </div>
               <div>
@@ -2845,7 +2845,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Clue Deduction Engine
                 </h3>
                 <p class="exec-card-desc">
-                  Multi-player Rule-of-3 inference matrix and turn logger that automatically deduces hidden cards and envelope probabilities.
+                  Multi-player Rule-of-3 inference matrix deducing hidden cards and envelope probabilities.
                 </p>
               </div>
               <div>
@@ -2873,10 +2873,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   API Integrations
                 </span>
                 <h3 class="exec-card-title">
-                  ebook-scout &amp; Playlist Converter
+                  Media &amp; Playlist Tools
                 </h3>
                 <p class="exec-card-desc">
-                  Lightweight media utilities integrating Gutendex/Open Library APIs for e-book discovery and parsing music playlists into instant YouTube Music links.
+                  Utilities for Gutendex e-book discovery and converting playlists to YouTube Music.
                 </p>
               </div>
               <div>
@@ -2904,10 +2904,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Creative Family Apps
                 </span>
                 <h3 class="exec-card-title">
-                  Family Hub &amp; AI Story Studio
+                  Family Story Studio
                 </h3>
                 <p class="exec-card-desc">
-                  Kid-friendly interactive story generator, puzzle games, and 100% gluten-free mocktail recipe explorer built for family evenings.
+                  Kid-friendly story generator, mini-games, and gluten-free mocktail recipe explorer.
                 </p>
               </div>
               <div>
@@ -3034,15 +3034,15 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               Senior Director of Engineering at Netsmart
             </p>
             <p class="exec-hero-summary">
-              I lead the US and India engineering teams behind
+              I lead US and India engineering teams running Netsmart&#x27;s
               <strong>
                 CareFabric
               </strong>
-              and
+              AWS cloud,
               <strong>
                 CareConnect
               </strong>
-              . We run Netsmart&#x27;s shared AWS cloud infrastructure, national clinical data exchange (FHIR R4, TEFCA/QHIN, Carequality), and practical AI developer tooling.
+              national clinical exchange, and practical AI developer tooling.
             </p>
             <div class="exec-btn-row">
               <button type="button" class="exec-btn-primary">
@@ -3149,40 +3149,32 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <strong>
                 Netsmart
               </strong>
-              , I run an organization of about 30 engineers, architects, and engineering managers across the US and India. Together we own
+              , I lead ~30 engineers, architects, and managers across the US and India owning
               <strong>
                 CareFabric
               </strong>
-              , the shared AWS services layer, and
+              (shared AWS services) and
               <strong>
                 CareConnect
               </strong>
-              , our national health information exchange engine.
+              (national health information exchange).
             </p>
             <p>
-              Before Netsmart, I spent a decade at
+              After a decade at
               <strong>
                 Cerner
               </strong>
-              , starting as a platform engineer and moving into international engineering management. Today my teams handle synchronous clinical routing, Kafka/MSK event streaming, Master Patient Index (MPI), Certified FHIR R4 APIs, and the first Designated QHIN built fully on AWS, handling
+              , my teams now run Kafka/MSK streaming, MPI, Certified FHIR R4 APIs, and the first Designated QHIN built fully on AWS—handling
               <strong>
                 6.5B+ clinical queries a year
               </strong>
-              across behavioral health, post-acute, and acute care.
+              .
             </p>
             <p class="mb-0">
-              Outside of uptime and AWS cost discipline, I spend time building internal AI tooling that actually holds up in production: MCP workflows, automated code review and test gates, and model routing that takes repetitive diagnostic and PR-triage work off engineers&#x27; plates.
+              Beyond uptime and AWS FinOps, I build practical AI workflows—MCP specs, automated test gates, and model routing—to cut diagnostic and PR-triage toil.
             </p>
           </div>
           <aside class="exec-glance-card" aria-label="Executive At a Glance">
-            <div class="exec-glance-item">
-              <div class="exec-glance-label">
-                Current Role
-              </div>
-              <div class="exec-glance-value">
-                Senior Director of Engineering, Netsmart
-              </div>
-            </div>
             <div class="exec-glance-item">
               <div class="exec-glance-label">
                 Platforms Owned
@@ -3351,15 +3343,12 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   <span class="exec-card-kicker">
                     FHIR R4
                   </span>
-                  <span class="exec-pill">
-                    Live Radar
-                  </span>
                 </div>
                 <h3 class="exec-card-title">
-                  FHIR &amp; Interop Regulatory Radar
+                  FHIR Regulatory Radar
                 </h3>
                 <p class="exec-card-desc">
-                  Automated regulatory intelligence cockpit tracking ASTP/ONC (HTI-4/HTI-5), CMS-0057-F Prior Auth, 42 CFR Part 2/DS4P, TEFCA Facilitated FHIR, HL7 PACIO, and USCDI+ BH with live Federal Register &amp; Inferno feeds and one-click Jira AC export.
+                  Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.
                 </p>
               </div>
               <div>
@@ -3372,12 +3361,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <span class="exec-pill">
                     42 CFR Part 2
-                  </span>
-                  <span class="exec-pill">
-                    CMS-0057-F
-                  </span>
-                  <span class="exec-pill">
-                    Inferno
                   </span>
                 </div>
                 <a class="exec-card-link" href="/projects/fhir-radar" data-discover="true">
@@ -3395,10 +3378,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  AI-Augmented Engineering &amp; Multi-Agent Workflows
+                  Multi-Agent AI Workflows
                 </h3>
                 <p class="exec-card-desc">
-                  Designed and rolled out custom multi-agent AI engineering harnesses, on-demand MCP tool loading, context firewalls, and model-routing playbooks for automated PR triage, architecture spec discovery, and incident-to-coaching handoffs.
+                  Custom MCP harnesses and model routing for automated PR triage and spec discovery.
                 </p>
               </div>
               <div>
@@ -3412,12 +3395,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   <span class="exec-pill">
                     Context Hygiene
                   </span>
-                  <span class="exec-pill">
-                    Python
-                  </span>
-                  <span class="exec-pill">
-                    Developer Velocity
-                  </span>
                 </div>
               </div>
             </article>
@@ -3431,10 +3408,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  CareFabric &amp; CareConnect Interoperability Modernization
+                  CareFabric &amp; CareConnect
                 </h3>
                 <p class="exec-card-desc">
-                  Directed the architectural evolution of CareFabric and CareConnect across national healthcare networks (TEFCA/QHIN, Carequality, FHIR R4, HTI-1/HTI-4) and multi-tenant AWS event pipelines.
+                  National AWS cloud backbone and health data exchange across TEFCA, Carequality, and FHIR.
                 </p>
               </div>
               <div>
@@ -3448,12 +3425,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   <span class="exec-pill">
                     FHIR R4
                   </span>
-                  <span class="exec-pill">
-                    TEFCA/QHIN
-                  </span>
-                  <span class="exec-pill">
-                    AWS MSK
-                  </span>
                 </div>
               </div>
             </article>
@@ -3465,15 +3436,12 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   <span class="exec-card-kicker">
                     Android
                   </span>
-                  <span class="exec-pill">
-                    Privacy Policy
-                  </span>
                 </div>
                 <h3 class="exec-card-title">
-                  GlutenShield — Celiac Safety Mobile App
+                  GlutenShield Android App
                 </h3>
                 <p class="exec-card-desc">
-                  Native Android utility designed for fast, real-world Celiac living—combining CameraX barcode scanning, on-device OCR, and AI-assisted menu/ingredient auditing for instant gluten safety checks.
+                  Native Android CameraX barcode and on-device OCR utility for fast Celiac checks.
                 </p>
               </div>
               <div>
@@ -3487,12 +3455,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   <span class="exec-pill">
                     CameraX
                   </span>
-                  <span class="exec-pill">
-                    On-Device OCR
-                  </span>
-                  <span class="exec-pill">
-                    HealthTech
-                  </span>
                 </div>
                 <a href="./glutenshield/privacy.html" class="exec-card-link" target="_blank" rel="noopener noreferrer">
                   Privacy Policy ↗
@@ -3503,10 +3465,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </div>
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-2">
           <button type="button" class="rounded-pill px-4 fw-semibold btn btn-outline-primary">
-            Show All 6 Featured Builds
+            Show All Builds
           </button>
           <a class="btn btn-link fw-semibold text-decoration-none" href="/projects" data-discover="true">
-            View Full Repository &amp; Labs Directory →
+            All Projects →
           </a>
         </div>
       </div>
@@ -3551,7 +3513,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <span class="border rounded-pill px-3 py-2 fw-semibold badge text-white bg-primary">
-                  Hide Details ▴
+                  Hide ▴
                 </span>
               </div>
               <p class="text-secondary small mt-2 mb-0">
@@ -3594,7 +3556,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <span class="border rounded-pill px-3 py-2 fw-semibold badge text-dark bg-light">
-                  View Impact (4) ▾
+                  Details ▾
                 </span>
               </div>
               <p class="text-secondary small mt-2 mb-0">
@@ -3621,7 +3583,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <span class="border rounded-pill px-3 py-2 fw-semibold badge text-dark bg-light">
-                  View Impact (3) ▾
+                  Details ▾
                 </span>
               </div>
               <p class="text-secondary small mt-2 mb-0">
@@ -3648,7 +3610,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <span class="border rounded-pill px-3 py-2 fw-semibold badge text-dark bg-light">
-                  View Impact (3) ▾
+                  Details ▾
                 </span>
               </div>
               <p class="text-secondary small mt-2 mb-0">
@@ -3700,7 +3662,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             </p>
           </div>
           <a class="exec-btn-secondary py-2 px-3" style="font-size:0.9rem" href="/blog" data-discover="true">
-            View All 13 Articles →
+            All Articles →
           </a>
         </div>
         <div class="g-4 mb-5 row">
@@ -3904,7 +3866,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <div class="metro-header">
           <div>
             <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
-              Mini-Games Arcade • Tap a Tile to Play
+              Mini-Games Arcade
             </div>
             <h1 class="metro-title">
               Kids
@@ -3968,7 +3930,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
               <div class="tile-footer">
                 <span class="tile-label">
-                  Tap to Play
+                  Play
                 </span>
               </div>
             </div>
@@ -3993,7 +3955,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
               <div class="tile-footer">
                 <span class="tile-label">
-                  Tap to Play
+                  Play
                 </span>
               </div>
             </div>
@@ -4018,7 +3980,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
               <div class="tile-footer">
                 <span class="tile-label">
-                  Tap to Play
+                  Play
                 </span>
               </div>
             </div>
@@ -4043,7 +4005,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
               <div class="tile-footer">
                 <span class="tile-label">
-                  Tap to Play
+                  Play
                 </span>
               </div>
             </div>
@@ -4578,186 +4540,186 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         <div class="g-4 row">
           <div class="d-flex justify-content-center align-items-center col-lg-7">
             <div class="murdoku-grid shadow">
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 1, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 1, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 1, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 1, Column 4">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 1, Column 5">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 1, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 1, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 1, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 1, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 2, Column 1">
+              </button>
+              <button type="button" class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" disabled="" aria-label="Row 2, Column 2, piano">
                 <span class="furniture-icon">
                   🎹
                 </span>
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 2, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 2, Column 4">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 2, Column 5">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 2, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 2, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 2, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 2, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 3, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 3, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 3, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 3, Column 4">
+              </button>
+              <button type="button" class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" disabled="" aria-label="Row 3, Column 5, bookshelf">
                 <span class="furniture-icon">
                   📚
                 </span>
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell furniture" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 3, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 3, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 3, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 3, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 4, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 4, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 4, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 4, Column 4">
+              </button>
+              <button type="button" class="grid-cell furniture" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" disabled="" aria-label="Row 4, Column 5, plant">
                 <span class="furniture-icon">
                   🪴
                 </span>
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 4, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 4, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 4, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 4, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 5, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 5, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 5, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 5, Column 4">
+              </button>
+              <button type="button" class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" disabled="" aria-label="Row 5, Column 5, fireplace">
                 <span class="furniture-icon">
                   🔥
                 </span>
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell furniture" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 5, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 5, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 5, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 5, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 6, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 6, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 6, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 6, Column 4">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 6, Column 5">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 6, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 6, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 6, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 6, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 7, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 7, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 7, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 7, Column 4">
+              </button>
+              <button type="button" class="grid-cell furniture" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" disabled="" aria-label="Row 7, Column 5, statue">
                 <span class="furniture-icon">
                   🗿
                 </span>
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 7, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 7, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 7, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:3px solid black;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 7, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 8, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 8, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 8, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 8, Column 4">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 8, Column 5">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 8, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 8, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd" aria-label="Row 8, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:1px solid #ddd" aria-label="Row 8, Column 9">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 9, Column 1">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 9, Column 2">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 9, Column 3">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 9, Column 4">
+              </button>
+              <button type="button" class="grid-cell furniture" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" disabled="" aria-label="Row 9, Column 5, clock">
                 <span class="furniture-icon">
                   🕰️
                 </span>
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black">
-              </div>
-              <div class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black">
-              </div>
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 9, Column 6">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:3px solid black;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 9, Column 7">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:3px solid black" aria-label="Row 9, Column 8">
+              </button>
+              <button type="button" class="grid-cell" style="border-top:1px solid #ddd;border-left:1px solid #ddd;border-right:3px solid black;border-bottom:3px solid black" aria-label="Row 9, Column 9">
+              </button>
             </div>
           </div>
           <div class="d-none d-lg-block col-lg-5">
@@ -4840,92 +4802,92 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           </div>
         </div>
       </div>
-      <div class="mobile-clue-trigger d-lg-none">
+      <button type="button" class="mobile-clue-trigger d-lg-none border-0 bg-transparent p-0" aria-label="View clues (0 of 6 solved)">
         <span class="p-3 rounded-circle shadow-lg badge bg-primary">
           <div class="fs-3">
             📋
           </div>
           0/6
         </span>
-      </div>
+      </button>
       <div class="mobile-bottom-controls d-lg-none">
         <div class="suspect-scroller">
-          <div class="mobile-suspect-item active bg-dark">
+          <button type="button" aria-pressed="true" aria-label="Select Victim" class="mobile-suspect-item active bg-dark">
             <div class="icon">
               💀
             </div>
             <div class="name">
               Victim
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Butler" class="mobile-suspect-item">
             <div class="icon">
               🤵
             </div>
             <div class="name">
               Butler
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Heiress" class="mobile-suspect-item">
             <div class="icon">
               💎
             </div>
             <div class="name">
               Heiress
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Chef" class="mobile-suspect-item">
             <div class="icon">
               👨‍🍳
             </div>
             <div class="name">
               Chef
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Professor" class="mobile-suspect-item">
             <div class="icon">
               🎓
             </div>
             <div class="name">
               Professor
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Doctor" class="mobile-suspect-item">
             <div class="icon">
               🩺
             </div>
             <div class="name">
               Doctor
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Gardener" class="mobile-suspect-item">
             <div class="icon">
               👨‍🌾
             </div>
             <div class="name">
               Gardener
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Maid" class="mobile-suspect-item">
             <div class="icon">
               🧹
             </div>
             <div class="name">
               Maid
             </div>
-          </div>
-          <div class="mobile-suspect-item">
+          </button>
+          <button type="button" aria-pressed="false" aria-label="Select The Lawyer" class="mobile-suspect-item">
             <div class="icon">
               💼
             </div>
             <div class="name">
               Lawyer
             </div>
-          </div>
+          </button>
         </div>
         <div class="action-row px-2 pb-2 d-flex gap-2">
           <button type="button" class="flex-grow-1 fw-bold btn btn-danger">
-            ACCUSE 👨‍⚖️
+            Accuse
           </button>
           <button type="button" aria-label="Reset scene" class="btn btn-outline-secondary">
             🔄

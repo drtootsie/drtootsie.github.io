@@ -30,7 +30,7 @@ const KidsCorner = () => {
         <div className="metro-header">
           <div>
             <div className="tile-kicker" style={{ color: 'var(--metro-canvas-subtext)' }}>
-              Mini-Games Arcade • Tap a Tile to Play
+              Mini-Games Arcade
             </div>
             <h1 className="metro-title">
               Kids <strong>Corner 🎈</strong>
@@ -73,7 +73,7 @@ const KidsCorner = () => {
                   <div className="tile-detail">{game.subtitle}</div>
                 </div>
                 <div className="tile-footer">
-                  <span className="tile-label">{isSelected ? '● Active' : 'Tap to Play'}</span>
+                  <span className="tile-label">{isSelected ? '● Active' : 'Play'}</span>
                 </div>
               </LiveTile>
             );
