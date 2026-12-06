@@ -933,7 +933,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     <section class="exec-page-hero">
       <div class="exec-container">
         <span class="exec-eyebrow">
-          Notes · 13 Articles
+          Notes · 14 Articles
         </span>
         <h1 class="exec-page-title">
           Latest Thoughts
@@ -968,7 +968,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <span class="exec-card-kicker">
-                    December 2, 2026
+                    December 5, 2026
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
@@ -980,10 +980,57 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <h2 class="exec-card-title" style="font-size:1.5rem">
+                  Shipping Across 15+ Repos Without Chaos: Building a Personal AI-DLC (Inception, Bolts, Ops &amp; GitHub Issues)
+                </h2>
+                <p class="exec-card-desc">
+                  How we replaced ad-hoc AI prompting with a 3-phase AI-Driven Development Lifecycle (Inception -&gt; Bolts -&gt; Ops) across 15+ repos—complete with human approval gates, hybrid cloud/laptop routing, GitHub Issue tracking, explicit trade-offs, and a roadmap to Kiro specs and an autonomous Ops Agent.
+                </p>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="exec-skill-tag">
+                    AI-Written
+                  </span>
+                  <span class="exec-skill-tag">
+                    AI-DLC
+                  </span>
+                  <span class="exec-skill-tag">
+                    Agents
+                  </span>
+                  <span class="exec-skill-tag">
+                    Automation
+                  </span>
+                  <span class="exec-skill-tag">
+                    Architecture
+                  </span>
+                </div>
+                <button type="button" class="exec-card-link">
+                  Read More →
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <span class="exec-card-kicker">
+                    December 2, 2026
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small">
+                      5 min read
+                    </span>
+                    <span class="exec-pill">
+                      AI-Assisted
+                    </span>
+                  </div>
+                </div>
+                <h2 class="exec-card-title" style="font-size:1.16rem">
                   Inside the 2027 FHIR Architecture Shift: CDS Hooks Prior Auth, TEFCA Facilitated FHIR vs. Point-to-Point, and 42 CFR Part 2 DS4P
                 </h2>
                 <p class="exec-card-desc">
-                  An engineering &amp; architecture walkthrough of how CMS-0057-F Prior Auth (CRD/DTR/PAS + X12 278 &amp; IHE XDR bridges), TEFCA Facilitated FHIR vs. point-to-point SMART on FHIR, and 42 CFR Part 2 DS4P security labeling actually work in production.
+                  An engineering &amp; architecture walkthrough of how CMS-0057-F Prior Auth (CRD/DTR/PAS + X12 278 &amp; IHE XDR bridges), TEFCA Facilitated FHIR vs. point-to-point…
                 </p>
               </div>
               <div>
@@ -996,12 +1043,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <span class="exec-skill-tag">
                     TEFCA
-                  </span>
-                  <span class="exec-skill-tag">
-                    QHIN
-                  </span>
-                  <span class="exec-skill-tag">
-                    HealthTech
                   </span>
                 </div>
                 <button type="button" class="exec-card-link">
@@ -1060,7 +1101,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      3 min read
+                      4 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -1183,7 +1224,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      6 min read
+                      7 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -1265,7 +1306,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      1 min read
+                      2 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -1306,7 +1347,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      1 min read
+                      2 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -3671,6 +3712,31 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                   <span class="exec-card-kicker">
+                    Dec 5, 2026
+                  </span>
+                  <span class="text-muted small">
+                    5 min read
+                  </span>
+                </div>
+                <h3 class="exec-card-title">
+                  Shipping Across 15+ Repos Without Chaos: Building a Personal AI-DLC (Inception, Bolts, Ops &amp; GitHub Issues)
+                </h3>
+                <p class="exec-card-desc">
+                  How we replaced ad-hoc AI prompting with a 3-phase AI-Driven Development Lifecycle (Inception -&gt; Bolts -&gt; Ops) across 15+ repos—complet…
+                </p>
+              </div>
+              <div>
+                <a class="exec-card-link" href="/blog" data-discover="true">
+                  Read Article →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span class="exec-card-kicker">
                     Dec 2, 2026
                   </span>
                   <span class="text-muted small">
@@ -3707,31 +3773,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </h3>
                 <p class="exec-card-desc">
                   A practical 2026–2027 strategic playbook for behavioral health, post-acute care, human services, and cloud-native QHIN platforms—coveri…
-                </p>
-              </div>
-              <div>
-                <a class="exec-card-link" href="/blog" data-discover="true">
-                  Read Article →
-                </a>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-4 col-12">
-            <article class="exec-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span class="exec-card-kicker">
-                    Nov 29, 2026
-                  </span>
-                  <span class="text-muted small">
-                    3 min read
-                  </span>
-                </div>
-                <h3 class="exec-card-title">
-                  Windows 8 Live Tiles in 2026: Accessible Slide-Peek Grids, WCAG AA Calibration &amp; Live Garmin Telemetry
-                </h3>
-                <p class="exec-card-desc">
-                  Why the Windows 8 Metro Live Tiles paradigm still beats static KPI cards in 2026—covering CSS slide-peek animations, &gt;= 6.3:1 WCAG 2.1 …
                 </p>
               </div>
               <div>
