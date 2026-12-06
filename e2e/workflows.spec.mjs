@@ -79,22 +79,16 @@ async function run() {
       await page.locator('nav').getByRole('link', { name: /^Blog$/i }).click();
       await page.getByRole('heading', { name: /Latest Thoughts/i }).waitFor({ state: 'visible' });
 
-      // Open first blog post modal and verify article content + WCAG contrast
-      await page.getByRole('button', { name: /Read More/i }).first().click();
-      const modal = page.locator('.modal.show');
-      await modal.waitFor({ state: 'visible' });
-      // Wait for Bootstrap modal fade transition (opacity -> 1) before computed contrast audit
-      await page.waitForFunction(() => {
-        const el = document.querySelector('.modal.show');
-        return el && parseFloat(getComputedStyle(el).opacity) >= 0.99;
-      });
-      const modalText = await modal.innerText();
-      assert.ok(modalText.length > 200, 'Expected full blog post content inside modal');
+      // Open first blog post full-page article and verify content + WCAG contrast
+      await page.getByRole('link', { name: /Read More/i }).first().click();
+      await page.getByRole('link', { name: /Back to Blog/i }).waitFor({ state: 'visible' });
+      const articleText = await page.locator('article').innerText();
+      assert.ok(articleText.length > 200, 'Expected full blog post content on article page');
 
-      await assertCleanA11y(page, 'Blog post modal open');
+      await assertCleanA11y(page, 'Blog post full page');
 
-      await modal.locator('.modal-footer').getByRole('button', { name: /^Close$/i }).click();
-      await modal.waitFor({ state: 'hidden' });
+      await page.getByRole('link', { name: /Back to Blog/i }).click();
+      await page.getByRole('heading', { name: /Latest Thoughts/i }).waitFor({ state: 'visible' });
     });
 
     // Workflow 2: Endurance Lab Windows 8 Live Tiles Start Screen & Interactive Lab Views

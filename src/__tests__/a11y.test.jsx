@@ -172,10 +172,8 @@ describe('Accessibility (axe-core WCAG 2.1 AA)', { timeout: 20000 }, () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('has no axe-core violations when opening a Blog post modal', async () => {
-    const { baseElement, getAllByRole } = renderRoute('/blog', Blog);
-    const readButtons = getAllByRole('button', { name: /Read More/i });
-    fireEvent.click(readButtons[0]);
+  it('has no axe-core violations on a full-page Blog post', async () => {
+    const { baseElement } = renderRoute('/blog?post=14', Blog);
     const results = await axe(baseElement, {
       runOnly: {
         type: 'tag',

@@ -1004,9 +1004,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Architecture
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/14" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1045,9 +1045,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     TEFCA
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/13" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1086,9 +1086,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     TEFCA
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/12" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1127,9 +1127,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Metro
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/11" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1168,9 +1168,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     AWS
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/10" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1209,9 +1209,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Data Engineering
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/9" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1250,9 +1250,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Visual Testing
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/8" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1291,9 +1291,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     axe-core
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/7" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1332,9 +1332,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Engineering Leadership
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/6" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1373,9 +1373,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Personal AI
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/5" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1414,9 +1414,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Kotlin
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/4" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1452,9 +1452,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     GitHub Actions
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/1" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1490,9 +1490,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Engineering Management
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/2" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1528,9 +1528,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Software Architecture
                   </span>
                 </div>
-                <button type="button" class="exec-card-link">
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/3" data-discover="true">
                   Read More →
-                </button>
+                </a>
               </div>
             </article>
           </div>

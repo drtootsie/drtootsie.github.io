@@ -29,6 +29,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="blog/:postId" element={<Blog />} />
           <Route path="hub" element={<InteractiveHub />} />
           <Route path="projects">
             <Route index element={<GitHubProjects />} />
