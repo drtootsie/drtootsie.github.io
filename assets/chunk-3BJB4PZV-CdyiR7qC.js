@@ -1,0 +1,1 @@
+import{a as o}from"./mermaid.core-BZe8UfRu.js";var d=o((r,a,n)=>{const t=new Set;let e=a;for(;e!==void 0&&!t.has(e);){if(e===r)return!0;t.add(e),e=n(e)}return!1},"wouldCreateContainmentCycle");export{d as w};
