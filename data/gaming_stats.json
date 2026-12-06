@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-04T03:12:30.045969Z",
-  "exported_at_ct": "2026-12-03 09:12 PM CST",
+  "exported_at": "2026-12-06T14:00:29.436927Z",
+  "exported_at_ct": "2026-12-06 08:00 AM CST",
   "connections": {
     "nintendo": {
       "connected": true,
       "scope": "Switch 2 • Switch • 3DS • Wii U",
-      "last_sync_date": "2026-12-03"
+      "last_sync_date": "2026-12-06"
     },
     "xbox": {
       "connected": true,
       "scope": "Xbox Series X|S • One • 360 • Game Pass",
-      "last_sync_date": "2026-12-03"
+      "last_sync_date": "2026-12-06"
     }
   },
   "summary": {
-    "total_minutes": 215520,
-    "total_hours": 3592.0,
-    "total_duration": "3592h",
-    "nintendo_minutes": 133597,
-    "nintendo_hours": 2226.6,
+    "total_minutes": 215638,
+    "total_hours": 3594.0,
+    "total_duration": "3593h 58m",
+    "nintendo_minutes": 133715,
+    "nintendo_hours": 2228.6,
     "nintendo_count": 176,
     "xbox_minutes": 81923,
     "xbox_hours": 1365.4,
@@ -46,7 +46,7 @@
           "Cadence of Hyrule"
         ],
         "percentage": 36.7,
-        "hours": 992.0,
+        "hours": 992.2,
         "game_count": 50,
         "top_titles": [
           {
@@ -162,7 +162,7 @@
           "Retro Bowl"
         ],
         "percentage": 5.3,
-        "hours": 140.9,
+        "hours": 142.2,
         "game_count": 32,
         "top_titles": [
           {
@@ -1132,6 +1132,24 @@
       "bar_pct": 17.2
     },
     {
+      "id": "nintendo:assassin-s-creed-shadows",
+      "title": "Assassin's Creed® Shadows",
+      "platform": "nintendo",
+      "device_type": "Switch 2",
+      "total_minutes": 1581,
+      "hours": 26.4,
+      "duration_label": "26h 21m",
+      "first_played_date": "2026-08-23",
+      "last_played_date": "2026-12-05",
+      "pillars": [],
+      "pillar_badges": [],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e30f1cf788464ef78232837cb4e9b1f2_512",
+      "rank": 37,
+      "share_pct": 0.7,
+      "bar_pct": 16.6
+    },
+    {
       "id": "nintendo:dead-cells",
       "title": "Dead Cells",
       "platform": "nintendo",
@@ -1161,7 +1179,7 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/9fb4cfb8678a4d198daec6467b61b259_512",
-      "rank": 37,
+      "rank": 38,
       "share_pct": 0.7,
       "bar_pct": 16.4
     },
@@ -1188,27 +1206,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b281582394840709bc133e31e02c6dc_512",
-      "rank": 38,
-      "share_pct": 0.7,
-      "bar_pct": 16.4
-    },
-    {
-      "id": "nintendo:assassin-s-creed-shadows",
-      "title": "Assassin's Creed® Shadows",
-      "platform": "nintendo",
-      "device_type": "Switch 2",
-      "total_minutes": 1558,
-      "hours": 26.0,
-      "duration_label": "25h 58m",
-      "first_played_date": "2026-08-23",
-      "last_played_date": "2026-11-28",
-      "pillars": [],
-      "pillar_badges": [],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e30f1cf788464ef78232837cb4e9b1f2_512",
       "rank": 39,
       "share_pct": 0.7,
-      "bar_pct": 16.3
+      "bar_pct": 16.4
     },
     {
       "id": "nintendo:crypt-of-the-necrodancer",
@@ -1423,7 +1423,7 @@
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e3186a8890b84c6a8f9575afed89495f_512",
       "rank": 47,
-      "share_pct": 0.7,
+      "share_pct": 0.6,
       "bar_pct": 14.7
     },
     {
@@ -1783,6 +1783,33 @@
       "bar_pct": 10.7
     },
     {
+      "id": "nintendo:tape-to-tape",
+      "title": "Tape to Tape",
+      "platform": "nintendo",
+      "device_type": "Switch",
+      "total_minutes": 999,
+      "hours": 16.6,
+      "duration_label": "16h 39m",
+      "first_played_date": "2026-11-07",
+      "last_played_date": "2026-12-05",
+      "pillars": [
+        "arcade_sports"
+      ],
+      "pillar_badges": [
+        {
+          "id": "arcade_sports",
+          "short": "Arcade Sports",
+          "icon": "🏈",
+          "color": "#34a853"
+        }
+      ],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b6f440e66b041ed90da5561463b65f7_512",
+      "rank": 61,
+      "share_pct": 0.5,
+      "bar_pct": 10.5
+    },
+    {
       "id": "xbox:vampire-survivors",
       "title": "Vampire Survivors",
       "platform": "xbox",
@@ -1805,7 +1832,7 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 61,
+      "rank": 62,
       "share_pct": 0.5,
       "bar_pct": 10.4
     },
@@ -1832,7 +1859,7 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 62,
+      "rank": 63,
       "share_pct": 0.5,
       "bar_pct": 10.2
     },
@@ -1850,8 +1877,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/2c4320ed0ace9d64c4eb5d6ba54f2a33.png",
-      "rank": 63,
-      "share_pct": 0.5,
+      "rank": 64,
+      "share_pct": 0.4,
       "bar_pct": 10.2
     },
     {
@@ -1877,7 +1904,41 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/20214234c7b34a2e9d782c853a1ecd6f_512",
-      "rank": 64,
+      "rank": 65,
+      "share_pct": 0.4,
+      "bar_pct": 10.0
+    },
+    {
+      "id": "nintendo:mario-kart-world",
+      "title": "Mario Kart World",
+      "platform": "nintendo",
+      "device_type": "Switch 2",
+      "total_minutes": 953,
+      "hours": 15.9,
+      "duration_label": "15h 53m",
+      "first_played_date": "2025-07-26",
+      "last_played_date": "2026-12-05",
+      "pillars": [
+        "nintendo_charm",
+        "arcade_sports"
+      ],
+      "pillar_badges": [
+        {
+          "id": "nintendo_charm",
+          "short": "Nintendo Craft",
+          "icon": "🌟",
+          "color": "#f472b6"
+        },
+        {
+          "id": "arcade_sports",
+          "short": "Arcade Sports",
+          "icon": "🏈",
+          "color": "#34a853"
+        }
+      ],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/973f4f7dcce244589e21d8ec7980ed2e_512",
+      "rank": 66,
       "share_pct": 0.4,
       "bar_pct": 10.0
     },
@@ -1911,70 +1972,9 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a97eabfe36374f1aa1876619f708b3e0_512",
-      "rank": 65,
-      "share_pct": 0.4,
-      "bar_pct": 9.9
-    },
-    {
-      "id": "nintendo:tape-to-tape",
-      "title": "Tape to Tape",
-      "platform": "nintendo",
-      "device_type": "Switch",
-      "total_minutes": 941,
-      "hours": 15.7,
-      "duration_label": "15h 41m",
-      "first_played_date": "2026-11-07",
-      "last_played_date": "2026-11-29",
-      "pillars": [
-        "arcade_sports"
-      ],
-      "pillar_badges": [
-        {
-          "id": "arcade_sports",
-          "short": "Arcade Sports",
-          "icon": "🏈",
-          "color": "#34a853"
-        }
-      ],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b6f440e66b041ed90da5561463b65f7_512",
-      "rank": 66,
-      "share_pct": 0.4,
-      "bar_pct": 9.9
-    },
-    {
-      "id": "nintendo:mario-kart-world",
-      "title": "Mario Kart World",
-      "platform": "nintendo",
-      "device_type": "Switch 2",
-      "total_minutes": 916,
-      "hours": 15.3,
-      "duration_label": "15h 16m",
-      "first_played_date": "2025-07-26",
-      "last_played_date": "2026-07-30",
-      "pillars": [
-        "nintendo_charm",
-        "arcade_sports"
-      ],
-      "pillar_badges": [
-        {
-          "id": "nintendo_charm",
-          "short": "Nintendo Craft",
-          "icon": "🌟",
-          "color": "#f472b6"
-        },
-        {
-          "id": "arcade_sports",
-          "short": "Arcade Sports",
-          "icon": "🏈",
-          "color": "#34a853"
-        }
-      ],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/80d69094899f494c86a8b6a35c3d63ef_512",
       "rank": 67,
       "share_pct": 0.4,
-      "bar_pct": 9.6
+      "bar_pct": 9.9
     },
     {
       "id": "xbox:the-incredible-adventures-of-van-helsing",
@@ -11411,15 +11411,49 @@
     ],
     "recent_played": [
       {
+        "id": "nintendo:mario-kart-world",
+        "title": "Mario Kart World",
+        "platform": "nintendo",
+        "device_type": "Switch 2",
+        "total_minutes": 953,
+        "hours": 15.9,
+        "duration_label": "15h 53m",
+        "first_played_date": "2025-07-26",
+        "last_played_date": "2026-12-05",
+        "pillars": [
+          "nintendo_charm",
+          "arcade_sports"
+        ],
+        "pillar_badges": [
+          {
+            "id": "nintendo_charm",
+            "short": "Nintendo Craft",
+            "icon": "🌟",
+            "color": "#f472b6"
+          },
+          {
+            "id": "arcade_sports",
+            "short": "Arcade Sports",
+            "icon": "🏈",
+            "color": "#34a853"
+          }
+        ],
+        "verdict": null,
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/973f4f7dcce244589e21d8ec7980ed2e_512",
+        "rank": 66,
+        "share_pct": 0.4,
+        "bar_pct": 10.0
+      },
+      {
         "id": "nintendo:tape-to-tape",
         "title": "Tape to Tape",
         "platform": "nintendo",
         "device_type": "Switch",
-        "total_minutes": 941,
-        "hours": 15.7,
-        "duration_label": "15h 41m",
+        "total_minutes": 999,
+        "hours": 16.6,
+        "duration_label": "16h 39m",
         "first_played_date": "2026-11-07",
-        "last_played_date": "2026-11-29",
+        "last_played_date": "2026-12-05",
         "pillars": [
           "arcade_sports"
         ],
@@ -11433,9 +11467,27 @@
         ],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b6f440e66b041ed90da5561463b65f7_512",
-        "rank": 66,
-        "share_pct": 0.4,
-        "bar_pct": 9.9
+        "rank": 61,
+        "share_pct": 0.5,
+        "bar_pct": 10.5
+      },
+      {
+        "id": "nintendo:assassin-s-creed-shadows",
+        "title": "Assassin's Creed® Shadows",
+        "platform": "nintendo",
+        "device_type": "Switch 2",
+        "total_minutes": 1581,
+        "hours": 26.4,
+        "duration_label": "26h 21m",
+        "first_played_date": "2026-08-23",
+        "last_played_date": "2026-12-05",
+        "pillars": [],
+        "pillar_badges": [],
+        "verdict": null,
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e30f1cf788464ef78232837cb4e9b1f2_512",
+        "rank": 37,
+        "share_pct": 0.7,
+        "bar_pct": 16.6
       },
       {
         "id": "nintendo:yoshi-s-crafted-world",
@@ -11510,24 +11562,6 @@
         "bar_pct": 0.8
       },
       {
-        "id": "nintendo:assassin-s-creed-shadows",
-        "title": "Assassin's Creed® Shadows",
-        "platform": "nintendo",
-        "device_type": "Switch 2",
-        "total_minutes": 1558,
-        "hours": 26.0,
-        "duration_label": "25h 58m",
-        "first_played_date": "2026-08-23",
-        "last_played_date": "2026-11-28",
-        "pillars": [],
-        "pillar_badges": [],
-        "verdict": null,
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e30f1cf788464ef78232837cb4e9b1f2_512",
-        "rank": 39,
-        "share_pct": 0.7,
-        "bar_pct": 16.3
-      },
-      {
         "id": "nintendo:super-mario-party-jamboree-nintendo-switch-2-edition-jamboree-tv",
         "title": "Super Mario Party Jamboree – Nintendo Switch 2 Edition + Jamboree TV",
         "platform": "nintendo",
@@ -11580,30 +11614,12 @@
         "rank": 44,
         "share_pct": 0.7,
         "bar_pct": 15.6
-      },
-      {
-        "id": "nintendo:castle-crashers-remastered",
-        "title": "Castle Crashers Remastered",
-        "platform": "nintendo",
-        "device_type": "Switch",
-        "total_minutes": 72,
-        "hours": 1.2,
-        "duration_label": "1h 12m",
-        "first_played_date": "2020-06-14",
-        "last_played_date": "2026-10-14",
-        "pillars": [],
-        "pillar_badges": [],
-        "verdict": null,
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/677e90800ae14653a7d3c17879984223_512",
-        "rank": 176,
-        "share_pct": 0.0,
-        "bar_pct": 0.8
       }
     ],
     "weekly_delta": {
       "has_delta": true,
-      "hours_gained_7d": 1365.4,
-      "duration_gained_7d": "1365h 23m",
+      "hours_gained_7d": 1367.3,
+      "duration_gained_7d": "1367h 21m",
       "top_movers": [
         {
           "id": "xbox:halo-5-guardians",
