@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "synced_at": "2026-12-03T04:20:29Z",
-  "sync_date": "2026-12-03",
+  "synced_at": "2026-12-07T00:02:06Z",
+  "sync_date": "2026-12-07",
   "market_lens": {
     "focus": "Post-Acute Care, Behavioral Health / SUD, Human Services & Cloud-Native QHIN (TEFCA)",
     "disclaimer": "100% public regulatory analysis synthesized from Federal Register, ASTP/ONC, CMS, SAMHSA, OCR, HL7 FHIR IGs, and Sequoia RCE sources. Personal engineering leadership radar.",
@@ -283,7 +283,7 @@
       },
       "source_label": "CMS-0057-F Fact Sheet & Final Rule",
       "source_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
-      "days_to_deadline": 29
+      "days_to_deadline": 25
     },
     {
       "id": "hti-5-final",
@@ -507,7 +507,7 @@
       },
       "source_label": "ASTP/ONC Health IT Certification Program",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-certification-program",
-      "days_to_deadline": 25
+      "days_to_deadline": 21
     },
     {
       "id": "part-2-hipaa-2026",
@@ -730,7 +730,7 @@
       },
       "source_label": "HHS OCR 42 CFR Part 2 Fact Sheet",
       "source_url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html",
-      "days_to_deadline": -290
+      "days_to_deadline": -294
     },
     {
       "id": "tefca-facilitated-fhir",
@@ -971,7 +971,7 @@
       },
       "source_label": "Sequoia RCE — TEFCA & QTF Specifications",
       "source_url": "https://rce.sequoiaproject.org/tefca/",
-      "days_to_deadline": 209
+      "days_to_deadline": 205
     },
     {
       "id": "pacio-post-acute",
@@ -1200,7 +1200,7 @@
       },
       "source_label": "HL7 PACIO Project & FHIR IGs",
       "source_url": "https://pacioproject.org/",
-      "days_to_deadline": 29
+      "days_to_deadline": 25
     },
     {
       "id": "uscdi-plus-bh",
@@ -1429,7 +1429,7 @@
       },
       "source_label": "ASTP/ONC Behavioral Health IT Initiative",
       "source_url": "https://www.healthit.gov/topic/behavioral-health",
-      "days_to_deadline": 301
+      "days_to_deadline": 297
     },
     {
       "id": "hti-4-epa",
@@ -1646,7 +1646,7 @@
       },
       "source_label": "ASTP/ONC HTI-4 Final Rule Overview",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-electronic-prescribing",
-      "days_to_deadline": 394
+      "days_to_deadline": 390
     },
     {
       "id": "us-core-uscdi",
@@ -1877,7 +1877,7 @@
       },
       "source_label": "HL7 US Core Implementation Guide",
       "source_url": "https://hl7.org/fhir/us/core/",
-      "days_to_deadline": 29
+      "days_to_deadline": 25
     }
   ],
   "tracked_releases": [
@@ -2064,5 +2064,5 @@
       "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards"
     }
   ],
-  "content_hash": "aa51a7c6d506fc97"
+  "content_hash": "a9ea6a16d442c025"
 }
