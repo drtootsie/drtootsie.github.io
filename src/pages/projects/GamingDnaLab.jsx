@@ -202,6 +202,11 @@ const GamingDnaLab = () => {
       if (libSort === 'title') {
         return a.title.localeCompare(b.title);
       }
+      if (libSort === 'metacritic') {
+        const ma = typeof a.metacritic_score === 'number' ? a.metacritic_score : -1;
+        const mb = typeof b.metacritic_score === 'number' ? b.metacritic_score : -1;
+        return mb - ma || (b.total_minutes ?? 0) - (a.total_minutes ?? 0) || a.title.localeCompare(b.title);
+      }
       return (b.total_minutes ?? 0) - (a.total_minutes ?? 0) || a.title.localeCompare(b.title);
     });
   }, [allGames, libPlatform, libPillar, libSearch, libSort]);
@@ -891,6 +896,7 @@ const GamingDnaLab = () => {
                       <option value="all">All Platforms</option>
                       <option value="nintendo">Nintendo</option>
                       <option value="xbox">Xbox</option>
+                      <option value="pc">PC / Riot</option>
                     </Form.Select>
                   </Col>
 
@@ -931,6 +937,7 @@ const GamingDnaLab = () => {
                     >
                       <option value="hours">Most Hours Played</option>
                       <option value="recent">Recently Played</option>
+                      <option value="metacritic">Metacritic Score</option>
                       <option value="title">Title A–Z</option>
                     </Form.Select>
                   </Col>
@@ -962,6 +969,13 @@ const GamingDnaLab = () => {
                   <div className="gdna-lib-list">
                     {visibleGames.map((game) => {
                       const isNin = game.platform === 'nintendo';
+                      const isPc = game.platform === 'pc';
+                      const platBadge = isNin
+                        ? 'gdna-badge-nintendo'
+                        : isPc
+                          ? 'gdna-badge-pc'
+                          : 'gdna-badge-xbox';
+                      const platLabel = isNin ? 'Nintendo' : isPc ? 'PC / Riot' : 'Xbox';
                       return (
                         <article key={game.id} className="gdna-lib-row">
                           <div className="gdna-lib-rank" data-snapshot-mask>
@@ -973,13 +987,35 @@ const GamingDnaLab = () => {
                               {game.title}
                             </div>
                             <div className="d-flex flex-wrap gap-1 mt-1">
-                              <span
-                                className={`gdna-badge ${
-                                  isNin ? 'gdna-badge-nintendo' : 'gdna-badge-xbox'
-                                }`}
-                              >
-                                {isNin ? 'Nintendo' : 'Xbox'} &bull; {game.device_type}
+                              <span className={`gdna-badge ${platBadge}`}>
+                                {platLabel} &bull; {game.device_type}
                               </span>
+                              {typeof game.metacritic_score === 'number' && (() => {
+                                const mcClass =
+                                  game.metacritic_score >= 75
+                                    ? 'gdna-badge-mc-high'
+                                    : game.metacritic_score >= 50
+                                      ? 'gdna-badge-mc-mid'
+                                      : 'gdna-badge-mc-low';
+                                return game.metacritic_url ? (
+                                  <a
+                                    href={game.metacritic_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`gdna-badge ${mcClass} text-decoration-none`}
+                                    aria-label={`MC ${game.metacritic_score} on Metacritic for ${game.title}`}
+                                  >
+                                    MC {game.metacritic_score}
+                                  </a>
+                                ) : (
+                                  <span
+                                    className={`gdna-badge ${mcClass}`}
+                                    aria-label={`MC ${game.metacritic_score} on Metacritic for ${game.title}`}
+                                  >
+                                    MC {game.metacritic_score}
+                                  </span>
+                                );
+                              })()}
                               {(game.pillar_badges || []).map((pb) => (
                                 <span
                                   key={pb.id}
