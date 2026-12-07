@@ -1,0 +1,37 @@
+name: Automated Image Optimization
+
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - 'public/**'
+      - 'src/assets/**'
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - 'public/**'
+      - 'src/assets/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  optimize-images:
+    name: Optimize public & asset images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Compress images
+        uses: calibreapp/image-actions@main
+        with:
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          jpegQuality: 85
+          pngQuality: 85
+          webpQuality: 85
+          ignorePaths: 'node_modules/**,dist/**,.visual-baselines/**'
