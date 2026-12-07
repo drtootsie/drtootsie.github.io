@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-07T11:06:19.623772Z",
-  "exported_at_ct": "2026-12-07 05:06 AM CST",
+  "exported_at": "2026-12-07T18:30:28.563270Z",
+  "exported_at_ct": "2026-12-07 12:30 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -12,12 +12,12 @@
     "vo2_max": 45.8,
     "resting_heart_rate_bpm": 61,
     "aerobic_efficiency_factor": 1.0,
-    "ef_trend_4wk": "-0.10%",
-    "total_runs_2026": 92,
-    "logged_run_miles_2026": 393.5,
+    "ef_trend_4wk": "+0.10%",
+    "total_runs_2026": 93,
+    "logged_run_miles_2026": 395.7,
     "total_cycle_rides_2026": 11,
     "logged_cycle_miles_2026": 140.7,
-    "total_endurance_miles_2026": 534.2,
+    "total_endurance_miles_2026": 536.3,
     "avg_run_speed_mph": 5.0,
     "avg_run_pace": "12:00 /mi",
     "outdoor_cycling_base_miles": "~9,199 mi",
@@ -25,7 +25,7 @@
     "tendon_armor_reps_per_leg": 15,
     "primary_shoe": "Whitin Barefoot",
     "current_status": "HM Week 2 \u2022 Sub-2:00:00 Build (131d to race)",
-    "acwr_weighted": 0.7
+    "acwr_weighted": 0.79
   },
   "today_mission": {
     "block_name": "Spring 2027 Sub-2:00 Half Marathon Block (Whitin Barefoot Primary)",
@@ -36,9 +36,9 @@
     "days_to_race": 131,
     "goal": "Sub-2:00:00 Half Marathon (9:09/mi)",
     "primary_shoe": "Whitin Barefoot",
-    "readiness_tier": "red",
-    "readiness_label": "Recovery Priority",
-    "readiness_guidance": "Swap impact run for easy TM Z1/Z2 or 25lb Kettlebell Armor.",
+    "readiness_tier": "amber",
+    "readiness_label": "Controlled Load",
+    "readiness_guidance": "Keep effort strictly aerobic (<145 bpm) and complete daily heel drops.",
     "today": {
       "day": "Monday",
       "is_hard": false,
@@ -90,16 +90,16 @@
       }
     ],
     "weekly_progress": {
-      "completed_miles": 11.3,
+      "completed_miles": 13.4,
       "target_miles": 17.5,
-      "pct": 65
+      "pct": 77
     },
     "acwr_simulator_inputs": {
-      "acute_stress_7d": 12.49,
-      "chronic_weekly_stress": 17.84,
-      "miles_7d": 11.3,
-      "chronic_weekly_miles": 15.4,
-      "acwr_weighted": 0.7,
+      "acute_stress_7d": 14.64,
+      "chronic_weekly_stress": 18.53,
+      "miles_7d": 13.4,
+      "chronic_weekly_miles": 15.9,
+      "acwr_weighted": 0.79,
       "primary_shoe": "Whitin Barefoot",
       "shoes": [
         {
@@ -123,18 +123,18 @@
   "goal_tracking": {
     "overall_status": "Watch \u2014 Manage Active Risks",
     "status_level": "warning",
-    "summary": "2/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
+    "summary": "4/7 goal pillars on track toward Sub-2:00:00; address 2 active guardrail flag(s) to stay ahead of schedule.",
     "pillar_counts": {
-      "on_track": 2,
-      "watch": 4,
+      "on_track": 4,
+      "watch": 2,
       "at_risk": 1,
       "total": 7
     },
     "risk_counts": {
       "high": 0,
-      "medium": 2,
+      "medium": 1,
       "low": 1,
-      "total": 3
+      "total": 2
     },
     "active_goal": {
       "block_id": "half_marathon_spring_2027",
@@ -150,7 +150,7 @@
       "week_label": "HM Week 2 (Dec 7\u201312): Aerobic Base Reboot & Strides",
       "primary_shoe": "Whitin Barefoot",
       "weekly_target_miles": 17.5,
-      "actual_7d_miles": 11.26
+      "actual_7d_miles": 13.41
     },
     "pillars": [
       {
@@ -166,12 +166,12 @@
       {
         "id": "aerobic_ef",
         "label": "Aerobic Efficiency (4-Wk EF)",
-        "current": "1.00 (-0.10%)",
+        "current": "1.00 (+0.10%)",
         "target": "\u2265 1.05 & positive trend",
         "progress_pct": 95,
-        "status": "watch",
-        "status_label": "Watch",
-        "detail": "EF trend dipped over 4 weeks; reinforce easy Z2 consistency."
+        "status": "on_track",
+        "status_label": "On Track",
+        "detail": "Improving speed-to-heart-rate ratio confirms aerobic base adaptation."
       },
       {
         "id": "decoupling",
@@ -186,7 +186,7 @@
       {
         "id": "tendon_acwr",
         "label": "Zero-Drop Tendon Load (ACWR)",
-        "current": "0.70 ratio",
+        "current": "0.79 ratio",
         "target": "0.80 \u2013 1.30 safe zone",
         "progress_pct": 70,
         "status": "watch",
@@ -196,12 +196,12 @@
       {
         "id": "weekly_volume",
         "label": "Weekly Run Volume (Wk 2)",
-        "current": "11.3 mi (7d)",
+        "current": "13.4 mi (7d)",
         "target": "17.5 mi plan",
-        "progress_pct": 64,
-        "status": "watch",
-        "status_label": "Building",
-        "detail": "Logging toward Week 2 target (17.5 mi/wk)."
+        "progress_pct": 77,
+        "status": "on_track",
+        "status_label": "On Track",
+        "detail": "Aligned with Week 2 target (17.5 mi/wk)."
       },
       {
         "id": "tendon_armor",
@@ -225,14 +225,6 @@
       }
     ],
     "risks": [
-      {
-        "id": "risk_readiness_low",
-        "severity": "medium",
-        "category": "Recovery & Readiness",
-        "title": "Autonomic Recovery Priority (Readiness 51/100)",
-        "metric": "Readiness 51/100 (RHR +4 bpm vs 7d avg)",
-        "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
-      },
       {
         "id": "risk_eccentrics_gap",
         "severity": "medium",
@@ -261,17 +253,17 @@
         "short_title": "Tendon Load (ACWR)",
         "status": "watch",
         "status_label": "Underloaded",
-        "current_value": 0.7,
-        "current_display": "0.70 ratio",
+        "current_value": 0.79,
+        "current_display": "0.79 ratio",
         "target_display": "0.80 \u2013 1.30 safe zone",
         "target_min": 0.8,
         "target_max": 1.3,
         "danger_threshold": 1.5,
         "unit": "ratio",
         "progress_pct": 70,
-        "delta_vs_prev": -0.62,
-        "delta_label": "-0.62 vs prior wk",
-        "gap_summary": "Inside 0.80\u20131.30 safe zone (11.3 mi 7d vs 15.4 mi/wk chronic)",
+        "delta_vs_prev": -0.53,
+        "delta_label": "-0.53 vs prior wk",
+        "gap_summary": "Inside 0.80\u20131.30 safe zone (13.4 mi 7d vs 15.9 mi/wk chronic)",
         "recovery_plan": "Cap Week 2 at \u2264 17.5 mi easy Z1/Z2 in Whitin Barefoot (<140 bpm) to return ACWR \u2264 1.30.",
         "progress_wins": [
           "Tendon Armor active: 9d streak (0/7d @ 15 drops/leg)",
@@ -354,9 +346,9 @@
           {
             "date": "2026-12-07",
             "label": "Dec 7",
-            "miles_7d": 11.3,
-            "chronic_weekly_miles": 15.4,
-            "value": 0.7,
+            "miles_7d": 13.4,
+            "chronic_weekly_miles": 15.9,
+            "value": 0.79,
             "status": "watch"
           }
         ]
@@ -381,7 +373,7 @@
         "recovery_plan": "Log steady 45\u201360m Zone 2 base runs (<145 bpm) before layering Half Marathon pace intervals; re-test Pa:HR coupling.",
         "progress_wins": [
           "Proven coupled baseline: 8.46% drift on Nov 28 (7.28 mi)",
-          "4-week Aerobic Efficiency (EF) climbing: 1.00 (-0.10%)",
+          "4-week Aerobic Efficiency (EF) climbing: 1.00 (+0.10%)",
           "Aerobic base adapting across consistent Z2 volume"
         ],
         "trend": [
@@ -404,9 +396,9 @@
     "window_days": 84,
     "start_date": "2026-09-15",
     "end_date": "2026-12-07",
-    "active_days": 50,
-    "active_pct": 60,
-    "current_streak_days": 5,
+    "active_days": 51,
+    "active_pct": 61,
+    "current_streak_days": 6,
     "longest_streak_days": 14,
     "armor_last_7d": [
       {
@@ -1554,13 +1546,15 @@
         "date": "2026-12-07",
         "short_date": "Dec 07",
         "weekday": "Mon",
-        "level": 0,
-        "miles": 0.0,
-        "run_miles": 0.0,
+        "level": 2,
+        "miles": 2.1,
+        "run_miles": 2.1,
         "cycle_miles": 0.0,
-        "sessions": 0,
+        "sessions": 1,
         "armor_done": false,
-        "categories": []
+        "categories": [
+          "run"
+        ]
       }
     ]
   },
@@ -1571,34 +1565,34 @@
     "downhill_label": "Low Downhill Stress",
     "windows": {
       "30d": {
-        "sessions": 19,
-        "run_sessions": 17,
+        "sessions": 20,
+        "run_sessions": 18,
         "cycle_sessions": 2,
-        "easy_sessions": 16,
+        "easy_sessions": 17,
         "moderate_sessions": 2,
         "hard_sessions": 1,
-        "easy_pct": 84,
-        "moderate_pct": 11,
+        "easy_pct": 85,
+        "moderate_pct": 10,
         "hard_pct": 5,
-        "aerobic_te_total": 49.5,
+        "aerobic_te_total": 50.9,
         "anaerobic_te_total": 0.9,
-        "aerobic_share_pct": 98.2,
+        "aerobic_share_pct": 98.3,
         "avg_hr": 131,
         "downhill_m": 610.8,
         "polarized_status": "On Target (80/20)",
         "status_level": "on_track"
       },
       "90d": {
-        "sessions": 43,
-        "run_sessions": 40,
+        "sessions": 44,
+        "run_sessions": 41,
         "cycle_sessions": 3,
-        "easy_sessions": 34,
+        "easy_sessions": 35,
         "moderate_sessions": 8,
         "hard_sessions": 1,
-        "easy_pct": 79,
-        "moderate_pct": 19,
+        "easy_pct": 80,
+        "moderate_pct": 18,
         "hard_pct": 2,
-        "aerobic_te_total": 120.4,
+        "aerobic_te_total": 121.8,
         "anaerobic_te_total": 3.1,
         "aerobic_share_pct": 97.5,
         "avg_hr": 135,
@@ -1607,16 +1601,16 @@
         "status_level": "on_track"
       },
       "ytd": {
-        "sessions": 103,
-        "run_sessions": 92,
+        "sessions": 104,
+        "run_sessions": 93,
         "cycle_sessions": 11,
-        "easy_sessions": 73,
+        "easy_sessions": 74,
         "moderate_sessions": 22,
         "hard_sessions": 8,
         "easy_pct": 71,
         "moderate_pct": 21,
         "hard_pct": 8,
-        "aerobic_te_total": 297.5,
+        "aerobic_te_total": 298.9,
         "anaerobic_te_total": 23.1,
         "aerobic_share_pct": 92.8,
         "avg_hr": 136,
@@ -1660,7 +1654,7 @@
       "title": "Peak Running Month",
       "value": "70.2 mi",
       "subvalue": "17 runs in November 2026",
-      "detail": "2026 YTD Total: 534.2 mi across all 4 sports",
+      "detail": "2026 YTD Total: 536.3 mi across all 4 sports",
       "accent": "purple"
     },
     {
@@ -1705,12 +1699,12 @@
     "week_end": "2026-12-13",
     "week_label": "HM Week 2 (Dec 7\u201312): Aerobic Base Reboot & Strides",
     "cap_miles": 17.5,
-    "completed_run_miles": 0.0,
+    "completed_run_miles": 2.1,
     "completed_cycle_miles": 0.0,
-    "cap_pct": 0,
+    "cap_pct": 12,
     "cap_status": "building",
-    "cap_label": "In Progress (0.0 / 17.5 mi)",
-    "hit_count": 0,
+    "cap_label": "In Progress (2.1 / 17.5 mi)",
+    "hit_count": 1,
     "scheduled_past_or_today": 1,
     "days": [
       {
@@ -1723,12 +1717,12 @@
         "planned_focus": "Easy Shakeout",
         "planned_outdoor": "2.5 mi easy Z1/Z2",
         "planned_treadmill": "28m TM (1.0\u20131.5%)",
-        "actual_run_miles": 0.0,
+        "actual_run_miles": 2.1,
         "actual_cycle_miles": 0.0,
-        "sessions": 0,
-        "status": "today_pending",
-        "status_label": "Today",
-        "note": "Target: 2.5 mi (Easy Shakeout)"
+        "sessions": 1,
+        "status": "amber",
+        "status_label": "TM Swap",
+        "note": "2.1 mi on Treadmill (target 2.5 mi)"
       },
       {
         "date": "2026-12-08",
@@ -1835,8 +1829,8 @@
     ]
   },
   "fitness_form_curve": {
-    "current_ctl": 25.6,
-    "current_atl": 30.1,
+    "current_ctl": 26.2,
+    "current_atl": 33.9,
     "current_tsb": -8.9,
     "form_zone": "Optimal Build (-10 to +5)",
     "form_status": "on_track",
@@ -2087,10 +2081,10 @@
       {
         "date": "2026-12-07",
         "label": "Dec 7",
-        "ctl": 25.6,
-        "atl": 30.1,
+        "ctl": 26.2,
+        "atl": 33.9,
         "tsb": -8.9,
-        "load": 0.0
+        "load": 26.7
       }
     ]
   },
@@ -2178,20 +2172,20 @@
   "modality_tracking": {
     "year": 2026,
     "totals_ytd": {
-      "sessions": 103,
-      "miles": 534.2,
-      "hours": 87.7,
-      "run_miles": 393.5,
-      "run_sessions": 92,
+      "sessions": 104,
+      "miles": 536.3,
+      "hours": 88.1,
+      "run_miles": 395.7,
+      "run_sessions": 93,
       "cycle_miles": 140.7,
       "cycle_sessions": 11
     },
     "hybrid_guardrail": {
       "hard_leg_48h_clear": true,
       "evening_peloton_clear": false,
-      "run_miles_7d": 11.3,
+      "run_miles_7d": 13.4,
       "cycle_mins_7d": 40.0,
-      "aerobic_te_7d": 12.2
+      "aerobic_te_7d": 13.6
     },
     "modalities": [
       {
@@ -2212,7 +2206,7 @@
         "speed_display": "5.04 mph (11:54 /mi)",
         "avg_hr": 144,
         "last_date": "2026-12-06",
-        "share_miles_pct": 43.0,
+        "share_miles_pct": 42.8,
         "status_badge": "Active Core",
         "status_variant": "success"
       },
@@ -2224,17 +2218,17 @@
         "subtitle": "Time-Based \u2022 1.0\u20131.5% Incline",
         "color": "#0f766e",
         "role_note": "Controlled-HR Zone 2 base & tendon-friendly flat miles (Stealth Mode, zero GPS drift).",
-        "sessions_ytd": 47,
-        "miles_ytd": 164.0,
-        "hours_ytd": 33.1,
-        "sessions_30d": 7,
-        "miles_30d": 22.4,
+        "sessions_ytd": 48,
+        "miles_ytd": 166.2,
+        "hours_ytd": 33.6,
+        "sessions_30d": 8,
+        "miles_30d": 24.6,
         "avg_speed_mph": 4.95,
         "avg_pace": "12:07 /mi",
         "speed_display": "4.95 mph (12:07 /mi)",
         "avg_hr": 131,
-        "last_date": "2026-12-06",
-        "share_miles_pct": 30.7,
+        "last_date": "2026-12-07",
+        "share_miles_pct": 31.0,
         "status_badge": "Active Core",
         "status_variant": "success"
       },
@@ -2256,7 +2250,7 @@
         "speed_display": "15.5 mph",
         "avg_hr": 115,
         "last_date": "2026-12-05",
-        "share_miles_pct": 17.7,
+        "share_miles_pct": 17.6,
         "status_badge": "Active",
         "status_variant": "primary"
       },
@@ -2304,15 +2298,15 @@
         "fastest_recent_title": "5K Dress Rehearsal"
       },
       "treadmill_run": {
-        "current_mph": 4.76,
-        "current_pace": "12:36 /mi",
+        "current_mph": 4.75,
+        "current_pace": "12:38 /mi",
         "prior_mph": 5.06,
         "prior_pace": "11:51 /mi",
         "ytd_mph": 4.95,
         "ytd_pace": "12:07 /mi",
-        "delta_mph": -0.3,
-        "delta_pct": -5.9,
-        "sessions_30d": 7,
+        "delta_mph": -0.31,
+        "delta_pct": -6.1,
+        "sessions_30d": 8,
         "fastest_recent_mph": 5.15,
         "fastest_recent_pace": "11:39 /mi",
         "fastest_recent_date": "2026-11-18",
@@ -2473,8 +2467,8 @@
         "label": "Dec",
         "outdoor_run_mph": 4.45,
         "outdoor_run_pace": "13:29 /mi",
-        "treadmill_run_mph": 4.87,
-        "treadmill_run_pace": "12:19 /mi",
+        "treadmill_run_mph": 4.82,
+        "treadmill_run_pace": "12:27 /mi",
         "combined_run_mph": 4.67,
         "combined_run_pace": "12:51 /mi",
         "peloton_mph": 15.0,
@@ -2482,18 +2476,6 @@
       }
     ],
     "recent_runs": [
-      {
-        "date": "2026-11-17",
-        "label": "Nov 17",
-        "modality": "treadmill_run",
-        "modality_label": "Treadmill",
-        "title": "Treadmill Aerobic Base Session",
-        "distance_miles": 5.33,
-        "speed_mph": 4.91,
-        "pace": "12:13 /mi",
-        "avg_hr": 134,
-        "ef": 0.982
-      },
       {
         "date": "2026-11-18",
         "label": "Nov 18",
@@ -2625,6 +2607,18 @@
         "pace": "12:22 /mi",
         "avg_hr": 130,
         "ef": 1.002
+      },
+      {
+        "date": "2026-12-07",
+        "label": "Dec 7",
+        "modality": "treadmill_run",
+        "modality_label": "Treadmill",
+        "title": "HM W2 TM: 28m Recovery Shakeout",
+        "distance_miles": 2.15,
+        "speed_mph": 4.6,
+        "pace": "13:03 /mi",
+        "avg_hr": 119,
+        "ef": 1.036
       }
     ]
   },
@@ -3087,11 +3081,11 @@
         "label": "Dec",
         "full_label": "December 2026",
         "is_future": false,
-        "total_miles": 21.2,
-        "run_miles": 11.2,
+        "total_miles": 23.4,
+        "run_miles": 13.4,
         "cycle_miles": 10.0,
-        "total_sessions": 5,
-        "total_hours": 3.1,
+        "total_sessions": 6,
+        "total_hours": 3.5,
         "combined_run_mph": 4.67,
         "combined_run_pace": "12:51 /mi",
         "outdoor_run": {
@@ -3102,11 +3096,11 @@
           "avg_pace": "13:29 /mi"
         },
         "treadmill_run": {
-          "sessions": 2,
-          "miles": 6.1,
-          "hours": 1.3,
-          "avg_speed_mph": 4.87,
-          "avg_pace": "12:19 /mi"
+          "sessions": 3,
+          "miles": 8.3,
+          "hours": 1.7,
+          "avg_speed_mph": 4.82,
+          "avg_pace": "12:27 /mi"
         },
         "peloton": {
           "sessions": 1,
@@ -3223,6 +3217,22 @@
     }
   ],
   "recent_activities": [
+    {
+      "date": "2026-12-07",
+      "days_ago": 0,
+      "title": "HM W2 TM: 28m Recovery Shakeout",
+      "sport": "Treadmill Run",
+      "modality": "treadmill_run",
+      "distance_miles": 2.15,
+      "duration": "28m 3s",
+      "pace": "13:03 /mi",
+      "speed_mph": 4.6,
+      "avg_hr": 119,
+      "aerobic_te": 1.4,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Controlled aerobic effort in minimalist footwear."
+    },
     {
       "date": "2026-12-06",
       "days_ago": 1,
@@ -3685,22 +3695,6 @@
       "aerobic_te": 3.4,
       "anaerobic_te": 0.0,
       "elevation_loss_m": 70.1,
-      "notes": "Controlled aerobic effort in minimalist footwear."
-    },
-    {
-      "date": "2026-10-28",
-      "days_ago": 40,
-      "title": "Sprint 1: 4.0mi Tempo Rhythm",
-      "sport": "Treadmill Run",
-      "modality": "treadmill_run",
-      "distance_miles": 4.45,
-      "duration": "50m 7s",
-      "pace": "11:15 /mi",
-      "speed_mph": 5.33,
-      "avg_hr": 138,
-      "aerobic_te": 3.1,
-      "anaerobic_te": 0.1,
-      "elevation_loss_m": null,
       "notes": "Controlled aerobic effort in minimalist footwear."
     }
   ]
