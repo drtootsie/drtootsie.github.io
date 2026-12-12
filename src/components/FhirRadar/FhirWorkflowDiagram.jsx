@@ -44,8 +44,8 @@ const FhirWorkflowDiagram = ({
     if (
       typeof window === 'undefined' ||
       typeof document === 'undefined' ||
-      typeof SVGElement === 'undefined' ||
-      typeof SVGElement.prototype.getBBox !== 'function'
+      typeof SVGGraphicsElement === 'undefined' ||
+      typeof SVGGraphicsElement.prototype.getBBox !== 'function'
     ) {
       return () => {
         cancelled = true;
@@ -240,6 +240,7 @@ const FhirWorkflowDiagram = ({
             <div
               className="fhir-mermaid-card mb-3"
               role="img"
+              tabIndex={0}
               aria-label={`Mermaid sequence diagram: ${workflowDiagram.title}`}
             >
               <div
