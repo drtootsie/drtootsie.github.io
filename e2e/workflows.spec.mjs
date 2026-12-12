@@ -284,7 +284,7 @@ async function run() {
       // Return to card grid and click TEFCA Facilitated FHIR card
       await page.getByRole('link', { name: /All FHIR Regulations/i }).click();
       await page.getByRole('link', { name: /^TEFCA QTF \/ FHIR\s*•/i }).click();
-      await page.getByRole('heading', { name: /TEFCA Facilitated FHIR/i }).waitFor({ state: 'visible' });
+      await page.getByRole('heading', { level: 1, name: /TEFCA Facilitated FHIR/i }).waitFor({ state: 'visible' });
       await page.getByText(/TEFCA Facilitated FHIR vs\. Standard Point-to-Point FHIR/i).waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'FHIR Radar Detail — TEFCA Facilitated FHIR');
     });

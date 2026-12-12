@@ -204,17 +204,14 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h1> FHIR & Interop Regulatory Radar
   </section>
   <section label="Executive TL;DR Summary">
-    <h2> What Matters Now & Roadmap Impact
+    <h2> What You Need to Do: Payer-to-Payer, Provider Access & Prior Auth
     [button] Filter to <NUM> Imminent Rules
     [button] CMS-<NUM>-F →
-    [button] ASTP/ONC HTI-<NUM> →
-    [button] <NUM> CFR Part <NUM> →
     [button] BHIN <NUM>-<NUM> →
-    [button] Behavioral Health & SUD
-    [button] Post-Acute & LTPAC
-    [button] QHIN & TEFCA Network
-    [button] Payer & Prior Auth
-    [button] Human Services & SDOH
+    [button] CMS-<NUM>-F →
+    [button] BHIN <NUM>-<NUM> →
+    [button] CMS-<NUM>-F →
+    [button] BHIN <NUM>-<NUM> →
 [input:search] e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent...
 [select:select]
     [button] Reset Filters
@@ -237,7 +234,6 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [link] US Core / USCDI v4–v5 • HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals Expands the federal FHIR baseline with SDOH screenings, Functional & Disability Status, Care Goals, and granular SMART v2 scopes—turning community & human services data into computable healthcare assets. <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Inspect → -> /projects/fhir-radar/us-core-uscdi
   </section>
   <section label="Strategic Positioning and Live Feeds">
-    <h2> Strategic Market Positioning Pillars
     <h3> Cloud-Native QHIN + Facilitated FHIR Moat
     <h3> <NUM> CFR Part <NUM> + DS4P Privacy-First Unlock
     <h3> Prior Auth & Post-Acute Care Transitions

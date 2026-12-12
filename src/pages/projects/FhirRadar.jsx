@@ -157,16 +157,16 @@ const FhirRadar = () => {
       </section>
 
       {/* ================================================================= */}
-      {/* EXECUTIVE TL;DR BRIEFING                                          */}
+      {/* EXECUTIVE TL;DR: WHAT YOU NEED TO DO BY API                       */}
       {/* ================================================================= */}
       <section className="exec-section" aria-label="Executive TL;DR Summary">
         <div className="exec-container">
           <div className="fhir-tldr-card mb-4">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
-                <span className="fhir-kicker-label">Executive TL;DR</span>
+                <span className="fhir-kicker-label">API Action TL;DR &bull; Jan 1, 2027</span>
                 <h2 className="h5 fw-bold fhir-navy-heading mb-0">
-                  What Matters Now &amp; Roadmap Impact
+                  What You Need to Do: Payer-to-Payer, Provider Access &amp; Prior Auth
                 </h2>
               </div>
               <Button
@@ -185,63 +185,98 @@ const FhirRadar = () => {
 
             <div className="fhir-tldr-grid">
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">1. Immediate Deadlines</div>
+                <div className="fhir-tldr-col-title">1. Payer-to-Payer API</div>
                 <ul className="fhir-tldr-list">
-                  {imminentRules.map((rule) => (
-                    <li key={`tldr-${rule.id}`}>
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate(`/projects/fhir-radar/${rule.id}`)}
-                      >
-                        <span>{rule.code}</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                      <div className="small fhir-subtle-text">{rule.deadline_label}</div>
-                    </li>
-                  ))}
+                  <li>
+                    <strong>Build:</strong> Patient-authorized PDex/Bulk FHIR R4 exchange of
+                    claims, encounters &amp; USCDI v3 (5-yr lookback) between plans.
+                  </li>
+                  <li>
+                    <strong>Do this:</strong> Stand up SMART v2 + Part 2/ASCMI consent gating &amp;
+                    BHIN 26-013 monthly roster sync.
+                  </li>
                 </ul>
+                <div className="d-flex flex-wrap gap-1 mt-2">
+                  <button
+                    type="button"
+                    className="fhir-tldr-action-btn"
+                    onClick={() => navigate('/projects/fhir-radar/cms-0057-f')}
+                  >
+                    <span>CMS-0057-F</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="fhir-tldr-action-btn"
+                    onClick={() => navigate('/projects/fhir-radar/bhin-26-013')}
+                  >
+                    <span>BHIN 26-013</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
               </div>
 
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">2. Strategic Takeaways</div>
+                <div className="fhir-tldr-col-title">2. Provider Access API</div>
                 <ul className="fhir-tldr-list">
                   <li>
-                    <strong>Build &amp; Keep:</strong> Automate Inferno-tested FHIR R4 APIs (CRD/DTR/PAS,
-                    SMART v2, USCDI v3) &amp; TEFCA Facilitated FHIR.
+                    <strong>Build:</strong> In-network provider FHIR R4 access to attributed
+                    patient claims, clinical USCDI v3 &amp; PA status (with opt-out).
                   </li>
                   <li>
-                    <strong>Privacy Unlock:</strong> Pair 42 CFR Part 2 single-TPO consent with FHIR{' '}
-                    <code>Consent</code> + DS4P tagging.
-                  </li>
-                  <li>
-                    <strong>Drop Legacy Overhead:</strong> HTI-5 retires 14 legacy criteria — stop
-                    investing in manual fax &amp; deprecated C-CDA flows.
+                    <strong>Do this:</strong> Expose SMART Backend Services Bulk Export + BHIN
+                    26-013 real-time ADT/XDR alerts.
                   </li>
                 </ul>
+                <div className="d-flex flex-wrap gap-1 mt-2">
+                  <button
+                    type="button"
+                    className="fhir-tldr-action-btn"
+                    onClick={() => navigate('/projects/fhir-radar/cms-0057-f')}
+                  >
+                    <span>CMS-0057-F</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="fhir-tldr-action-btn"
+                    onClick={() => navigate('/projects/fhir-radar/bhin-26-013')}
+                  >
+                    <span>BHIN 26-013</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
               </div>
 
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">3. Focus by Vertical</div>
-                <p className="small fhir-subtle-text mb-2">
-                  Jump straight to regulations impacting your domain:
-                </p>
-                <div className="d-flex flex-wrap gap-1">
-                  {personas
-                    .filter((p) => p !== 'All')
-                    .map((persona) => (
-                      <Button
-                        key={`tldr-persona-${persona}`}
-                        type="button"
-                        size="sm"
-                        variant={selectedPersona === persona ? 'primary' : 'outline-secondary'}
-                        onClick={() =>
-                          setSelectedPersona((prev) => (prev === persona ? 'All' : persona))
-                        }
-                      >
-                        {persona}
-                      </Button>
-                    ))}
+                <div className="fhir-tldr-col-title">3. Prior Auth API (CRD / DTR / PAS)</div>
+                <ul className="fhir-tldr-list">
+                  <li>
+                    <strong>Build:</strong> In-EHR CDS Hooks coverage check (CRD), adaptive
+                    Questionnaire (DTR) &amp; FHIR <code>$submit</code> (PAS).
+                  </li>
+                  <li>
+                    <strong>Do this:</strong> Hit <strong>72h urgent / 7d standard</strong> SLAs,
+                    publish PA metrics &amp; retire manual fax/portals.
+                  </li>
+                </ul>
+                <div className="d-flex flex-wrap gap-1 mt-2">
+                  <button
+                    type="button"
+                    className="fhir-tldr-action-btn"
+                    onClick={() => navigate('/projects/fhir-radar/cms-0057-f')}
+                  >
+                    <span>CMS-0057-F</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="fhir-tldr-action-btn"
+                    onClick={() => navigate('/projects/fhir-radar/bhin-26-008')}
+                  >
+                    <span>BHIN 26-008</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -405,24 +440,24 @@ const FhirRadar = () => {
       <section className="exec-section-alt" aria-label="Strategic Positioning and Live Feeds">
         <div className="exec-container">
           {pillars.length > 0 && (
-            <div className="mb-4">
-              <div className="exec-section-header is-left mb-3">
-                <span className="exec-eyebrow">Executive Strategy</span>
-                <h2 className="exec-section-title">Strategic Market Positioning Pillars</h2>
+            <details className="fhir-details-toggle mb-3">
+              <summary>
+                <span>Strategic Market Positioning Pillars ({pillars.length} Core Themes)</span>
+              </summary>
+              <div className="fhir-details-body">
+                <Row className="g-3">
+                  {pillars.map((pillar, idx) => (
+                    <Col xs={12} md={6} xl={3} key={pillar.title}>
+                      <div className="exec-card h-100">
+                        <div className="fhir-kicker-label mb-1">Pillar 0{idx + 1}</div>
+                        <h3 className="h6 fw-bold fhir-navy-heading mb-2">{pillar.title}</h3>
+                        <p className="small fhir-subtle-text mb-0">{pillar.summary}</p>
+                      </div>
+                    </Col>
+                  ))}
+                </Row>
               </div>
-
-              <Row className="g-3">
-                {pillars.map((pillar, idx) => (
-                  <Col xs={12} md={6} xl={3} key={pillar.title}>
-                    <div className="exec-card h-100">
-                      <div className="fhir-kicker-label mb-1">Pillar 0{idx + 1}</div>
-                      <h3 className="h6 fw-bold fhir-navy-heading mb-2">{pillar.title}</h3>
-                      <p className="small fhir-subtle-text mb-0">{pillar.summary}</p>
-                    </div>
-                  </Col>
-                ))}
-              </Row>
-            </div>
+            </details>
           )}
 
           <details className="fhir-details-toggle mb-3">
