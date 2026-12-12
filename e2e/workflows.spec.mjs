@@ -267,7 +267,7 @@ async function run() {
       await page.getByRole('heading', { name: /FHIR & Interop Regulatory Radar/i }).waitFor({ state: 'visible' });
 
       // Click into CMS-0057-F card from the main page
-      await page.getByRole('link', { name: /CMS-0057-F/i }).click();
+      await page.getByRole('link', { name: /^CMS-0057-F\s*•/i }).click();
       await page.getByRole('heading', { name: /CMS Interoperability & Prior Authorization/i }).waitFor({ state: 'visible' });
       await page.getByText(/End-to-End Electronic Prior Auth Workflow/i).waitFor({ state: 'visible' });
       await page.getByText(/Payer CDS Hooks Server/i).first().waitFor({ state: 'visible' });
@@ -276,14 +276,14 @@ async function run() {
 
       // Return to card grid and click BHIN 26-013 card
       await page.getByRole('link', { name: /All FHIR Regulations/i }).click();
-      await page.getByRole('link', { name: /BHIN 26-013/i }).click();
+      await page.getByRole('link', { name: /^BHIN 26-013\s*•/i }).click();
       await page.getByRole('heading', { name: /CA DHCS BHIN 26-013/i }).waitFor({ state: 'visible' });
       await page.getByText(/BHIN 26-013 Real-Time ADT, Monthly Roster & ASCMI Consent Workflow/i).waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'FHIR Radar Detail — BHIN 26-013');
 
       // Return to card grid and click TEFCA Facilitated FHIR card
       await page.getByRole('link', { name: /All FHIR Regulations/i }).click();
-      await page.getByRole('link', { name: /TEFCA QTF \/ FHIR/i }).click();
+      await page.getByRole('link', { name: /^TEFCA QTF \/ FHIR\s*•/i }).click();
       await page.getByRole('heading', { name: /TEFCA Facilitated FHIR/i }).waitFor({ state: 'visible' });
       await page.getByText(/TEFCA Facilitated FHIR vs\. Standard Point-to-Point FHIR/i).waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'FHIR Radar Detail — TEFCA Facilitated FHIR');
