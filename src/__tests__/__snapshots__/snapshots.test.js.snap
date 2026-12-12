@@ -172,7 +172,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [col] Profile / IG
     [col] Functional Role
     <nav label="Adjacent regulations navigation">
-      [link] ← <NUM> CFR Part <NUM> -> /projects/fhir-radar/part-2-hipaa-2026
+      [link] ← BHIN <NUM>-<NUM> -> /projects/fhir-radar/bhin-26-013
       [link] All <NUM> Regulations -> /projects/fhir-radar
       [link] HL7 PACIO / IMPACT → -> /projects/fhir-radar/pacio-post-acute
     </nav>
@@ -204,7 +204,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h1> FHIR & Interop Regulatory Radar
   </section>
   <section label="Tracked FHIR Requirements">
-[input:search] e.g., Prior Auth, CDS Hooks, Facilitated FHIR, XDR, Consent, DS4P, PACIO...
+[input:search] e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent...
 [select:select]
     [button] Reset Filters
     [button] All
@@ -217,6 +217,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [link] CMS-<NUM>-F • CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Replaces fax-and-portal prior auth chaos with real-time in-EHR CDS Hooks + FHIR APIs (CRD/DTR/PAS), 72h urgent / <METRIC> standard payer SLAs, and automated clinical data exchange between patients, providers, and payers. <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons Inspect → -> /projects/fhir-radar/cms-0057-f
     [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Cuts <NUM> legacy EHR certification checkboxes to reduce compliance drag while locking in all <NUM> core FHIR R4 API, USCDI, electronic prior auth, RTPB, and Information Blocking requirements. <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) Inspect → -> /projects/fhir-radar/hti-5-final
     [link] <NUM> CFR Part <NUM> • OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns Substance Use Disorder (SUD) privacy with HIPAA so one patient consent unlocks whole-person Treatment/Payment/Ops exchange—while enforcing strict DS4P tagging, counseling-note separation, and OCR penalties. <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date Inspect → -> /projects/fhir-radar/part-2-hipaa-2026
+    [link] BHIN <NUM>-<NUM> • CA DHCS [MASKED] CA DHCS BHIN <NUM>-<NUM>: Behavioral Health FHIR APIs & Prior Auth (Supersedes <NUM>-<NUM>) Translates CMS-<NUM>-F for California County MHPs & DMC-ODS plans: mandates 72h/<METRIC> Prior Auth SLAs, USCDI v3, public PA metrics, and open HL7 FHIR R4.<NUM> APIs (Patient, Directory, Provider, Payer-to-Payer & PAS) by <DATE>. <DATE> USCDI v3 transition, 72h urgent / <METRIC> standard Prior Auth SLAs & explicit PA denial reasons Inspect → -> /projects/fhir-radar/bhin-26-008
+    [link] BHIN <NUM>-<NUM> • CA DHCS / CalHHS DxF [MASKED] CA DHCS BHIN <NUM>-<NUM>: Real-Time ADT Alerts, DxF OPPs <NUM>/<NUM>/<NUM> & ASCMI Consent Bridges California County BHPs and Medi-Cal MCPs (paired w/ APL <NUM>-<NUM>): mandates CalHHS DxF OPPs <NUM>/<NUM>/<NUM>, real-time ADT alerts, monthly enrollment rosters, and standardized ASCMI consent for <NUM> CFR Part <NUM> SUD data by <DATE>. Mar <NUM> BHIN <NUM>-<NUM> issued by CA DHCS (paired with Medi-Cal MCP APL <NUM>-<NUM>) under CalAIM & CalHHS DxF Inspect → -> /projects/fhir-radar/bhin-26-013
     [link] TEFCA QTF / FHIR • ASTP/ONC / RCE [MASKED] TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution Upgrades nationwide TEFCA exchange from heavy C-CDA document dumps to granular FHIR R4 queries across QHINs—using UDAP trust certificates and the RCE Directory so you connect once instead of managing thousands of bilateral OAuth/BAA links. <NUM>–<NUM> QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs Inspect → -> /projects/fhir-radar/tefca-facilitated-fhir
     [link] HL7 PACIO / IMPACT • HL7 / CMS [MASKED] HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI) Replaces <NUM>-page hospital discharge faxes with structured FHIR R4 Transitions of Care, MDS/OASIS cognitive & mobility scores (PFE), and Advance Directives (ADI) built specifically for SNF, home health, and hospice. <NUM>–<NUM> HL7 PACIO Transitions of Care (ToC STU <NUM>), PFE STU <NUM> & ADI STU <NUM> published Inspect → -> /projects/fhir-radar/pacio-post-acute
     [link] USCDI+ BH / BHIT • ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Extends federal USCDI with dedicated Behavioral Health FHIR profiles (PHQ-<NUM>/GAD-<NUM>/AUDIT-C, crisis safety plans, SUD episodes) so CCBHCs and behavioral EHRs integrate seamlessly with physical care. <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset Inspect → -> /projects/fhir-radar/uscdi-plus-bh

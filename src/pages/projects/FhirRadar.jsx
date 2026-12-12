@@ -108,7 +108,7 @@ const FhirRadar = () => {
               </div>
               <div className="exec-metric-label">Tracked Mandates</div>
               <div className="small fhir-subtle-text mt-1">
-                CMS-0057-F, HTI-5, Part 2, TEFCA, PACIO &amp; USCDI+
+                CMS-0057-F, HTI-5, CA BHINs, Part 2 &amp; TEFCA
               </div>
             </div>
 
@@ -120,7 +120,7 @@ const FhirRadar = () => {
                 Imminent &le;45d
               </div>
               <div className="small fhir-subtle-text mt-1">
-                HTI-5 (Dec 28) &amp; CMS-0057-F (Jan 1)
+                HTI-5 (Dec 28) &amp; CMS / BHINs (Jan 1)
               </div>
             </div>
 
@@ -165,7 +165,7 @@ const FhirRadar = () => {
                   id="fhir-radar-search"
                   type="search"
                   size="sm"
-                  placeholder="e.g., Prior Auth, CDS Hooks, Facilitated FHIR, XDR, Consent, DS4P, PACIO..."
+                  placeholder="e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />

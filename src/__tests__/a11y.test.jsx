@@ -40,6 +40,8 @@ const ROUTES = [
   ['/projects/gaming-dna', GamingDnaLab],
   ['/projects/fhir-radar', FhirRadar],
   ['/projects/fhir-radar/cms-0057-f', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
+  ['/projects/fhir-radar/bhin-26-008', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
+  ['/projects/fhir-radar/bhin-26-013', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
   ['/projects/fhir-radar/tefca-facilitated-fhir', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
   ['/projects/kids-corner', KidsCorner],
   ['/projects/convert', PlaylistConverter],
