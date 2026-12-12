@@ -286,9 +286,11 @@ describe('Resume & Blog Data Integrity', () => {
     // Validates FHIR & Interop Regulatory Radar data schema (cards + deep-dive pages)
     expect(fhirRadar.schema_version).toBe('1.0.0');
     expect(Array.isArray(fhirRadar.requirements)).toBe(true);
-    expect(fhirRadar.requirements.length).toBeGreaterThanOrEqual(8);
+    expect(fhirRadar.requirements.length).toBeGreaterThanOrEqual(10);
     expect(fhirRadar.requirements.some((r) => r.id === 'cms-0057-f')).toBe(true);
     expect(fhirRadar.requirements.some((r) => r.id === 'part-2-hipaa-2026')).toBe(true);
+    expect(fhirRadar.requirements.some((r) => r.id === 'bhin-26-008')).toBe(true);
+    expect(fhirRadar.requirements.some((r) => r.id === 'bhin-26-013')).toBe(true);
     expect(fhirRadar.requirements.some((r) => r.id === 'hti-5-final')).toBe(true);
     expect(fhirRadar.requirements.some((r) => r.id === 'tefca-facilitated-fhir')).toBe(true);
     for (const req of fhirRadar.requirements) {
@@ -323,6 +325,8 @@ describe('Route Render Smoke Checks (SSR)', () => {
     ['/projects/endurance-lab', EnduranceLab],
     ['/projects/fhir-radar', FhirRadar],
     ['/projects/fhir-radar/cms-0057-f', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
+    ['/projects/fhir-radar/bhin-26-008', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
+    ['/projects/fhir-radar/bhin-26-013', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
     ['/projects/fhir-radar/tefca-facilitated-fhir', FhirRadarDetail, 'projects/fhir-radar/:ruleId'],
     ['/projects/kids-corner', KidsCorner],
     ['/projects/convert', PlaylistConverter],
@@ -360,6 +364,16 @@ describe('Route Render Smoke Checks (SSR)', () => {
           expect(html).toContain('CDS Hooks');
           expect(html).toContain('XDR');
           expect(html).toContain('Certification Requirements');
+        }
+        if (routePath === '/projects/fhir-radar/bhin-26-008') {
+          expect(html).toContain('BHIN 26-008');
+          expect(html).toContain('CARIN Blue Button');
+          expect(html).toContain('42 CFR Part 2');
+        }
+        if (routePath === '/projects/fhir-radar/bhin-26-013') {
+          expect(html).toContain('BHIN 26-013');
+          expect(html).toContain('ASCMI');
+          expect(html).toContain('OPP-12');
         }
         if (routePath === '/projects/fhir-radar/tefca-facilitated-fhir') {
           expect(html).toContain('Facilitated FHIR');

@@ -274,6 +274,13 @@ async function run() {
       await page.getByText(/IHE XDR \/ Direct/i).first().waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'FHIR Radar Detail — CMS-0057-F');
 
+      // Return to card grid and click BHIN 26-013 card
+      await page.getByRole('link', { name: /All FHIR Regulations/i }).click();
+      await page.getByRole('link', { name: /BHIN 26-013/i }).click();
+      await page.getByRole('heading', { name: /CA DHCS BHIN 26-013/i }).waitFor({ state: 'visible' });
+      await page.getByText(/BHIN 26-013 Real-Time ADT, Monthly Roster & ASCMI Consent Workflow/i).waitFor({ state: 'visible' });
+      await assertCleanA11y(page, 'FHIR Radar Detail — BHIN 26-013');
+
       // Return to card grid and click TEFCA Facilitated FHIR card
       await page.getByRole('link', { name: /All FHIR Regulations/i }).click();
       await page.getByRole('link', { name: /TEFCA QTF \/ FHIR/i }).click();
