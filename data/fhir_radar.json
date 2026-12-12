@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "synced_at": "2026-12-07T00:02:06Z",
-  "sync_date": "2026-12-07",
+  "synced_at": "2026-12-12T03:57:33Z",
+  "sync_date": "2026-12-12",
   "market_lens": {
     "focus": "Post-Acute Care, Behavioral Health / SUD, Human Services & Cloud-Native QHIN (TEFCA)",
     "disclaimer": "100% public regulatory analysis synthesized from Federal Register, ASTP/ONC, CMS, SAMHSA, OCR, HL7 FHIR IGs, and Sequoia RCE sources. Personal engineering leadership radar.",
@@ -25,8 +25,8 @@
     ]
   },
   "summary_metrics": {
-    "total_requirements": 8,
-    "imminent_45d": 4,
+    "total_requirements": 10,
+    "imminent_45d": 6,
     "active_enforcement": 1,
     "tracked_repos": 4,
     "federal_register_signals": 9
@@ -283,7 +283,7 @@
       },
       "source_label": "CMS-0057-F Fact Sheet & Final Rule",
       "source_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
-      "days_to_deadline": 25
+      "days_to_deadline": 20
     },
     {
       "id": "hti-5-final",
@@ -507,7 +507,7 @@
       },
       "source_label": "ASTP/ONC Health IT Certification Program",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-certification-program",
-      "days_to_deadline": 21
+      "days_to_deadline": 16
     },
     {
       "id": "part-2-hipaa-2026",
@@ -730,7 +730,478 @@
       },
       "source_label": "HHS OCR 42 CFR Part 2 Fact Sheet",
       "source_url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html",
-      "days_to_deadline": -294
+      "days_to_deadline": -299
+    },
+    {
+      "id": "bhin-26-008",
+      "code": "BHIN 26-008",
+      "title": "CA DHCS BHIN 26-008: Behavioral Health FHIR APIs & Prior Auth (Supersedes 22-068)",
+      "agency": "CA DHCS",
+      "status": "Imminent Deadline",
+      "urgency": "critical",
+      "deadline": "2027-01-01",
+      "deadline_label": "Jan 1, 2027 — BHP FHIR APIs Go-Live",
+      "due_dates": [
+        {
+          "date": "Jan 1, 2026",
+          "milestone": "USCDI v3 transition, 72h urgent / 7d standard Prior Auth SLAs & explicit PA denial reasons",
+          "status": "Active"
+        },
+        {
+          "date": "Feb 10, 2026",
+          "milestone": "BHIN 26-008 issued by CA DHCS (superseding BHIN 22-068)",
+          "status": "Active"
+        },
+        {
+          "date": "Mar 31, 2026",
+          "milestone": "Annual Prior Auth approval, denial & turnaround metrics published publicly on BHP websites",
+          "status": "Active"
+        },
+        {
+          "date": "Jan 1, 2027",
+          "milestone": "Standardized HL7 FHIR R4.0.1 APIs live (Patient, Directory, Provider, Payer-to-Payer & PAS)",
+          "status": "Imminent"
+        }
+      ],
+      "tweet_summary": "Translates CMS-0057-F for California County MHPs & DMC-ODS plans: mandates 72h/7d Prior Auth SLAs, USCDI v3, public PA metrics, and open HL7 FHIR R4.0.1 APIs (Patient, Directory, Provider, Payer-to-Payer & PAS) by Jan 1, 2027.",
+      "highlight_badge": "CA DHCS • 4 Core APIs + PAS",
+      "personas": [
+        "Behavioral Health & SUD",
+        "Payer & Prior Auth",
+        "Human Services & SDOH"
+      ],
+      "executive_summary": "Issued Feb 10, 2026 (superseding BHIN 22-068), BHIN 26-008 translates federal CMS-9115-F and CMS-0057-F rules into enforceable California Department of Health Care Services (DHCS) mandates for County Mental Health Plans (MHPs) and Drug Medi-Cal Organized Delivery Systems (DMC-ODS). Having a native EHR or patient portal is not enough—BHPs must deploy open HL7 FHIR R4.0.1 APIs, enforce 42 CFR Part 2 consent segmentation, and publish annual PA metrics.",
+      "market_positioning": "County behavioral health agencies and DMC-ODS plans face strict 2026–2027 deadlines without large commercial payer engineering teams. Delivering turnkey HL7 FHIR R4 APIs (US Core / USCDI v3, CARIN Blue Button, Da Vinci PAS) pre-wired with 42 CFR Part 2 and ASCMI consent gating turns state BHIN compliance into an immediate county RFP advantage.",
+      "functional_example": {
+        "title": "CA County MHP / DMC-ODS Open FHIR R4 Platform & Prior Auth Gate",
+        "scenario": "A California County MHP or DMC-ODS behavioral health plan connects members, in-network providers, and Medi-Cal Managed Care Plans to standardized HL7 FHIR R4.0.1 endpoints while gating protected SUD records.",
+        "before_state": "Counties rely on native EHR portals, manual PA fax/portal workflows, and legacy BHIN 22-068 baselines lacking USCDI v3, CARIN Blue Button claims, public PA metrics, or Da Vinci PAS automation.",
+        "after_state": "Members authenticate via OAuth 2.0 / OIDC to pull USCDI v3 clinical records, CARIN BB claims, and PA statuses within 1 business day; providers query attributed data and submit Da Vinci PAS bundles; and plans share longitudinal records via Payer-to-Payer FHIR APIs.",
+        "business_outcome": "Meets Jan 1, 2027 DHCS BHIN 26-008 compliance, enforces 72h urgent / 7d standard PA SLAs, and protects SUD privacy through automated 42 CFR Part 2 and ASCMI consent enforcement."
+      },
+      "workflow_diagram": {
+        "title": "BHIN 26-008 Behavioral Health Plan FHIR R4 API & Consent Architecture",
+        "subtitle": "How external member apps, treating EHRs, and Medi-Cal MCPs consume BHP FHIR R4 APIs behind OAuth 2.0 and Part 2 / ASCMI gates",
+        "actors": [
+          {
+            "id": "client",
+            "name": "3rd-Party App / Provider EHR",
+            "role": "Member & Treating Clinician",
+            "tone": "cobalt"
+          },
+          {
+            "id": "gate",
+            "name": "OAuth 2.0 + Part 2 / ASCMI Gate",
+            "role": "OIDC Auth & SUD Consent Filter",
+            "tone": "purple"
+          },
+          {
+            "id": "bhp",
+            "name": "BHP FHIR R4 Platform",
+            "role": "Patient, Directory, Provider & PAS APIs",
+            "tone": "teal"
+          },
+          {
+            "id": "mcp",
+            "name": "Medi-Cal MCP / Other Payer",
+            "role": "Payer-to-Payer Continuity",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "3rd-Party App / Provider EHR",
+            "to": "BHP FHIR R4 Platform",
+            "protocol": "FHIR R4 Public Directory (No Auth)",
+            "action": "Discover In-Network Behavioral Providers",
+            "payload": "GET /PractitionerRole + Location + HealthcareService",
+            "detail": "Patients, providers, and apps query the unauthenticated Provider Directory API for real-time clinic and practitioner availability."
+          },
+          {
+            "step": 2,
+            "from": "3rd-Party App / Provider EHR",
+            "to": "OAuth 2.0 + Part 2 / ASCMI Gate",
+            "protocol": "OAuth 2.0 / OIDC + 42 CFR Part 2",
+            "action": "Authenticate & Verify Consent Segmentation",
+            "payload": "SMART Token + ASCMI / Part 2 Consent Check",
+            "detail": "Security gate validates OAuth 2.0 scopes and evaluates HIPAA, 42 CFR Part 2, and ASCMI consent rules before releasing protected SUD records."
+          },
+          {
+            "step": 3,
+            "from": "OAuth 2.0 + Part 2 / ASCMI Gate",
+            "to": "BHP FHIR R4 Platform",
+            "protocol": "Patient Access API (USCDI v3 + CARIN BB)",
+            "action": "Serve Clinical, Claims & 1-Day PA Status",
+            "payload": "US Core Resources + ExplanationOfBenefit + ClaimResponse",
+            "detail": "Authorized member apps retrieve USCDI v3 clinical data, CARIN Blue Button adjudicated claims, and Prior Auth statuses within 1 business day."
+          },
+          {
+            "step": 4,
+            "from": "3rd-Party App / Provider EHR",
+            "to": "BHP FHIR R4 Platform",
+            "protocol": "Provider Access + Da Vinci CRD/DTR/PAS",
+            "action": "Coordinate Care & Submit Electronic Prior Auth",
+            "payload": "Attributed Clinical/Claims + Claim/$submit Bundle",
+            "detail": "In-network providers retrieve attributed member history and submit Da Vinci PAS requests subject to 72h urgent / 7d standard SLAs."
+          },
+          {
+            "step": 5,
+            "from": "BHP FHIR R4 Platform",
+            "to": "Medi-Cal MCP / Other Payer",
+            "protocol": "Payer-to-Payer FHIR R4 API",
+            "action": "Transfer Member History on Coverage Change",
+            "payload": "Longitudinal USCDI v3 + Claims + Prior Auth History",
+            "detail": "When a Medi-Cal member switches plans, historical clinical, claims, and PA records transfer automatically without re-authorization gaps."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "CA DHCS BHIN 26-008 (Superseding BHIN 22-068) + CMS-0057-F & CMS-9115-F",
+        "criteria": [
+          "Expose HL7 FHIR R4.0.1 Patient Access API (USCDI v3 clinical data, CARIN Blue Button claims, and PA status within 1 business day)",
+          "Expose public unauthenticated Provider Directory API plus Provider Access, Payer-to-Payer, and Da Vinci PAS (CRD/DTR/PAS) APIs by Jan 1, 2027",
+          "Enforce 72h urgent / 7d standard Prior Auth SLAs with explicit denial reasons (Jan 1, 2026) and publish annual PA metrics on BHP websites (Mar 31, 2026)",
+          "Enforce OAuth 2.0 / OIDC security, 42 CFR Part 2 + HIPAA segmentation, and Information Blocking (45 CFR Part 171) compliance"
+        ],
+        "applies_to": "California County Mental Health Plans (MHPs) and Drug Medi-Cal Organized Delivery Systems (DMC-ODS) — Behavioral Health Plans (BHPs)",
+        "verification": "ASTP/ONC Inferno US Core (v1.2.1 (2026-12-08)) & Da Vinci PAS (v0.16.0 (2026-11-03))",
+        "enforcement": "CA DHCS Behavioral Health Plan compliance audits, public PA metric transparency, and federal CMS-0057-F parity"
+      },
+      "impacted_integrations": [
+        {
+          "system": "Patient Access API & CARIN Blue Button Claims",
+          "protocol": "HL7 FHIR R4 + USCDI v3 + CARIN BB IG",
+          "impact_level": "High — Portal Replacement",
+          "details": "Native county EHR portals do not qualify; BHPs must expose open FHIR R4 endpoints with USCDI v3, claims, and 1-business-day PA status."
+        },
+        {
+          "system": "Public Provider Directory API",
+          "protocol": "FHIR R4 (Public Unauthenticated Endpoint)",
+          "impact_level": "High — Public Network Feed",
+          "details": "Must expose real-time, machine-readable behavioral health practitioners, clinics, and service locations without authentication."
+        },
+        {
+          "system": "Provider Access & Da Vinci PAS Prior Auth",
+          "protocol": "HL7 Da Vinci IGs (CRD, DTR, PAS)",
+          "impact_level": "High — 72h / 7d PA SLA Engine",
+          "details": "Supports in-network attributed history queries and automated EHR Prior Auth submission, tracking, and specific denial reason reporting."
+        },
+        {
+          "system": "Payer-to-Payer Exchange & Part 2 Consent Gate",
+          "protocol": "OAuth 2.0 / OIDC + 42 CFR Part 2 + ASCMI",
+          "impact_level": "High — Cross-Plan Continuity",
+          "details": "Transfers longitudinal clinical, claims, and PA records when members switch plans while strictly segmenting protected SUD data."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Patient",
+          "profile": "US Core Patient (USCDI v3)",
+          "role": "Core member identity and demographics across all BHP FHIR R4 APIs"
+        },
+        {
+          "resource": "ExplanationOfBenefit",
+          "profile": "CARIN Blue Button EOB Profile",
+          "role": "Standardizes adjudicated behavioral health claims, remittances, and cost-sharing"
+        },
+        {
+          "resource": "Claim & ClaimResponse",
+          "profile": "Da Vinci PAS Claim / Response",
+          "role": "Executes electronic Prior Auth submission, 1-day status updates, and explicit denial reasons"
+        },
+        {
+          "resource": "PractitionerRole & Location",
+          "profile": "PDex Plan-Net Directory Profiles",
+          "role": "Powers the public unauthenticated Provider Directory API for MHP and DMC-ODS clinics"
+        },
+        {
+          "resource": "Consent",
+          "profile": "42 CFR Part 2 + ASCMI Consent Gate",
+          "role": "Enforces granular SUD/confidential Medi-Cal consent segmentation before API release"
+        }
+      ],
+      "comparison": {
+        "title": "BHIN 26-008 Open FHIR R4 APIs vs. Legacy EHR Portals & BHIN 22-068",
+        "left_label": "Legacy EHR Portal / BHIN 22-068",
+        "right_label": "BHIN 26-008 (USCDI v3 + 4 Core APIs + PAS)",
+        "takeaway": "Having an EHR or native patient portal is no longer sufficient—BHPs must publish open, documented FHIR R4 endpoints, public PA metrics, and automated Prior Auth workflows.",
+        "rows": [
+          {
+            "dimension": "Clinical Payload Floor",
+            "left": "USCDI v1 baseline clinical summary (BHIN 22-068)",
+            "right": "Mandatory USCDI v3 clinical data classes (active Jan 1, 2026) + CARIN BB claims"
+          },
+          {
+            "dimension": "Required FHIR API Surface",
+            "left": "Patient Access & Provider Directory only (often portal-adjacent)",
+            "right": "Patient Access (enhanced), Provider Directory, Provider Access, Payer-to-Payer & Da Vinci PAS"
+          },
+          {
+            "dimension": "Prior Auth SLAs & Transparency",
+            "left": "Opaque fax/portal queues with vague denials and no public metrics",
+            "right": "72h urgent / 7d standard SLAs, explicit denial reasons, 1-day PA status, and public annual metrics"
+          },
+          {
+            "dimension": "Consent & Info Blocking",
+            "left": "Blanket suppression of SUD data or manual paper consent checks",
+            "right": "Automated 42 CFR Part 2 / ASCMI segmentation preventing Information Blocking (45 CFR Part 171)"
+          }
+        ]
+      },
+      "engineering_impact": {
+        "fhir_resources": [
+          "Patient",
+          "ExplanationOfBenefit",
+          "Claim",
+          "ClaimResponse",
+          "PractitionerRole",
+          "Location",
+          "Consent"
+        ],
+        "auth_security": "OAuth 2.0 / OpenID Connect (SMART on FHIR) + 42 CFR Part 2 / HIPAA segmentation + ASCMI consent check + 45 CFR Part 171 compliance",
+        "uscdi_delta": "Upgrades BHIN 22-068 baseline to USCDI v3 (Jan 1, 2026), CARIN Blue Button claims, and Da Vinci CRD/DTR/PAS prior auth"
+      },
+      "testability": {
+        "change_type": "Mandatory State & Federal API Mandate",
+        "inferno_suite": "Da Vinci PAS (v0.16.0 (2026-11-03)) & US Core Test Kit",
+        "inferno_url": "https://github.com/inferno-framework/davinci-pas-test-kit/releases/tag/v0.16.0"
+      },
+      "source_label": "CA DHCS Behavioral Health Information Notices (BHIN)",
+      "source_url": "https://www.dhcs.ca.gov/formsandpubs/Pages/BehavioralHealthInformationNotice.aspx",
+      "days_to_deadline": 20
+    },
+    {
+      "id": "bhin-26-013",
+      "code": "BHIN 26-013",
+      "title": "CA DHCS BHIN 26-013: Real-Time ADT Alerts, DxF OPPs 8/9/12 & ASCMI Consent",
+      "agency": "CA DHCS / CalHHS DxF",
+      "status": "Imminent Deadline",
+      "urgency": "critical",
+      "deadline": "2027-01-01",
+      "deadline_label": "Jan 1, 2027 — Real-Time ADT, Rosters & ASCMI",
+      "due_dates": [
+        {
+          "date": "Mar 2026",
+          "milestone": "BHIN 26-013 issued by CA DHCS (paired with Medi-Cal MCP APL 26-004) under CalAIM & CalHHS DxF",
+          "status": "Active"
+        },
+        {
+          "date": "2026–2027",
+          "milestone": "Monthly BHP–MCP member enrollment roster syncs & DxF / QHIO OPP 8, 9, 12 onboarding",
+          "status": "Active"
+        },
+        {
+          "date": "Jan 1, 2027",
+          "milestone": "Mandatory go-live: real-time ADT notifications, DxF OPPs 8/9/12, monthly rosters & ASCMI consent",
+          "status": "Imminent"
+        }
+      ],
+      "tweet_summary": "Bridges California County BHPs and Medi-Cal MCPs (paired w/ APL 26-004): mandates CalHHS DxF OPPs 8/9/12, real-time ADT alerts, monthly enrollment rosters, and standardized ASCMI consent for 42 CFR Part 2 SUD data by Jan 1, 2027.",
+      "highlight_badge": "DxF OPPs 8/9/12 • ASCMI + ADT",
+      "personas": [
+        "Behavioral Health & SUD",
+        "QHIN & TEFCA Network",
+        "Human Services & SDOH"
+      ],
+      "executive_summary": "Issued March 2026 alongside Medi-Cal Managed Care Plan APL 26-004, BHIN 26-013 closes the data gap between County Behavioral Health Plans (MHPs / DMC-ODS) and physical-health MCPs. Even where counties are exempt from signing the CalHHS Data Exchange Framework (DxF) Data Sharing Agreement directly, BHIN 26-013 enforces DxF OPPs 8, 9, and 12, real-time ADT alerts, monthly member rosters, and the standardized ASCMI consent form by January 1, 2027.",
+      "market_positioning": "Behavioral health and physical health have long operated in disconnected silos across California Medicaid. Platforms that natively automate monthly MCP enrollment roster matching, zero-delay QHIO ADT routing (OPP-12), and ASCMI / 42 CFR Part 2 consent gating solve the hardest CalAIM coordination bottleneck for counties and MCPs alike.",
+      "functional_example": {
+        "title": "Real-Time Behavioral Health ADT Alert via DxF QHIO with ASCMI Consent Gate",
+        "scenario": "A Medi-Cal member attributed to both a County MHP/DMC-ODS and a Medi-Cal Managed Care Plan (MCP) experiences an acute Admission, Discharge, or Transfer (ADT) event.",
+        "before_state": "County BHPs and MCPs exchange stale manual rosters or delayed batch files without a standardized SUD consent form, causing missed crisis follow-ups and legal uncertainty around 42 CFR Part 2 disclosures.",
+        "after_state": "Monthly enrollment rosters keep shared-member attribution synchronized. On an ADT event, the BHP privacy filter verifies a signed ASCMI form for any sensitive SUD/Part 2 data and triggers a real-time ADT alert through a DxF QHIO (OPP-12) directly to the MCP care team.",
+        "business_outcome": "Eliminates intentional or programmatic exchange delays (OPP-12), standardizes Part 2 SUD consent via ASCMI, and enables rapid post-discharge behavioral-physical care coordination."
+      },
+      "workflow_diagram": {
+        "title": "BHIN 26-013 Real-Time ADT, Monthly Roster & ASCMI Consent Workflow",
+        "subtitle": "How County BHPs, ASCMI / 42 CFR Part 2 filters, CalHHS DxF QHIOs, and Medi-Cal MCPs synchronize care in real time",
+        "actors": [
+          {
+            "id": "bhp",
+            "name": "Behavioral Health Plan / EHR",
+            "role": "ADT Trigger & Monthly Roster Sync",
+            "tone": "cobalt"
+          },
+          {
+            "id": "gate",
+            "name": "ASCMI & 42 CFR Part 2 Filter",
+            "role": "Standardized SUD Consent Gate",
+            "tone": "purple"
+          },
+          {
+            "id": "qhio",
+            "name": "CalHHS DxF / QHIO",
+            "role": "OPP 8, 9, 12 Real-Time Routing",
+            "tone": "teal"
+          },
+          {
+            "id": "mcp",
+            "name": "Medi-Cal Managed Care Plan",
+            "role": "Paired APL 26-004 Recipient",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "from": "Behavioral Health Plan / EHR",
+            "to": "Medi-Cal Managed Care Plan",
+            "protocol": "Monthly Roster Sync (BHIN 26-013 / APL 26-004)",
+            "action": "Exchange Shared-Member Enrollment Rosters",
+            "payload": "Monthly Member Attribution Roster (Group / EDI 834)",
+            "detail": "BHPs and MCPs exchange updated enrollment rosters at least monthly to guarantee accurate cross-plan ADT member matching."
+          },
+          {
+            "step": 2,
+            "from": "Behavioral Health Plan / EHR",
+            "to": "ASCMI & 42 CFR Part 2 Filter",
+            "protocol": "Real-Time Encounter / ADT Event",
+            "action": "Evaluate Privacy & Consent Rules on ADT",
+            "payload": "Encounter (ADT) + Patient Context",
+            "detail": "When a member has an Admission, Discharge, or Transfer event, the EHR submits the event to the privacy policy filter."
+          },
+          {
+            "step": 3,
+            "from": "ASCMI & 42 CFR Part 2 Filter",
+            "to": "ASCMI & 42 CFR Part 2 Filter",
+            "protocol": "ASCMI Consent + 42 CFR Part 2 Check",
+            "action": "Verify Signed ASCMI Form for SUD / Part 2 Data",
+            "payload": "FHIR Consent (ASCMI Standardized Form)",
+            "detail": "For protected behavioral health or 42 CFR Part 2 SUD records, the gate verifies a signed Authorization to Share Confidential Medi-Cal Information (ASCMI) form."
+          },
+          {
+            "step": 4,
+            "from": "ASCMI & 42 CFR Part 2 Filter",
+            "to": "CalHHS DxF / QHIO",
+            "protocol": "DxF OPPs 8, 9, 12 (FHIR / IHE / QHIO)",
+            "action": "Trigger Real-Time ADT Notification (Zero Delay)",
+            "payload": "OPP-8 USCDI/EHI + ADT Notification Bundle",
+            "detail": "Compliant payload routes immediately over modern HL7 FHIR / IHE / QHIO rails without intentional or programmatic delays (OPP-12)."
+          },
+          {
+            "step": 5,
+            "from": "CalHHS DxF / QHIO",
+            "to": "Medi-Cal Managed Care Plan",
+            "protocol": "CalHHS DxF / QHIO Delivery",
+            "action": "Deliver Real-Time ADT Alert to MCP Care Team",
+            "payload": "Delivered ADT Alert + Care Coordination Context",
+            "detail": "MCP receives the real-time ADT notification to trigger timely physical-behavioral follow-up and transitional care management."
+          }
+        ]
+      },
+      "certification_requirements": {
+        "program": "CA DHCS BHIN 26-013 + Paired MCP APL 26-004 + CalHHS Data Exchange Framework (DxF)",
+        "criteria": [
+          "DxF OPP-8 (Data Elements): Define and share required USCDI / EHI clinical and encounter data elements",
+          "DxF OPP-9 (Technical Requirements): Exchange via modern standards (HL7 FHIR, IHE profiles, QHIO routing) 'without special effort'",
+          "DxF OPP-12 (Real-Time Exchange): Deliver real-time ADT alerts between BHPs, DMC Counties, and MCPs with zero intentional or programmatic delays",
+          "Monthly Member Rosters & ASCMI Consent: Sync enrollment rosters at least monthly and adopt the standardized ASCMI form for confidential Medi-Cal / Part 2 SUD sharing"
+        ],
+        "applies_to": "California County MHPs, DMC-ODS Counties (BHIN 26-013), and Medi-Cal Managed Care Plans (MCP APL 26-004)",
+        "verification": "CalHHS DxF QHIO onboarding & conformance + DHCS BHIN 26-013 / MCP APL 26-004 audit readiness",
+        "enforcement": "Mandatory CA DHCS compliance even where counties are exempt from signing the DxF Data Sharing Agreement directly"
+      },
+      "impacted_integrations": [
+        {
+          "system": "Real-Time ADT Event Notification Engine",
+          "protocol": "HL7 v2 ADT / FHIR Subscription / DxF OPP-12",
+          "impact_level": "High — Zero Programmatic Delay",
+          "details": "Replaces batch nightly extracts with event-driven ADT notifications flowing across BHPs, DMC counties, and MCPs."
+        },
+        {
+          "system": "CalHHS DxF / QHIO Network Routing",
+          "protocol": "HL7 FHIR / IHE Profiles (OPP-8 & OPP-9)",
+          "impact_level": "High — Standardized Transport",
+          "details": "Routes USCDI/EHI and encounter data across designated QHIOs 'without special effort' even for DSA-exempt counties."
+        },
+        {
+          "system": "Monthly Member Enrollment Roster Pipeline",
+          "protocol": "EDI 834 / FHIR Group / Monthly Sync",
+          "impact_level": "Medium — Attribution Matching",
+          "details": "Exchanges updated shared-member enrollment rosters at least monthly between BHPs and MCPs to ensure accurate ADT routing."
+        },
+        {
+          "system": "ASCMI Consent & 42 CFR Part 2 Policy Gate",
+          "protocol": "ASCMI Form + FHIR Consent + DS4P",
+          "impact_level": "High — Standardized SUD Consent",
+          "details": "Adopts the statewide ASCMI consent form as the standardized mechanism before releasing protected BH or Part 2 SUD records."
+        }
+      ],
+      "fhir_resource_details": [
+        {
+          "resource": "Encounter",
+          "profile": "US Core Encounter",
+          "role": "Captures acute/behavioral admission, discharge, and transfer events driving real-time ADT notifications"
+        },
+        {
+          "resource": "Consent",
+          "profile": "FHIR Consent + ASCMI Mapping",
+          "role": "Encodes signed Authorization to Share Confidential Medi-Cal Information (ASCMI) & 42 CFR Part 2 permissions"
+        },
+        {
+          "resource": "Group",
+          "profile": "Member Attribution Roster",
+          "role": "Represents monthly synchronized BHP and Medi-Cal MCP shared-member enrollment lists"
+        },
+        {
+          "resource": "Patient",
+          "profile": "US Core Patient",
+          "role": "Matches Medi-Cal member identity (CIN/demographics) across county EHRs, QHIOs, and MCPs"
+        },
+        {
+          "resource": "Bundle",
+          "profile": "DxF OPP-8 / ADT Notification Bundle",
+          "role": "Packages ADT event metadata, OPP-8 clinical elements, and Part 2 segmentation labels for QHIO routing"
+        }
+      ],
+      "comparison": {
+        "title": "BHIN 26-013 Real-Time DxF + ASCMI Exchange vs. Siloed County–MCP Handoffs",
+        "left_label": "Legacy Siloed BHP–MCP Exchange",
+        "right_label": "BHIN 26-013 + APL 26-004 (DxF OPPs & ASCMI)",
+        "takeaway": "Closes the behavioral-physical care gap by pairing zero-delay DxF ADT routing and monthly roster matching with a single statewide ASCMI consent standard.",
+        "rows": [
+          {
+            "dimension": "ADT & Clinical Exchange Timeliness",
+            "left": "Ad-hoc faxes, phone calls, or delayed batch files between counties and MCPs",
+            "right": "Real-time ADT alerts via QHIO with zero intentional or programmatic delays (DxF OPP-12)"
+          },
+          {
+            "dimension": "Consent Standardization",
+            "left": "Fragmented county-by-county release forms creating Part 2 confusion",
+            "right": "Mandatory statewide ASCMI form for protected Medi-Cal behavioral health & 42 CFR Part 2 SUD sharing"
+          },
+          {
+            "dimension": "Member Attribution & Matching",
+            "left": "Stale eligibility lists causing missed or misrouted ADT alerts",
+            "right": "Mandatory monthly member enrollment roster exchange between BHPs and MCPs"
+          },
+          {
+            "dimension": "DxF Applicability to Counties",
+            "left": "Counties often exempt from signing the CalHHS DxF DSA directly",
+            "right": "BHIN 26-013 directly mandates compliance with DxF OPPs 8, 9, and 12 regardless of DSA exemption"
+          }
+        ]
+      },
+      "engineering_impact": {
+        "fhir_resources": [
+          "Encounter",
+          "Consent",
+          "Group",
+          "Patient",
+          "Bundle"
+        ],
+        "auth_security": "ASCMI standardized consent verification + 42 CFR Part 2 / HIPAA segmentation + QHIO mutual TLS / OAuth 2.0",
+        "uscdi_delta": "Enforces CalHHS DxF OPP-8 USCDI/EHI data elements, OPP-9 FHIR/IHE routing, and OPP-12 real-time ADT notifications"
+      },
+      "testability": {
+        "change_type": "Mandatory Real-Time Exchange & Consent Mandate",
+        "inferno_suite": "CalHHS DxF QHIO Conformance & US Core / Consent Validation",
+        "inferno_url": "https://www.cdii.ca.gov/data-exchange-framework/"
+      },
+      "source_label": "CA DHCS BHIN 26-013 & CalHHS DxF",
+      "source_url": "https://www.dhcs.ca.gov/formsandpubs/Pages/BehavioralHealthInformationNotice.aspx",
+      "days_to_deadline": 20
     },
     {
       "id": "tefca-facilitated-fhir",
@@ -971,7 +1442,7 @@
       },
       "source_label": "Sequoia RCE — TEFCA & QTF Specifications",
       "source_url": "https://rce.sequoiaproject.org/tefca/",
-      "days_to_deadline": 205
+      "days_to_deadline": 200
     },
     {
       "id": "pacio-post-acute",
@@ -1200,7 +1671,7 @@
       },
       "source_label": "HL7 PACIO Project & FHIR IGs",
       "source_url": "https://pacioproject.org/",
-      "days_to_deadline": 25
+      "days_to_deadline": 20
     },
     {
       "id": "uscdi-plus-bh",
@@ -1429,7 +1900,7 @@
       },
       "source_label": "ASTP/ONC Behavioral Health IT Initiative",
       "source_url": "https://www.healthit.gov/topic/behavioral-health",
-      "days_to_deadline": 297
+      "days_to_deadline": 292
     },
     {
       "id": "hti-4-epa",
@@ -1646,7 +2117,7 @@
       },
       "source_label": "ASTP/ONC HTI-4 Final Rule Overview",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-electronic-prescribing",
-      "days_to_deadline": 390
+      "days_to_deadline": 385
     },
     {
       "id": "us-core-uscdi",
@@ -1768,7 +2239,7 @@
           "Annual Real-World Testing (RWT) reporting on FHIR API usage, uptime, and partner adoption"
         ],
         "applies_to": "All ONC-certified EHRs, Health IT Modules, Patient Portals, and Payer/QHIN FHIR servers adopting US Core profiles",
-        "verification": "ASTP/ONC Inferno US Core Test Kit — v1.2.0 (2026-10-27)",
+        "verification": "ASTP/ONC Inferno US Core Test Kit — v1.2.1 (2026-12-08)",
         "enforcement": "ONC Health IT Certification maintenance, CHPL public transparency, and Information Blocking compliance"
       },
       "impacted_integrations": [
@@ -1872,12 +2343,12 @@
       },
       "testability": {
         "change_type": "Additive / Annual SVAP Advancement",
-        "inferno_suite": "Inferno US Core Test Kit — v1.2.0 (2026-10-27)",
-        "inferno_url": "https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.0"
+        "inferno_suite": "Inferno US Core Test Kit — v1.2.1 (2026-12-08)",
+        "inferno_url": "https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.1"
       },
       "source_label": "HL7 US Core Implementation Guide",
       "source_url": "https://hl7.org/fhir/us/core/",
-      "days_to_deadline": 25
+      "days_to_deadline": 20
     }
   ],
   "tracked_releases": [
@@ -1885,9 +2356,9 @@
       "repo": "inferno-framework/us-core-test-kit",
       "label": "Inferno US Core Test Kit",
       "category": "Inferno Certification",
-      "tag": "v1.2.0",
-      "published_at": "2026-10-27",
-      "url": "https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.0",
+      "tag": "v1.2.1",
+      "published_at": "2026-12-08",
+      "url": "https://github.com/inferno-framework/us-core-test-kit/releases/tag/v1.2.1",
       "rule_ids": [
         "us-core-uscdi",
         "hti-5-final"
@@ -2064,5 +2535,5 @@
       "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards"
     }
   ],
-  "content_hash": "a9ea6a16d442c025"
+  "content_hash": "dfb214d67aa232d7"
 }
