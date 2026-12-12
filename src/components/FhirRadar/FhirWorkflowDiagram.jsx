@@ -10,7 +10,12 @@ let mermaidInitialized = false;
  * TEFCA Facilitated FHIR + UDAP, 42 CFR Part 2 DS4P, HL7 PACIO + 360X).
  * Renders an interactive Mermaid sequenceDiagram alongside a detailed step-by-step breakdown.
  */
-const FhirWorkflowDiagram = ({ functionalExample, workflowDiagram }) => {
+const FhirWorkflowDiagram = ({
+  functionalExample,
+  workflowDiagram,
+  showFunctionalExample = true,
+  showWorkflowDiagram = true,
+}) => {
   const reactId = useId();
   const safeDiagramId = useMemo(
     () => `fhir-mermaid-${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`,
@@ -127,7 +132,10 @@ const FhirWorkflowDiagram = ({ functionalExample, workflowDiagram }) => {
     }
   };
 
-  if (!workflowDiagram && !functionalExample) {
+  if (
+    (!showWorkflowDiagram || !workflowDiagram) &&
+    (!showFunctionalExample || !functionalExample)
+  ) {
     return null;
   }
 
@@ -136,7 +144,7 @@ const FhirWorkflowDiagram = ({ functionalExample, workflowDiagram }) => {
 
   return (
     <div className="fhir-diagram-wrap">
-      {functionalExample && (
+      {showFunctionalExample && functionalExample && (
         <div className="mb-4">
           <div className="fhir-kicker-label mb-1">Real-World Functional Example</div>
           <h3 className="h5 fw-bold fhir-navy-heading mb-2">{functionalExample.title}</h3>
@@ -170,7 +178,7 @@ const FhirWorkflowDiagram = ({ functionalExample, workflowDiagram }) => {
         </div>
       )}
 
-      {workflowDiagram && (
+      {showWorkflowDiagram && workflowDiagram && (
         <div>
           <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
             <div>
@@ -243,45 +251,58 @@ const FhirWorkflowDiagram = ({ functionalExample, workflowDiagram }) => {
 
           {/* Optional Collapsible Mermaid Definition */}
           {showSource && mermaidDefinition && (
-            <pre className="fhir-mermaid-source mb-3" aria-label="Mermaid sequence diagram source">
+            <pre
+              className="fhir-mermaid-source mb-3"
+              aria-label="Mermaid sequence diagram source"
+              tabIndex={0}
+            >
               <code>{mermaidDefinition}</code>
             </pre>
           )}
 
-          {/* Accessible Step-by-Step Sequence Breakdown */}
-          <ol className="fhir-sequence-list list-unstyled mb-0">
-            {steps.map((s) => (
-              <li key={s.step} className="fhir-sequence-step">
-                <div className="d-flex align-items-start gap-3">
-                  <span className="fhir-step-badge" aria-label={`Step ${s.step}`}>
-                    {s.step}
-                  </span>
-                  <div className="flex-grow-1 min-w-0">
-                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-                      <div className="fw-bold fhir-navy-heading">
-                        <span>{s.from}</span>
-                        <span className="mx-2" style={{ color: '#0052a3' }} aria-hidden="true">
-                          &rarr;
+          {/* Accessible Step-by-Step Sequence Breakdown (Collapsible) */}
+          {steps.length > 0 && (
+            <details className="fhir-details-toggle mt-3">
+              <summary>
+                <span>Step-by-Step Sequence Breakdown ({steps.length} Steps)</span>
+              </summary>
+              <div className="fhir-details-body">
+                <ol className="fhir-sequence-list list-unstyled mb-0">
+                  {steps.map((s) => (
+                    <li key={s.step} className="fhir-sequence-step">
+                      <div className="d-flex align-items-start gap-3">
+                        <span className="fhir-step-badge" aria-label={`Step ${s.step}`}>
+                          {s.step}
                         </span>
-                        <span>{s.to}</span>
-                      </div>
-                      <span className="fhir-protocol-pill">{s.protocol}</span>
-                    </div>
+                        <div className="flex-grow-1 min-w-0">
+                          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                            <div className="fw-bold fhir-navy-heading">
+                              <span>{s.from}</span>
+                              <span className="mx-2" style={{ color: '#0052a3' }} aria-hidden="true">
+                                &rarr;
+                              </span>
+                              <span>{s.to}</span>
+                            </div>
+                            <span className="fhir-protocol-pill">{s.protocol}</span>
+                          </div>
 
-                    <div className="fw-semibold small text-dark mb-1">{s.action}</div>
-                    <p className="small fhir-subtle-text mb-2">{s.detail}</p>
+                          <div className="fw-semibold small text-dark mb-1">{s.action}</div>
+                          <p className="small fhir-subtle-text mb-2">{s.detail}</p>
 
-                    {s.payload && (
-                      <div className="small">
-                        <span className="fw-semibold text-dark me-1">Payload:</span>
-                        <code className="fhir-code-chip">{s.payload}</code>
+                          {s.payload && (
+                            <div className="small">
+                              <span className="fw-semibold text-dark me-1">Payload:</span>
+                              <code className="fhir-code-chip">{s.payload}</code>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    )}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </details>
+          )}
         </div>
       )}
     </div>

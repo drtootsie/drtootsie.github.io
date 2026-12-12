@@ -91,11 +91,11 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h1> CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs)
   </section>
   <section>
-    <h2> Functional Example & Workflow Diagram
-    <h3> Real-Time Home Health / SNF Prior Auth via CDS Hooks (CRD) → DTR → PAS
+    <h2> Bottom Line, Deadline & Strategic Action
     <h3> End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)
     [button] Mermaid Source
     [button] Copy Mermaid
+    <h3> Real-Time Home Health / SNF Prior Auth via CDS Hooks (CRD) → DTR → PAS
     [col] Dimension
     [col] Legacy Prior Auth (Fax / Portals / X12 <NUM>)
     [col] CMS-<NUM>-F FHIR Prior Auth (CRD / DTR / PAS)
@@ -103,7 +103,6 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [col] Clinical Documentation
     [col] Submission & Status
     [col] Turnaround & Denial Clarity
-    <h3> Specific Certification & Regulatory Criteria
     <h2> Impacted Integrations & Legacy Bridges (<NUM>)
     <h3> CDS Hooks Server (CRD)
     <h3> X12 <NUM> & Clearinghouse EDI
@@ -148,11 +147,11 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h1> TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution
   </section>
   <section>
-    <h2> Functional Example & Workflow Diagram
-    <h3> Cross-QHIN Facilitated FHIR Query for a Behavioral Health / Post-Acute Admission
+    <h2> Bottom Line, Deadline & Strategic Action
     <h3> TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)
     [button] Mermaid Source
     [button] Copy Mermaid
+    <h3> Cross-QHIN Facilitated FHIR Query for a Behavioral Health / Post-Acute Admission
     [col] Dimension
     [col] Standard Point-to-Point FHIR (US Core / SMART)
     [col] TEFCA Facilitated FHIR (QHIN-Orchestrated)
@@ -162,7 +161,6 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [col] Network Routing & Intermediaries
     [col] Patient Matching
     [col] Permitted Use & Policy Governance
-    <h3> Specific Certification & Regulatory Criteria
     <h2> Impacted Integrations & Legacy Bridges (<NUM>)
     <h3> IHE XCA / XDS.b Document Query (Legacy TEFCA Rail)
     <h3> IHE XDR / Direct & 360X Push Workflows
@@ -203,7 +201,18 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <section label="FHIR Regulatory Radar Overview">
     <h1> FHIR & Interop Regulatory Radar
   </section>
-  <section label="Tracked FHIR Requirements">
+  <section label="Executive TL;DR Summary">
+    <h2> What Matters Now & Roadmap Impact
+    [button] Filter to <NUM> Imminent Rules
+    [button] CMS-<NUM>-F →
+    [button] ASTP/ONC HTI-<NUM> →
+    [button] <NUM> CFR Part <NUM> →
+    [button] BHIN <NUM>-<NUM> →
+    [button] Behavioral Health & SUD
+    [button] Post-Acute & LTPAC
+    [button] QHIN & TEFCA Network
+    [button] Payer & Prior Auth
+    [button] Human Services & SDOH
 [input:search] e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent...
 [select:select]
     [button] Reset Filters
@@ -231,7 +240,6 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h3> <NUM> CFR Part <NUM> + DS4P Privacy-First Unlock
     <h3> Prior Auth & Post-Acute Care Transitions
     <h3> HTI-<NUM> Focus: Drop Legacy Overhead, Double Down on FHIR
-    <h2> Live Automated Upstream Feeds
   </section>
 </main>
 <footer>

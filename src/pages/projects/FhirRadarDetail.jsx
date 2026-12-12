@@ -164,72 +164,92 @@ const FhirRadarDetail = () => {
       <section className="exec-section">
         <div className="exec-container">
           {/* ============================================================= */}
-          {/* 1. PURPOSE & KEY DUE DATES TIMELINE                           */}
+          {/* 1. EXECUTIVE TL;DR SUMMARY & MILESTONE STRIP                  */}
           {/* ============================================================= */}
-          <div className="mb-5" role="region" aria-label="Purpose and Due Dates">
-            <div className="fhir-tweet-callout mb-4">
-              <div className="fhir-kicker-label mb-1">In Plain English (Purpose)</div>
-              <p className="mb-0 fw-semibold" style={{ fontSize: '1.05rem', lineHeight: 1.55 }}>
-                {req.tweet_summary || req.executive_summary}
-              </p>
-            </div>
+          <div className="mb-4" role="region" aria-label="Executive TL;DR and Due Dates">
+            <div className="fhir-tldr-card mb-3">
+              <div className="fhir-kicker-label mb-1">Executive TL;DR</div>
+              <h2 className="h5 fw-bold fhir-navy-heading mb-3">
+                Bottom Line, Deadline &amp; Strategic Action
+              </h2>
 
-            <Row className="g-4">
-              <Col xs={12} lg={6}>
-                <div className="fhir-exec-panel">
-                  <div className="fhir-exec-panel-header">
-                    Key Due Date(s) &amp; Compliance Milestones
-                  </div>
-                  <div className="fhir-exec-panel-body">
-                    <ul className="fhir-due-list">
-                      {(req.due_dates || []).map((d) => (
-                        <li
-                          key={`${req.id}-detail-${d.date}`}
-                          className="fhir-due-item pb-2 mb-2 border-bottom"
-                        >
-                          <span className={`fhir-due-date-pill ${statusClass(d.status)}`}>
-                            {d.date}
-                          </span>
-                          <div>
-                            <span className="fw-semibold text-dark">{d.milestone}</span>
-                            <div className="small fhir-subtle-text">Status: {d.status}</div>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div className="fhir-tldr-grid mb-3">
+                <div className="fhir-tldr-col">
+                  <div className="fhir-tldr-col-title">1. Bottom Line</div>
+                  <p className="small text-dark mb-0">
+                    {req.tweet_summary || req.executive_summary}
+                  </p>
                 </div>
-              </Col>
 
-              <Col xs={12} lg={6}>
-                <div className="fhir-exec-panel">
-                  <div className="fhir-exec-panel-header">
-                    Executive Context &amp; Strategic Market Impact
-                  </div>
-                  <div className="fhir-exec-panel-body">
-                    <p className="small text-dark mb-3">{req.executive_summary}</p>
-                    <div className="p-3 bg-light border rounded-3">
-                      <div className="fhir-kicker-label mb-1">Strategic Positioning</div>
-                      <p className="small text-dark mb-0">{req.market_positioning}</p>
+                <div className="fhir-tldr-col">
+                  <div className="fhir-tldr-col-title">2. Deadline &amp; Scope</div>
+                  <div className="fw-semibold small text-dark mb-1">{req.deadline_label}</div>
+                  {cert.applies_to && (
+                    <p className="small fhir-subtle-text mb-0">{cert.applies_to}</p>
+                  )}
+                </div>
+
+                <div className="fhir-tldr-col">
+                  <div className="fhir-tldr-col-title">3. Business &amp; Roadmap Impact</div>
+                  <p className="small text-dark mb-0">
+                    {req.functional_example?.business_outcome ||
+                      comparison?.takeaway ||
+                      req.market_positioning}
+                  </p>
+                </div>
+              </div>
+
+              {req.workflow_diagram && (
+                <div className="mb-3">
+                  <FhirWorkflowDiagram
+                    workflowDiagram={req.workflow_diagram}
+                    showFunctionalExample={false}
+                  />
+                </div>
+              )}
+
+              {(req.due_dates || []).length > 0 && (
+                <div className="fhir-milestone-strip mb-3">
+                  {(req.due_dates || []).map((d) => (
+                    <div key={`${req.id}-detail-${d.date}`} className="fhir-milestone-chip">
+                      <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
+                        <span className={`fhir-due-date-pill ${statusClass(d.status)}`}>
+                          {d.date}
+                        </span>
+                        <span className="small fhir-subtle-text">{d.status}</span>
+                      </div>
+                      <div className="fw-semibold text-dark">{d.milestone}</div>
                     </div>
+                  ))}
+                </div>
+              )}
+
+              <details className="fhir-details-toggle">
+                <summary>
+                  <span>Full Executive Context &amp; Strategic Market Positioning</span>
+                </summary>
+                <div className="fhir-details-body">
+                  <p className="small text-dark mb-3">{req.executive_summary}</p>
+                  <div className="p-3 bg-light border rounded-3">
+                    <div className="fhir-kicker-label mb-1">Strategic Positioning</div>
+                    <p className="small text-dark mb-0">{req.market_positioning}</p>
                   </div>
                 </div>
-              </Col>
-            </Row>
+              </details>
+            </div>
           </div>
 
           {/* ============================================================= */}
-          {/* 2. FUNCTIONAL EXAMPLE & WORKFLOW DIAGRAM                      */}
+          {/* 2. REAL-WORLD FUNCTIONAL EXAMPLE (BEFORE VS. AFTER)           */}
           {/* ============================================================= */}
-          <div className="mb-5" role="region" aria-label="Functional Example and Workflow Diagram">
-            <h2 className="h4 fw-bold fhir-navy-heading mb-3">
-              Functional Example &amp; Workflow Diagram
-            </h2>
-            <FhirWorkflowDiagram
-              functionalExample={req.functional_example}
-              workflowDiagram={req.workflow_diagram}
-            />
-          </div>
+          {req.functional_example && (
+            <div className="mb-5" role="region" aria-label="Real-World Functional Example">
+              <FhirWorkflowDiagram
+                functionalExample={req.functional_example}
+                showWorkflowDiagram={false}
+              />
+            </div>
+          )}
 
           {/* ============================================================= */}
           {/* 3. ARCHITECTURAL COMPARISON                                   */}
@@ -338,16 +358,22 @@ const FhirRadarDetail = () => {
                   </Col>
                 </Row>
 
-                <h3 className="h6 fw-bold fhir-navy-heading mb-2">
-                  Specific Certification &amp; Regulatory Criteria
-                </h3>
-                <ul className="mb-0 small text-dark">
-                  {(cert.criteria || []).map((item) => (
-                    <li key={item} className="mb-1">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <details className="fhir-details-toggle">
+                  <summary>
+                    <span>
+                      Specific Certification &amp; Regulatory Criteria ({(cert.criteria || []).length})
+                    </span>
+                  </summary>
+                  <div className="fhir-details-body">
+                    <ul className="mb-0 small text-dark">
+                      {(cert.criteria || []).map((item) => (
+                        <li key={item} className="mb-1">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
@@ -408,39 +434,46 @@ const FhirRadarDetail = () => {
                   </Col>
                 </Row>
 
-                <div
-                  className="table-responsive"
-                  tabIndex={0}
-                  role="region"
-                  aria-label={`${req.code} FHIR R4 resources table`}
-                >
-                  <Table bordered hover size="sm" className="mb-0 fhir-comparison-table">
-                    <thead className="table-light">
-                      <tr>
-                        <th scope="col" style={{ width: '24%' }}>
-                          FHIR R4 Resource
-                        </th>
-                        <th scope="col" style={{ width: '28%' }}>
-                          Profile / IG
-                        </th>
-                        <th scope="col" style={{ width: '48%' }}>
-                          Functional Role
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {resourceDetails.map((res) => (
-                        <tr key={res.resource}>
-                          <td>
-                            <code className="fhir-code-chip">{res.resource}</code>
-                          </td>
-                          <td className="fw-semibold">{res.profile}</td>
-                          <td>{res.role}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </Table>
-                </div>
+                <details className="fhir-details-toggle">
+                  <summary>
+                    <span>Impacted FHIR R4 Resources &amp; Profiles ({resourceDetails.length})</span>
+                  </summary>
+                  <div className="fhir-details-body">
+                    <div
+                      className="table-responsive"
+                      tabIndex={0}
+                      role="region"
+                      aria-label={`${req.code} FHIR R4 resources table`}
+                    >
+                      <Table bordered hover size="sm" className="mb-0 fhir-comparison-table">
+                        <thead className="table-light">
+                          <tr>
+                            <th scope="col" style={{ width: '24%' }}>
+                              FHIR R4 Resource
+                            </th>
+                            <th scope="col" style={{ width: '28%' }}>
+                              Profile / IG
+                            </th>
+                            <th scope="col" style={{ width: '48%' }}>
+                              Functional Role
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {resourceDetails.map((res) => (
+                            <tr key={res.resource}>
+                              <td>
+                                <code className="fhir-code-chip">{res.resource}</code>
+                              </td>
+                              <td className="fw-semibold">{res.profile}</td>
+                              <td>{res.role}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
           </div>

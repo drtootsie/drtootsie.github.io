@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Badge, Button, Col, Form, Row } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import radarData from '../../data/fhir_radar.json';
 import './FhirRadar.css';
 
@@ -33,6 +33,7 @@ function statusClass(status) {
 }
 
 const FhirRadar = () => {
+  const navigate = useNavigate();
   const [selectedPersona, setSelectedPersona] = useState('All');
   const [selectedUrgency, setSelectedUrgency] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -43,6 +44,11 @@ const FhirRadar = () => {
   const pillars = radarData?.market_lens?.strategic_pillars || [];
   const trackedReleases = radarData?.tracked_releases || [];
   const frFeed = radarData?.federal_register_feed || [];
+
+  const imminentRules = useMemo(
+    () => requirements.filter((req) => req.urgency === 'critical').slice(0, 4),
+    [requirements]
+  );
 
   const filteredRequirements = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -151,10 +157,99 @@ const FhirRadar = () => {
       </section>
 
       {/* ================================================================= */}
-      {/* INTERACTIVE FILTER BAR & CLICKABLE REGULATION MATRIX              */}
+      {/* EXECUTIVE TL;DR BRIEFING                                          */}
       {/* ================================================================= */}
-      <section className="exec-section" aria-label="Tracked FHIR Requirements">
+      <section className="exec-section" aria-label="Executive TL;DR Summary">
         <div className="exec-container">
+          <div className="fhir-tldr-card mb-4">
+            <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <span className="fhir-kicker-label">Executive TL;DR</span>
+                <h2 className="h5 fw-bold fhir-navy-heading mb-0">
+                  What Matters Now &amp; Roadmap Impact
+                </h2>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant={selectedUrgency === 'critical' ? 'danger' : 'outline-danger'}
+                onClick={() =>
+                  setSelectedUrgency((prev) => (prev === 'critical' ? 'all' : 'critical'))
+                }
+              >
+                {selectedUrgency === 'critical'
+                  ? 'Showing Imminent Rules (Reset)'
+                  : `Filter to ${imminentRules.length} Imminent Rules`}
+              </Button>
+            </div>
+
+            <div className="fhir-tldr-grid">
+              <div className="fhir-tldr-col">
+                <div className="fhir-tldr-col-title">1. Immediate Deadlines</div>
+                <ul className="fhir-tldr-list">
+                  {imminentRules.map((rule) => (
+                    <li key={`tldr-${rule.id}`}>
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate(`/projects/fhir-radar/${rule.id}`)}
+                      >
+                        <span>{rule.code}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                      <div className="small fhir-subtle-text">{rule.deadline_label}</div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="fhir-tldr-col">
+                <div className="fhir-tldr-col-title">2. Strategic Takeaways</div>
+                <ul className="fhir-tldr-list">
+                  <li>
+                    <strong>Build &amp; Keep:</strong> Automate Inferno-tested FHIR R4 APIs (CRD/DTR/PAS,
+                    SMART v2, USCDI v3) &amp; TEFCA Facilitated FHIR.
+                  </li>
+                  <li>
+                    <strong>Privacy Unlock:</strong> Pair 42 CFR Part 2 single-TPO consent with FHIR{' '}
+                    <code>Consent</code> + DS4P tagging.
+                  </li>
+                  <li>
+                    <strong>Drop Legacy Overhead:</strong> HTI-5 retires 14 legacy criteria — stop
+                    investing in manual fax &amp; deprecated C-CDA flows.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="fhir-tldr-col">
+                <div className="fhir-tldr-col-title">3. Focus by Vertical</div>
+                <p className="small fhir-subtle-text mb-2">
+                  Jump straight to regulations impacting your domain:
+                </p>
+                <div className="d-flex flex-wrap gap-1">
+                  {personas
+                    .filter((p) => p !== 'All')
+                    .map((persona) => (
+                      <Button
+                        key={`tldr-persona-${persona}`}
+                        type="button"
+                        size="sm"
+                        variant={selectedPersona === persona ? 'primary' : 'outline-secondary'}
+                        onClick={() =>
+                          setSelectedPersona((prev) => (prev === persona ? 'All' : persona))
+                        }
+                      >
+                        {persona}
+                      </Button>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ================================================================= */}
+          {/* INTERACTIVE FILTER BAR & CLICKABLE REGULATION MATRIX              */}
+          {/* ================================================================= */}
           <div className="fhir-filter-panel mb-4" role="region" aria-label="Filter Regulatory Requirements">
             <Row className="g-3 align-items-end">
               <Col xs={12} md={7}>
@@ -305,24 +400,23 @@ const FhirRadar = () => {
       </section>
 
       {/* ================================================================= */}
-      {/* STRATEGIC POSITIONING PILLARS & LIVE UPSTREAM FEEDS               */}
+      {/* STRATEGIC POSITIONING PILLARS & COLLAPSIBLE UPSTREAM FEEDS        */}
       {/* ================================================================= */}
       <section className="exec-section-alt" aria-label="Strategic Positioning and Live Feeds">
         <div className="exec-container">
           {pillars.length > 0 && (
-            <div className="mb-5">
-              <div className="exec-section-header is-left mb-4">
+            <div className="mb-4">
+              <div className="exec-section-header is-left mb-3">
                 <span className="exec-eyebrow">Executive Strategy</span>
                 <h2 className="exec-section-title">Strategic Market Positioning Pillars</h2>
-                <p className="exec-section-lead">{radarData?.market_lens?.focus}</p>
               </div>
 
-              <Row className="g-4">
+              <Row className="g-3">
                 {pillars.map((pillar, idx) => (
-                  <Col xs={12} md={6} key={pillar.title}>
+                  <Col xs={12} md={6} xl={3} key={pillar.title}>
                     <div className="exec-card h-100">
-                      <div className="fhir-kicker-label mb-2">Positioning Pillar 0{idx + 1}</div>
-                      <h3 className="h5 fw-bold fhir-navy-heading mb-2">{pillar.title}</h3>
+                      <div className="fhir-kicker-label mb-1">Pillar 0{idx + 1}</div>
+                      <h3 className="h6 fw-bold fhir-navy-heading mb-2">{pillar.title}</h3>
                       <p className="small fhir-subtle-text mb-0">{pillar.summary}</p>
                     </div>
                   </Col>
@@ -331,73 +425,79 @@ const FhirRadar = () => {
             </div>
           )}
 
-          <div className="exec-section-header is-left mb-4">
-            <span className="exec-eyebrow">Zero-Scraping Public Telemetry</span>
-            <h2 className="exec-section-title">Live Automated Upstream Feeds</h2>
-          </div>
-
-          <Row className="g-4 mb-4">
-            <Col xs={12} lg={5}>
-              <div className="fhir-exec-panel">
-                <div className="fhir-exec-panel-header">Live Inferno &amp; HL7 IG Releases</div>
-                <div className="fhir-exec-panel-body">
-                  <div className="d-flex flex-column gap-2" data-snapshot-mask>
-                    {trackedReleases.map((rel) => (
-                      <div
-                        key={rel.repo}
-                        className="d-flex justify-content-between align-items-start gap-2 pb-2 border-bottom"
-                      >
-                        <div>
-                          <div className="fw-semibold small text-dark">{rel.label}</div>
-                          <div className="small fhir-subtle-text">{rel.category}</div>
-                        </div>
-                        <div className="text-end flex-shrink-0">
-                          <a
-                            href={rel.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="badge bg-primary text-decoration-none"
+          <details className="fhir-details-toggle mb-3">
+            <summary>
+              <span>
+                Live Automated Upstream Feeds ({trackedReleases.length} Inferno/HL7 Releases &bull;{' '}
+                {frFeed.length} Federal Register Signals)
+              </span>
+            </summary>
+            <div className="fhir-details-body">
+              <Row className="g-4">
+                <Col xs={12} lg={5}>
+                  <div className="fhir-exec-panel">
+                    <div className="fhir-exec-panel-header">Live Inferno &amp; HL7 IG Releases</div>
+                    <div className="fhir-exec-panel-body">
+                      <div className="d-flex flex-column gap-2" data-snapshot-mask>
+                        {trackedReleases.map((rel) => (
+                          <div
+                            key={rel.repo}
+                            className="d-flex justify-content-between align-items-start gap-2 pb-2 border-bottom"
                           >
-                            {rel.tag} &#8599;
-                          </a>
-                          {rel.published_at && (
-                            <div className="small fhir-subtle-text mt-1">{rel.published_at}</div>
-                          )}
-                        </div>
+                            <div>
+                              <div className="fw-semibold small text-dark">{rel.label}</div>
+                              <div className="small fhir-subtle-text">{rel.category}</div>
+                            </div>
+                            <div className="text-end flex-shrink-0">
+                              <a
+                                href={rel.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="badge bg-primary text-decoration-none"
+                              >
+                                {rel.tag} &#8599;
+                              </a>
+                              {rel.published_at && (
+                                <div className="small fhir-subtle-text mt-1">{rel.published_at}</div>
+                              )}
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
                   </div>
-                </div>
-              </div>
-            </Col>
+                </Col>
 
-            <Col xs={12} lg={7}>
-              <div className="fhir-exec-panel">
-                <div className="fhir-exec-panel-header">Recent Federal Register Interop Signals</div>
-                <div className="fhir-exec-panel-body">
-                  <div className="d-flex flex-column gap-3" data-snapshot-mask>
-                    {frFeed.slice(0, 6).map((doc) => (
-                      <div key={doc.id} className="pb-2 border-bottom">
-                        <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
-                          <Badge bg="secondary">{doc.doc_type}</Badge>
-                          <span className="small fhir-subtle-text">{doc.published_date}</span>
-                          <span className="small fhir-subtle-text">
-                            &bull; {(doc.agencies || []).join(', ')}
-                          </span>
-                        </div>
-                        <div className="fw-semibold small mb-1">
-                          <a href={doc.url} target="_blank" rel="noopener noreferrer">
-                            {doc.title} &#8599;
-                          </a>
-                        </div>
-                        <p className="small fhir-subtle-text mb-0">{doc.summary}</p>
+                <Col xs={12} lg={7}>
+                  <div className="fhir-exec-panel">
+                    <div className="fhir-exec-panel-header">
+                      Recent Federal Register Interop Signals
+                    </div>
+                    <div className="fhir-exec-panel-body">
+                      <div className="d-flex flex-column gap-2" data-snapshot-mask>
+                        {frFeed.slice(0, 6).map((doc) => (
+                          <div key={doc.id} className="pb-2 border-bottom">
+                            <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
+                              <Badge bg="secondary">{doc.doc_type}</Badge>
+                              <span className="small fhir-subtle-text">{doc.published_date}</span>
+                              <span className="small fhir-subtle-text">
+                                &bull; {(doc.agencies || []).join(', ')}
+                              </span>
+                            </div>
+                            <div className="fw-semibold small">
+                              <a href={doc.url} target="_blank" rel="noopener noreferrer">
+                                {doc.title} &#8599;
+                              </a>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
                   </div>
-                </div>
-              </div>
-            </Col>
-          </Row>
+                </Col>
+              </Row>
+            </div>
+          </details>
 
           <div className="small fhir-subtle-text text-center pt-2">
             {radarData?.market_lens?.disclaimer}
