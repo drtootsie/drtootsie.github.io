@@ -93,7 +93,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h1> CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs)
   </section>
   <section>
-    <h2> Bottom Line, Deadline & Strategic Action
+    <h2> What You Need to Do: CMS-<NUM>-F
     <h3> End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)
     [button] Mermaid Source
     [button] Copy Mermaid
@@ -149,7 +149,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     <h1> TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution
   </section>
   <section>
-    <h2> Bottom Line, Deadline & Strategic Action
+    <h2> What You Need to Do: TEFCA QTF / FHIR
     <h3> TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)
     [button] Mermaid Source
     [button] Copy Mermaid
@@ -212,6 +212,13 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [button] BHIN <NUM>-<NUM> →
     [button] CMS-<NUM>-F →
     [button] BHIN <NUM>-<NUM> →
+    [button] HTI-<NUM> →
+    [button] HTI-<NUM> →
+    [button] Part <NUM> →
+    [button] USCDI+ BH →
+    [button] TEFCA →
+    [button] PACIO →
+    [button] US Core →
 [input:search] e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent...
 [select:select]
     [button] Reset Filters

@@ -283,7 +283,24 @@
       },
       "source_label": "CMS-0057-F Fact Sheet & Final Rule",
       "source_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
-      "days_to_deadline": 20
+      "days_to_deadline": 20,
+      "tldr_actions": [
+        {
+          "title": "1. Payer-to-Payer API",
+          "build": "Patient-authorized PDex/Bulk FHIR R4 exchange of claims, encounters & USCDI v3 (5-yr lookback).",
+          "do_this": "Stand up SMART v2 + member consent gating before Jan 1, 2027."
+        },
+        {
+          "title": "2. Provider Access API",
+          "build": "In-network provider FHIR R4 access to attributed claims, USCDI v3 & PA status (with opt-out).",
+          "do_this": "Expose SMART Backend Services Bulk Export for attributed panels."
+        },
+        {
+          "title": "3. Prior Auth (CRD/DTR/PAS)",
+          "build": "In-EHR CDS Hooks (CRD), adaptive Questionnaire (DTR) & FHIR $submit (PAS).",
+          "do_this": "Hit 72h urgent / 7d standard SLAs & publish annual PA metrics."
+        }
+      ]
     },
     {
       "id": "hti-5-final",
@@ -507,7 +524,24 @@
       },
       "source_label": "ASTP/ONC Health IT Certification Program",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-certification-program",
-      "days_to_deadline": 16
+      "days_to_deadline": 16,
+      "tldr_actions": [
+        {
+          "title": "1. Drop 14 Legacy Criteria",
+          "build": "Retire 14 redundant ONC certification checkboxes (effective Dec 28, 2026).",
+          "do_this": "Stop spending engineering cycles on deprecated legacy cert items."
+        },
+        {
+          "title": "2. Keep 39 Core FHIR APIs",
+          "build": "Preserve Inferno-tested §170.315(g)(10) FHIR R4, USCDI & SMART v2.",
+          "do_this": "Maintain full US Core / CapabilityStatement compliance."
+        },
+        {
+          "title": "3. Preserve Info Blocking & ePA",
+          "build": "Keep electronic Prior Auth, RTPB & Information Blocking guardrails intact.",
+          "do_this": "Audit API access logs so no EHI request is improperly blocked."
+        }
+      ]
     },
     {
       "id": "part-2-hipaa-2026",
@@ -730,7 +764,24 @@
       },
       "source_label": "HHS OCR 42 CFR Part 2 Fact Sheet",
       "source_url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html",
-      "days_to_deadline": -299
+      "days_to_deadline": -299,
+      "tldr_actions": [
+        {
+          "title": "1. Single TPO Consent",
+          "build": "FHIR Consent resource supporting one-time Treatment, Payment & Ops authorization.",
+          "do_this": "Replace repeated per-disclosure SUD forms (active OCR enforcement)."
+        },
+        {
+          "title": "2. DS4P Security Tagging",
+          "build": "FHIR Provenance / meta.security DS4P tags + redisclosure notices.",
+          "do_this": "Ensure downstream EHRs & payers preserve Part 2 protections."
+        },
+        {
+          "title": "3. Note Segmentation",
+          "build": "Strict DocumentReference / Bundle separation for SUD counseling notes.",
+          "do_this": "Require separate explicit patient consent before sharing notes."
+        }
+      ]
     },
     {
       "id": "bhin-26-008",
@@ -969,7 +1020,24 @@
       },
       "source_label": "CA DHCS Behavioral Health Information Notices (BHIN)",
       "source_url": "https://www.dhcs.ca.gov/formsandpubs/Pages/BehavioralHealthInformationNotice.aspx",
-      "days_to_deadline": 20
+      "days_to_deadline": 20,
+      "tldr_actions": [
+        {
+          "title": "1. Patient & Provider APIs",
+          "build": "CARIN Blue Button claims + USCDI v3 clinical FHIR R4 endpoints for County MHPs & DMC-ODS.",
+          "do_this": "Align with CMS-0057-F & Part 2 consent before Jan 1, 2027."
+        },
+        {
+          "title": "2. Payer-to-Payer Transfer",
+          "build": "PDex FHIR R4 behavioral health history exchange across County BHPs & Medi-Cal MCPs.",
+          "do_this": "Support 5-year lookback with SUD segmentation (DS4P)."
+        },
+        {
+          "title": "3. BH Prior Auth API & SLAs",
+          "build": "Da Vinci CRD/DTR/PAS Prior Auth APIs + public turnaround dashboards.",
+          "do_this": "Enforce 72h urgent / 7d standard SLAs & retire fax PA."
+        }
+      ]
     },
     {
       "id": "bhin-26-013",
@@ -1201,7 +1269,24 @@
       },
       "source_label": "CA DHCS BHIN 26-013 & CalHHS DxF",
       "source_url": "https://www.dhcs.ca.gov/formsandpubs/Pages/BehavioralHealthInformationNotice.aspx",
-      "days_to_deadline": 20
+      "days_to_deadline": 20,
+      "tldr_actions": [
+        {
+          "title": "1. Real-Time ADT Alerts",
+          "build": "Automated admit/discharge/transfer event routing between County BHPs and Medi-Cal MCPs.",
+          "do_this": "Replace manual portal/fax notifications via CalHHS DxF OPP-8."
+        },
+        {
+          "title": "2. Monthly Enrollment Rosters",
+          "build": "Standardized monthly member attribution & roster sync (CalHHS DxF OPP-9).",
+          "do_this": "Automate payer-provider attribution feeds by Jan 1, 2027."
+        },
+        {
+          "title": "3. ASCMI Consent & OPP-12",
+          "build": "Structured FHIR Consent & ASCMI cross-sector data sharing for SUD/BH.",
+          "do_this": "Enforce granular Part 2 / CalHHS DxF consent flags on every exchange."
+        }
+      ]
     },
     {
       "id": "tefca-facilitated-fhir",
@@ -1442,7 +1527,24 @@
       },
       "source_label": "Sequoia RCE — TEFCA & QTF Specifications",
       "source_url": "https://rce.sequoiaproject.org/tefca/",
-      "days_to_deadline": 200
+      "days_to_deadline": 200,
+      "tldr_actions": [
+        {
+          "title": "1. UDAP Trust & RCE Directory",
+          "build": "Automated UDAP dynamic client registration & RCE Endpoint lookup.",
+          "do_this": "Connect once to a QHIN instead of managing bilateral OAuth/BAAs."
+        },
+        {
+          "title": "2. Granular FHIR R4 Queries",
+          "build": "Query Patient, Condition, MedicationRequest & Encounter directly over QHINs.",
+          "do_this": "Shift from heavy C-CDA document dumps to targeted FHIR APIs."
+        },
+        {
+          "title": "3. IAS & TPO Exchange",
+          "build": "Support Treatment, Payment, Operations & Individual Access Services.",
+          "do_this": "Align SMART v2 scopes with TEFCA QTF security profiles."
+        }
+      ]
     },
     {
       "id": "pacio-post-acute",
@@ -1671,7 +1773,24 @@
       },
       "source_label": "HL7 PACIO Project & FHIR IGs",
       "source_url": "https://pacioproject.org/",
-      "days_to_deadline": 20
+      "days_to_deadline": 20,
+      "tldr_actions": [
+        {
+          "title": "1. Transitions of Care (TOC)",
+          "build": "Structured FHIR Composition & Bundle for acute-to-SNF/home health handoffs.",
+          "do_this": "Replace 80-page discharge faxes with computable TOC payloads."
+        },
+        {
+          "title": "2. Functional & Cognitive (PFE)",
+          "build": "FHIR Observation/Goal profiles for MDS/OASIS mobility & cognitive scores.",
+          "do_this": "Map post-acute assessment scores into Personal Functioning & Engagement."
+        },
+        {
+          "title": "3. Advance Directives (ADI)",
+          "build": "Structured DocumentReference & List for portable advance directives.",
+          "do_this": "Surface verified ADI status across hospital, SNF & hospice teams."
+        }
+      ]
     },
     {
       "id": "uscdi-plus-bh",
@@ -1900,7 +2019,24 @@
       },
       "source_label": "ASTP/ONC Behavioral Health IT Initiative",
       "source_url": "https://www.healthit.gov/topic/behavioral-health",
-      "days_to_deadline": 292
+      "days_to_deadline": 292,
+      "tldr_actions": [
+        {
+          "title": "1. BH Screening Profiles",
+          "build": "Standardized FHIR Observation & QuestionnaireResponse for PHQ-9/GAD-7/AUDIT-C.",
+          "do_this": "Stop burying behavioral scores in unstructured clinical notes."
+        },
+        {
+          "title": "2. Crisis Safety & Care Plans",
+          "build": "Computable CarePlan & Goal resources for crisis plans and SUD episodes.",
+          "do_this": "Sync CCBHC/behavioral episodes with primary care EHRs."
+        },
+        {
+          "title": "3. Multi-State Alignment",
+          "build": "Align USCDI+ BH profiles with state BHINs & SAMHSA grant reporting.",
+          "do_this": "Reuse one canonical FHIR model across federal & state programs."
+        }
+      ]
     },
     {
       "id": "hti-4-epa",
@@ -2117,7 +2253,24 @@
       },
       "source_label": "ASTP/ONC HTI-4 Final Rule Overview",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-electronic-prescribing",
-      "days_to_deadline": 385
+      "days_to_deadline": 385,
+      "tldr_actions": [
+        {
+          "title": "1. Real-Time Benefit (RTPB)",
+          "build": "In-EHR Real-Time Prescription Benefit check against patient Coverage & formulary.",
+          "do_this": "Surface out-of-pocket co-pay & lower-cost alternatives at prescribing."
+        },
+        {
+          "title": "2. NCPDP SCRIPT v2023011",
+          "build": "Upgrade e-prescribing from SCRIPT 2017071 to v2023011 schemas.",
+          "do_this": "Validate updated CancelRx, RxChange & MedicationHistory flows."
+        },
+        {
+          "title": "3. Electronic Prior Auth (ePA)",
+          "build": "Certified ePA workflows (§170.315(b)(11) / FHIR CRD-DTR-PAS + Task).",
+          "do_this": "Pair EHR ePA with CMS-0057-F payer APIs to cut med abandonment."
+        }
+      ]
     },
     {
       "id": "us-core-uscdi",
@@ -2348,7 +2501,24 @@
       },
       "source_label": "HL7 US Core Implementation Guide",
       "source_url": "https://hl7.org/fhir/us/core/",
-      "days_to_deadline": 20
+      "days_to_deadline": 20,
+      "tldr_actions": [
+        {
+          "title": "1. SDOH & Functional Status",
+          "build": "FHIR Observation, Condition & ServiceRequest for USCDI v4/v5 SDOH & disability.",
+          "do_this": "Upgrade US Core (v7/v8) mappings ahead of SVAP/certification cycles."
+        },
+        {
+          "title": "2. Care Goals & CareTeam",
+          "build": "Structured Goal & CareTeam resources across clinical and human services.",
+          "do_this": "Expose longitudinal care goals via standard Patient-facing APIs."
+        },
+        {
+          "title": "3. Granular SMART v2 Scopes",
+          "build": "Resource- and category-level SMART on FHIR v2 OAuth scopes.",
+          "do_this": "Enforce least-privilege consent filtering on all FHIR R4 endpoints."
+        }
+      ]
     }
   ],
   "tracked_releases": [

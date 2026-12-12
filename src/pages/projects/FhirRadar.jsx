@@ -280,6 +280,121 @@ const FhirRadar = () => {
                 </div>
               </div>
             </div>
+
+            <details className="fhir-details-toggle mt-3">
+              <summary>
+                <span>
+                  Other Core Mandates TL;DR (HTI-4, HTI-5, 42 CFR Part 2, TEFCA, PACIO &amp; USCDI)
+                </span>
+              </summary>
+              <div className="fhir-details-body">
+                <div className="fhir-tldr-grid">
+                  <div className="fhir-tldr-col">
+                    <div className="fhir-tldr-col-title">Certification &amp; eRx (HTI-4 / HTI-5)</div>
+                    <ul className="fhir-tldr-list">
+                      <li>
+                        <strong>HTI-4:</strong> Add in-EHR RTPB co-pay checks, NCPDP SCRIPT
+                        v2023011 &amp; electronic Prior Auth.
+                      </li>
+                      <li>
+                        <strong>HTI-5:</strong> Drop 14 legacy criteria (Dec 28, 2026); keep all
+                        39 FHIR R4 APIs &amp; Info Blocking.
+                      </li>
+                    </ul>
+                    <div className="d-flex flex-wrap gap-1 mt-2">
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/hti-4-epa')}
+                      >
+                        <span>HTI-4</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/hti-5-final')}
+                      >
+                        <span>HTI-5</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="fhir-tldr-col">
+                    <div className="fhir-tldr-col-title">Privacy &amp; BH (Part 2 / USCDI+ BH)</div>
+                    <ul className="fhir-tldr-list">
+                      <li>
+                        <strong>42 CFR Part 2:</strong> Enforce single TPO Consent, DS4P tags
+                        &amp; SUD counseling-note separation.
+                      </li>
+                      <li>
+                        <strong>USCDI+ BH:</strong> Map PHQ-9/GAD-7/AUDIT-C &amp; crisis plans to
+                        computable FHIR profiles.
+                      </li>
+                    </ul>
+                    <div className="d-flex flex-wrap gap-1 mt-2">
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/part-2-hipaa-2026')}
+                      >
+                        <span>Part 2</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/uscdi-plus-bh')}
+                      >
+                        <span>USCDI+ BH</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="fhir-tldr-col">
+                    <div className="fhir-tldr-col-title">Network &amp; PAC (TEFCA / PACIO / US Core)</div>
+                    <ul className="fhir-tldr-list">
+                      <li>
+                        <strong>TEFCA:</strong> Shift from C-CDA dumps to UDAP + RCE Facilitated
+                        FHIR queries across QHINs.
+                      </li>
+                      <li>
+                        <strong>PACIO / US Core:</strong> Standardize SNF Transitions of Care,
+                        PFE/ADI &amp; USCDI v4–v5 SDOH + SMART v2.
+                      </li>
+                    </ul>
+                    <div className="d-flex flex-wrap gap-1 mt-2">
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/tefca-facilitated-fhir')}
+                      >
+                        <span>TEFCA</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/pacio-post-acute')}
+                      >
+                        <span>PACIO</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="fhir-tldr-action-btn"
+                        onClick={() => navigate('/projects/fhir-radar/us-core-uscdi')}
+                      >
+                        <span>US Core</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
 
           {/* ================================================================= */}

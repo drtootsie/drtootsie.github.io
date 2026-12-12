@@ -170,34 +170,54 @@ const FhirRadarDetail = () => {
             <div className="fhir-tldr-card mb-3">
               <div className="fhir-kicker-label mb-1">Executive TL;DR</div>
               <h2 className="h5 fw-bold fhir-navy-heading mb-3">
-                Bottom Line, Deadline &amp; Strategic Action
+                {req.tldr_actions?.length
+                  ? `What You Need to Do: ${req.code}`
+                  : 'Bottom Line, Deadline & Strategic Action'}
               </h2>
 
-              <div className="fhir-tldr-grid mb-3">
-                <div className="fhir-tldr-col">
-                  <div className="fhir-tldr-col-title">1. Bottom Line</div>
-                  <p className="small text-dark mb-0">
-                    {req.tweet_summary || req.executive_summary}
-                  </p>
+              {req.tldr_actions?.length > 0 ? (
+                <div className="fhir-tldr-grid mb-3">
+                  {req.tldr_actions.map((item) => (
+                    <div className="fhir-tldr-col" key={item.title}>
+                      <div className="fhir-tldr-col-title">{item.title}</div>
+                      <ul className="fhir-tldr-list">
+                        <li>
+                          <strong>Build:</strong> {item.build}
+                        </li>
+                        <li>
+                          <strong>Do this:</strong> {item.do_this}
+                        </li>
+                      </ul>
+                    </div>
+                  ))}
                 </div>
+              ) : (
+                <div className="fhir-tldr-grid mb-3">
+                  <div className="fhir-tldr-col">
+                    <div className="fhir-tldr-col-title">1. Bottom Line</div>
+                    <p className="small text-dark mb-0">
+                      {req.tweet_summary || req.executive_summary}
+                    </p>
+                  </div>
 
-                <div className="fhir-tldr-col">
-                  <div className="fhir-tldr-col-title">2. Deadline &amp; Scope</div>
-                  <div className="fw-semibold small text-dark mb-1">{req.deadline_label}</div>
-                  {cert.applies_to && (
-                    <p className="small fhir-subtle-text mb-0">{cert.applies_to}</p>
-                  )}
-                </div>
+                  <div className="fhir-tldr-col">
+                    <div className="fhir-tldr-col-title">2. Deadline &amp; Scope</div>
+                    <div className="fw-semibold small text-dark mb-1">{req.deadline_label}</div>
+                    {cert.applies_to && (
+                      <p className="small fhir-subtle-text mb-0">{cert.applies_to}</p>
+                    )}
+                  </div>
 
-                <div className="fhir-tldr-col">
-                  <div className="fhir-tldr-col-title">3. Business &amp; Roadmap Impact</div>
-                  <p className="small text-dark mb-0">
-                    {req.functional_example?.business_outcome ||
-                      comparison?.takeaway ||
-                      req.market_positioning}
-                  </p>
+                  <div className="fhir-tldr-col">
+                    <div className="fhir-tldr-col-title">3. Business &amp; Roadmap Impact</div>
+                    <p className="small text-dark mb-0">
+                      {req.functional_example?.business_outcome ||
+                        comparison?.takeaway ||
+                        req.market_positioning}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {req.workflow_diagram && (
                 <div className="mb-3">
