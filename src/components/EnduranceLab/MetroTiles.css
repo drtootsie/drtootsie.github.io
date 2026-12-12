@@ -136,6 +136,83 @@
   background-color: var(--tile-emerald);
 }
 
+/* Executive Training TL;DR Strip */
+.metro-tldr-strip {
+  background-color: var(--metro-canvas-surface);
+  border: 1px solid var(--metro-canvas-border);
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.metro-shell.is-light-canvas .metro-tldr-strip {
+  border-left-color: #005a9e;
+}
+
+.metro-tldr-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.metro-tldr-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.metro-shell.is-light-canvas .metro-tldr-kicker {
+  color: #005a9e;
+}
+
+.metro-tldr-lead {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--metro-canvas-text);
+  margin: 0.25rem 0 0;
+}
+
+.metro-tldr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--metro-canvas-border);
+}
+
+@media (min-width: 768px) {
+  .metro-tldr-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+.metro-tldr-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--metro-canvas-subtext);
+}
+
+.metro-tldr-value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--metro-canvas-text);
+  margin-top: 0.15rem;
+}
+
+.metro-tldr-meta {
+  font-size: 0.78rem;
+  color: var(--metro-canvas-subtext);
+}
+
 /* ==========================================================================
    Asymmetric Metro Start Screen Grid (2-col Mobile / 4-col Desktop)
    ========================================================================== */

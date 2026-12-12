@@ -357,6 +357,49 @@ const EnduranceLab = () => {
             </div>
           </div>
 
+          {/* Executive Training TL;DR Strip */}
+          <section className="metro-tldr-strip" aria-label="Training TL;DR">
+            <div className="metro-tldr-header">
+              <span className="metro-tldr-kicker">Training TL;DR</span>
+              <span className="metro-tldr-meta" data-snapshot-mask>
+                {ytdTotals.run_miles} Run / {ytdTotals.cycle_miles} Bike mi YTD
+              </span>
+            </div>
+            <p className="metro-tldr-lead" data-snapshot-mask>
+              {today_mission?.readiness_guidance || scorecard.current_status}
+            </p>
+            <div className="metro-tldr-grid">
+              <div>
+                <div className="metro-tldr-label">Today&rsquo;s Mission</div>
+                <div className="metro-tldr-value" data-snapshot-mask>
+                  {shortOutdoorHeadline(today_mission?.today?.outdoor)}
+                </div>
+                <div className="metro-tldr-meta" data-snapshot-mask>
+                  {today_mission?.today?.focus || 'Controlled base build'}
+                </div>
+              </div>
+              <div>
+                <div className="metro-tldr-label">Load &amp; Durability</div>
+                <div className="metro-tldr-value" data-snapshot-mask>
+                  ACWR {acwrItem ? Number(acwrItem.current_value).toFixed(2) : scorecard.acwr_weighted} •{' '}
+                  {at_risk_focus?.active_at_risk_count || 0} At-Risk
+                </div>
+                <div className="metro-tldr-meta" data-snapshot-mask>
+                  {acwrItem?.delta_label || 'Target 0.80–1.30 corridor'}
+                </div>
+              </div>
+              <div>
+                <div className="metro-tldr-label">Sub-2:00 HM Goal</div>
+                <div className="metro-tldr-value" data-snapshot-mask>
+                  {today_mission?.days_to_race ?? 140} days • Shape {race_projection?.hm_shape_pct ?? 86}%
+                </div>
+                <div className="metro-tldr-meta" data-snapshot-mask>
+                  Projected {race_projection?.projected_time_str || '2:19:43'}
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* 8-Tile Asymmetric Windows 8 Live Tile Grid */}
           <div className="metro-grid">
             {/* 1. Wide 2x1 — Today's Mission (Cobalt Blue) */}
