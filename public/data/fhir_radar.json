@@ -316,8 +316,17 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "CareConnect FHIR R4 APIs (Patient, Practitioner, System/Bulk $export, PDex Plan-Net Directory) + closed-loop 360X referrals across ONC-certified myAvatar, myEvolv, myUnity & TheraOffice.",
-          "needed_for_compliance": "In-EHR CDS Hooks (CRD), adaptive DTR questionnaires, Da Vinci PAS $submit (or X12 278 bridge) for 72h/7d Prior Auth SLAs, 5-year Payer-to-Payer Bulk FHIR, and Inferno Da Vinci PAS validation."
+          "available_today": [
+            "CareConnect FHIR R4 APIs (Patient, Practitioner, System/Bulk $export)",
+            "Provider Directory (PDex Plan-Net) endpoints",
+            "Closed-loop 360X referrals across myAvatar, myEvolv, myUnity & TheraOffice"
+          ],
+          "needed_for_compliance": [
+            "In-EHR CDS Hooks coverage checks (CRD)",
+            "Adaptive DTR questionnaires & Da Vinci PAS $submit (or X12 278 bridge)",
+            "72-hour urgent / 7-day standard Prior Auth SLA tracking",
+            "5-year Payer-to-Payer Bulk FHIR exchange & Inferno PAS validation"
+          ]
         }
       }
     },
@@ -576,8 +585,15 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "ONC 2015 Edition Cures Update & HTI-1 certified myAvatar, myEvolv, myUnity & TheraOffice with CareConnect FHIR R4 (US Core v6.1.0+, SMART on FHIR, Bulk $export).",
-          "needed_for_compliance": "Drop legacy recertification overhead by Dec 28, 2026 while keeping all 39 core FHIR R4 APIs + Information Blocking active and re-verified in Inferno Core / US Core."
+          "available_today": [
+            "ONC 2015 Edition Cures Update & HTI-1 certified EHRs (myAvatar, myEvolv, myUnity, TheraOffice)",
+            "CareConnect FHIR R4 APIs (US Core v6.1.0+, SMART on FHIR, Bulk $export)"
+          ],
+          "needed_for_compliance": [
+            "Retire 14 legacy recertification checkboxes by Dec 28, 2026",
+            "Keep all 39 core FHIR R4 APIs & Information Blocking active",
+            "Re-verify baseline in Inferno Core / US Core"
+          ]
         }
       }
     },
@@ -835,8 +851,15 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "Specialty behavioral health & SUD clinical workflows in myAvatar and myEvolv with role-based access controls and Carequality/HIE routing.",
-          "needed_for_compliance": "Single broad TPO FHIR Consent enforcement, DS4P security labels (ETH, 42CFRPart2), strict isolation of SUD counseling notes, and immutable AuditEvent trails."
+          "available_today": [
+            "Specialty behavioral health & SUD workflows in myAvatar and myEvolv",
+            "Role-based access controls & Carequality / HIE routing"
+          ],
+          "needed_for_compliance": [
+            "Single broad TPO FHIR Consent enforcement",
+            "DS4P security labels (ETH, 42CFRPart2) on payloads",
+            "Strict isolation of SUD counseling notes & immutable AuditEvent logs"
+          ]
         }
       }
     },
@@ -1110,8 +1133,17 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "CareConnect FHIR R4 Patient/Practitioner/Directory APIs, myAvatar/myEvolv county behavioral health deployments, and base US Core v6.1.0+.",
-          "needed_for_compliance": "CARIN Blue Button claims endpoints, Da Vinci PAS electronic Prior Auth (72h/7d SLAs), automated 42 CFR Part 2 + ASCMI consent gating, and Inferno PAS + US Core validation by Jan 1, 2027."
+          "available_today": [
+            "CareConnect FHIR R4 Patient, Practitioner & Directory APIs",
+            "Live myAvatar / myEvolv California county behavioral health deployments",
+            "Base US Core v6.1.0+ compliance"
+          ],
+          "needed_for_compliance": [
+            "CARIN Blue Button claims endpoints (ExplanationOfBenefit)",
+            "Da Vinci PAS electronic Prior Auth (72h urgent / 7d standard SLAs)",
+            "Automated 42 CFR Part 2 + ASCMI consent gating",
+            "Pass Inferno PAS + US Core validation by Jan 1, 2027"
+          ]
         }
       }
     },
@@ -1378,8 +1410,16 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "Real-time ADT/HIE event routing, CareConnect Inbox/Referral Manager, and established California county behavioral health integrations.",
-          "needed_for_compliance": "CalHHS DxF QHIO conformance for real-time hospital ADT alerts, automated monthly BHP attribution roster syncs, and statewide ASCMI consent flag enforcement."
+          "available_today": [
+            "Real-time ADT / HIE event routing",
+            "CareConnect Inbox & Referral Manager",
+            "Established California county behavioral health integrations"
+          ],
+          "needed_for_compliance": [
+            "CalHHS DxF QHIO conformance for real-time hospital ADT alerts",
+            "Automated monthly BHP member attribution roster syncs",
+            "Statewide ASCMI consent flag enforcement"
+          ]
         }
       }
     },
@@ -1655,8 +1695,16 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "Official TEFCA QHIN designation, founding Carequality member, and live C-CDA / document exchange across myAvatar, myEvolv & myUnity.",
-          "needed_for_compliance": "Transition from C-CDA document dumps to TEFCA Facilitated FHIR queries using UDAP dynamic client registration, signed trust certificates, and PurposeOfUse tags."
+          "available_today": [
+            "Official TEFCA QHIN designation",
+            "Founding Carequality member",
+            "Live C-CDA & document exchange across myAvatar, myEvolv & myUnity"
+          ],
+          "needed_for_compliance": [
+            "Shift from C-CDA document dumps to direct TEFCA Facilitated FHIR queries",
+            "UDAP dynamic client registration & signed trust certificates",
+            "TEFCA PurposeOfUse tagging on every query"
+          ]
         }
       }
     },
@@ -1920,8 +1968,15 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "myUnity post-acute EHR footprint (SNF, home health, senior living), CareConnect 360X referrals, and base US Core R4 APIs.",
-          "needed_for_compliance": "Map hospital-to-SNF handoffs, functional/cognitive status (PFE), and advance directives (ADI) into standardized HL7 PACIO FHIR Bundles."
+          "available_today": [
+            "myUnity post-acute EHR footprint (SNF, home health, senior living)",
+            "CareConnect 360X referrals & base US Core R4 APIs"
+          ],
+          "needed_for_compliance": [
+            "HL7 PACIO Transitions of Care (ToC) FHIR Bundles for hospital-to-SNF handoffs",
+            "Structured functional & cognitive status (PFE) Observations",
+            "Structured Advance Directives (ADI) DocumentReference / Consent"
+          ]
         }
       }
     },
@@ -2185,8 +2240,15 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "Standardized clinical assessments and care plans inside myAvatar & myEvolv behavioral health workflows.",
-          "needed_for_compliance": "Map depression (PHQ-9), anxiety (GAD-7), AUDIT-C, SDOH, and crisis safety plans into computable USCDI+ BH FHIR profiles on top of US Core."
+          "available_today": [
+            "Clinical assessments & care plans inside myAvatar & myEvolv",
+            "Base US Core FHIR R4 APIs"
+          ],
+          "needed_for_compliance": [
+            "Map PHQ-9, GAD-7, and AUDIT-C scores to computable FHIR Observations",
+            "Map crisis safety plans to structured CarePlan & Goal profiles",
+            "Add SDOH & closed-loop referral Task profiles"
+          ]
         }
       }
     },
@@ -2438,8 +2500,15 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "Certified NCPDP e-prescribing workflows and CareConnect referral/order tooling across Netsmart ambulatory & BH EHRs.",
-          "needed_for_compliance": "Upgrade to NCPDP SCRIPT v2023011, add Real-Time Prescription Benefit (RTPB) co-pay checks at prescribing, and pass Inferno Da Vinci PAS for medical ePA."
+          "available_today": [
+            "Certified NCPDP e-prescribing workflows",
+            "CareConnect referral & order tooling across ambulatory & BH EHRs"
+          ],
+          "needed_for_compliance": [
+            "Upgrade to NCPDP SCRIPT v2023011",
+            "Add Real-Time Prescription Benefit (RTPB) co-pay checks at prescribing",
+            "Pass Inferno Da Vinci PAS for medical electronic Prior Auth"
+          ]
         }
       }
     },
@@ -2705,8 +2774,15 @@
           ]
         },
         "netsmart_readiness": {
-          "available_today": "CareConnect FHIR R4 APIs currently certified on US Core v6.1.0+ (USCDI v3) with SMART on FHIR and Bulk Data $export.",
-          "needed_for_compliance": "Upgrade FHIR profiles to US Core v7/v8 (USCDI v4/v5 SDOH, goals, specimens), tighten to SMART v2 granular scopes, and pass Inferno US Core Test Kit."
+          "available_today": [
+            "CareConnect FHIR R4 APIs certified on US Core v6.1.0+ (USCDI v3)",
+            "SMART on FHIR & Bulk Data $export"
+          ],
+          "needed_for_compliance": [
+            "Upgrade profiles to US Core v7/v8 (USCDI v4/v5 SDOH, goals, specimens)",
+            "Tighten OAuth to SMART v2 granular scopes",
+            "Pass Inferno US Core Test Kit"
+          ]
         }
       }
     }

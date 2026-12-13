@@ -241,12 +241,20 @@ const FhirRadarDetail = () => {
                   <Row className="g-2">
                     <Col xs={12} md={6}>
                       <div className="p-3 bg-light border rounded-3 h-100 small">
-                        <div className="fw-bold fhir-navy-heading mb-1">
+                        <div className="fw-bold fhir-navy-heading mb-2">
                           Available Today (Public Baseline)
                         </div>
-                        <div className="text-dark">
-                          {req.dummy_guide.netsmart_readiness.available_today}
-                        </div>
+                        {Array.isArray(req.dummy_guide.netsmart_readiness.available_today) ? (
+                          <ul className="fhir-tldr-list mb-0">
+                            {req.dummy_guide.netsmart_readiness.available_today.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="text-dark">
+                            {req.dummy_guide.netsmart_readiness.available_today}
+                          </div>
+                        )}
                       </div>
                     </Col>
                     <Col xs={12} md={6}>
@@ -254,12 +262,22 @@ const FhirRadarDetail = () => {
                         className="p-3 border rounded-3 h-100 small"
                         style={{ backgroundColor: '#f0fdf4', borderColor: '#bbf7d0' }}
                       >
-                        <div className="fw-bold mb-1" style={{ color: '#065f46' }}>
+                        <div className="fw-bold mb-2" style={{ color: '#065f46' }}>
                           Needed for Compliance
                         </div>
-                        <div className="text-dark">
-                          {req.dummy_guide.netsmart_readiness.needed_for_compliance}
-                        </div>
+                        {Array.isArray(
+                          req.dummy_guide.netsmart_readiness.needed_for_compliance
+                        ) ? (
+                          <ul className="fhir-tldr-list mb-0">
+                            {req.dummy_guide.netsmart_readiness.needed_for_compliance.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="text-dark">
+                            {req.dummy_guide.netsmart_readiness.needed_for_compliance}
+                          </div>
+                        )}
                       </div>
                     </Col>
                   </Row>
