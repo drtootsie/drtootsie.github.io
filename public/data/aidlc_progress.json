@@ -1,0 +1,1500 @@
+{
+  "generated_date": "2026-12-13",
+  "summary": {
+    "total_games": 5,
+    "total_features_shipped": 9,
+    "total_features_queued": 69,
+    "total_open_issues": 63,
+    "total_closed_issues": 4
+  },
+  "apps": [
+    {
+      "slug": "lane-nexus",
+      "name": "Lane Nexus",
+      "genre": "3-Lane MOBA",
+      "inspiration": "League of Legends \u00d7 Dota 2",
+      "tagline": "Gamepad-first 3-lane MOBA with jungle buffs, brush stealth, runes, and super minions.",
+      "accent": "#005A9C",
+      "repo": "drtootsie/lane-nexus",
+      "repo_url": "https://github.com/drtootsie/lane-nexus",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [
+          {
+            "title": "3-Lane Map (Top / Mid / Bot)",
+            "detail": "with River, Jungle walls, and 6 Stealth Brushes",
+            "category": "Core Features"
+          },
+          {
+            "title": "Outer / Inner Towers, Inhibitors, and Nexus",
+            "detail": "with LoL-style tower aggro",
+            "category": "Core Features"
+          },
+          {
+            "title": "6 Champions",
+            "detail": "(Vanguard, Arcanist, Ranger, Shadow, Titan, Frost)",
+            "category": "Core Features"
+          },
+          {
+            "title": "3v3 Solo vs AI",
+            "detail": "(allied AI covers the other 2 lanes)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Timed Jungle Buffs",
+            "detail": "(Sentinel Blue, Bramble Red, Drake Team, Herald Siege)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Brush Stealth",
+            "detail": "(hides from enemy AI until proximity/tower reveal)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Leveling (1\u201318)",
+            "detail": "+ Last-Hit Gold + Quick-Buy AD/AP/HP Upgrades",
+            "category": "Core Features"
+          },
+          {
+            "title": "Inhibitor Super Minions",
+            "detail": "Destroying an enemy Inhibitor spawns oversized, high-HP/damage Super Minions in that lane.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "River Power Runes",
+            "detail": "Periodic runes (Double Damage, Haste, Regen) spawning in top/bot river every 45s.",
+            "category": "Dota 2 Mechanics"
+          }
+        ],
+        "queued": [
+          {
+            "title": "Summoner Spells (Flash + Heal/Smite)",
+            "detail": "Dedicated blink-flash & burst-heal/jungle-smite on RB / Shift.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Fog of War",
+            "detail": "Dim unexplored/unseen areas outside allied vision (champions, minions, towers, wards).",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Stealth Wards (4 / Select)",
+            "detail": "Place temporary vision wards in brushes or river pits.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Baron Nashor (Late-Game Boss)",
+            "detail": "Spawns at 10:00 in Herald pit; empowers nearby allied minions.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "AI Jungler Role",
+            "detail": "Dedicated roaming jungler that clears camps and ganks overextended lanes.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Creep Denying",
+            "detail": "Attack your own low-HP (<50%) minions to deny enemy gold & halve XP.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Town Portal Scroll (TP)",
+            "detail": "Channel to teleport directly to any allied Tower.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Active Items / 6-Slot Shop",
+            "detail": "Blink Dagger, BKB (spell-immunity shield), Lifesteal, Crit, and Boots.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Buyback",
+            "detail": "Spend gold while dead to respawn immediately (with cooldown).",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Achievements & Meta-Progression",
+            "detail": "Persistent unlockable achievements (First Blood, Tower Breaker, Jungle King, Rune Hunter, Nexus Slayer) saved via SDL_GetPrefPath with in-game toast popups.",
+            "category": "Dota 2 Mechanics"
+          }
+        ],
+        "total": 19,
+        "shipped_count": 9,
+        "queued_count": 10,
+        "completion_pct": 47
+      },
+      "issues": [
+        {
+          "number": 1,
+          "title": "U1: Summoner Spells (Flash + Smite/Heal) & Stealth Wards",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 2,
+          "title": "U2: Fog of War & Dota-style Creep Denying",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "U3: Baron Nashor Boss & 6-Slot Active Item Shop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "U4: Persistent Achievements & Toast Popups",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        }
+      ],
+      "open_issues_count": 4,
+      "closed_issues_count": 0,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Fix Windows SDL2 include guard and vcpkg SHA1 for Xbox UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add linux-arm64 build target for PortMaster/TrimUI Smart Pro"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add achievements and meta-progression to roadmap"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add Xbox One Dev Mode UWP .appx build job"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Removed",
+          "summary": "Remove duplicate rune block in renderMinimap"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add LoL/Dota roadmap, Inhibitor Super Minions, and River Runes"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add timed jungle buffs, brush stealth, jungle XP, and HUD badges"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Initial 3-lane MOBA with 6 champions and SDL2 CI"
+        }
+      ],
+      "ai_dlc_units": [
+        {
+          "slug": "incrementally-add-lol-and-dota-2-moba-me",
+          "title": "Incrementally Add Lol And Dota 2 Moba Me",
+          "phase": "Inception"
+        }
+      ],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "blitz-roguelite",
+      "name": "Blitz Roguelite",
+      "genre": "Sports Arcade Roguelite",
+      "inspiration": "Tape to Tape \u00d7 NFL Blitz / Street / NBA Jam / Strikers",
+      "tagline": "Multi-sport arcade roguelite with draftable relics, turbo meters, and couch co-op.",
+      "accent": "#B45309",
+      "repo": "drtootsie/blitz-roguelite",
+      "repo_url": "https://github.com/drtootsie/blitz-roguelite",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [],
+        "queued": [
+          {
+            "title": "Captain & Archetype Draft",
+            "detail": "Pick Speedster, Enforcer, Sharpshooter, or Playmaker with unique active signatures.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Tournament Bracket & Rival Scouting",
+            "detail": "4-round knockout bracket leading to Boss Teams (Gridiron Titans, Monstar Five, Iron Strikers).",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Between-Match Relic Draft (1-of-3)",
+            "detail": "Permanent On Fire, Explosive Tackles, Magnetic Ball, Teleport Pass, Giant Goalposts, Bumper Walls.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Curse / Risk-Reward Modifiers",
+            "detail": "High-stakes pact nodes (e.g., 2x Score / No Turbo Regen, Sudden Death Overtime).",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Locker Room Meta-Shop & Currency",
+            "detail": "Spend Trophy Tokens between runs to unlock new captains, stadiums, and starting relics.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Persistent Achievements (SDL_GetPrefPath)",
+            "detail": "Boomshakalaka (10 On-Fire streaks), No Flags Allowed (50 late hits), Triple-Sport Champion.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "5v5 No-Penalty Blitz Rules",
+            "detail": "30-yard first downs, unlimited late hits after the whistle, and instant turnover fumbles.",
+            "category": "Football Mode (NFL Blitz / NFL Street)"
+          },
+          {
+            "title": "Turbo Meter & Wall-Juke / Spin Moves",
+            "detail": "Street-style wall-runs, hurdles, stiff-arms, and diving catches.",
+            "category": "Football Mode (NFL Blitz / NFL Street)"
+          },
+          {
+            "title": "Arcade Playbook & Audibles",
+            "detail": "4-button quick playbook (Da Bomb, Hail Mary, QB Sweep, Blitz Package).",
+            "category": "Football Mode (NFL Blitz / NFL Street)"
+          },
+          {
+            "title": "Gamebreaker Meter (NFL Street)",
+            "detail": "Fill meter via big hits/jukes to trigger an unstoppable slow-mo scoring drive.",
+            "category": "Football Mode (NFL Blitz / NFL Street)"
+          },
+          {
+            "title": "2v2 / 3v3 Half-Court & Full-Court Jam",
+            "detail": "High-flying baseline dunks, alley-oops, and shatterable glass backboards.",
+            "category": "Basketball Mode (NBA Jam)"
+          },
+          {
+            "title": "\"He's On Fire!\" 3-Streak Multiplier",
+            "detail": "3 consecutive buckets ignite the player with infinite turbo and 100% contested shots.",
+            "category": "Basketball Mode (NBA Jam)"
+          },
+          {
+            "title": "Shove, Steal & Goaltending Chaos",
+            "detail": "Penalty-free shoves, mid-air blocks, and 24-second arcade shot clock.",
+            "category": "Basketball Mode (NBA Jam)"
+          },
+          {
+            "title": "3v3 Electrified Cage Pitch",
+            "detail": "Ricochet walls, charged Mega-Strikes (multi-ball super shots), and slide tackles.",
+            "category": "Soccer Mode (Arcade Strikers)"
+          },
+          {
+            "title": "On-Pitch Power-Up Crates",
+            "detail": "Shells/shockwaves, speed boosts, giant keeper gloves, and freeze traps.",
+            "category": "Soccer Mode (Arcade Strikers)"
+          },
+          {
+            "title": "2\u20134 Player Local Couch Co-Op / Versus",
+            "detail": "Multi-controller SDL_GameController support for Xbox One Dev Mode.",
+            "category": "Audio, Polish & Local Co-Op"
+          },
+          {
+            "title": "Announcer Callout Banner & Screen Shake",
+            "detail": "Dynamic arcade callouts (\"FROM DOWNTOWN!\", \"HE'S ON FIRE!\", \"TOUCHDOWN!\").",
+            "category": "Audio, Polish & Local Co-Op"
+          }
+        ],
+        "total": 17,
+        "shipped_count": 0,
+        "queued_count": 17,
+        "completion_pct": 0
+      },
+      "issues": [
+        {
+          "number": 2,
+          "title": "Captain & Archetype Draft",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "Tournament Bracket & Rival Scouting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Between-Match Relic Draft (1-of-3)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Curse / Risk-Reward Modifiers",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Locker Room Meta-Shop & Currency",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Persistent Achievements (SDL_GetPrefPath)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "5v5 No-Penalty Blitz Rules",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Turbo Meter & Wall-Juke / Spin Moves",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "Arcade Playbook & Audibles",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "Gamebreaker Meter (NFL Street)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "2v2 / 3v3 Half-Court & Full-Court Jam",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "\"He's On Fire!\" 3-Streak Multiplier",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 14,
+          "title": "Shove, Steal & Goaltending Chaos",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 15,
+          "title": "3v3 Electrified Cage Pitch",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 16,
+          "title": "On-Pitch Power-Up Crates",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 17,
+          "title": "2\u20134 Player Local Couch Co-Op / Versus",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 18,
+          "title": "Announcer Callout Banner & Screen Shake",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 1,
+          "title": "Tournament Bracket, Relic Draft & 3-Sport Arcade Modes",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-13"
+        }
+      ],
+      "open_issues_count": 17,
+      "closed_issues_count": 1,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Expand ROADMAP.md with full feature backlog"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Initial Blitz Roguelite C++20 + SDL2 + Xbox UWP scaffold"
+        }
+      ],
+      "ai_dlc_units": [],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "mall-outbreak",
+      "name": "Mall Outbreak",
+      "genre": "72-Hour Mall Survival",
+      "inspiration": "Dead Rising",
+      "tagline": "Countdown survival sandbox with combo weapon crafting, survivor escorts, and psychopath bosses.",
+      "accent": "#991B1B",
+      "repo": "drtootsie/mall-outbreak",
+      "repo_url": "https://github.com/drtootsie/mall-outbreak",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [],
+        "queued": [
+          {
+            "title": "Spatial-Hash Zombie Horde (300\u2013600+)",
+            "detail": "Contiguous entity array + grid partitioning for 60 FPS crowd simulation and knockback.",
+            "category": "Horde Engine & Mall World"
+          },
+          {
+            "title": "72-Hour Mall Countdown Clock",
+            "detail": "Real-time day/night cycle where zombies become faster, red-eyed, and deadlier after 7 PM.",
+            "category": "Horde Engine & Mall World"
+          },
+          {
+            "title": "Multi-Wing Mall Map",
+            "detail": "Entrance Plaza, Food Court, Hardware Store, Sporting Goods, Toy Plaza, Security Room, and Rooftop Helipad.",
+            "category": "Horde Engine & Mall World"
+          },
+          {
+            "title": "Maintenance Tunnels & Shortcuts",
+            "detail": "Underground vehicle/cart tunnels connecting wings and secret shortcuts behind bathrooms.",
+            "category": "Horde Engine & Mall World"
+          },
+          {
+            "title": "Anything-Is-a-Weapon Pickups",
+            "detail": "Baseball Bat, Chainsaw, Lawnmower, Guitar, Propane Tank, Traffic Cone, Bowling Ball with durability meters.",
+            "category": "Weapons, Combo Crafting & Vehicles"
+          },
+          {
+            "title": "Workbench Combo Weapons",
+            "detail": "Combine 2 items via Combo Cards (Paddle Saw, Electrified Bat, Flaming Leafblower, Knife Gloves, Boomstick).",
+            "category": "Weapons, Combo Crafting & Vehicles"
+          },
+          {
+            "title": "Food, Blenders & Mixed Juices",
+            "detail": "Food Court stalls + blenders crafting Quickstep (speed), Spitfire (fire breath), Nectar (heal + queen bees).",
+            "category": "Weapons, Combo Crafting & Vehicles"
+          },
+          {
+            "title": "Rideable Mall Vehicles",
+            "detail": "Shopping Carts, Lawn Mowers, Maintenance Carts, and Slicecycle (chainsaw dirtbike).",
+            "category": "Weapons, Combo Crafting & Vehicles"
+          },
+          {
+            "title": "Timed Scoop & Radio Call System",
+            "detail": "Dynamic Otis-style radio alerts for optional rescues and main case files.",
+            "category": "Survivors, Psychopaths & Story Scoops"
+          },
+          {
+            "title": "Survivor Escorts & Safe House",
+            "detail": "Carry injured survivors or hand them weapons; escort them to the Security Room for massive PP.",
+            "category": "Survivors, Psychopaths & Story Scoops"
+          },
+          {
+            "title": "Psychopath Wing Bosses",
+            "detail": "Crazed Butcher (Food Court), Chainsaw Clown (Toy Plaza), Rogue Security Chief (Plaza), Sniper Family.",
+            "category": "Survivors, Psychopaths & Story Scoops"
+          },
+          {
+            "title": "72-Hour Helicopter Extraction & Overtime",
+            "detail": "Multiple endings based on Case File completion and survivors saved.",
+            "category": "Survivors, Psychopaths & Story Scoops"
+          },
+          {
+            "title": "PP Leveling & Wrestling Moves",
+            "detail": "Unlock Spin Kick, Double Lariat, Suplex, Disembowel, plus extra HP and inventory slots.",
+            "category": "Progression, Combat & Achievements"
+          },
+          {
+            "title": "Photography / PP Sticker System",
+            "detail": "Snap action shots of hordes, survivors, and horror moments for bonus Prestige Points.",
+            "category": "Progression, Combat & Achievements"
+          },
+          {
+            "title": "Persistent Achievements (SDL_GetPrefPath)",
+            "detail": "Zombie Genocider (1,000 kills), Master Crafter, Saint (All Survivors), 72-Hour Survivor.",
+            "category": "Progression, Combat & Achievements"
+          }
+        ],
+        "total": 15,
+        "shipped_count": 0,
+        "queued_count": 15,
+        "completion_pct": 0
+      },
+      "issues": [
+        {
+          "number": 2,
+          "title": "Spatial-Hash Zombie Horde (300\u2013600+)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "72-Hour Mall Countdown Clock",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Multi-Wing Mall Map",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Maintenance Tunnels & Shortcuts",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Anything-Is-a-Weapon Pickups",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Workbench Combo Weapons",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "Food, Blenders & Mixed Juices",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Rideable Mall Vehicles",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "Timed Scoop & Radio Call System",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "Survivor Escorts & Safe House",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "Psychopath Wing Bosses",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "72-Hour Helicopter Extraction & Overtime",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 14,
+          "title": "PP Leveling & Wrestling Moves",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 15,
+          "title": "Photography / PP Sticker System",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 16,
+          "title": "Persistent Achievements (SDL_GetPrefPath)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 1,
+          "title": "72-Hour Mall Clock, Zombie Horde & Combo Crafting",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-13"
+        }
+      ],
+      "open_issues_count": 15,
+      "closed_issues_count": 1,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Escape & as &amp; in Package.appxmanifest XML"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Expand ROADMAP.md with full feature backlog"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Initial Mall Outbreak C++20 + SDL2 + Xbox UWP scaffold"
+        }
+      ],
+      "ai_dlc_units": [],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "populous-redux",
+      "name": "Populous Redux",
+      "genre": "Terrain & Disaster God-Game",
+      "inspiration": "Populous",
+      "tagline": "Stick-driven terrain sculpting, mana-fueled miracles, and rival tribe conversions.",
+      "accent": "#0F766E",
+      "repo": "drtootsie/populous-redux",
+      "repo_url": "https://github.com/drtootsie/populous-redux",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [],
+        "queued": [
+          {
+            "title": "Fast Tile Heightmap & Waterline",
+            "detail": "Instant raise/lower sculpting (LT/RT), coastal erosion, and flatland plateau detection.",
+            "category": "Terrain Engine & Settlements"
+          },
+          {
+            "title": "Auto-Building Huts & Castles",
+            "detail": "Followers automatically construct tents on 1x1 flats and upgrade to huts, farms, and stone castles on larger plateaus.",
+            "category": "Terrain Engine & Settlements"
+          },
+          {
+            "title": "Papal Magnet & Settlement Modes",
+            "detail": "Place rally magnet (A), set tribe behavior (Settle, Gather, Fight, Go to Magnet).",
+            "category": "Terrain Engine & Settlements"
+          },
+          {
+            "title": "Knight & Leader Promotion",
+            "detail": "Convert your strongest follower into a Paladin/Knight who marches out to burn rival settlements.",
+            "category": "Terrain Engine & Settlements"
+          },
+          {
+            "title": "Mana Pool & Population Scaling",
+            "detail": "Followers pray in houses to generate Mana; higher population accelerates miracle cooldowns.",
+            "category": "Mana Economy & Disasters / Miracles"
+          },
+          {
+            "title": "Earth & Nature Disasters",
+            "detail": "Cast Swamp (bog traps), Earthquake (fractures flatlands), Flood (raises sea level), Whirlwind.",
+            "category": "Mana Economy & Disasters / Miracles"
+          },
+          {
+            "title": "Fire & Sky Disasters",
+            "detail": "Cast Volcano (erupts permanent lava peak), Lightning Storm, Meteor Strike, and Fire Rain.",
+            "category": "Mana Economy & Disasters / Miracles"
+          },
+          {
+            "title": "Blessings & Buffs",
+            "detail": "Fertile Land, Shield Aura, Convert Wildmen, and Speed March.",
+            "category": "Mana Economy & Disasters / Miracles"
+          },
+          {
+            "title": "Armageddon End-Game",
+            "detail": "Both gods' tribes abandon huts and charge to the center for a final winner-take-all battle.",
+            "category": "Mana Economy & Disasters / Miracles"
+          },
+          {
+            "title": "Rival God AI",
+            "detail": "Competing god that sculpts its own flatlands, builds castles, sends Knights, and casts counter-disasters.",
+            "category": "Campaign, AI & Achievements"
+          },
+          {
+            "title": "Procedural Island Conquest (10+ Worlds)",
+            "detail": "Genesis Plains, Volcanic Archipelago, Frozen Fjord, Desert Atoll with unique rules.",
+            "category": "Campaign, AI & Achievements"
+          },
+          {
+            "title": "Controller-First God Cursor & Radial Wheel",
+            "detail": "Smooth Left Stick panning, RB miracle wheel, and minimap jump.",
+            "category": "Campaign, AI & Achievements"
+          },
+          {
+            "title": "Persistent Achievements (SDL_GetPrefPath)",
+            "detail": "World Shaper, Armageddon Victor, Volcano Architect, Zero-Loss Conquest.",
+            "category": "Campaign, AI & Achievements"
+          }
+        ],
+        "total": 13,
+        "shipped_count": 0,
+        "queued_count": 13,
+        "completion_pct": 0
+      },
+      "issues": [
+        {
+          "number": 2,
+          "title": "Fast Tile Heightmap & Waterline",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "Auto-Building Huts & Castles",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Papal Magnet & Settlement Modes",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Knight & Leader Promotion",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Mana Pool & Population Scaling",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Earth & Nature Disasters",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "Fire & Sky Disasters",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Blessings & Buffs",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "Armageddon End-Game",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "Rival God AI",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "Procedural Island Conquest (10+ Worlds)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "Controller-First God Cursor & Radial Wheel",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 14,
+          "title": "Persistent Achievements (SDL_GetPrefPath)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 1,
+          "title": "Terrain Sculpting, Tribal Huts & Disasters",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-13"
+        }
+      ],
+      "open_issues_count": 13,
+      "closed_issues_count": 1,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Escape & as &amp; in Package.appxmanifest XML"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Expand ROADMAP.md with full feature backlog"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Initial Populous Redux C++20 + SDL2 + Xbox UWP scaffold"
+        }
+      ],
+      "ai_dlc_units": [],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "black-and-white-redux",
+      "name": "Black & White Redux",
+      "genre": "Creature & Alignment God-Game",
+      "inspiration": "Black & White",
+      "tagline": "Trainable AI creature companion, moral alignment shifts, and gesture-miracle casting.",
+      "accent": "#4338CA",
+      "repo": "drtootsie/black-and-white-redux",
+      "repo_url": "https://github.com/drtootsie/black-and-white-redux",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [],
+        "queued": [
+          {
+            "title": "Controller-First God Hand",
+            "detail": "Smooth Left Stick cursor, A to grab/throw villagers, trees, rocks, fish, and grain.",
+            "category": "God Hand & World Interaction"
+          },
+          {
+            "title": "Gesture Miracle Casting",
+            "detail": "Cast miracles via radial wheel (RB) or quick-draw stick gestures (Spiral, Zigzag, Circle).",
+            "category": "God Hand & World Interaction"
+          },
+          {
+            "title": "Village Needs & Totem Worship",
+            "detail": "Manage Food, Wood, Housing, and Prayer; villagers dance at the Totem to generate Belief/Mana.",
+            "category": "God Hand & World Interaction"
+          },
+          {
+            "title": "Influence Ring & Neutral Town Conversion",
+            "detail": "Expand your glowing border by impressing neutral villages with miracles\u2014or terrifying them.",
+            "category": "God Hand & World Interaction"
+          },
+          {
+            "title": "Creature Selection (Wolf, Lion, Ape)",
+            "detail": "Distinct base stats for speed, strength, and curiosity.",
+            "category": "Trainable Titan Creature AI"
+          },
+          {
+            "title": "Pet (Reward) vs. Slap (Punish) Learning Loop",
+            "detail": "Real-time reinforcement memory\u2014creature repeats rewarded habits and avoids punished ones.",
+            "category": "Trainable Titan Creature AI"
+          },
+          {
+            "title": "Creature Autonomy & Chores",
+            "detail": "Teach your creature to water crops, chop wood, heal sick villagers, or guard the village gate.",
+            "category": "Trainable Titan Creature AI"
+          },
+          {
+            "title": "Creature Leashes & Miracles",
+            "detail": "Leash of Learning, Compassion, or Aggression; teach your creature to cast Water, Food, and Fireball.",
+            "category": "Trainable Titan Creature AI"
+          },
+          {
+            "title": "Rival Creature Duels",
+            "detail": "Direct hand-to-hand & miracle battles against the rival god's Titan.",
+            "category": "Trainable Titan Creature AI"
+          },
+          {
+            "title": "Good vs. Evil Alignment Morphing",
+            "detail": "Benevolent actions turn your God Hand, Temple, and Creature radiant gold/cyan; wrathful acts turn them crimson/obsidian.",
+            "category": "Moral Alignment & Miracles"
+          },
+          {
+            "title": "Benevolent Miracles",
+            "detail": "Rain Cloud, Food Bounty, Forest Growth, Heal Wave, Shield Dome.",
+            "category": "Moral Alignment & Miracles"
+          },
+          {
+            "title": "Wrathful Miracles",
+            "detail": "Fireball, Lightning Bolt, Megablast, Plague, Creature Rage.",
+            "category": "Moral Alignment & Miracles"
+          },
+          {
+            "title": "Multi-Land Island Campaign (5 Lands)",
+            "detail": "Escalating neutral towns, rival gods, and environmental puzzles.",
+            "category": "Campaign & Achievements"
+          },
+          {
+            "title": "Persistent Achievements (SDL_GetPrefPath)",
+            "detail": "Pure Benevolence, Lord of Wrath, Master Trainer, Titan Champion.",
+            "category": "Campaign & Achievements"
+          }
+        ],
+        "total": 14,
+        "shipped_count": 0,
+        "queued_count": 14,
+        "completion_pct": 0
+      },
+      "issues": [
+        {
+          "number": 2,
+          "title": "Controller-First God Hand",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "Gesture Miracle Casting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Village Needs & Totem Worship",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Influence Ring & Neutral Town Conversion",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Creature Selection (Wolf, Lion, Ape)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Pet (Reward) vs. Slap (Punish) Learning Loop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "Creature Autonomy & Chores",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Creature Leashes & Miracles",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "Rival Creature Duels",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "Good vs. Evil Alignment Morphing",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "Benevolent Miracles",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "Wrathful Miracles",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 14,
+          "title": "Multi-Land Island Campaign (5 Lands)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 15,
+          "title": "Persistent Achievements (SDL_GetPrefPath)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 1,
+          "title": "Trainable Creature AI, Moral Alignment & Miracles",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-13"
+        }
+      ],
+      "open_issues_count": 14,
+      "closed_issues_count": 1,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Escape & in Properties DisplayName"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Escape & as &amp; in Package.appxmanifest XML"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Expand ROADMAP.md with full feature backlog"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Initial Black & White Redux C++20 + SDL2 + Xbox UWP scaffold"
+        }
+      ],
+      "ai_dlc_units": [],
+      "builds": {
+        "status": "in_progress",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "in_progress",
+            "conclusion": "in_progress"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

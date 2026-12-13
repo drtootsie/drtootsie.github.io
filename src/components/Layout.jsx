@@ -75,6 +75,9 @@ const Layout = () => {
                 </LinkContainer>
                 <NavDropdown.Divider />
                 <NavDropdown.Header>Games &amp; Puzzles</NavDropdown.Header>
+                <LinkContainer to="/projects/aidlc-studio" onClick={closeMenu}>
+                  <NavDropdown.Item>AI-DLC Game Studio</NavDropdown.Item>
+                </LinkContainer>
                 <LinkContainer to="/projects/murdoku" onClick={closeMenu}>
                   <NavDropdown.Item>Murdoku Logic Grid</NavDropdown.Item>
                 </LinkContainer>

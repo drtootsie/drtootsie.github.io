@@ -16,6 +16,7 @@ import EnduranceLab from './pages/projects/EnduranceLab';
 import FhirRadar from './pages/projects/FhirRadar';
 import FhirRadarDetail from './pages/projects/FhirRadarDetail';
 import GamingDnaLab from './pages/projects/GamingDnaLab';
+import AiDlcStudio from './pages/projects/AiDlcStudio';
 import './App.css';
 import './components/EnduranceLab/MetroTiles.css';
 import './styles/MetroSystem.css';
@@ -40,6 +41,7 @@ function App() {
             <Route path="fitness" element={<EnduranceLab />} />
             <Route path="gaming-dna" element={<GamingDnaLab />} />
             <Route path="games" element={<GamingDnaLab />} />
+            <Route path="aidlc-studio" element={<AiDlcStudio />} />
             <Route path="fhir-radar" element={<FhirRadar />} />
             <Route path="fhir-radar/:ruleId" element={<FhirRadarDetail />} />
             <Route path="convert" element={<PlaylistConverter />} />

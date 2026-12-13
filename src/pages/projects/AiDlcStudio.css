@@ -1,0 +1,243 @@
+/* ==========================================================================
+   AI-DLC Game Studio Progress Tracker
+   WCAG 2.1 AA calibrated (>= 4.5:1 contrast on all badges, pills, and cards)
+   ========================================================================== */
+
+.aidlc-hero {
+  background: linear-gradient(135deg, #0b2545 0%, #103b6e 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 1.75rem 1.75rem;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.14);
+}
+
+.aidlc-hero-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+}
+
+.aidlc-hero-subtitle {
+  color: #e2e8f0;
+  max-width: 72ch;
+}
+
+.aidlc-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.aidlc-stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.aidlc-stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.aidlc-stat-label {
+  font-size: 0.78rem;
+  color: #dbeafe;
+  margin-top: 0.2rem;
+}
+
+.aidlc-filter-bar {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.aidlc-pill-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.aidlc-pill-btn:hover {
+  background: #e2e8f0;
+}
+
+.aidlc-pill-btn.is-active {
+  background: #0b2545;
+  border-color: #0b2545;
+  color: #ffffff;
+}
+
+.aidlc-game-card {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.aidlc-game-title {
+  color: #0b2545;
+  font-weight: 800;
+}
+
+.aidlc-subtle {
+  color: #334155;
+}
+
+.aidlc-progress-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.aidlc-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.aidlc-badge-pass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.aidlc-badge-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #fcd34d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.aidlc-badge-fail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #fca5a5;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.aidlc-badge-neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.aidlc-change-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.aidlc-change-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.aidlc-change-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.aidlc-change-tag.is-added {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.aidlc-change-tag.is-fixed {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.aidlc-change-tag.is-removed {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.aidlc-change-tag.is-updated {
+  background: #f3e8ff;
+  color: #581c87;
+}
+
+.aidlc-change-tag.is-platform {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.aidlc-details {
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  background: #fafcff;
+}
+
+.aidlc-details summary {
+  font-weight: 700;
+  color: #0b2545;
+  cursor: pointer;
+}
+
+.aidlc-feature-row {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.aidlc-feature-row:last-child {
+  border-bottom: none;
+}
