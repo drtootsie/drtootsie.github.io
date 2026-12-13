@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Badge, Button, Col, Form, Row } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import radarData from '../../data/fhir_radar.json';
+import { countRuleGaps, loadCheckedTests } from '../../components/FhirRadar/gapStorage';
 import './FhirRadar.css';
 
 const URGENCY_META = {
@@ -32,17 +33,76 @@ function statusClass(status) {
   return 'status-ongoing';
 }
 
+const PM_PLAYBOOKS = [
+  {
+    id: 'bh',
+    label: 'Behavioral Health PM (myAvatar / myEvolv)',
+    friction:
+      'County BH plans & SUD clinics juggle faxed Prior Auths, separate Part 2 consent forms, and blind spots when patients hit an ER.',
+    change:
+      '42 CFR Part 2 allows one broad consent + DS4P stickers; CA BHIN 26-008/013 mandate FHIR APIs, real-time ADT alerts & ASCMI consent by Jan 1, 2027.',
+    roadmap:
+      'Ship TPO Consent + DS4P tagging, real-time ADT/roster syncs, PAS electronic Prior Auth, and PHQ-9/crisis-plan USCDI+ BH profiles.',
+  },
+  {
+    id: 'pac',
+    label: 'Post-Acute PM (myUnity / TheraOffice)',
+    friction:
+      'SNF and home health intake nurses re-type 50-page hospital discharge faxes and wait days for manual Prior Auth approvals.',
+    change:
+      'CMS-0057-F brings in-EHR Prior Auth (72h/7d SLAs); HL7 PACIO standardizes Transitions of Care, functional status & advance directives.',
+    roadmap:
+      'Wire in-EHR CRD/DTR/PAS Prior Auth, map hospital-to-SNF PACIO Bundles, and upgrade e-prescribing to RTPB + SCRIPT v2023011.',
+  },
+  {
+    id: 'platform',
+    label: 'Platform & Exchange PM (CareConnect / QHIN)',
+    friction:
+      'External lookups still rely on bulky C-CDA XML document dumps and fragmented point-to-point payer connections.',
+    change:
+      'TEFCA shifts to direct Facilitated FHIR queries; HTI-5 drops 14 legacy checkboxes while keeping all 39 FHIR R4 APIs & US Core/SMART v2 mandatory.',
+    roadmap:
+      'Upgrade CareConnect to US Core v7/v8 + SMART v2, support UDAP Facilitated FHIR across QHINs, and pass Inferno (g)(10), US Core & PAS kits.',
+  },
+];
+
+const ACRONYM_DECODER = [
+  { term: 'FHIR R4', meaning: 'Universal JSON format so EHRs and insurance plans swap data without faxes.' },
+  { term: 'PAS / CRD / DTR', meaning: '3-step Electronic Prior Auth: pop-up check (CRD) -> auto-filled form (DTR) -> instant submit (PAS).' },
+  { term: '$member-match', meaning: 'API call that asks another insurance plan: "Do you have records for this exact patient?"' },
+  { term: 'US Core / USCDI', meaning: 'The minimum required patient data fields (allergies, meds, SDOH, notes) every US API must support.' },
+  { term: 'DS4P / Part 2', meaning: 'Privacy "security stickers" on addiction (SUD) records so they only share when consent is on file.' },
+  { term: 'ASCMI', meaning: 'California’s standardized consent form for sharing sensitive behavioral health & Medi-Cal data.' },
+  { term: 'QHIN / TEFCA', meaning: 'Trusted national health data highways (Netsmart is an official QHIN) connecting hospitals & clinics.' },
+  { term: 'UDAP', meaning: 'Automated security handshake so trusted FHIR apps can connect across TEFCA without manual setup.' },
+  { term: 'Inferno', meaning: 'The government’s free robot tester that grades your FHIR API before you can certify or go live.' },
+];
+
 const FhirRadar = () => {
   const navigate = useNavigate();
   const [selectedPersona, setSelectedPersona] = useState('All');
+  const [selectedProduct, setSelectedProduct] = useState('All Products');
   const [selectedUrgency, setSelectedUrgency] = useState('all');
+  const [selectedPlaybook, setSelectedPlaybook] = useState('bh');
   const [searchQuery, setSearchQuery] = useState('');
+  const [checkedTests] = useState(() => loadCheckedTests());
 
   const requirements = radarData?.requirements || [];
   const personas = radarData?.personas || ['All'];
+  const products = radarData?.netsmart_products || [
+    'All Products',
+    'myAvatar',
+    'myEvolv',
+    'myUnity',
+    'CareConnect',
+    'TheraOffice',
+  ];
   const pillars = radarData?.market_lens?.strategic_pillars || [];
   const trackedReleases = radarData?.tracked_releases || [];
   const frFeed = radarData?.federal_register_feed || [];
+
+  const activePlaybook =
+    PM_PLAYBOOKS.find((p) => p.id === selectedPlaybook) || PM_PLAYBOOKS[0];
 
   const imminentRules = useMemo(
     () => requirements.filter((req) => req.urgency === 'critical').slice(0, 4),
@@ -58,16 +118,32 @@ const FhirRadar = () => {
     return requirements.filter((req) => {
       const personaMatch =
         selectedPersona === 'All' || (req.personas || []).includes(selectedPersona);
+      const productMatch =
+        selectedProduct === 'All Products' ||
+        (req.netsmart_products || []).includes(selectedProduct);
       const urgencyMatch = selectedUrgency === 'all' || req.urgency === selectedUrgency;
-      if (!personaMatch || !urgencyMatch) return false;
+      if (!personaMatch || !productMatch || !urgencyMatch) return false;
       if (tokens.length === 0) return true;
       const haystack = JSON.stringify(req).toLowerCase();
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [requirements, selectedPersona, selectedUrgency, searchQuery]);
+  }, [requirements, selectedPersona, selectedProduct, selectedUrgency, searchQuery]);
 
   const hasActiveFilters =
-    selectedPersona !== 'All' || selectedUrgency !== 'all' || searchQuery.trim().length > 0;
+    selectedPersona !== 'All' ||
+    selectedProduct !== 'All Products' ||
+    selectedUrgency !== 'all' ||
+    searchQuery.trim().length > 0;
+
+  const totalGapStats = useMemo(() => {
+    return requirements.reduce(
+      (acc, req) => {
+        const s = countRuleGaps(req, checkedTests);
+        return { total: acc.total + s.total, done: acc.done + s.done, gaps: acc.gaps + s.gaps };
+      },
+      { total: 0, done: 0, gaps: 0 }
+    );
+  }, [requirements, checkedTests]);
 
   return (
     <div className="fhir-radar-page">
@@ -360,6 +436,67 @@ const FhirRadar = () => {
           </div>
 
           {/* ================================================================= */}
+          {/* 4. PM ROLE PLAYBOOKS & ACRONYM DECODER                            */}
+          {/* ================================================================= */}
+          <div className="fhir-tldr-card mb-4" role="region" aria-label="PM Role Playbooks">
+            <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <span className="fhir-kicker-label">4. For Product Managers (Zero-Jargon)</span>
+                <h2 className="h5 fw-bold fhir-navy-heading mb-0">
+                  Day-in-the-Life Playbook: Pick Your Product Area
+                </h2>
+              </div>
+              <div className="d-flex flex-wrap gap-1" role="group" aria-label="Select PM role playbook">
+                {PM_PLAYBOOKS.map((pb) => (
+                  <Button
+                    key={pb.id}
+                    type="button"
+                    size="sm"
+                    variant={selectedPlaybook === pb.id ? 'primary' : 'outline-secondary'}
+                    aria-pressed={selectedPlaybook === pb.id}
+                    onClick={() => setSelectedPlaybook(pb.id)}
+                  >
+                    {pb.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            <div className="fhir-tldr-grid mb-3">
+              <div className="fhir-tldr-col">
+                <div className="fhir-tldr-col-title">Today&apos;s User Friction</div>
+                <p className="small text-dark mb-0">{activePlaybook.friction}</p>
+              </div>
+              <div className="fhir-tldr-col">
+                <div className="fhir-tldr-col-title">What the Rules Change</div>
+                <p className="small text-dark mb-0">{activePlaybook.change}</p>
+              </div>
+              <div className="fhir-tldr-col">
+                <div className="fhir-tldr-col-title">Roadmap Must-Haves</div>
+                <p className="small text-dark mb-0">{activePlaybook.roadmap}</p>
+              </div>
+            </div>
+
+            <details className="fhir-details-toggle">
+              <summary>
+                <span>Jargon-to-English Acronym Decoder ({ACRONYM_DECODER.length} Terms)</span>
+              </summary>
+              <div className="fhir-details-body">
+                <Row className="g-2">
+                  {ACRONYM_DECODER.map((item) => (
+                    <Col xs={12} md={6} lg={4} key={item.term}>
+                      <div className="p-2 bg-light border rounded-3 h-100 small">
+                        <div className="fw-bold fhir-navy-heading">{item.term}</div>
+                        <div className="fhir-subtle-text">{item.meaning}</div>
+                      </div>
+                    </Col>
+                  ))}
+                </Row>
+              </div>
+            </details>
+          </div>
+
+          {/* ================================================================= */}
           {/* INTERACTIVE FILTER BAR & CLICKABLE REGULATION MATRIX              */}
           {/* ================================================================= */}
           <div className="fhir-filter-panel mb-4" role="region" aria-label="Filter Regulatory Requirements">
@@ -400,6 +537,7 @@ const FhirRadar = () => {
                   disabled={!hasActiveFilters}
                   onClick={() => {
                     setSelectedPersona('All');
+                    setSelectedProduct('All Products');
                     setSelectedUrgency('all');
                     setSearchQuery('');
                   }}
@@ -408,6 +546,27 @@ const FhirRadar = () => {
                 </Button>
               </Col>
             </Row>
+
+            <div className="mt-3" role="group" aria-label="Filter by Netsmart product">
+              <div className="small fw-semibold fhir-subtle-text mb-2">Netsmart Product Line:</div>
+              <div className="d-flex flex-wrap gap-2">
+                {products.map((product) => {
+                  const active = selectedProduct === product;
+                  return (
+                    <Button
+                      key={product}
+                      type="button"
+                      size="sm"
+                      variant={active ? 'dark' : 'outline-secondary'}
+                      aria-pressed={active}
+                      onClick={() => setSelectedProduct(product)}
+                    >
+                      {product}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
 
             <div className="mt-3" role="group" aria-label="Filter by market vertical">
               <div className="small fw-semibold fhir-subtle-text mb-2">Market Vertical / Persona:</div>
@@ -435,6 +594,13 @@ const FhirRadar = () => {
             <h2 className="h4 fw-bold mb-0 fhir-navy-heading">
               Tracked FHIR &amp; Interoperability Regulations ({filteredRequirements.length})
             </h2>
+            <Badge
+              bg={totalGapStats.gaps === 0 ? 'success' : 'warning'}
+              text={totalGapStats.gaps === 0 ? undefined : 'dark'}
+              data-snapshot-mask
+            >
+              {totalGapStats.gaps} Open Test Gaps ({totalGapStats.done}/{totalGapStats.total} verified)
+            </Badge>
           </div>
 
           {filteredRequirements.length === 0 ? (
@@ -445,6 +611,7 @@ const FhirRadar = () => {
                 variant="primary"
                 onClick={() => {
                   setSelectedPersona('All');
+                  setSelectedProduct('All Products');
                   setSelectedUrgency('all');
                   setSearchQuery('');
                 }}
@@ -486,11 +653,37 @@ const FhirRadar = () => {
                           <strong>Who:</strong> {req.dummy_guide.who}
                         </div>
                       )}
+                      {req.netsmart_products?.length > 0 && (
+                        <div className="d-flex flex-wrap gap-1 mb-2">
+                          {req.netsmart_products.map((prod) => (
+                            <span key={prod} className="fhir-code-chip">
+                              {prod}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       {req.testability?.inferno_suite && (
-                        <div className="small mb-3" style={{ color: '#006b5e' }} data-snapshot-mask>
+                        <div className="small mb-2" style={{ color: '#006b5e' }} data-snapshot-mask>
                           <strong>Test Suite:</strong> {req.testability.inferno_suite}
                         </div>
                       )}
+                      {(() => {
+                        const stats = countRuleGaps(req, checkedTests);
+                        if (stats.total === 0) return null;
+                        return (
+                          <div className="mb-3" data-snapshot-mask>
+                            <Badge
+                              bg={stats.gaps === 0 ? 'success' : 'light'}
+                              text="dark"
+                              className="border"
+                            >
+                              {stats.gaps === 0
+                                ? `✓ 0/${stats.total} test gaps`
+                                : `${stats.gaps}/${stats.total} test gaps open`}
+                            </Badge>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Layer 3: Next Milestone + Inspect CTA */}

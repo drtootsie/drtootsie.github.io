@@ -3,6 +3,12 @@ import { Badge, Col, Row, Table } from 'react-bootstrap';
 import { Link, useParams } from 'react-router-dom';
 import radarData from '../../data/fhir_radar.json';
 import FhirWorkflowDiagram from '../../components/FhirRadar/FhirWorkflowDiagram';
+import {
+  countRuleGaps,
+  loadCheckedTests,
+  makeTestCheckKey,
+  saveCheckedTests,
+} from '../../components/FhirRadar/gapStorage';
 import './FhirRadar.css';
 
 const URGENCY_META = {
@@ -65,6 +71,7 @@ function buildJiraBrief(req) {
 const FhirRadarDetail = () => {
   const { ruleId } = useParams();
   const [copied, setCopied] = useState(false);
+  const [checkedTests, setCheckedTests] = useState(() => loadCheckedTests());
 
   const requirements = radarData?.requirements || [];
   const currentIndex = requirements.findIndex((r) => r.id === ruleId);
@@ -217,19 +224,60 @@ const FhirRadarDetail = () => {
               </div>
 
               <div className="p-3 bg-light border rounded-3 mb-3">
-                <div className="fhir-tldr-col-title mb-1" style={{ color: '#006b5e' }}>
-                  5. What Do We Do to Be Compliant? (Testing &amp; Inferno)
+                <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                  <div className="fhir-tldr-col-title mb-0" style={{ color: '#006b5e' }}>
+                    5. What Do We Do to Be Compliant? (Testing &amp; Inferno)
+                  </div>
+                  {(() => {
+                    const stats = countRuleGaps(req, checkedTests);
+                    if (stats.total === 0) return null;
+                    return (
+                      <Badge
+                        bg={stats.gaps === 0 ? 'success' : 'warning'}
+                        text={stats.gaps === 0 ? undefined : 'dark'}
+                        data-snapshot-mask
+                      >
+                        {stats.gaps === 0
+                          ? `0 gaps (${stats.done}/${stats.total} verified)`
+                          : `${stats.gaps} test ${stats.gaps === 1 ? 'gap' : 'gaps'} (${stats.done}/${stats.total} verified)`}
+                      </Badge>
+                    );
+                  })()}
                 </div>
                 <p className="small text-dark mb-2">
                   {req.dummy_guide?.compliance_testing?.summary ||
                     'Automated conformance testing checks auth, FHIR profiles, and real workflows.'}
                 </p>
                 {req.dummy_guide?.compliance_testing?.checks?.length > 0 && (
-                  <ul className="fhir-tldr-list mb-0">
-                    {req.dummy_guide.compliance_testing.checks.map((chk) => (
-                      <li key={chk}>{chk}</li>
-                    ))}
-                  </ul>
+                  <div className="d-flex flex-column gap-2" role="group" aria-label="Inferno test gap checklist">
+                    {req.dummy_guide.compliance_testing.checks.map((chk, idx) => {
+                      const key = makeTestCheckKey(req.id, idx);
+                      const isDone = Boolean(checkedTests[key]);
+                      return (
+                        <label
+                          key={chk}
+                          className="d-flex align-items-start gap-2 small mb-0"
+                          style={{ cursor: 'pointer' }}
+                        >
+                          <input
+                            type="checkbox"
+                            className="form-check-input mt-1 flex-shrink-0"
+                            checked={isDone}
+                            onChange={() => {
+                              const next = { ...checkedTests, [key]: !isDone };
+                              setCheckedTests(next);
+                              saveCheckedTests(next);
+                            }}
+                          />
+                          <span
+                            className={isDone ? 'text-decoration-line-through fhir-subtle-text' : 'text-dark'}
+                          >
+                            {chk}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
 
@@ -278,6 +326,47 @@ const FhirRadarDetail = () => {
                             {req.dummy_guide.netsmart_readiness.needed_for_compliance}
                           </div>
                         )}
+                      </div>
+                    </Col>
+                  </Row>
+                </div>
+              )}
+
+              {req.dummy_guide?.pm_translation && (
+                <div className="mb-3">
+                  <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <div className="fhir-tldr-col-title mb-0">
+                      7. PM Backlog Translation (User Story &amp; Customer Risk)
+                    </div>
+                    {req.netsmart_products?.length > 0 && (
+                      <div className="d-flex flex-wrap gap-1">
+                        {req.netsmart_products.map((prod) => (
+                          <span key={prod} className="fhir-code-chip">
+                            {prod}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <Row className="g-2">
+                    <Col xs={12} md={6}>
+                      <div className="p-3 bg-light border rounded-3 h-100 small">
+                        <div className="fw-bold fhir-navy-heading mb-1">
+                          User Story Starter
+                        </div>
+                        <div className="text-dark">
+                          {req.dummy_guide.pm_translation.user_story}
+                        </div>
+                      </div>
+                    </Col>
+                    <Col xs={12} md={6}>
+                      <div className="fhir-before-card h-100 small">
+                        <div className="fw-bold mb-1" style={{ color: '#991b1b' }}>
+                          Customer Risk if Skipped
+                        </div>
+                        <div className="text-dark">
+                          {req.dummy_guide.pm_translation.customer_risk}
+                        </div>
                       </div>
                     </Col>
                   </Row>
