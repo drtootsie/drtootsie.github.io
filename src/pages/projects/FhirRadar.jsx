@@ -2,7 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { Badge, Button, Col, Form, Row } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import radarData from '../../data/fhir_radar.json';
-import { countRuleGaps, loadCheckedTests } from '../../components/FhirRadar/gapStorage';
+import {
+  buildGapReportMarkdown,
+  countRuleGaps,
+  loadCheckedTests,
+  loadCustomGaps,
+} from '../../components/FhirRadar/gapStorage';
 import './FhirRadar.css';
 
 const URGENCY_META = {
@@ -85,7 +90,10 @@ const FhirRadar = () => {
   const [selectedUrgency, setSelectedUrgency] = useState('all');
   const [selectedPlaybook, setSelectedPlaybook] = useState('bh');
   const [searchQuery, setSearchQuery] = useState('');
+  const [onlyOpenGaps, setOnlyOpenGaps] = useState(false);
+  const [gapReportCopied, setGapReportCopied] = useState(false);
   const [checkedTests] = useState(() => loadCheckedTests());
+  const [customGaps] = useState(() => loadCustomGaps());
 
   const requirements = radarData?.requirements || [];
   const personas = radarData?.personas || ['All'];
@@ -123,27 +131,52 @@ const FhirRadar = () => {
         (req.netsmart_products || []).includes(selectedProduct);
       const urgencyMatch = selectedUrgency === 'all' || req.urgency === selectedUrgency;
       if (!personaMatch || !productMatch || !urgencyMatch) return false;
+      if (onlyOpenGaps && countRuleGaps(req, checkedTests, customGaps).gaps === 0) {
+        return false;
+      }
       if (tokens.length === 0) return true;
       const haystack = JSON.stringify(req).toLowerCase();
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [requirements, selectedPersona, selectedProduct, selectedUrgency, searchQuery]);
+  }, [requirements, selectedPersona, selectedProduct, selectedUrgency, onlyOpenGaps, searchQuery, checkedTests, customGaps]);
 
   const hasActiveFilters =
     selectedPersona !== 'All' ||
     selectedProduct !== 'All Products' ||
     selectedUrgency !== 'all' ||
+    onlyOpenGaps ||
     searchQuery.trim().length > 0;
 
   const totalGapStats = useMemo(() => {
     return requirements.reduce(
       (acc, req) => {
-        const s = countRuleGaps(req, checkedTests);
+        const s = countRuleGaps(req, checkedTests, customGaps);
         return { total: acc.total + s.total, done: acc.done + s.done, gaps: acc.gaps + s.gaps };
       },
       { total: 0, done: 0, gaps: 0 }
     );
-  }, [requirements, checkedTests]);
+  }, [requirements, checkedTests, customGaps]);
+
+  const rulesWithOpenGaps = useMemo(
+    () =>
+      filteredRequirements
+        .map((req) => ({ req, stats: countRuleGaps(req, checkedTests, customGaps) }))
+        .filter((entry) => entry.stats.gaps > 0),
+    [filteredRequirements, checkedTests, customGaps]
+  );
+
+  const handleCopyGapReport = async () => {
+    const markdown = buildGapReportMarkdown(filteredRequirements, checkedTests, customGaps);
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(markdown);
+        setGapReportCopied(true);
+        window.setTimeout(() => setGapReportCopied(false), 2500);
+      }
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
 
   return (
     <div className="fhir-radar-page">
@@ -539,6 +572,7 @@ const FhirRadar = () => {
                     setSelectedPersona('All');
                     setSelectedProduct('All Products');
                     setSelectedUrgency('all');
+                    setOnlyOpenGaps(false);
                     setSearchQuery('');
                   }}
                 >
@@ -594,14 +628,60 @@ const FhirRadar = () => {
             <h2 className="h4 fw-bold mb-0 fhir-navy-heading">
               Tracked FHIR &amp; Interoperability Regulations ({filteredRequirements.length})
             </h2>
-            <Badge
-              bg={totalGapStats.gaps === 0 ? 'success' : 'warning'}
-              text={totalGapStats.gaps === 0 ? undefined : 'dark'}
-              data-snapshot-mask
-            >
-              {totalGapStats.gaps} Open Test Gaps ({totalGapStats.done}/{totalGapStats.total} verified)
-            </Badge>
+            <div className="d-flex align-items-center flex-wrap gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant={onlyOpenGaps ? 'dark' : 'outline-secondary'}
+                aria-pressed={onlyOpenGaps}
+                onClick={() => setOnlyOpenGaps((prev) => !prev)}
+              >
+                Open Gaps Only
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline-primary"
+                onClick={handleCopyGapReport}
+              >
+                {gapReportCopied ? '✓ Gap Report Copied' : 'Copy Gap Report'}
+              </Button>
+              <Badge
+                bg={totalGapStats.gaps === 0 ? 'success' : 'warning'}
+                text={totalGapStats.gaps === 0 ? undefined : 'dark'}
+                data-snapshot-mask
+              >
+                {totalGapStats.gaps} Open Test Gaps ({totalGapStats.done}/{totalGapStats.total} verified)
+              </Badge>
+            </div>
           </div>
+
+          {rulesWithOpenGaps.length > 0 && (
+            <details className="mb-3 p-3 bg-light border rounded-3">
+              <summary className="fw-bold small fhir-navy-heading" style={{ cursor: 'pointer' }}>
+                What Gaps Do We Have Left? ({rulesWithOpenGaps.length} rules with open checks — expand summary)
+              </summary>
+              <div className="mt-2 d-flex flex-column gap-2" data-snapshot-mask>
+                {rulesWithOpenGaps.map(({ req, stats }) => (
+                  <div key={req.id} className="small border-top pt-2">
+                    <div className="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                      <Link to={`/projects/fhir-radar/${req.id}`} className="fw-bold text-decoration-none">
+                        {req.short_name} ({req.deadline_label})
+                      </Link>
+                      <Badge bg="warning" text="dark">
+                        {stats.gaps} open
+                      </Badge>
+                    </div>
+                    <ul className="mb-0 ps-3 fhir-subtle-text">
+                      {stats.openItems.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
 
           {filteredRequirements.length === 0 ? (
             <div className="fhir-filter-panel text-center py-4">
@@ -613,6 +693,7 @@ const FhirRadar = () => {
                   setSelectedPersona('All');
                   setSelectedProduct('All Products');
                   setSelectedUrgency('all');
+                  setOnlyOpenGaps(false);
                   setSearchQuery('');
                 }}
               >
@@ -668,7 +749,7 @@ const FhirRadar = () => {
                         </div>
                       )}
                       {(() => {
-                        const stats = countRuleGaps(req, checkedTests);
+                        const stats = countRuleGaps(req, checkedTests, customGaps);
                         if (stats.total === 0) return null;
                         return (
                           <div className="mb-3" data-snapshot-mask>

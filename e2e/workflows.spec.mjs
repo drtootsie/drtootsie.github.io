@@ -266,12 +266,32 @@ async function run() {
       await page.goto(`${BASE_URL}/#/projects/fhir-radar`, { waitUntil: 'networkidle' });
       await page.getByRole('heading', { name: /FHIR & Interop Regulatory Radar/i }).waitFor({ state: 'visible' });
 
+      // Test Netsmart product filter + full-text search for member match & udap
+      const myAvatarBtn = page.getByRole('button', { name: 'myAvatar', exact: true });
+      await myAvatarBtn.click();
+      assert.equal(await myAvatarBtn.getAttribute('aria-pressed'), 'true');
+      const searchBox = page.getByPlaceholder(/member match, Inferno/i);
+      await searchBox.fill('member match');
+      await page.getByRole('link', { name: /^CMS-0057-F\s*•/i }).waitFor({ state: 'visible' });
+      await searchBox.fill('udap');
+      await page.getByRole('link', { name: /^CMS-0057-F\s*•/i }).waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: /Reset Filters/i }).first().click();
+
       // Click into CMS-0057-F card from the main page
       await page.getByRole('link', { name: /^CMS-0057-F\s*•/i }).click();
       await page.getByRole('heading', { name: /CMS Interoperability & Prior Authorization/i }).waitFor({ state: 'visible' });
+      await page.getByText(/Who Builds What\? \(Health Plan vs\. EHR Ownership\)/i).waitFor({ state: 'visible' });
       await page.getByText(/End-to-End Electronic Prior Auth Workflow/i).waitFor({ state: 'visible' });
       await page.getByText(/Payer CDS Hooks Server/i).first().waitFor({ state: 'visible' });
       await page.getByText(/IHE XDR \/ Direct/i).first().waitFor({ state: 'visible' });
+
+      // Toggle an Inferno gap checkbox and verify custom gap logging
+      const firstGapCheckbox = page.getByRole('group', { name: /Inferno test gap checklist/i }).locator('input[type="checkbox"]').first();
+      await firstGapCheckbox.check();
+      assert.equal(await firstGapCheckbox.isChecked(), true);
+      await page.getByLabel(/Log a custom gap for this regulation/i).fill('Verify UDAP dynamic registration');
+      await page.getByRole('button', { name: /\+ Add Gap/i }).click();
+      await page.getByText(/Verify UDAP dynamic registration/i).waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'FHIR Radar Detail — CMS-0057-F');
 
       // Return to card grid and click BHIN 26-013 card

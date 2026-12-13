@@ -95,10 +95,15 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <section>
     <h2> The Plain-English Breakdown & Inferno Test Checklist
     [link] [MASKED] -> [MASKED]
+    [button] Copy Gap Report
 [input:checkbox]
 [input:checkbox]
 [input:checkbox]
 [input:checkbox]
+[input:checkbox]
+[input:checkbox]
+[input:text] Log a new gap (e.g., CDS server requires UDAP auth)...
+    [button] + Add Gap
     <h3> End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)
     [button] Mermaid Source
     [button] Copy Mermaid
@@ -156,10 +161,13 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <section>
     <h2> The Plain-English Breakdown & Inferno Test Checklist
     [link] [MASKED] -> [MASKED]
+    [button] Copy Gap Report
 [input:checkbox]
 [input:checkbox]
 [input:checkbox]
 [input:checkbox]
+[input:text] Log a new gap (e.g., CDS server requires UDAP auth)...
+    [button] + Add Gap
     <h3> TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)
     [button] Mermaid Source
     [button] Copy Mermaid
@@ -246,6 +254,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [button] Payer & Prior Auth
     [button] Human Services & SDOH
     <h2> Tracked FHIR & Interoperability Regulations (<NUM>)
+    [button] Open Gaps Only
+    [button] Copy Gap Report
     [link] CMS-<NUM>-F • CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Health plans must launch <NUM> standardized FHIR APIs (Patient Access, Provider Access, Payer-to-Payer, and Prior Auth) and hit <NUM>-hour urgent / <NUM>-day standard approval SLAs. Who: Medicare Advantage, Medicaid, CHIP, ACA Exchange health plans, and EHR vendors. CareConnect myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons Inspect → -> /projects/fhir-radar/cms-0057-f
     [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Removes <NUM> outdated EHR certification checkboxes while keeping all <NUM> core FHIR R4 APIs and Information Blocking rules mandatory. Who: Certified EHR vendors, health IT developers, and hospital compliance teams. myAvatar myEvolv myUnity TheraOffice CareConnect [MASKED] [MASKED] <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) Inspect → -> /projects/fhir-radar/hti-5-final
     [link] <NUM> CFR Part <NUM> • OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns federal Substance Use Disorder (SUD) privacy rules with HIPAA—allowing one broad patient consent for treatment/billing while locking down counseling notes. Who: Addiction treatment (SUD) clinics, behavioral health providers, payers, and HIEs. myAvatar myEvolv CareConnect [MASKED] [MASKED] <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date Inspect → -> /projects/fhir-radar/part-2-hipaa-2026

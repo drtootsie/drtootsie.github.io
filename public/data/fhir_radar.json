@@ -312,7 +312,23 @@
             "PAS Approval & Inquiry Workflows: Server/Client suites test Claim/$submit & $inquire ClaimResponse payloads.",
             "PAS Denial, Updates & Cancellations: Verifies automated/manual denials, claim updates, and full request cancellations.",
             "PAS Must Support & X12 Constraints: Validates bundle profiles, value sets, and X12 278 mapping rules.",
-            "ONC (g)(10) & Payer-to-Payer ($member-match): Tests SMART App Launch, Bulk $export NDJSON, and PDex $member-match."
+            "CDS Hooks Auth (UDAP vs. Static OAuth2): Verifies dynamic client registration & JWT client assertions when payer CDS servers require UDAP.",
+            "Single $member-match vs. Bulk $member-match: Tests individual PDex/HRex $member-match AND multi-patient bulk $member-match for Payer-to-Payer & attribution.",
+            "ONC (g)(10) & Bulk Data Export: Tests SMART App Launch and Bulk $export NDJSON for 5-year claims/clinical history."
+          ]
+        },
+        "ownership_split": {
+          "payer_plan": [
+            "Host Patient Access, Provider Access, Payer-to-Payer & Directory FHIR R4 APIs",
+            "Stand up CDS Hooks (CRD) & PAS $submit/$inquire endpoints (including UDAP auth if required)",
+            "Support both single and bulk $member-match for 5-year Payer-to-Payer exchange",
+            "Enforce 72h urgent / 7d standard PA SLAs & publish annual PA metrics"
+          ],
+          "ehr_provider": [
+            "Trigger in-EHR CDS Hooks (CRD) at order entry and handle UDAP or SMART OAuth2 server auth",
+            "Render adaptive DTR Questionnaires inside clinician workflows",
+            "Submit FHIR PAS Claim/$submit payloads (or X12 278 bridge) and track status updates",
+            "Capture patient opt-in/opt-out & 42 CFR Part 2 consent flags before data release"
           ]
         },
         "netsmart_readiness": {
@@ -322,10 +338,10 @@
             "Closed-loop 360X referrals across myAvatar, myEvolv, myUnity & TheraOffice"
           ],
           "needed_for_compliance": [
-            "In-EHR CDS Hooks coverage checks (CRD)",
+            "In-EHR CDS Hooks coverage checks (CRD) with UDAP / SMART auth support",
             "Adaptive DTR questionnaires & Da Vinci PAS $submit (or X12 278 bridge)",
-            "72-hour urgent / 7-day standard Prior Auth SLA tracking",
-            "5-year Payer-to-Payer Bulk FHIR ($member-match) & Inferno PAS/PDex validation"
+            "Single + Bulk $member-match for 5-year Payer-to-Payer Bulk FHIR",
+            "72-hour urgent / 7-day standard Prior Auth SLA tracking & Inferno PAS/PDex validation"
           ]
         },
         "pm_translation": {
@@ -1159,8 +1175,21 @@
           "checks": [
             "PAS Approval, Inquiry & Denial Groups: Tests electronic $submit, $inquire, and 72h/7d SLA response bundles.",
             "PAS Updates & Cancellations: Verifies claim modifications and cancellation workflows.",
-            "US Core + CARIN Blue Button: Runs CapabilityStatement, Search, Must Support & ExplanationOfBenefit checks.",
-            "Payer-to-Payer ($member-match) & Privacy: Tests PDex $member-match plus 42 CFR Part 2 / ASCMI consent filters."
+            "CDS Hooks Auth (UDAP vs. Static OAuth2): Validates dynamic client registration / JWT assertions into county/plan CDS Hooks servers.",
+            "Single vs. Bulk $member-match & Privacy: Tests single + bulk PDex $member-match alongside 42 CFR Part 2 / ASCMI consent filters.",
+            "US Core + CARIN Blue Button: Runs CapabilityStatement, Search, Must Support & ExplanationOfBenefit checks."
+          ]
+        },
+        "ownership_split": {
+          "payer_plan": [
+            "County MHPs / DMC-ODS plans expose Patient, Provider, Directory, Payer-to-Payer & PAS APIs",
+            "Publish CARIN Blue Button ExplanationOfBenefit claims & annual PA SLA metrics",
+            "Support single & bulk $member-match and UDAP / SMART auth for incoming CDS/PAS calls"
+          ],
+          "ehr_provider": [
+            "Send CRD/DTR/PAS Prior Auth requests from myAvatar/myEvolv with UDAP or OAuth2 client auth",
+            "Enforce 42 CFR Part 2 & California ASCMI consent segmentation before sharing SUD records",
+            "Consume plan coverage/auth status responses inside clinical order workflows"
           ]
         },
         "netsmart_readiness": {
@@ -1171,8 +1200,8 @@
           ],
           "needed_for_compliance": [
             "CARIN Blue Button claims endpoints (ExplanationOfBenefit)",
-            "Da Vinci PAS electronic Prior Auth (72h urgent / 7d standard SLAs)",
-            "Automated 42 CFR Part 2 + ASCMI consent gating",
+            "Da Vinci PAS electronic Prior Auth (72h urgent / 7d standard SLAs) + UDAP CDS auth",
+            "Single + Bulk $member-match and automated 42 CFR Part 2 + ASCMI consent gating",
             "Pass Inferno PAS + US Core validation by Jan 1, 2027"
           ]
         },
@@ -2572,7 +2601,18 @@
             "PAS Server/Client Suites: Tests Claim/$submit, $inquire, denials, updates, and cancellations for medical ePA.",
             "Real-Time Benefit (RTPB): Verifies patient-specific co-pay & formulary alternatives return inside the EHR.",
             "SCRIPT v2023011: Validates upgraded NCPDP e-prescribing and medication Prior Auth messages.",
-            "SMART / OAuth Launch: Verifies secure EHR-to-payer token exchange and scopes."
+            "CDS / Payer Auth (UDAP & SMART OAuth2): Verifies secure EHR-to-payer token exchange, UDAP dynamic registration, and scopes."
+          ]
+        },
+        "ownership_split": {
+          "payer_plan": [
+            "Expose RTPB formulary/co-pay endpoints and electronic Prior Auth (PAS / ePA) responders",
+            "Support UDAP or SMART Backend/OAuth2 authentication for EHR prescribing & CDS connections"
+          ],
+          "ehr_provider": [
+            "Upgrade e-prescribing engine to NCPDP SCRIPT v2023011",
+            "Display real-time patient co-pay & alternatives at prescribing time and handle UDAP/SMART auth",
+            "Certify §170.315(b)(11) / FHIR ePA workflows across ambulatory & BH EHRs"
           ]
         },
         "netsmart_readiness": {
@@ -2583,7 +2623,7 @@
           "needed_for_compliance": [
             "Upgrade to NCPDP SCRIPT v2023011",
             "Add Real-Time Prescription Benefit (RTPB) co-pay checks at prescribing",
-            "Pass Inferno Da Vinci PAS for medical electronic Prior Auth"
+            "Support UDAP / SMART auth for payer CDS & pass Inferno Da Vinci PAS for medical ePA"
           ]
         },
         "pm_translation": {

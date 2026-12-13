@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Badge, Col, Row, Table } from 'react-bootstrap';
+import { Badge, Button, Col, Form, Row, Table } from 'react-bootstrap';
 import { Link, useParams } from 'react-router-dom';
 import radarData from '../../data/fhir_radar.json';
 import FhirWorkflowDiagram from '../../components/FhirRadar/FhirWorkflowDiagram';
 import {
+  buildGapReportMarkdown,
   countRuleGaps,
   loadCheckedTests,
+  loadCustomGaps,
   makeTestCheckKey,
   saveCheckedTests,
+  saveCustomGaps,
 } from '../../components/FhirRadar/gapStorage';
 import './FhirRadar.css';
 
@@ -71,7 +74,10 @@ function buildJiraBrief(req) {
 const FhirRadarDetail = () => {
   const { ruleId } = useParams();
   const [copied, setCopied] = useState(false);
+  const [gapCopied, setGapCopied] = useState(false);
+  const [newGapText, setNewGapText] = useState('');
   const [checkedTests, setCheckedTests] = useState(() => loadCheckedTests());
+  const [customGaps, setCustomGaps] = useState(() => loadCustomGaps());
 
   const requirements = radarData?.requirements || [];
   const currentIndex = requirements.findIndex((r) => r.id === ruleId);
@@ -228,28 +234,49 @@ const FhirRadarDetail = () => {
                   <div className="fhir-tldr-col-title mb-0" style={{ color: '#006b5e' }}>
                     5. What Do We Do to Be Compliant? (Testing &amp; Inferno)
                   </div>
-                  {(() => {
-                    const stats = countRuleGaps(req, checkedTests);
-                    if (stats.total === 0) return null;
-                    return (
-                      <Badge
-                        bg={stats.gaps === 0 ? 'success' : 'warning'}
-                        text={stats.gaps === 0 ? undefined : 'dark'}
-                        data-snapshot-mask
-                      >
-                        {stats.gaps === 0
-                          ? `0 gaps (${stats.done}/${stats.total} verified)`
-                          : `${stats.gaps} test ${stats.gaps === 1 ? 'gap' : 'gaps'} (${stats.done}/${stats.total} verified)`}
-                      </Badge>
-                    );
-                  })()}
+                  <div className="d-flex align-items-center flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline-primary"
+                      onClick={async () => {
+                        const md = buildGapReportMarkdown([req], checkedTests, customGaps);
+                        try {
+                          if (navigator?.clipboard?.writeText) {
+                            await navigator.clipboard.writeText(md);
+                            setGapCopied(true);
+                            window.setTimeout(() => setGapCopied(false), 2500);
+                          }
+                        } catch {
+                          // Ignore clipboard permission errors
+                        }
+                      }}
+                    >
+                      {gapCopied ? '✓ Gap Report Copied' : 'Copy Gap Report'}
+                    </Button>
+                    {(() => {
+                      const stats = countRuleGaps(req, checkedTests, customGaps);
+                      if (stats.total === 0) return null;
+                      return (
+                        <Badge
+                          bg={stats.gaps === 0 ? 'success' : 'warning'}
+                          text={stats.gaps === 0 ? undefined : 'dark'}
+                          data-snapshot-mask
+                        >
+                          {stats.gaps === 0
+                            ? `0 gaps (${stats.done}/${stats.total} verified)`
+                            : `${stats.gaps} test ${stats.gaps === 1 ? 'gap' : 'gaps'} (${stats.done}/${stats.total} verified)`}
+                        </Badge>
+                      );
+                    })()}
+                  </div>
                 </div>
                 <p className="small text-dark mb-2">
                   {req.dummy_guide?.compliance_testing?.summary ||
                     'Automated conformance testing checks auth, FHIR profiles, and real workflows.'}
                 </p>
                 {req.dummy_guide?.compliance_testing?.checks?.length > 0 && (
-                  <div className="d-flex flex-column gap-2" role="group" aria-label="Inferno test gap checklist">
+                  <div className="d-flex flex-column gap-2 mb-2" role="group" aria-label="Inferno test gap checklist">
                     {req.dummy_guide.compliance_testing.checks.map((chk, idx) => {
                       const key = makeTestCheckKey(req.id, idx);
                       const isDone = Boolean(checkedTests[key]);
@@ -279,6 +306,73 @@ const FhirRadarDetail = () => {
                     })}
                   </div>
                 )}
+                {(customGaps[req.id] || []).length > 0 && (
+                  <div className="d-flex flex-column gap-2 mb-2 pt-2 border-top" role="group" aria-label="Custom logged gaps">
+                    {(customGaps[req.id] || []).map((item) => (
+                      <div key={item.id} className="d-flex align-items-start justify-content-between gap-2 small">
+                        <label className="d-flex align-items-start gap-2 mb-0" style={{ cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            className="form-check-input mt-1 flex-shrink-0"
+                            checked={Boolean(item.done)}
+                            onChange={() => {
+                              const nextList = (customGaps[req.id] || []).map((g) =>
+                                g.id === item.id ? { ...g, done: !g.done } : g
+                              );
+                              const next = { ...customGaps, [req.id]: nextList };
+                              setCustomGaps(next);
+                              saveCustomGaps(next);
+                            }}
+                          />
+                          <span className={item.done ? 'text-decoration-line-through fhir-subtle-text' : 'text-dark'}>
+                            <strong>[Custom Gap]</strong> {item.text}
+                          </span>
+                        </label>
+                        <button
+                          type="button"
+                          className="btn btn-link btn-sm p-0 text-danger text-decoration-none"
+                          aria-label={`Remove custom gap ${item.text}`}
+                          onClick={() => {
+                            const nextList = (customGaps[req.id] || []).filter((g) => g.id !== item.id);
+                            const next = { ...customGaps, [req.id]: nextList };
+                            setCustomGaps(next);
+                            saveCustomGaps(next);
+                          }}
+                        >
+                          &times;
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <Form
+                  className="d-flex gap-2 mt-2 pt-2 border-top"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const trimmed = newGapText.trim();
+                    if (!trimmed) return;
+                    const existing = customGaps[req.id] || [];
+                    const next = {
+                      ...customGaps,
+                      [req.id]: [...existing, { id: `${Date.now()}`, text: trimmed, done: false }],
+                    };
+                    setCustomGaps(next);
+                    saveCustomGaps(next);
+                    setNewGapText('');
+                  }}
+                >
+                  <Form.Control
+                    size="sm"
+                    type="text"
+                    aria-label="Log a custom gap for this regulation"
+                    placeholder="Log a new gap (e.g., CDS server requires UDAP auth)..."
+                    value={newGapText}
+                    onChange={(e) => setNewGapText(e.target.value)}
+                  />
+                  <Button type="submit" size="sm" variant="outline-dark" className="text-nowrap">
+                    + Add Gap
+                  </Button>
+                </Form>
               </div>
 
               {req.dummy_guide?.netsmart_readiness && (
@@ -326,6 +420,40 @@ const FhirRadarDetail = () => {
                             {req.dummy_guide.netsmart_readiness.needed_for_compliance}
                           </div>
                         )}
+                      </div>
+                    </Col>
+                  </Row>
+                </div>
+              )}
+
+              {req.dummy_guide?.ownership_split && (
+                <div className="mb-3">
+                  <div className="fhir-tldr-col-title mb-2">
+                    8. Who Builds What? (Health Plan vs. EHR Ownership)
+                  </div>
+                  <Row className="g-2">
+                    <Col xs={12} md={6}>
+                      <div className="p-3 bg-light border rounded-3 h-100 small">
+                        <div className="fw-bold fhir-navy-heading mb-2">
+                          Health Plan / Payer Owns
+                        </div>
+                        <ul className="mb-0 ps-3 text-dark">
+                          {req.dummy_guide.ownership_split.payer_plan.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </Col>
+                    <Col xs={12} md={6}>
+                      <div className="p-3 bg-light border rounded-3 h-100 small">
+                        <div className="fw-bold fhir-navy-heading mb-2">
+                          EHR / Provider Owns
+                        </div>
+                        <ul className="mb-0 ps-3 text-dark">
+                          {req.dummy_guide.ownership_split.ehr_provider.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
                       </div>
                     </Col>
                   </Row>
