@@ -327,8 +327,19 @@
             "72-hour urgent / 7-day standard Prior Auth SLA tracking",
             "5-year Payer-to-Payer Bulk FHIR ($member-match) & Inferno PAS/PDex validation"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a discharge planner or clinician, I need prior auth checked and submitted inside my EHR order screen so I stop faxing 45 pages and waiting 7–14 days.",
+          "customer_risk": "Providers lose bed days to manual fax delays; payer/plan partners face CMS civil penalties and fail Jan 1, 2027 audits."
         }
-      }
+      },
+      "netsmart_products": [
+        "CareConnect",
+        "myAvatar",
+        "myEvolv",
+        "myUnity",
+        "TheraOffice"
+      ]
     },
     {
       "id": "hti-5-final",
@@ -594,8 +605,19 @@
             "Keep all 39 core FHIR R4 APIs & Information Blocking active",
             "Re-verify baseline in Inferno Core / US Core"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As an EHR product manager, I want to retire legacy C-CDA/paperwork checkboxes while keeping our 39 core FHIR APIs certified so engineering focuses on high-value features.",
+          "customer_risk": "Risk of losing ONC Certified EHR status or triggering Information Blocking complaints if core FHIR APIs regress."
         }
-      }
+      },
+      "netsmart_products": [
+        "myAvatar",
+        "myEvolv",
+        "myUnity",
+        "TheraOffice",
+        "CareConnect"
+      ]
     },
     {
       "id": "part-2-hipaa-2026",
@@ -860,8 +882,17 @@
             "DS4P security labels (ETH, 42CFRPart2) on payloads",
             "Strict isolation of SUD counseling notes & immutable AuditEvent logs"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As an addiction treatment (SUD) clinician, I need one broad patient consent form to cover care and billing while automatically hiding counseling notes.",
+          "customer_risk": "OCR privacy violations, blocked HIE sharing, and lost behavioral health contracts if SUD records leak without consent."
         }
-      }
+      },
+      "netsmart_products": [
+        "myAvatar",
+        "myEvolv",
+        "CareConnect"
+      ]
     },
     {
       "id": "bhin-26-008",
@@ -1144,8 +1175,17 @@
             "Automated 42 CFR Part 2 + ASCMI consent gating",
             "Pass Inferno PAS + US Core validation by Jan 1, 2027"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a California county behavioral health plan, I need automated FHIR APIs for claims, directories, and Prior Auth so members and providers stop hitting portal dead ends.",
+          "customer_risk": "Non-compliance with CA DHCS BHIN 26-008 on Jan 1, 2027, jeopardizing county Medi-Cal behavioral health funding."
         }
-      }
+      },
+      "netsmart_products": [
+        "myAvatar",
+        "myEvolv",
+        "CareConnect"
+      ]
     },
     {
       "id": "bhin-26-013",
@@ -1420,8 +1460,17 @@
             "Automated monthly BHP member attribution roster syncs",
             "Statewide ASCMI consent flag enforcement"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a county care coordinator, I need instant alerts when my high-risk behavioral health client hits an ER so I can follow up before they fall through the cracks.",
+          "customer_risk": "Missed post-ER follow-ups, failed monthly Medi-Cal roster matching, and CA DxF enforcement penalties."
         }
-      }
+      },
+      "netsmart_products": [
+        "myAvatar",
+        "myEvolv",
+        "CareConnect"
+      ]
     },
     {
       "id": "tefca-facilitated-fhir",
@@ -1705,8 +1754,18 @@
             "UDAP dynamic client registration & signed trust certificates",
             "TEFCA PurposeOfUse tagging on every query"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a clinician reviewing an external patient, I need to pull just their recent labs and meds in 1 second instead of digging through a 200-page XML document dump.",
+          "customer_risk": "Customers get stuck with slow, noisy document dumps while competitors offer instant, discrete FHIR lookups across QHINs."
         }
-      }
+      },
+      "netsmart_products": [
+        "CareConnect",
+        "myAvatar",
+        "myEvolv",
+        "myUnity"
+      ]
     },
     {
       "id": "pacio-post-acute",
@@ -1977,8 +2036,16 @@
             "Structured functional & cognitive status (PFE) Observations",
             "Structured Advance Directives (ADI) DocumentReference / Consent"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a nursing home or home health intake nurse, I need hospital discharge meds, mobility scores, and living wills to land cleanly in myUnity without re-typing faxes.",
+          "customer_risk": "Delayed SNF/home-health admissions, medication errors during handoffs, and lost hospital referral volume."
         }
-      }
+      },
+      "netsmart_products": [
+        "myUnity",
+        "CareConnect"
+      ]
     },
     {
       "id": "uscdi-plus-bh",
@@ -2249,8 +2316,17 @@
             "Map crisis safety plans to structured CarePlan & Goal profiles",
             "Add SDOH & closed-loop referral Task profiles"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a behavioral health quality lead, I need depression scores (PHQ-9) and crisis safety plans stored as structured FHIR data so we can report outcomes and share across teams.",
+          "customer_risk": "Inability to win SAMHSA/state behavioral health IT pilots or exchange structured mental health outcomes."
         }
-      }
+      },
+      "netsmart_products": [
+        "myAvatar",
+        "myEvolv",
+        "CareConnect"
+      ]
     },
     {
       "id": "hti-4-epa",
@@ -2509,8 +2585,18 @@
             "Add Real-Time Prescription Benefit (RTPB) co-pay checks at prescribing",
             "Pass Inferno Da Vinci PAS for medical electronic Prior Auth"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a prescriber, I need to see the patient’s exact pharmacy co-pay and submit medication Prior Auth before they leave the exam room so they actually pick up their meds.",
+          "customer_risk": "High prescription abandonment at the pharmacy counter and failed ONC e-prescribing certification updates."
         }
-      }
+      },
+      "netsmart_products": [
+        "myAvatar",
+        "myEvolv",
+        "myUnity",
+        "TheraOffice"
+      ]
     },
     {
       "id": "us-core-uscdi",
@@ -2783,8 +2869,19 @@
             "Tighten OAuth to SMART v2 granular scopes",
             "Pass Inferno US Core Test Kit"
           ]
+        },
+        "pm_translation": {
+          "user_story": "As a health app or care team, I need social needs (SDOH) and patient goals exposed via standard FHIR APIs with tighter security scopes so data stays current and safe.",
+          "customer_risk": "Annual SVAP/ONC certification drift and broken third-party app integrations."
         }
-      }
+      },
+      "netsmart_products": [
+        "CareConnect",
+        "myAvatar",
+        "myEvolv",
+        "myUnity",
+        "TheraOffice"
+      ]
     }
   ],
   "tracked_releases": [
@@ -2971,5 +3068,13 @@
       "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards"
     }
   ],
-  "content_hash": "dfb214d67aa232d7"
+  "content_hash": "dfb214d67aa232d7",
+  "netsmart_products": [
+    "All Products",
+    "myAvatar",
+    "myEvolv",
+    "myUnity",
+    "CareConnect",
+    "TheraOffice"
+  ]
 }
