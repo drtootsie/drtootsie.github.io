@@ -41,7 +41,7 @@ const personalPursuits = [
   {
     id: 'int-1',
     kicker: 'Healthcare Standards',
-    title: 'FHIR Regulatory Radar',
+    title: 'Healthcare Interop Tracker',
     to: '/projects/fhir-radar',
     text: 'Tracking ASTP/ONC HTI rules, CMS-0057-F Prior Auth, 42 CFR Part 2, and TEFCA Facilitated FHIR with live Federal Register and Inferno feeds.',
     cta: 'Open FHIR Radar',

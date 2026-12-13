@@ -39,7 +39,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 "<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -65,7 +65,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   </section>
 </main>
 <footer>
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -78,7 +78,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 "<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -131,7 +131,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   </section>
 </main>
 <footer>
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -144,7 +144,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 "<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -197,7 +197,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   </section>
 </main>
 <footer>
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -210,7 +210,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 "<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -218,8 +218,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   [link] Contact -> mailto:peptz7@gmail.com
 </nav>
 <main>
-  <section label="FHIR Regulatory Radar Overview">
-    <h1> FHIR & Interop Regulatory Radar
+  <section label="Healthcare Interop Tracker Overview">
+    <h1> Healthcare Interop Tracker
   </section>
   <section label="Regulatory Horizon Roadmap and Netsmart Readiness">
     <h2> Deadlines at a Glance (Now → Jan <NUM> → <NUM>+)
@@ -266,6 +266,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [link] USCDI+ BH / BHIT • ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Defines standard federal FHIR fields for behavioral health—including depression (PHQ-<NUM>), anxiety (GAD-<NUM>), substance screens, and crisis safety plans. Who: Behavioral health EHRs, SAMHSA grantees, and state Medicaid/BH IT pilots. myAvatar myEvolv CareConnect [MASKED] [MASKED] <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset Inspect → -> /projects/fhir-radar/uscdi-plus-bh
     [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth Requires certified EHRs to show real-time prescription co-pays at prescribing time and support electronic Prior Auth for both meds and medical services. Who: Ambulatory EHR vendors, e-prescribing networks, pharmacies, and PBM/payer portals. myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <NUM> ASTP/ONC HTI-<NUM> Final Rule published (NCPDP SCRIPT <NUM>, RTPB v13 & ePA criteria) Inspect → -> /projects/fhir-radar/hti-4-epa
     [link] US Core / USCDI v4–v5 • HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals The annual baseline upgrade to US healthcare FHIR APIs—adding social determinants (SDOH), patient goals, and stricter SMART v2 scopes. Who: All certified EHRs, CMS-regulated payer FHIR servers, and third-party health apps. CareConnect myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Inspect → -> /projects/fhir-radar/us-core-uscdi
+    [link] HHS OCR <NUM> CFR §<NUM> • HHS OCR [MASKED] HIPAA Security Rule Overhaul: Mandatory MFA, Encryption & Cyber Audits HHS OCR is overhauling the HIPAA Security Rule to remove &#x27;addressable&#x27; loopholes—making Multi-Factor Authentication (MFA), encryption, and regular cyber testing strictly mandatory. Who: All HIPAA-covered entities (hospitals, BH providers, health plans) and Business Associates (EHR/SaaS vendors). CareConnect myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <DATE> HHS OCR published HIPAA Security Rule NPRM (<NUM> FR <NUM>, RIN <NUM>-AA22) Inspect → -> /projects/fhir-radar/hipaa-security-mfa
   </section>
   <section label="Strategic Positioning and Live Feeds">
     <h3> Cloud-Native QHIN + Facilitated FHIR Moat
@@ -275,7 +276,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   </section>
 </main>
 <footer>
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -288,7 +289,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 "<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -320,7 +321,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   </section>
 </main>
 <footer>
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -333,7 +334,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 "<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -383,7 +384,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <h3> Go Quakers! 🟦⬜
 </main>
 <footer>
-  [link] FHIR Radar -> /projects/fhir-radar
+  [link] Interop Tracker -> /projects/fhir-radar
   [link] Projects -> /projects
   [link] Blog -> /blog
   [link] About -> /about
@@ -413,7 +414,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -502,7 +503,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -549,7 +550,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -787,7 +788,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   Healthcare Standards
                 </div>
                 <h3 class="exec-card-title">
-                  FHIR Regulatory Radar
+                  Healthcare Interop Tracker
                 </h3>
                 <p class="exec-card-desc">
                   Tracking ASTP/ONC HTI rules, CMS-0057-F Prior Auth, 42 CFR Part 2, and TEFCA Facilitated FHIR with live Federal Register and Inferno feeds.
@@ -898,7 +899,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -945,7 +946,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -1635,7 +1636,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -1682,7 +1683,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -1897,7 +1898,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -1944,7 +1945,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -2452,7 +2453,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -2499,7 +2500,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a aria-current="page" class="nav-link active" href="/projects" data-discover="true">
           Projects
@@ -2564,7 +2565,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  FHIR Regulatory Radar
+                  Healthcare Interop Tracker
                 </h3>
                 <p class="exec-card-desc">
                   Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.
@@ -3104,7 +3105,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -3151,7 +3152,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -3210,7 +3211,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 Experience
               </button>
               <a class="exec-btn-secondary" href="/projects/fhir-radar" data-discover="true">
-                FHIR Regulatory Radar →
+                Healthcare Interop Tracker →
               </a>
             </div>
             <div class="exec-hero-social">
@@ -3503,7 +3504,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                 </div>
                 <h3 class="exec-card-title">
-                  FHIR Regulatory Radar
+                  Healthcare Interop Tracker
                 </h3>
                 <p class="exec-card-desc">
                   Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.
@@ -3945,7 +3946,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -3992,7 +3993,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -4203,7 +4204,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -4250,7 +4251,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -4611,7 +4612,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -4658,7 +4659,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -5068,7 +5069,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects
@@ -5115,7 +5116,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           Home
         </a>
         <a class="nav-link" href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a class="nav-link" href="/projects" data-discover="true">
           Projects
@@ -5229,7 +5230,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="/projects/fhir-radar" data-discover="true">
-          FHIR Radar
+          Interop Tracker
         </a>
         <a href="/projects" data-discover="true">
           Projects

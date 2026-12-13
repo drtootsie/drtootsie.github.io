@@ -47,7 +47,7 @@ const Layout = () => {
                 Home
               </NavLink>
               <NavLink to="/projects/fhir-radar" className="nav-link" onClick={closeMenu}>
-                FHIR Radar
+                Interop Tracker
               </NavLink>
               <NavLink to="/projects" end className="nav-link" onClick={closeMenu}>
                 Projects
@@ -132,7 +132,7 @@ const Layout = () => {
               <span className="ms-2">• Senior Director of Engineering • Kansas City, MO</span>
             </div>
             <div className="d-flex flex-wrap justify-content-center gap-3">
-              <Link to="/projects/fhir-radar">FHIR Radar</Link>
+              <Link to="/projects/fhir-radar">Interop Tracker</Link>
               <Link to="/projects">Projects</Link>
               <Link to="/blog">Blog</Link>
               <Link to="/about">About</Link>

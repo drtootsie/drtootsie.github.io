@@ -157,7 +157,7 @@
   ],
   "projects": [
     {
-      "name": "FHIR Regulatory Radar",
+      "name": "Healthcare Interop Tracker",
       "description": "Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.",
       "keywords": ["FHIR R4", "TEFCA / QHIN", "42 CFR Part 2", "CMS-0057-F", "Inferno"],
       "url": "/#/projects/fhir-radar",

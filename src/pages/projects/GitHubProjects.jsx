@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const PLATFORM_PROJECTS = [
   {
-    name: 'FHIR Regulatory Radar',
+    name: 'Healthcare Interop Tracker',
     category: 'Healthcare Interoperability',
     status: 'Live App',
     description:

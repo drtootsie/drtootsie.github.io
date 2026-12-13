@@ -6,7 +6,7 @@ import blogPosts from '../data/posts.json';
 
 const CORE_SKILL_LIMIT = 5;
 const EXECUTIVE_PROJECT_NAMES = new Set([
-  'FHIR Regulatory Radar',
+  'Healthcare Interop Tracker',
   'Multi-Agent AI Workflows',
   'CareFabric & CareConnect',
   'Personal AI Cloud Hub',
@@ -98,7 +98,7 @@ const Home = () => {
                   Experience
                 </button>
                 <Link to="/projects/fhir-radar" className="exec-btn-secondary">
-                  FHIR Regulatory Radar →
+                  Healthcare Interop Tracker →
                 </Link>
               </div>
 

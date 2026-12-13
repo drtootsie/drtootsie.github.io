@@ -264,7 +264,7 @@ async function run() {
     // Workflow 7: FHIR Regulatory Radar Card Grid -> Click into Deep-Dive Pages (Prior Auth CDS Hooks & Facilitated vs Standard FHIR)
     await runWorkflow('7/7 FHIR Regulatory Radar Cards -> Deep-Dive Workflow Diagrams, XDR Integrations & Facilitated vs Standard FHIR', async () => {
       await page.goto(`${BASE_URL}/#/projects/fhir-radar`, { waitUntil: 'networkidle' });
-      await page.getByRole('heading', { name: /FHIR & Interop Regulatory Radar/i }).waitFor({ state: 'visible' });
+      await page.getByRole('heading', { name: /Healthcare Interop Tracker/i }).waitFor({ state: 'visible' });
 
       // Test Netsmart product filter + full-text search for member match & udap
       const myAvatarBtn = page.getByRole('button', { name: 'myAvatar', exact: true });

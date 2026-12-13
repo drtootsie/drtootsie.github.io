@@ -105,7 +105,7 @@ const FhirRadarDetail = () => {
               We couldn&apos;t find a tracked regulation matching <code>{ruleId}</code>.
             </p>
             <Link to="/projects/fhir-radar" className="exec-btn-primary">
-              &larr; Return to FHIR Regulatory Radar
+              &larr; Return to Healthcare Interop Tracker
             </Link>
           </div>
         </div>

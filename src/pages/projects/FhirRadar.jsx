@@ -183,12 +183,12 @@ const FhirRadar = () => {
       {/* ================================================================= */}
       {/* ARTICLE HERO: WHAT'S COMING & WHY IT MATTERS                      */}
       {/* ================================================================= */}
-      <section className="exec-page-hero" aria-label="FHIR Regulatory Radar Overview">
+      <section className="exec-page-hero" aria-label="Healthcare Interop Tracker Overview">
         <div className="exec-container">
           <span className="exec-eyebrow">
             Healthcare Interoperability &amp; Compliance Field Guide
           </span>
-          <h1 className="exec-page-title">FHIR &amp; Interop Regulatory Radar</h1>
+          <h1 className="exec-page-title">Healthcare Interop Tracker</h1>
           <p className="exec-page-lead mb-0">
             A plain-English roadmap of what&apos;s coming in US healthcare APIs, what{' '}
             <strong>Netsmart</strong> has today vs. what compliance requires, and what{' '}

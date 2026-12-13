@@ -2922,6 +2922,271 @@
         "myUnity",
         "TheraOffice"
       ]
+    },
+    {
+      "id": "hipaa-security-mfa",
+      "code": "HHS OCR 45 CFR §164",
+      "short_name": "HIPAA Security / MFA",
+      "title": "HIPAA Security Rule Overhaul: Mandatory MFA, Encryption & Cyber Audits",
+      "agency": "HHS OCR",
+      "status": "Proposed Rule (90 FR 898)",
+      "urgency": "high",
+      "deadline": "2027-06-30",
+      "deadline_label": "NPRM Jan 6, 2025 — Final Rule Est. 2027 (+180d Window)",
+      "due_dates": [
+        {
+          "date": "Jan 6, 2025",
+          "milestone": "HHS OCR published HIPAA Security Rule NPRM (90 FR 898, RIN 0945-AA22)",
+          "status": "Active"
+        },
+        {
+          "date": "2027 Target",
+          "milestone": "HHS Unified Agenda target for Final Rule publication (180-day compliance window expected)",
+          "status": "Upcoming"
+        },
+        {
+          "date": "Ongoing",
+          "milestone": "Current §164.312(d) enforcement already penalizes single-factor passwords after breaches",
+          "status": "Active"
+        }
+      ],
+      "tweet_summary": "Overhauls the HIPAA Security Rule by eliminating 'addressable' loopholes and making Multi-Factor Authentication (MFA), encryption at rest/in transit, 6-month vulnerability scans, and annual pen tests mandatory across all ePHI systems.",
+      "highlight_badge": "Mandatory MFA & Zero Addressable Loopholes",
+      "personas": [
+        "Behavioral Health & SUD",
+        "Post-Acute & LTPAC",
+        "Payer & Prior Auth",
+        "QHIN & TEFCA Network"
+      ],
+      "executive_summary": "Proposes the first major HIPAA Security Rule overhaul since 2013: removes the distinction between 'required' and 'addressable' safeguards, mandates Multi-Factor Authentication (MFA) for all access to ePHI systems, requires encryption at rest and in transit, and enforces 6-month vulnerability scans plus annual penetration testing.",
+      "market_positioning": "Even before the final rule takes effect, OCR breach investigations and cyber-insurance underwriters treat single-factor EHR/portal logins as indefensible. Shipping universal SSO/MFA and automated security audit readiness protects customers from ransomware and positions Netsmart ahead of the 2027 mandate.",
+      "functional_example": {
+        "title": "Zero-Trust ePHI Access: Mandatory MFA & Automated Audit Readiness Across EHR & APIs",
+        "scenario": "A behavioral health or post-acute agency logs into clinical EHR modules, admin portals, and connected FHIR/API gateways.",
+        "before_state": "MFA was treated as 'addressable'—leaving legacy portals, VPNs, or local admin accounts on single-factor passwords vulnerable to credential stuffing and ransomware.",
+        "after_state": "All human and administrative access to ePHI enforces phishing-resistant MFA (SAML/OIDC IdP or TOTP/FIDO2), ePHI is encrypted at rest and in transit, and 6-month vulnerability scans + annual pen tests are logged for OCR audits.",
+        "business_outcome": "Blocks credential-based ransomware attacks, satisfies cyber-insurance renewals, and pre-complies with the HHS OCR 45 CFR Part 164 overhaul."
+      },
+      "workflow_diagram": {
+        "title": "HIPAA Security Rule Overhaul: Enforced MFA & ePHI Safeguard Flow",
+        "subtitle": "Replacing 'addressable' passwords with mandatory MFA, encryption, and continuous audit checks",
+        "actors": [
+          {
+            "id": "user",
+            "name": "Clinician / Admin",
+            "role": "ePHI System User",
+            "tone": "cobalt"
+          },
+          {
+            "id": "idp",
+            "name": "SSO / MFA Provider",
+            "role": "FIDO2 / TOTP / OIDC",
+            "tone": "teal"
+          },
+          {
+            "id": "ehr",
+            "name": "EHR & CareConnect APIs",
+            "role": "Encrypted ePHI Store",
+            "tone": "purple"
+          },
+          {
+            "id": "secops",
+            "name": "Security & OCR Audit",
+            "role": "Scans & Pen Tests",
+            "tone": "emerald"
+          }
+        ],
+        "steps": [
+          {
+            "from": "user",
+            "to": "idp",
+            "label": "1. Sign in with Password + MFA",
+            "protocol": "OIDC / SAML 2.0 + FIDO2/TOTP",
+            "detail": "Mandatory multi-factor authentication for every user and admin accessing ePHI."
+          },
+          {
+            "from": "idp",
+            "to": "ehr",
+            "label": "2. Issue Short-Lived Token",
+            "protocol": "Signed JWT / TLS 1.3",
+            "detail": "EHR verifies MFA claim (`amr`) and encrypts all ePHI in transit and at rest."
+          },
+          {
+            "from": "ehr",
+            "to": "secops",
+            "label": "3. Log Access & Asset Inventory",
+            "protocol": "AuditEvent + CMDB",
+            "detail": "Maintains up-to-date technology asset inventory, network map, and immutable access logs."
+          },
+          {
+            "from": "secops",
+            "to": "ehr",
+            "label": "4. 6-Mo Scan & Annual Pen Test",
+            "protocol": "45 CFR §164 Audit",
+            "detail": "Automated vulnerability scanning every 6 months and annual penetration test verification."
+          }
+        ]
+      },
+      "fhir_resource_details": [
+        {
+          "resource": "AuditEvent",
+          "profile": "FHIR R4 AuditEvent",
+          "role": "Logs authenticated human, MFA, and B2B token access to ePHI endpoints"
+        },
+        {
+          "resource": "Provenance",
+          "profile": "US Core Provenance",
+          "role": "Tracks originating user, system, and timestamp for ePHI creation and updates"
+        },
+        {
+          "resource": "Practitioner",
+          "profile": "US Core Practitioner",
+          "role": "Identifies verified clinical staff accounts bound to SSO/MFA identities"
+        },
+        {
+          "resource": "Device",
+          "profile": "FHIR R4 Device / Endpoint",
+          "role": "Tracks ePHI-handling software assets, endpoints, and security inventory"
+        }
+      ],
+      "comparison": {
+        "title": "Proposed HIPAA Security Overhaul (90 FR 898) vs. Legacy 2013 HIPAA Security Rule",
+        "left_label": "Legacy HIPAA (2013 Rule)",
+        "right_label": "Proposed Overhaul (NPRM 90 FR 898)",
+        "takeaway": "Eliminates 'addressable' loopholes so MFA, encryption, 6-month vulnerability scans, and annual pen tests become strict mandates.",
+        "rows": [
+          {
+            "dimension": "Multi-Factor Authentication (MFA)",
+            "left": "Addressable — organizations could document a rationale to skip MFA",
+            "right": "Strictly mandatory across all ePHI systems, admin consoles, VPNs, and APIs"
+          },
+          {
+            "dimension": "Encryption at Rest & in Transit",
+            "left": "Addressable implementation specification",
+            "right": "Mandatory AES-256 at rest and TLS 1.2/1.3 in transit with no opt-out"
+          },
+          {
+            "dimension": "Vulnerability Scans & Pen Tests",
+            "left": "Periodic risk analysis with no fixed testing cadence",
+            "right": "Mandatory 6-month vulnerability scans, annual penetration tests, and 72h restore SLAs"
+          },
+          {
+            "dimension": "Asset Inventory & Network Map",
+            "left": "Informal documentation with no annual verification rule",
+            "right": "Written technology asset inventory, ePHI network map, and annual compliance audit"
+          }
+        ]
+      },
+      "impacted_integrations": [
+        {
+          "system": "EHR Clinician & Admin Portals",
+          "protocol": "OIDC / SAML 2.0 MFA",
+          "impact_level": "High",
+          "details": "Eliminate single-factor local logins; enforce MFA for all staff, support, and break-glass accounts."
+        },
+        {
+          "system": "FHIR & B2B API Gateways",
+          "protocol": "TLS 1.3 + OAuth2 / UDAP",
+          "impact_level": "High",
+          "details": "Enforce TLS encryption in transit, strong key rotation, and token-based auth (SMART/UDAP) for machine-to-machine ePHI."
+        },
+        {
+          "system": "Cloud Hosting & Backup Vaults",
+          "protocol": "AES-256 + Network Segmentation",
+          "impact_level": "Medium",
+          "details": "Verify encryption at rest, isolated backup restoration (<72h SLA), and documented ePHI network maps."
+        }
+      ],
+      "certification_requirements": {
+        "cfr_citation": "45 CFR Part 164 (Proposed 90 FR 898, RIN 0945-AA22)",
+        "criteria": [
+          "Mandatory Multi-Factor Authentication (MFA) for all ePHI access",
+          "Mandatory ePHI Encryption at Rest & in Transit",
+          "6-Month Vulnerability Scanning & Annual Penetration Testing",
+          "Annual Written Security Audit & 72-Hour Contingency Restore Plan"
+        ],
+        "deadline_note": "NPRM published Jan 6, 2025; HHS Unified Agenda targets Final Rule in 2027 (180-day compliance window expected), while current §164.312(d) enforcement already penalizes missing MFA after breaches."
+      },
+      "engineering_impact": {
+        "fhir_resources": [
+          "AuditEvent",
+          "Provenance"
+        ],
+        "auth_security": "Mandatory MFA (FIDO2 / TOTP / SSO OIDC & SAML) for all human ePHI access + TLS 1.3 / AES-256 encryption + 6-month vulnerability scans",
+        "uscdi_delta": "Applies across all ePHI repositories, FHIR servers, and legacy clinical databases (not limited to USCDI)."
+      },
+      "testability": {
+        "status": "Security & OCR Audit Readiness",
+        "inferno_suite": "OCR HIPAA Security Rule Checklist + Pen Test / Vulnerability Scan Gates",
+        "inferno_url": "https://www.hhs.gov/hipaa/for-professionals/security/hipaa-security-rule-nprm/index.html"
+      },
+      "source_label": "HHS OCR HIPAA Security Rule NPRM (90 FR 898)",
+      "source_url": "https://www.hhs.gov/hipaa/for-professionals/security/hipaa-security-rule-nprm/index.html",
+      "days_to_deadline": 564,
+      "tldr_actions": [
+        {
+          "title": "1. Mandatory MFA Everywhere",
+          "build": "Enforce SSO/MFA across all EHR modules, admin portals, VPNs, and support tools.",
+          "do_this": "Audit and retire any remaining single-factor local or break-glass accounts."
+        },
+        {
+          "title": "2. Encryption & Asset Maps",
+          "build": "100% encryption at rest/in transit + live ePHI asset inventory and network map.",
+          "do_this": "Document every ePHI data flow, database, and backup vault."
+        },
+        {
+          "title": "3. Continuous Cyber Audits",
+          "build": "6-month vulnerability scans, annual penetration tests, and <72h restore drills.",
+          "do_this": "Automate scan evidence collection for annual HIPAA compliance audits."
+        }
+      ],
+      "dummy_guide": {
+        "what": "HHS OCR is overhauling the HIPAA Security Rule to remove 'addressable' loopholes—making Multi-Factor Authentication (MFA), encryption, and regular cyber testing strictly mandatory.",
+        "who": "All HIPAA-covered entities (hospitals, BH providers, health plans) and Business Associates (EHR/SaaS vendors).",
+        "why": "Healthcare ransomware and credential-theft breaches surged; OCR wants zero ambiguity that MFA and encryption are non-negotiable.",
+        "how": "EHRs and providers must enforce MFA on every ePHI login, encrypt all data at rest/in transit, map ePHI assets, and run 6-month vulnerability scans + annual pen tests.",
+        "compliance_testing": {
+          "summary": "Verified through internal security audits, Identity Provider (IdP) MFA enforcement checks, 6-month vulnerability scans, and annual penetration tests.",
+          "checks": [
+            "Universal MFA Enforcement: Verify 100% of clinician, admin, and vendor ePHI logins require MFA (zero single-factor bypasses).",
+            "Encryption at Rest & in Transit: Validate AES-256 storage encryption and TLS 1.2/1.3 across all EHR, database, and FHIR endpoints.",
+            "Vulnerability Scans & Pen Tests: Confirm 6-month automated vulnerability scans and annual third-party penetration tests with remediation tracking.",
+            "ePHI Asset Inventory & 72h Restore Drill: Maintain current technology asset/network maps and verify critical ePHI systems restore within 72 hours."
+          ]
+        },
+        "ownership_split": {
+          "payer_plan": [
+            "Enforce MFA across payer portals, clearinghouse connections, and internal staff access",
+            "Run 6-month vulnerability scans, annual pen tests, and maintain BAA vendor oversight"
+          ],
+          "ehr_provider": [
+            "Ship mandatory MFA (SSO OIDC/SAML, TOTP, or FIDO2) across myAvatar, myEvolv, myUnity, TheraOffice & CareConnect",
+            "Guarantee encryption at rest/in transit, immutable audit logs, and <72h cloud recovery SLAs"
+          ]
+        },
+        "netsmart_readiness": {
+          "available_today": [
+            "SSO / SAML & OIDC federation support across CareConnect and core EHR platforms",
+            "Managed cloud encryption at rest/in transit and SOC 2 / HITRUST security controls"
+          ],
+          "needed_for_compliance": [
+            "Eliminate any remaining single-factor legacy portal or local admin logins",
+            "Standardize customer-facing MFA enforcement & 6-month scan/annual pen-test audit packets",
+            "Verify 72-hour contingency restoration evidence across all hosted ePHI tiers"
+          ]
+        },
+        "pm_translation": {
+          "user_story": "As a clinical IT director, I need MFA enforced across every EHR screen, admin portal, and API—without clunky workarounds—so we pass HIPAA audits, keep cyber insurance, and block ransomware.",
+          "customer_risk": "Ransomware breaches, cyber-insurance denial, and heavy HHS OCR fines for missing MFA or unencrypted ePHI."
+        }
+      },
+      "netsmart_products": [
+        "CareConnect",
+        "myAvatar",
+        "myEvolv",
+        "myUnity",
+        "TheraOffice"
+      ]
     }
   ],
   "tracked_releases": [
