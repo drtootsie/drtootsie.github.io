@@ -29,6 +29,7 @@ function getBuildBadgeClass(conclusion) {
 const AiDlcStudio = () => {
   const [selectedSlug, setSelectedSlug] = useState('all');
   const [changeFilter, setChangeFilter] = useState('All');
+  const [viewMode, setViewMode] = useState('changelog');
 
   const apps = aidlcData?.apps || [];
   const summary = aidlcData?.summary || {};
@@ -37,6 +38,39 @@ const AiDlcStudio = () => {
     if (selectedSlug === 'all') return apps;
     return apps.filter((app) => app.slug === selectedSlug);
   }, [apps, selectedSlug]);
+
+  const roadmapBoard = useMemo(() => {
+    const nowItems = [];
+    const nextItems = [];
+    const laterItems = [];
+
+    visibleApps.forEach((app) => {
+      (app.roadmap?.shipped || []).forEach((feat) => {
+        nowItems.push({ game: app.name, kind: 'Shipped', ...feat });
+      });
+      (app.issues || [])
+        .filter((i) => i.stage === 'active')
+        .forEach((issue) => {
+          nowItems.push({
+            game: app.name,
+            kind: 'In Progress',
+            title: `#${issue.number} ${issue.title}`,
+            detail: 'Active AI-DLC Bolt',
+            category: 'AI-DLC Active',
+          });
+        });
+
+      const queued = app.roadmap?.queued || [];
+      queued.slice(0, 3).forEach((feat) => {
+        nextItems.push({ game: app.name, kind: 'Up Next', ...feat });
+      });
+      queued.slice(3).forEach((feat) => {
+        laterItems.push({ game: app.name, kind: 'Later', ...feat });
+      });
+    });
+
+    return { nowItems, nextItems, laterItems };
+  }, [visibleApps]);
 
   return (
     <Container className="py-4 py-md-5">
@@ -85,7 +119,31 @@ const AiDlcStudio = () => {
 
       {/* Filters */}
       <section className="aidlc-filter-bar mb-4" aria-label="Filter games and changelog entries">
-        <div className="mb-3">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <div>
+            <div className="small fw-bold text-uppercase aidlc-subtle mb-2">View Mode</div>
+            <div className="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                className={`aidlc-pill-btn ${viewMode === 'changelog' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('changelog')}
+                aria-pressed={viewMode === 'changelog'}
+              >
+                Changelog &amp; Game Cards
+              </button>
+              <button
+                type="button"
+                className={`aidlc-pill-btn ${viewMode === 'roadmap' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('roadmap')}
+                aria-pressed={viewMode === 'roadmap'}
+              >
+                Product Roadmap (Now / Next / Later)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className={viewMode === 'changelog' ? 'mb-3' : ''}>
           <div className="small fw-bold text-uppercase aidlc-subtle mb-2">Select Game</div>
           <div className="d-flex flex-wrap gap-2">
             <button
@@ -110,28 +168,98 @@ const AiDlcStudio = () => {
           </div>
         </div>
 
-        <div>
-          <div className="small fw-bold text-uppercase aidlc-subtle mb-2">
-            Changelog Filter (Added / Updated / Fixed / Removed)
+        {viewMode === 'changelog' && (
+          <div>
+            <div className="small fw-bold text-uppercase aidlc-subtle mb-2">
+              Changelog Filter (Added / Updated / Fixed / Removed)
+            </div>
+            <div className="d-flex flex-wrap gap-2">
+              {CHANGE_FILTERS.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  className={`aidlc-pill-btn ${changeFilter === filter ? 'is-active' : ''}`}
+                  onClick={() => setChangeFilter(filter)}
+                  aria-pressed={changeFilter === filter}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="d-flex flex-wrap gap-2">
-            {CHANGE_FILTERS.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                className={`aidlc-pill-btn ${changeFilter === filter ? 'is-active' : ''}`}
-                onClick={() => setChangeFilter(filter)}
-                aria-pressed={changeFilter === filter}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
       </section>
 
-      {/* Per-Game Progress Cards */}
-      <div className="d-grid gap-4">
+      {viewMode === 'roadmap' ? (
+        <section className="aidlc-roadmap-grid mb-4" aria-label="Product Roadmap Board">
+          <div className="aidlc-roadmap-col">
+            <div className="aidlc-roadmap-col-head">
+              <h2 className="h5 fw-bold aidlc-game-title mb-0">Now — Shipped &amp; Active</h2>
+              <span className="aidlc-badge-pass" data-snapshot-mask>
+                {roadmapBoard.nowItems.length}
+              </span>
+            </div>
+            <div className="aidlc-roadmap-list">
+              {roadmapBoard.nowItems.map((item, idx) => (
+                <div key={`now-${idx}`} className="aidlc-roadmap-item">
+                  <div className="d-flex flex-wrap justify-content-between gap-1 mb-1">
+                    <span className="small fw-bold aidlc-subtle">{item.game}</span>
+                    <span className={item.kind === 'Shipped' ? 'aidlc-badge-pass' : 'aidlc-badge-warn'}>
+                      {item.kind}
+                    </span>
+                  </div>
+                  <div className="fw-bold small">{item.title}</div>
+                  {item.detail && <div className="small aidlc-subtle mt-1">{item.detail}</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="aidlc-roadmap-col">
+            <div className="aidlc-roadmap-col-head">
+              <h2 className="h5 fw-bold aidlc-game-title mb-0">Next — Upcoming Milestones</h2>
+              <span className="aidlc-badge-warn" data-snapshot-mask>
+                {roadmapBoard.nextItems.length}
+              </span>
+            </div>
+            <div className="aidlc-roadmap-list">
+              {roadmapBoard.nextItems.map((item, idx) => (
+                <div key={`next-${idx}`} className="aidlc-roadmap-item">
+                  <div className="d-flex flex-wrap justify-content-between gap-1 mb-1">
+                    <span className="small fw-bold aidlc-subtle">{item.game}</span>
+                    <span className="aidlc-badge-neutral">{item.category}</span>
+                  </div>
+                  <div className="fw-bold small">{item.title}</div>
+                  {item.detail && <div className="small aidlc-subtle mt-1">{item.detail}</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="aidlc-roadmap-col">
+            <div className="aidlc-roadmap-col-head">
+              <h2 className="h5 fw-bold aidlc-game-title mb-0">Later — Future Horizons</h2>
+              <span className="aidlc-badge-neutral" data-snapshot-mask>
+                {roadmapBoard.laterItems.length}
+              </span>
+            </div>
+            <div className="aidlc-roadmap-list">
+              {roadmapBoard.laterItems.map((item, idx) => (
+                <div key={`later-${idx}`} className="aidlc-roadmap-item">
+                  <div className="d-flex flex-wrap justify-content-between gap-1 mb-1">
+                    <span className="small fw-bold aidlc-subtle">{item.game}</span>
+                    <span className="aidlc-badge-neutral">{item.category}</span>
+                  </div>
+                  <div className="fw-bold small">{item.title}</div>
+                  {item.detail && <div className="small aidlc-subtle mt-1">{item.detail}</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : (
+        /* Per-Game Progress Cards */
+        <div className="d-grid gap-4">
         {visibleApps.map((app) => {
           const filteredChanges =
             changeFilter === 'All'
@@ -288,6 +416,7 @@ const AiDlcStudio = () => {
           );
         })}
       </div>
+      )}
     </Container>
   );
 };

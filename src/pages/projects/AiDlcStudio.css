@@ -241,3 +241,44 @@
 .aidlc-feature-row:last-child {
   border-bottom: none;
 }
+
+.aidlc-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 991px) {
+  .aidlc-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aidlc-roadmap-col {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.aidlc-roadmap-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.aidlc-roadmap-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+}
+
+.aidlc-roadmap-list {
+  display: grid;
+  gap: 0.6rem;
+}

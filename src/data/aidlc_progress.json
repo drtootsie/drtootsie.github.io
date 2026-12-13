@@ -231,13 +231,7 @@
           "summary": "Initial 3-lane MOBA with 6 champions and SDL2 CI"
         }
       ],
-      "ai_dlc_units": [
-        {
-          "slug": "incrementally-add-lol-and-dota-2-moba-me",
-          "title": "Incrementally Add Lol And Dota 2 Moba Me",
-          "phase": "Inception"
-        }
-      ],
+      "ai_dlc_units": [],
       "builds": {
         "status": "success",
         "date": "2026-12-13",
@@ -1466,14 +1460,14 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "in_progress",
+        "status": "success",
         "date": "2026-12-13",
         "targets": [
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
-            "status": "in_progress",
-            "conclusion": "in_progress"
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": "build-linux",
