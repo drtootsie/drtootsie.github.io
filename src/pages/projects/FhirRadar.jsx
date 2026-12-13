@@ -50,28 +50,19 @@ const FhirRadar = () => {
   );
 
   const filteredRequirements = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const tokens = searchQuery
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
     return requirements.filter((req) => {
       const personaMatch =
         selectedPersona === 'All' || (req.personas || []).includes(selectedPersona);
       const urgencyMatch = selectedUrgency === 'all' || req.urgency === selectedUrgency;
       if (!personaMatch || !urgencyMatch) return false;
-      if (!q) return true;
-      const haystack = [
-        req.code,
-        req.title,
-        req.agency,
-        req.tweet_summary,
-        req.executive_summary,
-        req.highlight_badge,
-        ...(req.due_dates || []).map((d) => `${d.date} ${d.milestone}`),
-        ...(req.engineering_impact?.fhir_resources || []),
-        ...(req.impacted_integrations || []).map((i) => `${i.system} ${i.protocol}`),
-        ...(req.personas || []),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
+      if (tokens.length === 0) return true;
+      const haystack = JSON.stringify(req).toLowerCase();
+      return tokens.every((token) => haystack.includes(token));
     });
   }, [requirements, selectedPersona, selectedUrgency, searchQuery]);
 
@@ -315,42 +306,54 @@ const FhirRadar = () => {
               </a>
             </div>
             <p className="small fhir-subtle-text mb-3">
-              <strong>Inferno</strong> (built by ASTP/ONC &amp; MITRE) is a free automated test
-              runner that pretends to be an EHR or patient app, fires real API calls at your server,
-              and fails you if anything is missing or insecure:
+              <strong>Inferno</strong> (built by ASTP/ONC &amp; MITRE) organizes compliance into
+              official open-source test kits with hierarchical <strong>Test Suites</strong> and{' '}
+              <strong>Test Groups</strong>:
             </p>
             <Row className="g-2">
-              <Col xs={12} sm={6} lg={3}>
-                <div className="p-2 bg-light border rounded-3 h-100 small">
-                  <div className="fw-bold fhir-navy-heading mb-1">1. Login &amp; Locks</div>
-                  <div className="fhir-subtle-text">
-                    Tests SMART on FHIR / OAuth 2.0 tokens so apps only see permitted data.
+              <Col xs={12} sm={6} lg={4}>
+                <div className="p-3 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">
+                    1. ONC (g)(10) API Test Kit
                   </div>
+                  <div className="fhir-subtle-text mb-1">
+                    <code>onc-certification-g10-test-kit</code>
+                  </div>
+                  <ul className="fhir-tldr-list mb-0">
+                    <li>Standalone &amp; EHR SMART App Launch (OAuth 2.0)</li>
+                    <li>Single Patient API (US Core profiles &amp; search)</li>
+                    <li>Multi-Patient Bulk Data (<code>$export</code> NDJSON)</li>
+                  </ul>
                 </div>
               </Col>
-              <Col xs={12} sm={6} lg={3}>
-                <div className="p-2 bg-light border rounded-3 h-100 small">
-                  <div className="fw-bold fhir-navy-heading mb-1">2. JSON Data Shape</div>
-                  <div className="fhir-subtle-text">
-                    Checks Patient, Condition, Claim &amp; Observation fields against US Core.
+              <Col xs={12} sm={6} lg={4}>
+                <div className="p-3 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">
+                    2. US Core Test Kit (v3.1.1–v8.0.0)
                   </div>
+                  <div className="fhir-subtle-text mb-1">
+                    <code>inferno-framework/us-core-test-kit</code>
+                  </div>
+                  <ul className="fhir-tldr-list mb-0">
+                    <li>CapabilityStatement &amp; Profile Validation</li>
+                    <li>Granular Search &amp; Reference Resolution</li>
+                    <li>Must Support Elements &amp; Data Absent Reason</li>
+                  </ul>
                 </div>
               </Col>
-              <Col xs={12} sm={6} lg={3}>
-                <div className="p-2 bg-light border rounded-3 h-100 small">
-                  <div className="fw-bold fhir-navy-heading mb-1">3. Live Workflows</div>
-                  <div className="fhir-subtle-text">
-                    Runs end-to-end Prior Auth <code>$submit</code>, CDS Hooks &amp; Bulk{' '}
-                    <code>$export</code>.
+              <Col xs={12} sm={6} lg={4}>
+                <div className="p-3 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">
+                    3. Da Vinci PAS Test Kit (v2.0.1 / v2.2.1)
                   </div>
-                </div>
-              </Col>
-              <Col xs={12} sm={6} lg={3}>
-                <div className="p-2 bg-light border rounded-3 h-100 small">
-                  <div className="fw-bold fhir-navy-heading mb-1">4. Errors &amp; Must-Support</div>
-                  <div className="fhir-subtle-text">
-                    Sends bad inputs to verify clean FHIR errors and required field coverage.
+                  <div className="fhir-subtle-text mb-1">
+                    <code>inferno-framework/davinci-pas-test-kit</code>
                   </div>
+                  <ul className="fhir-tldr-list mb-0">
+                    <li>Approval &amp; Inquiry Workflows (<code>$submit</code>)</li>
+                    <li>Denial, Claim Update &amp; Cancellation Groups</li>
+                    <li>Must Support &amp; X12 / Bundle Constraints</li>
+                  </ul>
                 </div>
               </Col>
             </Row>
@@ -363,13 +366,13 @@ const FhirRadar = () => {
             <Row className="g-3 align-items-end">
               <Col xs={12} md={7}>
                 <Form.Label htmlFor="fhir-radar-search" className="fw-semibold small mb-1 text-dark">
-                  Search Rules, Workflows, Integrations (XDR, CDS Hooks, UDAP) or FHIR Resources
+                  Search Across All Rules, Testing, Netsmart Readiness &amp; FHIR Operations
                 </Form.Label>
                 <Form.Control
                   id="fhir-radar-search"
                   type="search"
                   size="sm"
-                  placeholder="e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent..."
+                  placeholder="e.g., member match, Inferno, Netsmart, Prior Auth, ASCMI, $submit, 360X..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />

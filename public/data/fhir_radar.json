@@ -307,12 +307,12 @@
         "why": "CMS is forcing insurers to stop using fax machines, phone trees, and slow web portals that delay patient care.",
         "how": "Plans must expose real-time EHR Prior Auth checks (CRD/DTR/PAS), share 5 years of claims when patients switch plans, and publish annual approval metrics.",
         "compliance_testing": {
-          "summary": "Run the ASTP/ONC Inferno Da Vinci PAS & US Core test kits—Inferno acts like a clinic EHR and patient app to grade your APIs before go-live.",
+          "summary": "Graded by Inferno Da Vinci PAS Test Kit (v2.0.1 / v2.2.1 Server & Client suites), US Core Test Kit, and ONC (g)(10) Bulk Data & SMART App Launch groups.",
           "checks": [
-            "Login & Scopes: Verify OAuth 2.0 / SMART on FHIR v2 tokens block unauthorized requests.",
-            "Prior Auth ($submit): Send a test Claim bundle and validate the ClaimResponse structure.",
-            "CDS Hooks & DTR: Test in-EHR coverage check cards and adaptive Questionnaire auto-fill.",
-            "Bulk Export ($export): Poll async status endpoints for multi-patient claims & USCDI v3 data."
+            "PAS Approval & Inquiry Workflows: Server/Client suites test Claim/$submit & $inquire ClaimResponse payloads.",
+            "PAS Denial, Updates & Cancellations: Verifies automated/manual denials, claim updates, and full request cancellations.",
+            "PAS Must Support & X12 Constraints: Validates bundle profiles, value sets, and X12 278 mapping rules.",
+            "ONC (g)(10) & Payer-to-Payer ($member-match): Tests SMART App Launch, Bulk $export NDJSON, and PDex $member-match."
           ]
         },
         "netsmart_readiness": {
@@ -325,7 +325,7 @@
             "In-EHR CDS Hooks coverage checks (CRD)",
             "Adaptive DTR questionnaires & Da Vinci PAS $submit (or X12 278 bridge)",
             "72-hour urgent / 7-day standard Prior Auth SLA tracking",
-            "5-year Payer-to-Payer Bulk FHIR exchange & Inferno PAS validation"
+            "5-year Payer-to-Payer Bulk FHIR ($member-match) & Inferno PAS/PDex validation"
           ]
         }
       }
@@ -576,12 +576,12 @@
         "why": "ONC wants developers to stop spending time on legacy paperwork tests and focus on modern FHIR APIs and data sharing.",
         "how": "Vendors drop legacy C-CDA/paperwork recertification burdens by Dec 28, 2026, while keeping US Core, SMART on FHIR, and Bulk Export fully active.",
         "compliance_testing": {
-          "summary": "Pass the Inferno Core & US Core automated test suite—the mandatory federal exam for EHR certification.",
+          "summary": "Graded by the ONC Certification (g)(10) Standardized API Test Kit and Inferno US Core Test Kit—even as 14 legacy certification criteria are retired.",
           "checks": [
-            "US Core Profiles: Validate every required FHIR R4 resource (Patient, Condition, Medication, etc.).",
-            "SMART App Launch: Test standalone and EHR-embedded OAuth 2.0 login flows.",
-            "Bulk FHIR ($export): Verify system-level group export for population health.",
-            "Must-Support & Errors: Confirm missing optional data returns clean FHIR errors without crashing."
+            "SMART App Launch Group: Tests standalone & EHR-embedded OAuth 2.0 auth code, token endpoints, and scopes.",
+            "Single Patient API Group: Validates US Core profiles (Patient, Condition, Observation, MedicationRequest, etc.).",
+            "Multi-Patient (Bulk Data) Group: Tests group-level $export, async polling, token management & NDJSON downloads.",
+            "Must Support & DAR: Checks every Must Support element and Data Absent Reason extension across test patients."
           ]
         },
         "netsmart_readiness": {
@@ -1124,12 +1124,12 @@
         "why": "California DHCS is extending the federal CMS-0057-F interoperability and Prior Auth rules directly to behavioral health and SUD plans.",
         "how": "County BHPs must stand up USCDI v3 + CARIN Blue Button claims APIs, electronic Prior Auth, and automated Part 2 / ASCMI consent gating by Jan 1, 2027.",
         "compliance_testing": {
-          "summary": "Combine Inferno US Core + Da Vinci PAS test kits with California claims (CARIN Blue Button) and 42 CFR Part 2 consent checks.",
+          "summary": "Combines Inferno Da Vinci PAS Test Kit (v2.0.1 / v2.2.1) and US Core Test Kit with CARIN Blue Button claims & 42 CFR Part 2 consent checks.",
           "checks": [
-            "Prior Auth (PAS): Test electronic $submit bundles and 72h/7d SLA response payloads.",
-            "Claims & Clinical: Run Inferno US Core + CARIN Blue Button ExplanationOfBenefit suites.",
-            "Privacy Gating: Verify 42 CFR Part 2 & ASCMI consent filters block restricted SUD records.",
-            "Directory & Formulary: Validate Plan-Net provider directory and drug formulary endpoints."
+            "PAS Approval, Inquiry & Denial Groups: Tests electronic $submit, $inquire, and 72h/7d SLA response bundles.",
+            "PAS Updates & Cancellations: Verifies claim modifications and cancellation workflows.",
+            "US Core + CARIN Blue Button: Runs CapabilityStatement, Search, Must Support & ExplanationOfBenefit checks.",
+            "Payer-to-Payer ($member-match) & Privacy: Tests PDex $member-match plus 42 CFR Part 2 / ASCMI consent filters."
           ]
         },
         "netsmart_readiness": {
@@ -2491,12 +2491,12 @@
         "why": "Patients abandon prescriptions at the pharmacy counter when surprised by high co-pays or stalled paper Prior Auths.",
         "how": "EHRs upgrade to NCPDP SCRIPT v2023011, add Real-Time Prescription Benefit (RTPB) checks, and wire in FHIR Prior Auth.",
         "compliance_testing": {
-          "summary": "Combines Inferno Da Vinci PAS testing for medical Prior Auth with NCPDP SCRIPT v2023011 certification tooling for pharmacy ePA.",
+          "summary": "Combines Inferno Da Vinci PAS Test Kit (Approval, Inquiry, Denial & Cancellation groups) with NCPDP SCRIPT v2023011 eRx certification tooling.",
           "checks": [
-            "Real-Time Benefit (RTPB): Verify patient-specific co-pay & formulary alternatives return in-workflow.",
-            "SCRIPT v2023011: Validate upgraded NCPDP e-prescribing and medication Prior Auth messages.",
-            "Medical ePA (PAS): Run Inferno Da Vinci PAS $submit tests for non-pharmacy orders.",
-            "SMART / OAuth: Verify secure EHR-to-payer token exchange."
+            "PAS Server/Client Suites: Tests Claim/$submit, $inquire, denials, updates, and cancellations for medical ePA.",
+            "Real-Time Benefit (RTPB): Verifies patient-specific co-pay & formulary alternatives return inside the EHR.",
+            "SCRIPT v2023011: Validates upgraded NCPDP e-prescribing and medication Prior Auth messages.",
+            "SMART / OAuth Launch: Verifies secure EHR-to-payer token exchange and scopes."
           ]
         },
         "netsmart_readiness": {
@@ -2765,12 +2765,12 @@
         "why": "Clinical data standards evolve yearly (USCDI v4/v5) so APIs stay current on health equity, specimens, and patient preferences.",
         "how": "API teams update FHIR R4 profiles to US Core v7/v8 and tighten OAuth scopes to granular read/write permissions.",
         "compliance_testing": {
-          "summary": "Graded directly by the Inferno US Core Test Kit—the foundational suite that tests every required resource, search parameter, and Must-Support field.",
+          "summary": "Graded directly by the Inferno US Core Test Kit (Server & Client suites across v3.1.1–v8.0.0) and ONC (g)(10) SMART App Launch.",
           "checks": [
-            "Every Resource & Search: Query Patient, Observation, Condition, DocumentReference by ID, date, and category.",
-            "Must-Support Coverage: Fail if your server omits required Must-Support fields across test patients.",
-            "SDOH & USCDI v4/v5: Validate new social determinant, specimen, and health status profiles.",
-            "SMART v2 Scopes: Test granular permissions (e.g., patient/Observation.rs)."
+            "CapabilityStatement & Profiles: Verifies server conformance and every US Core resource profile.",
+            "Search Tests: Executes required and optional granular search parameter combinations per resource.",
+            "Must Support & Reference Validation: Fails if Must Support fields are omitted or cross-resource references break.",
+            "Clinical Notes & Missing Data (DAR): Validates narrative requirements, SDOH/USCDI v4–v5, and SMART v2 scopes."
           ]
         },
         "netsmart_readiness": {

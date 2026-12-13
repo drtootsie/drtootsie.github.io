@@ -218,7 +218,7 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [col] National Exchange & Post-Acute TEFCA, PACIO
     <h2> How the Government&#x27;s Robot Tester Grades Your API
     [link] Inferno Portal ↗ -> https://inferno.healthit.gov/
-[input:search] e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent...
+[input:search] e.g., member match, Inferno, Netsmart, Prior Auth, ASCMI, $submit, 360X...
 [select:select]
     [button] Reset Filters
     [button] All
