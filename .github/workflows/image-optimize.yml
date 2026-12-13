@@ -1,12 +1,6 @@
 name: Automated Image Optimization
 
 on:
-  push:
-    branches:
-      - develop
-    paths:
-      - 'public/**'
-      - 'src/assets/**'
   pull_request:
     branches:
       - develop
