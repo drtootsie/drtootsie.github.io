@@ -164,60 +164,74 @@ const FhirRadarDetail = () => {
       <section className="exec-section">
         <div className="exec-container">
           {/* ============================================================= */}
-          {/* 1. EXECUTIVE TL;DR SUMMARY & MILESTONE STRIP                  */}
+          {/* 1. DUMMY GUIDE & WHAT INFERNO TESTING ENTAILS                 */}
           {/* ============================================================= */}
-          <div className="mb-4" role="region" aria-label="Executive TL;DR and Due Dates">
+          <div className="mb-4" role="region" aria-label="Dummy Guide and Inferno Testing">
             <div className="fhir-tldr-card mb-3">
-              <div className="fhir-kicker-label mb-1">Executive TL;DR</div>
-              <h2 className="h5 fw-bold fhir-navy-heading mb-3">
-                {req.tldr_actions?.length
-                  ? `What You Need to Do: ${req.code}`
-                  : 'Bottom Line, Deadline & Strategic Action'}
-              </h2>
-
-              {req.tldr_actions?.length > 0 ? (
-                <div className="fhir-tldr-grid mb-3">
-                  {req.tldr_actions.map((item) => (
-                    <div className="fhir-tldr-col" key={item.title}>
-                      <div className="fhir-tldr-col-title">{item.title}</div>
-                      <ul className="fhir-tldr-list">
-                        <li>
-                          <strong>Build:</strong> {item.build}
-                        </li>
-                        <li>
-                          <strong>Do this:</strong> {item.do_this}
-                        </li>
-                      </ul>
-                    </div>
-                  ))}
+              <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                <div>
+                  <div className="fhir-kicker-label mb-1">Dummy Guide &bull; {req.code}</div>
+                  <h2 className="h5 fw-bold fhir-navy-heading mb-0">
+                    The Plain-English Breakdown &amp; Inferno Test Checklist
+                  </h2>
                 </div>
-              ) : (
-                <div className="fhir-tldr-grid mb-3">
-                  <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">1. Bottom Line</div>
-                    <p className="small text-dark mb-0">
-                      {req.tweet_summary || req.executive_summary}
-                    </p>
-                  </div>
+                {req.testability?.inferno_url && (
+                  <a
+                    href={req.testability.inferno_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="fhir-tldr-action-btn text-decoration-none"
+                    data-snapshot-mask
+                  >
+                    <span>Open Test Suite</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                )}
+              </div>
 
-                  <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">2. Deadline &amp; Scope</div>
-                    <div className="fw-semibold small text-dark mb-1">{req.deadline_label}</div>
-                    {cert.applies_to && (
-                      <p className="small fhir-subtle-text mb-0">{cert.applies_to}</p>
-                    )}
-                  </div>
-
-                  <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">3. Business &amp; Roadmap Impact</div>
-                    <p className="small text-dark mb-0">
-                      {req.functional_example?.business_outcome ||
-                        comparison?.takeaway ||
-                        req.market_positioning}
-                    </p>
-                  </div>
+              <div className="fhir-tldr-grid mb-3">
+                <div className="fhir-tldr-col">
+                  <div className="fhir-tldr-col-title">1. What Is the Requirement?</div>
+                  <p className="small text-dark mb-0">
+                    {req.dummy_guide?.what || req.tweet_summary || req.executive_summary}
+                  </p>
                 </div>
-              )}
+
+                <div className="fhir-tldr-col">
+                  <div className="fhir-tldr-col-title">2. Who Is Impacted?</div>
+                  <p className="small text-dark mb-2">
+                    {req.dummy_guide?.who || cert.applies_to}
+                  </p>
+                  <div className="fhir-tldr-col-title">3. Why Are They Impacted?</div>
+                  <p className="small fhir-subtle-text mb-0">{req.dummy_guide?.why}</p>
+                </div>
+
+                <div className="fhir-tldr-col">
+                  <div className="fhir-tldr-col-title">4. How Are They Impacted?</div>
+                  <p className="small text-dark mb-0">
+                    {req.dummy_guide?.how ||
+                      req.functional_example?.business_outcome ||
+                      req.market_positioning}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-3 bg-light border rounded-3 mb-3">
+                <div className="fhir-tldr-col-title mb-1" style={{ color: '#006b5e' }}>
+                  5. What Do We Do to Be Compliant? (Testing &amp; Inferno)
+                </div>
+                <p className="small text-dark mb-2">
+                  {req.dummy_guide?.compliance_testing?.summary ||
+                    'Automated conformance testing checks auth, FHIR profiles, and real workflows.'}
+                </p>
+                {req.dummy_guide?.compliance_testing?.checks?.length > 0 && (
+                  <ul className="fhir-tldr-list mb-0">
+                    {req.dummy_guide.compliance_testing.checks.map((chk) => (
+                      <li key={chk}>{chk}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
 
               {req.workflow_diagram && (
                 <div className="mb-3">
@@ -246,10 +260,27 @@ const FhirRadarDetail = () => {
 
               <details className="fhir-details-toggle">
                 <summary>
-                  <span>Full Executive Context &amp; Strategic Market Positioning</span>
+                  <span>Full Regulatory Context, Action Breakdown &amp; Market Positioning</span>
                 </summary>
                 <div className="fhir-details-body">
                   <p className="small text-dark mb-3">{req.executive_summary}</p>
+                  {req.tldr_actions?.length > 0 && (
+                    <div className="fhir-tldr-grid mb-3">
+                      {req.tldr_actions.map((item) => (
+                        <div className="fhir-tldr-col" key={item.title}>
+                          <div className="fhir-tldr-col-title">{item.title}</div>
+                          <ul className="fhir-tldr-list">
+                            <li>
+                              <strong>Build:</strong> {item.build}
+                            </li>
+                            <li>
+                              <strong>Do this:</strong> {item.do_this}
+                            </li>
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="p-3 bg-light border rounded-3">
                     <div className="fhir-kicker-label mb-1">Strategic Positioning</div>
                     <p className="small text-dark mb-0">{req.market_positioning}</p>
@@ -332,71 +363,63 @@ const FhirRadarDetail = () => {
           )}
 
           {/* ============================================================= */}
-          {/* 4. CERTIFICATION REQUIREMENTS & VERIFICATION                  */}
+          {/* 4. CERTIFICATION REQUIREMENTS & VERIFICATION (COLLAPSIBLE)    */}
           {/* ============================================================= */}
-          <div className="mb-5" role="region" aria-label="Certification Requirements">
-            <div className="fhir-exec-panel">
-              <div className="fhir-exec-panel-header">
-                Certification Requirements &amp; Compliance Verification
-              </div>
-              <div className="fhir-exec-panel-body">
-                <Row className="g-3 mb-3">
-                  <Col xs={12} md={6}>
-                    <div className="p-3 bg-light border rounded-3 h-100">
-                      <div className="fhir-kicker-label mb-1">Governing Program</div>
-                      <div className="fw-semibold text-dark small mb-2">{cert.program}</div>
-                      <div className="fhir-kicker-label mb-1">Who Must Comply</div>
-                      <div className="small text-dark">{cert.applies_to}</div>
-                    </div>
-                  </Col>
-                  <Col xs={12} md={6}>
-                    <div className="p-3 bg-light border rounded-3 h-100">
-                      <div
-                        className="small fw-bold text-uppercase mb-1"
-                        style={{ color: '#006b5e' }}
-                      >
-                        Test Suite &amp; Verification
-                      </div>
-                      <div className="small mb-2" data-snapshot-mask>
-                        <a
-                          href={req.testability?.inferno_url || req.source_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="fw-semibold"
-                        >
-                          {cert.verification || req.testability?.inferno_suite} &#8599;
-                        </a>
-                      </div>
-                      <div
-                        className="small fw-bold text-uppercase mb-1"
-                        style={{ color: '#991b1b' }}
-                      >
-                        Enforcement &amp; Penalties
-                      </div>
-                      <div className="small text-dark">{cert.enforcement}</div>
-                    </div>
-                  </Col>
-                </Row>
-
-                <details className="fhir-details-toggle">
-                  <summary>
-                    <span>
-                      Specific Certification &amp; Regulatory Criteria ({(cert.criteria || []).length})
-                    </span>
-                  </summary>
-                  <div className="fhir-details-body">
-                    <ul className="mb-0 small text-dark">
-                      {(cert.criteria || []).map((item) => (
-                        <li key={item} className="mb-1">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+          <details className="fhir-details-toggle mb-4">
+            <summary>
+              <span>
+                Certification Requirements &amp; Compliance Verification ({(cert.criteria || []).length}{' '}
+                Criteria)
+              </span>
+            </summary>
+            <div className="fhir-details-body">
+              <Row className="g-3 mb-3">
+                <Col xs={12} md={6}>
+                  <div className="p-3 bg-light border rounded-3 h-100">
+                    <div className="fhir-kicker-label mb-1">Governing Program</div>
+                    <div className="fw-semibold text-dark small mb-2">{cert.program}</div>
+                    <div className="fhir-kicker-label mb-1">Who Must Comply</div>
+                    <div className="small text-dark">{cert.applies_to}</div>
                   </div>
-                </details>
-              </div>
+                </Col>
+                <Col xs={12} md={6}>
+                  <div className="p-3 bg-light border rounded-3 h-100">
+                    <div
+                      className="small fw-bold text-uppercase mb-1"
+                      style={{ color: '#006b5e' }}
+                    >
+                      Test Suite &amp; Verification
+                    </div>
+                    <div className="small mb-2" data-snapshot-mask>
+                      <a
+                        href={req.testability?.inferno_url || req.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fw-semibold"
+                      >
+                        {cert.verification || req.testability?.inferno_suite} &#8599;
+                      </a>
+                    </div>
+                    <div
+                      className="small fw-bold text-uppercase mb-1"
+                      style={{ color: '#991b1b' }}
+                    >
+                      Enforcement &amp; Penalties
+                    </div>
+                    <div className="small text-dark">{cert.enforcement}</div>
+                  </div>
+                </Col>
+              </Row>
+
+              <ul className="mb-0 small text-dark">
+                {(cert.criteria || []).map((item) => (
+                  <li key={item} className="mb-1">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          </details>
 
           {/* ============================================================= */}
           {/* 5. IMPACTED INTEGRATIONS (XDR, CDS HOOKS, X12 278, XCA, ETC.) */}
@@ -426,77 +449,71 @@ const FhirRadarDetail = () => {
           </div>
 
           {/* ============================================================= */}
-          {/* 6. FHIR R4 RESOURCES, AUTH & USCDI DELTAS                     */}
+          {/* 6. FHIR R4 RESOURCES, AUTH & USCDI DELTAS (COLLAPSIBLE)       */}
           {/* ============================================================= */}
-          <div className="mb-4" role="region" aria-label="FHIR Resources and Technical Architecture">
-            <div className="fhir-exec-panel">
-              <div className="fhir-exec-panel-header">
-                FHIR R4 Resources, Auth &amp; Security Architecture
-              </div>
-              <div className="fhir-exec-panel-body">
-                <Row className="g-3 mb-3">
-                  <Col xs={12} md={6}>
-                    <div className="p-3 bg-light border rounded-3 h-100 small">
-                      <div className="fhir-kicker-label mb-1">Auth &amp; Security Model</div>
-                      <div className="text-dark">{req.engineering_impact?.auth_security}</div>
-                    </div>
-                  </Col>
-                  <Col xs={12} md={6}>
-                    <div className="p-3 bg-light border rounded-3 h-100 small">
-                      <div
-                        className="fw-bold text-uppercase mb-1"
-                        style={{ color: '#006b5e', fontSize: '0.75rem', letterSpacing: '0.07em' }}
-                      >
-                        USCDI / Payload Delta
-                      </div>
-                      <div className="text-dark">{req.engineering_impact?.uscdi_delta}</div>
-                    </div>
-                  </Col>
-                </Row>
-
-                <details className="fhir-details-toggle">
-                  <summary>
-                    <span>Impacted FHIR R4 Resources &amp; Profiles ({resourceDetails.length})</span>
-                  </summary>
-                  <div className="fhir-details-body">
-                    <div
-                      className="table-responsive"
-                      tabIndex={0}
-                      role="region"
-                      aria-label={`${req.code} FHIR R4 resources table`}
-                    >
-                      <Table bordered hover size="sm" className="mb-0 fhir-comparison-table">
-                        <thead className="table-light">
-                          <tr>
-                            <th scope="col" style={{ width: '24%' }}>
-                              FHIR R4 Resource
-                            </th>
-                            <th scope="col" style={{ width: '28%' }}>
-                              Profile / IG
-                            </th>
-                            <th scope="col" style={{ width: '48%' }}>
-                              Functional Role
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {resourceDetails.map((res) => (
-                            <tr key={res.resource}>
-                              <td>
-                                <code className="fhir-code-chip">{res.resource}</code>
-                              </td>
-                              <td className="fw-semibold">{res.profile}</td>
-                              <td>{res.role}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </Table>
-                    </div>
+          <details className="fhir-details-toggle mb-4">
+            <summary>
+              <span>
+                Technical Spec: FHIR R4 Resources, Auth &amp; USCDI Deltas (
+                {resourceDetails.length} Resources)
+              </span>
+            </summary>
+            <div className="fhir-details-body">
+              <Row className="g-3 mb-3">
+                <Col xs={12} md={6}>
+                  <div className="p-3 bg-light border rounded-3 h-100 small">
+                    <div className="fhir-kicker-label mb-1">Auth &amp; Security Model</div>
+                    <div className="text-dark">{req.engineering_impact?.auth_security}</div>
                   </div>
-                </details>
+                </Col>
+                <Col xs={12} md={6}>
+                  <div className="p-3 bg-light border rounded-3 h-100 small">
+                    <div
+                      className="fw-bold text-uppercase mb-1"
+                      style={{ color: '#006b5e', fontSize: '0.75rem', letterSpacing: '0.07em' }}
+                    >
+                      USCDI / Payload Delta
+                    </div>
+                    <div className="text-dark">{req.engineering_impact?.uscdi_delta}</div>
+                  </div>
+                </Col>
+              </Row>
+
+              <div
+                className="table-responsive"
+                tabIndex={0}
+                role="region"
+                aria-label={`${req.code} FHIR R4 resources table`}
+              >
+                <Table bordered hover size="sm" className="mb-0 fhir-comparison-table">
+                  <thead className="table-light">
+                    <tr>
+                      <th scope="col" style={{ width: '24%' }}>
+                        FHIR R4 Resource
+                      </th>
+                      <th scope="col" style={{ width: '28%' }}>
+                        Profile / IG
+                      </th>
+                      <th scope="col" style={{ width: '48%' }}>
+                        Functional Role
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {resourceDetails.map((res) => (
+                      <tr key={res.resource}>
+                        <td>
+                          <code className="fhir-code-chip">{res.resource}</code>
+                        </td>
+                        <td className="fw-semibold">{res.profile}</td>
+                        <td>{res.role}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
               </div>
             </div>
-          </div>
+          </details>
 
           {/* ============================================================= */}
           {/* PREVIOUS / NEXT REGULATION NAVIGATION                         */}

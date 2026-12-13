@@ -103,8 +103,8 @@ const FhirRadar = () => {
           </div>
 
           <p className="exec-page-lead">
-            Automated public intelligence tracking ASTP/ONC, CMS, SAMHSA, HL7 FHIR, and TEFCA
-            QHINs.
+            Plain-English dummy guide to US healthcare data rules (FHIR) and what Inferno testing
+            actually checks.
           </p>
 
           <div className="exec-metrics-grid">
@@ -157,17 +157,21 @@ const FhirRadar = () => {
       </section>
 
       {/* ================================================================= */}
-      {/* EXECUTIVE TL;DR: WHAT YOU NEED TO DO BY API                       */}
+      {/* DUMMY GUIDE: PLAIN-ENGLISH CHEAT SHEET & INFERNO TESTING 101      */}
       {/* ================================================================= */}
-      <section className="exec-section" aria-label="Executive TL;DR Summary">
+      <section className="exec-section" aria-label="FHIR Dummy Guide and Inferno Testing Overview">
         <div className="exec-container">
           <div className="fhir-tldr-card mb-4">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
-                <span className="fhir-kicker-label">API Action TL;DR &bull; Jan 1, 2027</span>
-                <h2 className="h5 fw-bold fhir-navy-heading mb-0">
-                  What You Need to Do: Payer-to-Payer, Provider Access &amp; Prior Auth
+                <span className="fhir-kicker-label">FHIR for Dummies &bull; Jan 1, 2027 Deadline</span>
+                <h2 className="h5 fw-bold fhir-navy-heading mb-1">
+                  The 30-Second Cheat Sheet: What Health Plans &amp; EHRs Must Build
                 </h2>
+                <p className="small fhir-subtle-text mb-0">
+                  <strong>FHIR</strong> is just a shared JSON format so hospitals, clinics, and
+                  insurance plans can swap records without faxes or portals.
+                </p>
               </div>
               <Button
                 type="button"
@@ -185,18 +189,12 @@ const FhirRadar = () => {
 
             <div className="fhir-tldr-grid">
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">1. Payer-to-Payer API</div>
-                <ul className="fhir-tldr-list">
-                  <li>
-                    <strong>Build:</strong> Patient-authorized PDex/Bulk FHIR R4 exchange of
-                    claims, encounters &amp; USCDI v3 (5-yr lookback) between plans.
-                  </li>
-                  <li>
-                    <strong>Do this:</strong> Stand up SMART v2 + Part 2/ASCMI consent gating &amp;
-                    BHIN 26-013 monthly roster sync.
-                  </li>
-                </ul>
-                <div className="d-flex flex-wrap gap-1 mt-2">
+                <div className="fhir-tldr-col-title">1. Payer-to-Payer</div>
+                <p className="small text-dark mb-2">
+                  When you switch insurance, your new plan pulls your past 5 years of claims and
+                  records automatically (with your permission).
+                </p>
+                <div className="d-flex flex-wrap gap-1 mt-auto">
                   <button
                     type="button"
                     className="fhir-tldr-action-btn"
@@ -217,18 +215,12 @@ const FhirRadar = () => {
               </div>
 
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">2. Provider Access API</div>
-                <ul className="fhir-tldr-list">
-                  <li>
-                    <strong>Build:</strong> In-network provider FHIR R4 access to attributed
-                    patient claims, clinical USCDI v3 &amp; PA status (with opt-out).
-                  </li>
-                  <li>
-                    <strong>Do this:</strong> Expose SMART Backend Services Bulk Export + BHIN
-                    26-013 real-time ADT/XDR alerts.
-                  </li>
-                </ul>
-                <div className="d-flex flex-wrap gap-1 mt-2">
+                <div className="fhir-tldr-col-title">2. Provider Access</div>
+                <p className="small text-dark mb-2">
+                  Your doctor can pull your insurance claims, lab history, and active approvals
+                  directly into their EHR chart (unless you opt out).
+                </p>
+                <div className="d-flex flex-wrap gap-1 mt-auto">
                   <button
                     type="button"
                     className="fhir-tldr-action-btn"
@@ -249,18 +241,12 @@ const FhirRadar = () => {
               </div>
 
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">3. Prior Auth API (CRD / DTR / PAS)</div>
-                <ul className="fhir-tldr-list">
-                  <li>
-                    <strong>Build:</strong> In-EHR CDS Hooks coverage check (CRD), adaptive
-                    Questionnaire (DTR) &amp; FHIR <code>$submit</code> (PAS).
-                  </li>
-                  <li>
-                    <strong>Do this:</strong> Hit <strong>72h urgent / 7d standard</strong> SLAs,
-                    publish PA metrics &amp; retire manual fax/portals.
-                  </li>
-                </ul>
-                <div className="d-flex flex-wrap gap-1 mt-2">
+                <div className="fhir-tldr-col-title">3. Electronic Prior Auth</div>
+                <p className="small text-dark mb-2">
+                  Replaces faxed approval forms with instant in-EHR checks and decisions within{' '}
+                  <strong>72h urgent / 7d standard</strong>.
+                </p>
+                <div className="d-flex flex-wrap gap-1 mt-auto">
                   <button
                     type="button"
                     className="fhir-tldr-action-btn"
@@ -281,24 +267,86 @@ const FhirRadar = () => {
               </div>
             </div>
 
+            <div className="mt-3 pt-3 border-top">
+              <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <div>
+                  <span className="fhir-kicker-label" style={{ color: '#006b5e' }}>
+                    What Inferno Testing Entails
+                  </span>
+                  <h3 className="h6 fw-bold fhir-navy-heading mb-0">
+                    How the Government&apos;s Robot Tester Grades Your API
+                  </h3>
+                </div>
+                <a
+                  href="https://inferno.healthit.gov/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fhir-tldr-action-btn text-decoration-none"
+                >
+                  <span>Inferno Portal</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+              <p className="small fhir-subtle-text mb-2">
+                <strong>Inferno</strong> (built by ASTP/ONC &amp; MITRE) is a free automated test
+                runner that pretends to be an EHR or patient app, fires real API calls at your
+                server, and fails you if anything is missing or insecure:
+              </p>
+              <Row className="g-2">
+                <Col xs={12} sm={6} lg={3}>
+                  <div className="p-2 bg-light border rounded-3 h-100 small">
+                    <div className="fw-bold fhir-navy-heading mb-1">1. Login &amp; Locks</div>
+                    <div className="fhir-subtle-text">
+                      Tests SMART on FHIR / OAuth 2.0 tokens so apps only see permitted data.
+                    </div>
+                  </div>
+                </Col>
+                <Col xs={12} sm={6} lg={3}>
+                  <div className="p-2 bg-light border rounded-3 h-100 small">
+                    <div className="fw-bold fhir-navy-heading mb-1">2. JSON Data Shape</div>
+                    <div className="fhir-subtle-text">
+                      Checks Patient, Condition, Claim &amp; Observation fields against US Core.
+                    </div>
+                  </div>
+                </Col>
+                <Col xs={12} sm={6} lg={3}>
+                  <div className="p-2 bg-light border rounded-3 h-100 small">
+                    <div className="fw-bold fhir-navy-heading mb-1">3. Live Workflows</div>
+                    <div className="fhir-subtle-text">
+                      Runs end-to-end Prior Auth <code>$submit</code>, CDS Hooks &amp; Bulk{' '}
+                      <code>$export</code>.
+                    </div>
+                  </div>
+                </Col>
+                <Col xs={12} sm={6} lg={3}>
+                  <div className="p-2 bg-light border rounded-3 h-100 small">
+                    <div className="fw-bold fhir-navy-heading mb-1">4. Errors &amp; Must-Support</div>
+                    <div className="fhir-subtle-text">
+                      Sends bad inputs to verify clean FHIR errors and required field coverage.
+                    </div>
+                  </div>
+                </Col>
+              </Row>
+            </div>
+
             <details className="fhir-details-toggle mt-3">
               <summary>
                 <span>
-                  Other Core Mandates TL;DR (HTI-4, HTI-5, 42 CFR Part 2, TEFCA, PACIO &amp; USCDI)
+                  Other Rules Cheat Sheet (HTI-4, HTI-5, Part 2 Privacy, TEFCA, PACIO &amp; US Core)
                 </span>
               </summary>
               <div className="fhir-details-body">
                 <div className="fhir-tldr-grid">
                   <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">Certification &amp; eRx (HTI-4 / HTI-5)</div>
+                    <div className="fhir-tldr-col-title">EHR Rules (HTI-4 &amp; HTI-5)</div>
                     <ul className="fhir-tldr-list">
                       <li>
-                        <strong>HTI-4:</strong> Add in-EHR RTPB co-pay checks, NCPDP SCRIPT
-                        v2023011 &amp; electronic Prior Auth.
+                        <strong>HTI-4:</strong> Show real-time Rx co-pays &amp; electronic Prior Auth
+                        inside the EHR.
                       </li>
                       <li>
-                        <strong>HTI-5:</strong> Drop 14 legacy criteria (Dec 28, 2026); keep all
-                        39 FHIR R4 APIs &amp; Info Blocking.
+                        <strong>HTI-5:</strong> Drops 14 legacy checkboxes (Dec 28, 2026); keeps all
+                        39 FHIR R4 APIs.
                       </li>
                     </ul>
                     <div className="d-flex flex-wrap gap-1 mt-2">
@@ -322,15 +370,15 @@ const FhirRadar = () => {
                   </div>
 
                   <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">Privacy &amp; BH (Part 2 / USCDI+ BH)</div>
+                    <div className="fhir-tldr-col-title">Privacy &amp; Mental Health</div>
                     <ul className="fhir-tldr-list">
                       <li>
-                        <strong>42 CFR Part 2:</strong> Enforce single TPO Consent, DS4P tags
-                        &amp; SUD counseling-note separation.
+                        <strong>42 CFR Part 2:</strong> One broad SUD consent form + security tags on
+                        sensitive notes.
                       </li>
                       <li>
-                        <strong>USCDI+ BH:</strong> Map PHQ-9/GAD-7/AUDIT-C &amp; crisis plans to
-                        computable FHIR profiles.
+                        <strong>USCDI+ BH:</strong> Standard FHIR fields for depression (PHQ-9) &amp;
+                        crisis plans.
                       </li>
                     </ul>
                     <div className="d-flex flex-wrap gap-1 mt-2">
@@ -354,15 +402,15 @@ const FhirRadar = () => {
                   </div>
 
                   <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">Network &amp; PAC (TEFCA / PACIO / US Core)</div>
+                    <div className="fhir-tldr-col-title">Networks &amp; Post-Acute</div>
                     <ul className="fhir-tldr-list">
                       <li>
-                        <strong>TEFCA:</strong> Shift from C-CDA dumps to UDAP + RCE Facilitated
-                        FHIR queries across QHINs.
+                        <strong>TEFCA:</strong> Moves national exchange from whole-chart dumps to
+                        direct FHIR queries.
                       </li>
                       <li>
-                        <strong>PACIO / US Core:</strong> Standardize SNF Transitions of Care,
-                        PFE/ADI &amp; USCDI v4–v5 SDOH + SMART v2.
+                        <strong>PACIO / US Core:</strong> Nursing-home handoffs, SDOH &amp; yearly
+                        FHIR baseline updates.
                       </li>
                     </ul>
                     <div className="d-flex flex-wrap gap-1 mt-2">
@@ -514,11 +562,21 @@ const FhirRadar = () => {
                         </Badge>
                       </div>
 
-                      {/* Layer 2: Title + 1-line Summary */}
+                      {/* Layer 2: Title + What/Who + Inferno Suite */}
                       <h3 className="h5 fw-bold fhir-navy-heading mb-1">{req.title}</h3>
-                      <p className="fhir-tile-tweet mb-3">
-                        {req.tweet_summary || req.executive_summary}
+                      <p className="fhir-tile-tweet mb-2">
+                        {req.dummy_guide?.what || req.tweet_summary || req.executive_summary}
                       </p>
+                      {req.dummy_guide?.who && (
+                        <div className="small fhir-subtle-text mb-1">
+                          <strong>Who:</strong> {req.dummy_guide.who}
+                        </div>
+                      )}
+                      {req.testability?.inferno_suite && (
+                        <div className="small mb-3" style={{ color: '#006b5e' }} data-snapshot-mask>
+                          <strong>Test Suite:</strong> {req.testability.inferno_suite}
+                        </div>
+                      )}
                     </div>
 
                     {/* Layer 3: Next Milestone + Inspect CTA */}
