@@ -233,6 +233,39 @@ const FhirRadarDetail = () => {
                 )}
               </div>
 
+              {req.dummy_guide?.netsmart_readiness && (
+                <div className="mb-3">
+                  <div className="fhir-tldr-col-title mb-2">
+                    6. Netsmart Readiness: Available Today vs. Needed for Compliance
+                  </div>
+                  <Row className="g-2">
+                    <Col xs={12} md={6}>
+                      <div className="p-3 bg-light border rounded-3 h-100 small">
+                        <div className="fw-bold fhir-navy-heading mb-1">
+                          Available Today (Public Baseline)
+                        </div>
+                        <div className="text-dark">
+                          {req.dummy_guide.netsmart_readiness.available_today}
+                        </div>
+                      </div>
+                    </Col>
+                    <Col xs={12} md={6}>
+                      <div
+                        className="p-3 border rounded-3 h-100 small"
+                        style={{ backgroundColor: '#f0fdf4', borderColor: '#bbf7d0' }}
+                      >
+                        <div className="fw-bold mb-1" style={{ color: '#065f46' }}>
+                          Needed for Compliance
+                        </div>
+                        <div className="text-dark">
+                          {req.dummy_guide.netsmart_readiness.needed_for_compliance}
+                        </div>
+                      </div>
+                    </Col>
+                  </Row>
+                </div>
+              )}
+
               {req.workflow_diagram && (
                 <div className="mb-3">
                   <FhirWorkflowDiagram
