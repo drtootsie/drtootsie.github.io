@@ -95,6 +95,10 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <section>
     <h2> The Plain-English Breakdown & Inferno Test Checklist
     [link] [MASKED] -> [MASKED]
+[input:checkbox]
+[input:checkbox]
+[input:checkbox]
+[input:checkbox]
     <h3> End-to-End Electronic Prior Auth Workflow (Da Vinci CRD → DTR → PAS)
     [button] Mermaid Source
     [button] Copy Mermaid
@@ -152,6 +156,10 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <section>
     <h2> The Plain-English Breakdown & Inferno Test Checklist
     [link] [MASKED] -> [MASKED]
+[input:checkbox]
+[input:checkbox]
+[input:checkbox]
+[input:checkbox]
     <h3> TEFCA Facilitated FHIR Architecture (UDAP Trust + RCE Directory + QHIN Routing)
     [button] Mermaid Source
     [button] Copy Mermaid
@@ -218,9 +226,19 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [col] National Exchange & Post-Acute TEFCA, PACIO
     <h2> How the Government&#x27;s Robot Tester Grades Your API
     [link] Inferno Portal ↗ -> https://inferno.healthit.gov/
+    <h2> Day-in-the-Life Playbook: Pick Your Product Area
+    [button] Behavioral Health PM (myAvatar / myEvolv)
+    [button] Post-Acute PM (myUnity / TheraOffice)
+    [button] Platform & Exchange PM (CareConnect / QHIN)
 [input:search] e.g., member match, Inferno, Netsmart, Prior Auth, ASCMI, $submit, 360X...
 [select:select]
     [button] Reset Filters
+    [button] All Products
+    [button] myAvatar
+    [button] myEvolv
+    [button] myUnity
+    [button] CareConnect
+    [button] TheraOffice
     [button] All
     [button] Behavioral Health & SUD
     [button] Post-Acute & LTPAC
@@ -228,16 +246,16 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
     [button] Payer & Prior Auth
     [button] Human Services & SDOH
     <h2> Tracked FHIR & Interoperability Regulations (<NUM>)
-    [link] CMS-<NUM>-F • CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Health plans must launch <NUM> standardized FHIR APIs (Patient Access, Provider Access, Payer-to-Payer, and Prior Auth) and hit <NUM>-hour urgent / <NUM>-day standard approval SLAs. Who: Medicare Advantage, Medicaid, CHIP, ACA Exchange health plans, and EHR vendors. [MASKED] <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons Inspect → -> /projects/fhir-radar/cms-0057-f
-    [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Removes <NUM> outdated EHR certification checkboxes while keeping all <NUM> core FHIR R4 APIs and Information Blocking rules mandatory. Who: Certified EHR vendors, health IT developers, and hospital compliance teams. [MASKED] <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) Inspect → -> /projects/fhir-radar/hti-5-final
-    [link] <NUM> CFR Part <NUM> • OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns federal Substance Use Disorder (SUD) privacy rules with HIPAA—allowing one broad patient consent for treatment/billing while locking down counseling notes. Who: Addiction treatment (SUD) clinics, behavioral health providers, payers, and HIEs. [MASKED] <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date Inspect → -> /projects/fhir-radar/part-2-hipaa-2026
-    [link] BHIN <NUM>-<NUM> • CA DHCS [MASKED] CA DHCS BHIN <NUM>-<NUM>: Behavioral Health FHIR APIs & Prior Auth (Supersedes <NUM>-<NUM>) California Behavioral Health Plans must launch open FHIR R4 APIs (Patient, Provider, Directory, Payer-to-Payer, and Prior Auth) and hit 72h/<METRIC> approval SLAs. Who: California County Mental Health Plans (MHPs), DMC-ODS plans, and their EHR/clearinghouse partners. [MASKED] <DATE> USCDI v3 transition, 72h urgent / <METRIC> standard Prior Auth SLAs & explicit PA denial reasons Inspect → -> /projects/fhir-radar/bhin-26-008
-    [link] BHIN <NUM>-<NUM> • CA DHCS / CalHHS DxF [MASKED] CA DHCS BHIN <NUM>-<NUM>: Real-Time ADT Alerts, DxF OPPs <NUM>/<NUM>/<NUM> & ASCMI Consent Mandates real-time hospital admit/discharge (ADT) alerts, monthly member roster syncs, and statewide ASCMI consent compliance under California DxF. Who: California behavioral health providers, county plans, and Qualified Health Information Organizations (QHIOs). [MASKED] Mar <NUM> BHIN <NUM>-<NUM> issued by CA DHCS (paired with Medi-Cal MCP APL <NUM>-<NUM>) under CalAIM & CalHHS DxF Inspect → -> /projects/fhir-radar/bhin-26-013
-    [link] TEFCA QTF / FHIR • ASTP/ONC / RCE [MASKED] TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution Shifts the national health network (TEFCA) from bulky whole-chart document dumps to fast, direct FHIR API queries across QHINs. Who: Health systems, HIEs, TEFCA QHINs, and nationwide patient/provider app networks. [MASKED] <NUM>–<NUM> QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs Inspect → -> /projects/fhir-radar/tefca-facilitated-fhir
-    [link] HL7 PACIO / IMPACT • HL7 / CMS [MASKED] HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI) Standardizes FHIR templates for nursing-home/home-health handoffs (Transitions of Care), functional status (PFE), and advance directives (ADI). Who: Post-acute care providers (SNFs, home health, rehab), hospital discharge teams, and post-acute EHRs. [MASKED] <NUM>–<NUM> HL7 PACIO Transitions of Care (ToC STU <NUM>), PFE STU <NUM> & ADI STU <NUM> published Inspect → -> /projects/fhir-radar/pacio-post-acute
-    [link] USCDI+ BH / BHIT • ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Defines standard federal FHIR fields for behavioral health—including depression (PHQ-<NUM>), anxiety (GAD-<NUM>), substance screens, and crisis safety plans. Who: Behavioral health EHRs, SAMHSA grantees, and state Medicaid/BH IT pilots. [MASKED] <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset Inspect → -> /projects/fhir-radar/uscdi-plus-bh
-    [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth Requires certified EHRs to show real-time prescription co-pays at prescribing time and support electronic Prior Auth for both meds and medical services. Who: Ambulatory EHR vendors, e-prescribing networks, pharmacies, and PBM/payer portals. [MASKED] <NUM> ASTP/ONC HTI-<NUM> Final Rule published (NCPDP SCRIPT <NUM>, RTPB v13 & ePA criteria) Inspect → -> /projects/fhir-radar/hti-4-epa
-    [link] US Core / USCDI v4–v5 • HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals The annual baseline upgrade to US healthcare FHIR APIs—adding social determinants (SDOH), patient goals, and stricter SMART v2 scopes. Who: All certified EHRs, CMS-regulated payer FHIR servers, and third-party health apps. [MASKED] <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Inspect → -> /projects/fhir-radar/us-core-uscdi
+    [link] CMS-<NUM>-F • CMS [MASKED] CMS Interoperability & Prior Authorization Final Rule (<NUM> Core FHIR APIs) Health plans must launch <NUM> standardized FHIR APIs (Patient Access, Provider Access, Payer-to-Payer, and Prior Auth) and hit <NUM>-hour urgent / <NUM>-day standard approval SLAs. Who: Medicare Advantage, Medicaid, CHIP, ACA Exchange health plans, and EHR vendors. CareConnect myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <DATE> Prior Auth Operational SLAs (72h urgent / <METRIC> standard) & explicit denial reasons Inspect → -> /projects/fhir-radar/cms-0057-f
+    [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: Certification Deregulation & Core FHIR Preservation Removes <NUM> outdated EHR certification checkboxes while keeping all <NUM> core FHIR R4 APIs and Information Blocking rules mandatory. Who: Certified EHR vendors, health IT developers, and hospital compliance teams. myAvatar myEvolv myUnity TheraOffice CareConnect [MASKED] [MASKED] <DATE> HTI-<NUM> Final Rule effective date (<NUM> legacy certification criteria officially retired) Inspect → -> /projects/fhir-radar/hti-5-final
+    [link] <NUM> CFR Part <NUM> • OCR / SAMHSA [MASKED] <NUM> CFR Part <NUM> Final Rule: HIPAA Alignment, Single TPO Consent & DS4P Aligns federal Substance Use Disorder (SUD) privacy rules with HIPAA—allowing one broad patient consent for treatment/billing while locking down counseling notes. Who: Addiction treatment (SUD) clinics, behavioral health providers, payers, and HIEs. myAvatar myEvolv CareConnect [MASKED] [MASKED] <DATE> HHS OCR / SAMHSA <NUM> CFR Part <NUM> Final Rule effective date Inspect → -> /projects/fhir-radar/part-2-hipaa-2026
+    [link] BHIN <NUM>-<NUM> • CA DHCS [MASKED] CA DHCS BHIN <NUM>-<NUM>: Behavioral Health FHIR APIs & Prior Auth (Supersedes <NUM>-<NUM>) California Behavioral Health Plans must launch open FHIR R4 APIs (Patient, Provider, Directory, Payer-to-Payer, and Prior Auth) and hit 72h/<METRIC> approval SLAs. Who: California County Mental Health Plans (MHPs), DMC-ODS plans, and their EHR/clearinghouse partners. myAvatar myEvolv CareConnect [MASKED] [MASKED] <DATE> USCDI v3 transition, 72h urgent / <METRIC> standard Prior Auth SLAs & explicit PA denial reasons Inspect → -> /projects/fhir-radar/bhin-26-008
+    [link] BHIN <NUM>-<NUM> • CA DHCS / CalHHS DxF [MASKED] CA DHCS BHIN <NUM>-<NUM>: Real-Time ADT Alerts, DxF OPPs <NUM>/<NUM>/<NUM> & ASCMI Consent Mandates real-time hospital admit/discharge (ADT) alerts, monthly member roster syncs, and statewide ASCMI consent compliance under California DxF. Who: California behavioral health providers, county plans, and Qualified Health Information Organizations (QHIOs). myAvatar myEvolv CareConnect [MASKED] [MASKED] Mar <NUM> BHIN <NUM>-<NUM> issued by CA DHCS (paired with Medi-Cal MCP APL <NUM>-<NUM>) under CalAIM & CalHHS DxF Inspect → -> /projects/fhir-radar/bhin-26-013
+    [link] TEFCA QTF / FHIR • ASTP/ONC / RCE [MASKED] TEFCA Facilitated FHIR & Cloud-Native QHIN Exchange Evolution Shifts the national health network (TEFCA) from bulky whole-chart document dumps to fast, direct FHIR API queries across QHINs. Who: Health systems, HIEs, TEFCA QHINs, and nationwide patient/provider app networks. CareConnect myAvatar myEvolv myUnity [MASKED] [MASKED] <NUM>–<NUM> QTF v2.x & Facilitated FHIR SOP v2 production rollout across designated QHINs Inspect → -> /projects/fhir-radar/tefca-facilitated-fhir
+    [link] HL7 PACIO / IMPACT • HL7 / CMS [MASKED] HL7 PACIO Post-Acute Care FHIR IGs (Transitions of Care, PFE & ADI) Standardizes FHIR templates for nursing-home/home-health handoffs (Transitions of Care), functional status (PFE), and advance directives (ADI). Who: Post-acute care providers (SNFs, home health, rehab), hospital discharge teams, and post-acute EHRs. myUnity CareConnect [MASKED] [MASKED] <NUM>–<NUM> HL7 PACIO Transitions of Care (ToC STU <NUM>), PFE STU <NUM> & ADI STU <NUM> published Inspect → -> /projects/fhir-radar/pacio-post-acute
+    [link] USCDI+ BH / BHIT • ASTP/ONC / SAMHSA [MASKED] ASTP/ONC & SAMHSA Behavioral Health IT (USCDI+ BH & FHIR BH Profiles) Defines standard federal FHIR fields for behavioral health—including depression (PHQ-<NUM>), anxiety (GAD-<NUM>), substance screens, and crisis safety plans. Who: Behavioral health EHRs, SAMHSA grantees, and state Medicaid/BH IT pilots. myAvatar myEvolv CareConnect [MASKED] [MASKED] <NUM>–<NUM> ASTP/ONC & SAMHSA Behavioral Health IT (BHIT) Initiative launches USCDI+ BH dataset Inspect → -> /projects/fhir-radar/uscdi-plus-bh
+    [link] ASTP/ONC HTI-<NUM> • ASTP/ONC [MASKED] HTI-<NUM> Final Rule: NCPDP SCRIPT <NUM>, RTPB & Electronic Prior Auth Requires certified EHRs to show real-time prescription co-pays at prescribing time and support electronic Prior Auth for both meds and medical services. Who: Ambulatory EHR vendors, e-prescribing networks, pharmacies, and PBM/payer portals. myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <NUM> ASTP/ONC HTI-<NUM> Final Rule published (NCPDP SCRIPT <NUM>, RTPB v13 & ePA criteria) Inspect → -> /projects/fhir-radar/hti-4-epa
+    [link] US Core / USCDI v4–v5 • HL7 / ASTP/ONC [MASKED] HL7 US Core (v7/v8) & USCDI v4/v5: SDOH, Functional Status & Goals The annual baseline upgrade to US healthcare FHIR APIs—adding social determinants (SDOH), patient goals, and stricter SMART v2 scopes. Who: All certified EHRs, CMS-regulated payer FHIR servers, and third-party health apps. CareConnect myAvatar myEvolv myUnity TheraOffice [MASKED] [MASKED] <DATE> USCDI v3 mandatory ONC certification floor across all certified FHIR R4 APIs Inspect → -> /projects/fhir-radar/us-core-uscdi
   </section>
   <section label="Strategic Positioning and Live Feeds">
     <h3> Cloud-Native QHIN + Facilitated FHIR Moat
@@ -986,7 +1004,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      10 min read
+                      11 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -3804,7 +3822,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Dec 13, 2026
                   </span>
                   <span class="text-muted small">
-                    10 min read
+                    11 min read
                   </span>
                 </div>
                 <h3 class="exec-card-title">
