@@ -40,7 +40,6 @@ const FhirRadar = () => {
 
   const requirements = radarData?.requirements || [];
   const personas = radarData?.personas || ['All'];
-  const summary = radarData?.summary_metrics || {};
   const pillars = radarData?.market_lens?.strategic_pillars || [];
   const trackedReleases = radarData?.tracked_releases || [];
   const frFeed = radarData?.federal_register_feed || [];
@@ -82,96 +81,34 @@ const FhirRadar = () => {
   return (
     <div className="fhir-radar-page">
       {/* ================================================================= */}
-      {/* EXECUTIVE PAGE HERO & KPI SUMMARY STRIP                           */}
+      {/* ARTICLE HERO: WHAT'S COMING & WHY IT MATTERS                      */}
       {/* ================================================================= */}
       <section className="exec-page-hero" aria-label="FHIR Regulatory Radar Overview">
         <div className="exec-container">
-          <div className="d-flex justify-content-between align-items-start flex-wrap gap-2">
-            <div>
-              <span className="exec-eyebrow">
-                Healthcare Interoperability &amp; Regulatory Intelligence
-              </span>
-              <h1 className="exec-page-title">FHIR &amp; Interop Regulatory Radar</h1>
-            </div>
-            <span
-              className="exec-hero-badge mb-0"
-              data-snapshot-mask
-              title="100% public authoritative Federal Register, ASTP/ONC, CMS, HL7 & Inferno feeds"
-            >
-              Synced {radarData.sync_date}
-            </span>
-          </div>
-
-          <p className="exec-page-lead">
-            Plain-English dummy guide to US healthcare data rules (FHIR) and what Inferno testing
-            actually checks.
+          <span className="exec-eyebrow">
+            Healthcare Interoperability &amp; Compliance Field Guide
+          </span>
+          <h1 className="exec-page-title">FHIR &amp; Interop Regulatory Radar</h1>
+          <p className="exec-page-lead mb-0">
+            A plain-English roadmap of what&apos;s coming in US healthcare APIs, what{' '}
+            <strong>Netsmart</strong> has today vs. what compliance requires, and what{' '}
+            <strong>Inferno testing</strong> actually checks.
           </p>
-
-          <div className="exec-metrics-grid">
-            <div className="exec-metric-card">
-              <div className="exec-metric-value" data-snapshot-mask>
-                {summary.total_requirements ?? requirements.length} Rules
-              </div>
-              <div className="exec-metric-label">Tracked Mandates</div>
-              <div className="small fhir-subtle-text mt-1">
-                CMS-0057-F, HTI-5, CA BHINs, Part 2 &amp; TEFCA
-              </div>
-            </div>
-
-            <div className="exec-metric-card" style={{ borderTopColor: '#a4262c' }}>
-              <div className="exec-metric-value" data-snapshot-mask>
-                {summary.imminent_45d ?? 0}
-              </div>
-              <div className="exec-metric-label" style={{ color: '#a4262c' }}>
-                Imminent &le;45d
-              </div>
-              <div className="small fhir-subtle-text mt-1">
-                HTI-5 (Dec 28) &amp; CMS / BHINs (Jan 1)
-              </div>
-            </div>
-
-            <div className="exec-metric-card" style={{ borderTopColor: '#006b5e' }}>
-              <div className="exec-metric-value" data-snapshot-mask>
-                {(summary.federal_register_signals ?? 0) + (summary.tracked_repos ?? 0)}
-              </div>
-              <div className="exec-metric-label" style={{ color: '#006b5e' }}>
-                Live Signals
-              </div>
-              <div className="small fhir-subtle-text mt-1" data-snapshot-mask>
-                {summary.federal_register_signals ?? 0} Federal Register &bull;{' '}
-                {summary.tracked_repos ?? 0} Inferno/HL7
-              </div>
-            </div>
-
-            <div className="exec-metric-card">
-              <div className="exec-metric-value" style={{ fontSize: '1.22rem' }}>
-                Post-Acute, BH &amp; QHIN
-              </div>
-              <div className="exec-metric-label">Market Focus Lens</div>
-              <div className="small fhir-subtle-text mt-1">
-                100% Public Authoritative Sources
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* ================================================================= */}
-      {/* DUMMY GUIDE: PLAIN-ENGLISH CHEAT SHEET & INFERNO TESTING 101      */}
+      {/* 1. HORIZON ROADMAP (NOW / NEXT / LATER)                           */}
       {/* ================================================================= */}
-      <section className="exec-section" aria-label="FHIR Dummy Guide and Inferno Testing Overview">
+      <section className="exec-section" aria-label="Regulatory Horizon Roadmap and Netsmart Readiness">
         <div className="exec-container">
           <div className="fhir-tldr-card mb-4">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
-                <span className="fhir-kicker-label">FHIR for Dummies &bull; Jan 1, 2027 Deadline</span>
-                <h2 className="h5 fw-bold fhir-navy-heading mb-1">
-                  The 30-Second Cheat Sheet: What Health Plans &amp; EHRs Must Build
+                <span className="fhir-kicker-label">1. What&apos;s Coming &bull; Horizon Roadmap</span>
+                <h2 className="h5 fw-bold fhir-navy-heading mb-0">
+                  Deadlines at a Glance (Now &rarr; Jan 2027 &rarr; 2027+)
                 </h2>
-                <p className="small fhir-subtle-text mb-0">
-                  <strong>FHIR</strong> is just a shared JSON format so hospitals, clinics, and
-                  insurance plans can swap records without faxes or portals.
-                </p>
               </div>
               <Button
                 type="button"
@@ -189,260 +126,234 @@ const FhirRadar = () => {
 
             <div className="fhir-tldr-grid">
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">1. Payer-to-Payer</div>
-                <p className="small text-dark mb-2">
-                  When you switch insurance, your new plan pulls your past 5 years of claims and
-                  records automatically (with your permission).
-                </p>
-                <div className="d-flex flex-wrap gap-1 mt-auto">
-                  <button
-                    type="button"
-                    className="fhir-tldr-action-btn"
-                    onClick={() => navigate('/projects/fhir-radar/cms-0057-f')}
-                  >
-                    <span>CMS-0057-F</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="fhir-tldr-action-btn"
-                    onClick={() => navigate('/projects/fhir-radar/bhin-26-013')}
-                  >
-                    <span>BHIN 26-013</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                </div>
+                <div className="fhir-tldr-col-title">Now (Active / Dec 2026)</div>
+                <ul className="fhir-tldr-list mb-0">
+                  <li>
+                    <strong>42 CFR Part 2:</strong> Active OCR enforcement for single SUD consent
+                    &amp; security tagging.
+                  </li>
+                  <li>
+                    <strong>HTI-5 (Dec 28, 2026):</strong> Drops 14 legacy checkboxes; keeps all 39
+                    FHIR R4 APIs.
+                  </li>
+                </ul>
               </div>
 
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">2. Provider Access</div>
-                <p className="small text-dark mb-2">
-                  Your doctor can pull your insurance claims, lab history, and active approvals
-                  directly into their EHR chart (unless you opt out).
-                </p>
-                <div className="d-flex flex-wrap gap-1 mt-auto">
-                  <button
-                    type="button"
-                    className="fhir-tldr-action-btn"
-                    onClick={() => navigate('/projects/fhir-radar/cms-0057-f')}
-                  >
-                    <span>CMS-0057-F</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="fhir-tldr-action-btn"
-                    onClick={() => navigate('/projects/fhir-radar/bhin-26-013')}
-                  >
-                    <span>BHIN 26-013</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                </div>
+                <div className="fhir-tldr-col-title">Next (Jan 1, 2027 Go-Live)</div>
+                <ul className="fhir-tldr-list mb-0">
+                  <li>
+                    <strong>CMS-0057-F &amp; BHIN 26-008:</strong> Payer-to-Payer, Provider Access
+                    &amp; Electronic Prior Auth (72h/7d SLAs).
+                  </li>
+                  <li>
+                    <strong>BHIN 26-013:</strong> Real-time ADT alerts, monthly rosters &amp; ASCMI
+                    consent.
+                  </li>
+                </ul>
               </div>
 
               <div className="fhir-tldr-col">
-                <div className="fhir-tldr-col-title">3. Electronic Prior Auth</div>
-                <p className="small text-dark mb-2">
-                  Replaces faxed approval forms with instant in-EHR checks and decisions within{' '}
-                  <strong>72h urgent / 7d standard</strong>.
-                </p>
-                <div className="d-flex flex-wrap gap-1 mt-auto">
-                  <button
-                    type="button"
-                    className="fhir-tldr-action-btn"
-                    onClick={() => navigate('/projects/fhir-radar/cms-0057-f')}
-                  >
-                    <span>CMS-0057-F</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="fhir-tldr-action-btn"
-                    onClick={() => navigate('/projects/fhir-radar/bhin-26-008')}
-                  >
-                    <span>BHIN 26-008</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                </div>
+                <div className="fhir-tldr-col-title">Later (2027+ Evolution)</div>
+                <ul className="fhir-tldr-list mb-0">
+                  <li>
+                    <strong>TEFCA Facilitated FHIR:</strong> Shifts from C-CDA dumps to direct
+                    UDAP FHIR queries.
+                  </li>
+                  <li>
+                    <strong>PACIO &amp; USCDI v4–v5:</strong> Post-acute SNF handoffs, SDOH &amp;
+                    behavioral health profiles.
+                  </li>
+                </ul>
               </div>
             </div>
+          </div>
 
-            <div className="mt-3 pt-3 border-top">
-              <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                <div>
-                  <span className="fhir-kicker-label" style={{ color: '#006b5e' }}>
-                    What Inferno Testing Entails
-                  </span>
-                  <h3 className="h6 fw-bold fhir-navy-heading mb-0">
-                    How the Government&apos;s Robot Tester Grades Your API
-                  </h3>
-                </div>
-                <a
-                  href="https://inferno.healthit.gov/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="fhir-tldr-action-btn text-decoration-none"
-                >
-                  <span>Inferno Portal</span>
-                  <span aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
-              <p className="small fhir-subtle-text mb-2">
-                <strong>Inferno</strong> (built by ASTP/ONC &amp; MITRE) is a free automated test
-                runner that pretends to be an EHR or patient app, fires real API calls at your
-                server, and fails you if anything is missing or insecure:
+          {/* ================================================================= */}
+          {/* 2. NETSMART READINESS: AVAILABLE TODAY VS. COMPLIANCE GAPS        */}
+          {/* ================================================================= */}
+          <div className="fhir-exec-panel mb-4" role="region" aria-label="Netsmart Compliance Readiness">
+            <div className="fhir-exec-panel-header">
+              2. Netsmart Readiness: What&apos;s Available Today vs. What Compliance Needs
+            </div>
+            <div className="fhir-exec-panel-body">
+              <p className="small fhir-subtle-text mb-3">
+                Based on public ONC CHPL certifications and Netsmart CareFabric / CareConnect
+                documentation—comparing live platform capabilities against 2026–2027 mandates.
               </p>
-              <Row className="g-2">
-                <Col xs={12} sm={6} lg={3}>
-                  <div className="p-2 bg-light border rounded-3 h-100 small">
-                    <div className="fw-bold fhir-navy-heading mb-1">1. Login &amp; Locks</div>
-                    <div className="fhir-subtle-text">
-                      Tests SMART on FHIR / OAuth 2.0 tokens so apps only see permitted data.
-                    </div>
-                  </div>
-                </Col>
-                <Col xs={12} sm={6} lg={3}>
-                  <div className="p-2 bg-light border rounded-3 h-100 small">
-                    <div className="fw-bold fhir-navy-heading mb-1">2. JSON Data Shape</div>
-                    <div className="fhir-subtle-text">
-                      Checks Patient, Condition, Claim &amp; Observation fields against US Core.
-                    </div>
-                  </div>
-                </Col>
-                <Col xs={12} sm={6} lg={3}>
-                  <div className="p-2 bg-light border rounded-3 h-100 small">
-                    <div className="fw-bold fhir-navy-heading mb-1">3. Live Workflows</div>
-                    <div className="fhir-subtle-text">
-                      Runs end-to-end Prior Auth <code>$submit</code>, CDS Hooks &amp; Bulk{' '}
-                      <code>$export</code>.
-                    </div>
-                  </div>
-                </Col>
-                <Col xs={12} sm={6} lg={3}>
-                  <div className="p-2 bg-light border rounded-3 h-100 small">
-                    <div className="fw-bold fhir-navy-heading mb-1">4. Errors &amp; Must-Support</div>
-                    <div className="fhir-subtle-text">
-                      Sends bad inputs to verify clean FHIR errors and required field coverage.
-                    </div>
-                  </div>
-                </Col>
-              </Row>
+              <div
+                className="table-responsive"
+                tabIndex={0}
+                role="region"
+                aria-label="Netsmart available capabilities versus compliance requirements"
+              >
+                <table className="table table-bordered table-hover table-sm mb-0 fhir-comparison-table">
+                  <thead className="table-light">
+                    <tr>
+                      <th scope="col" style={{ width: '22%' }}>
+                        Compliance Area
+                      </th>
+                      <th scope="col" style={{ width: '38%' }}>
+                        Available Today (Public Baseline)
+                      </th>
+                      <th scope="col" style={{ width: '40%' }}>
+                        Needed for Compliance &amp; Testing
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" className="bg-light text-dark">
+                        Base FHIR &amp; ONC Cert
+                        <div className="small fw-normal fhir-subtle-text">HTI-5, US Core</div>
+                      </th>
+                      <td>
+                        ONC-certified <strong>myAvatar, myEvolv, myUnity &amp; TheraOffice</strong>{' '}
+                        with CareConnect FHIR R4 APIs (Patient, Practitioner, Bulk{' '}
+                        <code>$export</code>, US Core v6.1.0+, SMART on FHIR).
+                      </td>
+                      <td className="fhir-comparison-highlight">
+                        Upgrade to <strong>US Core v7/v8</strong> (USCDI v4/v5 SDOH &amp; goals),
+                        tighten to <strong>SMART v2</strong> granular scopes, and re-verify in{' '}
+                        <strong>Inferno Core</strong>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="bg-light text-dark">
+                        Electronic Prior Auth
+                        <div className="small fw-normal fhir-subtle-text">
+                          CMS-0057-F, BHIN 26-008, HTI-4
+                        </div>
+                      </th>
+                      <td>
+                        Closed-loop referral workflows (<strong>360X</strong>, CareConnect
+                        Inbox/Referral Manager) and NCPDP e-prescribing.
+                      </td>
+                      <td className="fhir-comparison-highlight">
+                        In-EHR <strong>CDS Hooks (CRD)</strong>, adaptive <strong>DTR</strong>{' '}
+                        questionnaires, <strong>Da Vinci PAS</strong> <code>$submit</code> (72h/7d
+                        SLAs), RTPB + SCRIPT v2023011, and pass <strong>Inferno PAS Test Kit</strong>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="bg-light text-dark">
+                        CA Behavioral Health &amp; Payer APIs
+                        <div className="small fw-normal fhir-subtle-text">
+                          BHIN 26-008, BHIN 26-013
+                        </div>
+                      </th>
+                      <td>
+                        CareConnect Payer/Directory (<strong>PDex Plan-Net</strong>) endpoints and
+                        real-time ADT / HIE event routing.
+                      </td>
+                      <td className="fhir-comparison-highlight">
+                        5-year Payer-to-Payer Bulk FHIR, <strong>CARIN Blue Button</strong> claims
+                        APIs, automated monthly BHP attribution rosters, and <strong>ASCMI</strong>{' '}
+                        consent gating by Jan 1, 2027.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="bg-light text-dark">
+                        SUD Privacy &amp; BH Data
+                        <div className="small fw-normal fhir-subtle-text">
+                          42 CFR Part 2, USCDI+ BH
+                        </div>
+                      </th>
+                      <td>
+                        Specialty behavioral health &amp; SUD workflows in myAvatar/myEvolv with
+                        role-based access controls.
+                      </td>
+                      <td className="fhir-comparison-highlight">
+                        Single broad TPO <code>Consent</code> enforcement, <strong>DS4P</strong>{' '}
+                        security tags (<code>ETH</code>, <code>42CFRPart2</code>), SUD counseling
+                        note isolation, and structured PHQ-9/GAD-7/crisis-plan profiles.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="bg-light text-dark">
+                        National Exchange &amp; Post-Acute
+                        <div className="small fw-normal fhir-subtle-text">TEFCA, PACIO</div>
+                      </th>
+                      <td>
+                        Official <strong>TEFCA QHIN</strong> designation, founding{' '}
+                        <strong>Carequality</strong> member, and <strong>myUnity</strong>{' '}
+                        post-acute footprint.
+                      </td>
+                      <td className="fhir-comparison-highlight">
+                        Shift from C-CDA dumps to <strong>TEFCA Facilitated FHIR</strong> (UDAP
+                        dynamic registration + PurposeOfUse) and <strong>HL7 PACIO</strong>{' '}
+                        Transitions of Care / PFE / ADI bundles.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+          </div>
 
-            <details className="fhir-details-toggle mt-3">
-              <summary>
-                <span>
-                  Other Rules Cheat Sheet (HTI-4, HTI-5, Part 2 Privacy, TEFCA, PACIO &amp; US Core)
+          {/* ================================================================= */}
+          {/* 3. WHAT INFERNO TESTING ENTAILS                                   */}
+          {/* ================================================================= */}
+          <div className="fhir-tldr-card mb-4">
+            <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <div>
+                <span className="fhir-kicker-label" style={{ color: '#006b5e' }}>
+                  3. What Inferno Testing Entails
                 </span>
-              </summary>
-              <div className="fhir-details-body">
-                <div className="fhir-tldr-grid">
-                  <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">EHR Rules (HTI-4 &amp; HTI-5)</div>
-                    <ul className="fhir-tldr-list">
-                      <li>
-                        <strong>HTI-4:</strong> Show real-time Rx co-pays &amp; electronic Prior Auth
-                        inside the EHR.
-                      </li>
-                      <li>
-                        <strong>HTI-5:</strong> Drops 14 legacy checkboxes (Dec 28, 2026); keeps all
-                        39 FHIR R4 APIs.
-                      </li>
-                    </ul>
-                    <div className="d-flex flex-wrap gap-1 mt-2">
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/hti-4-epa')}
-                      >
-                        <span>HTI-4</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/hti-5-final')}
-                      >
-                        <span>HTI-5</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">Privacy &amp; Mental Health</div>
-                    <ul className="fhir-tldr-list">
-                      <li>
-                        <strong>42 CFR Part 2:</strong> One broad SUD consent form + security tags on
-                        sensitive notes.
-                      </li>
-                      <li>
-                        <strong>USCDI+ BH:</strong> Standard FHIR fields for depression (PHQ-9) &amp;
-                        crisis plans.
-                      </li>
-                    </ul>
-                    <div className="d-flex flex-wrap gap-1 mt-2">
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/part-2-hipaa-2026')}
-                      >
-                        <span>Part 2</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/uscdi-plus-bh')}
-                      >
-                        <span>USCDI+ BH</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="fhir-tldr-col">
-                    <div className="fhir-tldr-col-title">Networks &amp; Post-Acute</div>
-                    <ul className="fhir-tldr-list">
-                      <li>
-                        <strong>TEFCA:</strong> Moves national exchange from whole-chart dumps to
-                        direct FHIR queries.
-                      </li>
-                      <li>
-                        <strong>PACIO / US Core:</strong> Nursing-home handoffs, SDOH &amp; yearly
-                        FHIR baseline updates.
-                      </li>
-                    </ul>
-                    <div className="d-flex flex-wrap gap-1 mt-2">
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/tefca-facilitated-fhir')}
-                      >
-                        <span>TEFCA</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/pacio-post-acute')}
-                      >
-                        <span>PACIO</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="fhir-tldr-action-btn"
-                        onClick={() => navigate('/projects/fhir-radar/us-core-uscdi')}
-                      >
-                        <span>US Core</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </button>
-                    </div>
+                <h2 className="h5 fw-bold fhir-navy-heading mb-0">
+                  How the Government&apos;s Robot Tester Grades Your API
+                </h2>
+              </div>
+              <a
+                href="https://inferno.healthit.gov/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fhir-tldr-action-btn text-decoration-none"
+              >
+                <span>Inferno Portal</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+            <p className="small fhir-subtle-text mb-3">
+              <strong>Inferno</strong> (built by ASTP/ONC &amp; MITRE) is a free automated test
+              runner that pretends to be an EHR or patient app, fires real API calls at your server,
+              and fails you if anything is missing or insecure:
+            </p>
+            <Row className="g-2">
+              <Col xs={12} sm={6} lg={3}>
+                <div className="p-2 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">1. Login &amp; Locks</div>
+                  <div className="fhir-subtle-text">
+                    Tests SMART on FHIR / OAuth 2.0 tokens so apps only see permitted data.
                   </div>
                 </div>
-              </div>
-            </details>
+              </Col>
+              <Col xs={12} sm={6} lg={3}>
+                <div className="p-2 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">2. JSON Data Shape</div>
+                  <div className="fhir-subtle-text">
+                    Checks Patient, Condition, Claim &amp; Observation fields against US Core.
+                  </div>
+                </div>
+              </Col>
+              <Col xs={12} sm={6} lg={3}>
+                <div className="p-2 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">3. Live Workflows</div>
+                  <div className="fhir-subtle-text">
+                    Runs end-to-end Prior Auth <code>$submit</code>, CDS Hooks &amp; Bulk{' '}
+                    <code>$export</code>.
+                  </div>
+                </div>
+              </Col>
+              <Col xs={12} sm={6} lg={3}>
+                <div className="p-2 bg-light border rounded-3 h-100 small">
+                  <div className="fw-bold fhir-navy-heading mb-1">4. Errors &amp; Must-Support</div>
+                  <div className="fhir-subtle-text">
+                    Sends bad inputs to verify clean FHIR errors and required field coverage.
+                  </div>
+                </div>
+              </Col>
+            </Row>
           </div>
 
           {/* ================================================================= */}

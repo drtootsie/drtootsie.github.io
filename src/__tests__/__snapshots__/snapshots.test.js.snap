@@ -205,24 +205,19 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
   <section label="FHIR Regulatory Radar Overview">
     <h1> FHIR & Interop Regulatory Radar
   </section>
-  <section label="FHIR Dummy Guide and Inferno Testing Overview">
-    <h2> The <NUM>-Second Cheat Sheet: What Health Plans & EHRs Must Build
+  <section label="Regulatory Horizon Roadmap and Netsmart Readiness">
+    <h2> Deadlines at a Glance (Now → Jan <NUM> → <NUM>+)
     [button] Filter to <NUM> Imminent Rules
-    [button] CMS-<NUM>-F →
-    [button] BHIN <NUM>-<NUM> →
-    [button] CMS-<NUM>-F →
-    [button] BHIN <NUM>-<NUM> →
-    [button] CMS-<NUM>-F →
-    [button] BHIN <NUM>-<NUM> →
-    <h3> How the Government&#x27;s Robot Tester Grades Your API
+    [col] Compliance Area
+    [col] Available Today (Public Baseline)
+    [col] Needed for Compliance & Testing
+    [col] Base FHIR & ONC Cert HTI-<NUM>, US Core
+    [col] Electronic Prior Auth CMS-<NUM>-F, BHIN <NUM>-<NUM>, HTI-<NUM>
+    [col] CA Behavioral Health & Payer APIs BHIN <NUM>-<NUM>, BHIN <NUM>-<NUM>
+    [col] SUD Privacy & BH Data <NUM> CFR Part <NUM>, USCDI+ BH
+    [col] National Exchange & Post-Acute TEFCA, PACIO
+    <h2> How the Government&#x27;s Robot Tester Grades Your API
     [link] Inferno Portal ↗ -> https://inferno.healthit.gov/
-    [button] HTI-<NUM> →
-    [button] HTI-<NUM> →
-    [button] Part <NUM> →
-    [button] USCDI+ BH →
-    [button] TEFCA →
-    [button] PACIO →
-    [button] US Core →
 [input:search] e.g., Prior Auth, BHIN, ASCMI, CDS Hooks, Facilitated FHIR, XDR, Consent...
 [select:select]
     [button] Reset Filters
