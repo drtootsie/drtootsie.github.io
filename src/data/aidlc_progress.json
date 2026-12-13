@@ -1,10 +1,10 @@
 {
   "generated_date": "2026-12-13",
   "summary": {
-    "total_games": 5,
+    "total_games": 7,
     "total_features_shipped": 9,
-    "total_features_queued": 69,
-    "total_open_issues": 63,
+    "total_features_queued": 81,
+    "total_open_issues": 110,
     "total_closed_issues": 4
   },
   "apps": [
@@ -155,9 +155,81 @@
           "stage": "idea",
           "created_date": "2026-12-13",
           "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "5v5 Mode (Top, Jungle, Mid, Bot Carry & Support)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Game Feel, Audio/SFX & Balance Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "[Bolt] 5v5 Step 1: Spawn 5v5 Teams & Bot Support Role",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "[Bolt] 5v5 Step 2: Dedicated AI Jungler Pathing",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "[Bolt] 5v5 Step 3: 5v5 Scoreboard & Minimap Scaling",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "[Bolt] Tuning: Title Screen, Pause Menu & Rematch Flow",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "[Bolt] Tuning: Combat Hit-Flash, Screen Shake & Controller Deadzone",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
         }
       ],
-      "open_issues_count": 4,
+      "open_issues_count": 13,
       "closed_issues_count": 0,
       "changelog": [
         {
@@ -231,7 +303,13 @@
           "summary": "Initial 3-lane MOBA with 6 champions and SDL2 CI"
         }
       ],
-      "ai_dlc_units": [],
+      "ai_dlc_units": [
+        {
+          "slug": "incrementally-add-lol-and-dota-2-moba-me",
+          "title": "Incrementally Add Lol And Dota 2 Moba Me",
+          "phase": "Inception"
+        }
+      ],
       "builds": {
         "status": "success",
         "date": "2026-12-13",
@@ -266,9 +344,9 @@
     {
       "slug": "blitz-roguelite",
       "name": "Blitz Roguelite",
-      "genre": "Sports Arcade Roguelite",
-      "inspiration": "Tape to Tape \u00d7 NFL Blitz / Street / NBA Jam / Strikers",
-      "tagline": "Multi-sport arcade roguelite with draftable relics, turbo meters, and couch co-op.",
+      "genre": "Arcade Football Roguelite",
+      "inspiration": "Tape to Tape \u00d7 NFL Blitz / NFL Street",
+      "tagline": "5v5 no-penalty arcade football roguelite with draftable relics, turbo meters, and couch co-op.",
       "accent": "#B45309",
       "repo": "drtootsie/blitz-roguelite",
       "repo_url": "https://github.com/drtootsie/blitz-roguelite",
@@ -327,31 +405,6 @@
             "category": "Football Mode (NFL Blitz / NFL Street)"
           },
           {
-            "title": "2v2 / 3v3 Half-Court & Full-Court Jam",
-            "detail": "High-flying baseline dunks, alley-oops, and shatterable glass backboards.",
-            "category": "Basketball Mode (NBA Jam)"
-          },
-          {
-            "title": "\"He's On Fire!\" 3-Streak Multiplier",
-            "detail": "3 consecutive buckets ignite the player with infinite turbo and 100% contested shots.",
-            "category": "Basketball Mode (NBA Jam)"
-          },
-          {
-            "title": "Shove, Steal & Goaltending Chaos",
-            "detail": "Penalty-free shoves, mid-air blocks, and 24-second arcade shot clock.",
-            "category": "Basketball Mode (NBA Jam)"
-          },
-          {
-            "title": "3v3 Electrified Cage Pitch",
-            "detail": "Ricochet walls, charged Mega-Strikes (multi-ball super shots), and slide tackles.",
-            "category": "Soccer Mode (Arcade Strikers)"
-          },
-          {
-            "title": "On-Pitch Power-Up Crates",
-            "detail": "Shells/shockwaves, speed boosts, giant keeper gloves, and freeze traps.",
-            "category": "Soccer Mode (Arcade Strikers)"
-          },
-          {
             "title": "2\u20134 Player Local Couch Co-Op / Versus",
             "detail": "Multi-controller SDL_GameController support for Xbox One Dev Mode.",
             "category": "Audio, Polish & Local Co-Op"
@@ -362,9 +415,9 @@
             "category": "Audio, Polish & Local Co-Op"
           }
         ],
-        "total": 17,
+        "total": 12,
         "shipped_count": 0,
-        "queued_count": 17,
+        "queued_count": 12,
         "completion_pct": 0
       },
       "issues": [
@@ -505,6 +558,62 @@
           "closed_date": null
         },
         {
+          "number": 19,
+          "title": "Core Playable Loop, Physics & Controller Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 20,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 21,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 22,
+          "title": "[Bolt] Step 1: 5v5 Gridiron Field, Yard Lines & Endzones",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 23,
+          "title": "[Bolt] Step 2: QB Snap, Pass Targeting & Receiver Catching",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 24,
+          "title": "[Bolt] Step 3: Turbo, Dive Tackle & Late-Hit Knockback",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 25,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Tournament Bracket, Relic Draft & 3-Sport Arcade Modes",
           "state": "CLOSED",
@@ -513,9 +622,14 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 17,
+      "open_issues_count": 24,
       "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Focus blitz-roguelite roadmap on football"
+        },
         {
           "date": "2026-12-13",
           "change_type": "Fixed",
@@ -564,6 +678,153 @@
       ],
       "ai_dlc_units": [],
       "builds": {
+        "status": "in_progress",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "in_progress",
+            "conclusion": "in_progress"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jam-roguelite",
+      "name": "Jam Roguelite",
+      "genre": "Arcade Basketball Roguelite",
+      "inspiration": "Tape to Tape \u00d7 NBA Jam",
+      "tagline": "2v2/3v3 high-flying basketball roguelite with On-Fire streaks, shatterable backboards, and relics.",
+      "accent": "#C2410C",
+      "repo": "drtootsie/jam-roguelite",
+      "repo_url": "https://github.com/drtootsie/jam-roguelite",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [],
+        "queued": [
+          {
+            "title": "Hardwood Court & Hoop Geometry",
+            "detail": "Half-court / full-court bounds, 3-point arc, rim/backboard physics.",
+            "category": "Core 2v2 / 3v3 Arcade Basketball"
+          },
+          {
+            "title": "Dribble, Pass, Turbo & Shove",
+            "detail": "Responsive Left Stick movement, A pass/steal, B shove/block, RB turbo.",
+            "category": "Core 2v2 / 3v3 Arcade Basketball"
+          },
+          {
+            "title": "Dunks, Alley-Oops & Shot Timing",
+            "detail": "High-flying baseline dunks, mid-air alley-oops, and shatterable glass backboards.",
+            "category": "Core 2v2 / 3v3 Arcade Basketball"
+          },
+          {
+            "title": "\"He's On Fire!\" 3-Streak Multiplier",
+            "detail": "3 consecutive buckets ignite the player with infinite turbo and boosted contested shots.",
+            "category": "Core 2v2 / 3v3 Arcade Basketball"
+          },
+          {
+            "title": "24-Second Shot Clock & Goaltending Chaos",
+            "detail": "Penalty-free shoves, mid-air blocks, and buzzer-beater slow-mo.",
+            "category": "Core 2v2 / 3v3 Arcade Basketball"
+          },
+          {
+            "title": "Captain & Archetype Draft",
+            "detail": "Pick Skywalker (Dunker), Deadeye (3PT), Lockdown (Defender), or Floor General (Playmaker).",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "4-Round Tournament Bracket",
+            "detail": "Knockout bracket leading to Boss Squad (Monstar Five).",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Between-Match Relic Draft (1-of-3)",
+            "detail": "Permanent On Fire, Double Rim Magnet, Turbo Shove, 4-Point Line, Glass Shatter Stun.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Locker Room Meta-Shop & Persistent Achievements (SDL_GetPrefPath)",
+            "detail": "Unlockable captains, courts, and toast popups.",
+            "category": "Roguelite Run & Meta-Progression"
+          }
+        ],
+        "total": 9,
+        "shipped_count": 0,
+        "queued_count": 9,
+        "completion_pct": 0
+      },
+      "issues": [
+        {
+          "number": 1,
+          "title": "[Bolt] Step 1: Hardwood Court, 3PT Arc & Hoop Physics",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 2,
+          "title": "[Bolt] Step 2: 2v2 Dribble, Pass, Shot Timing & Dunk",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "[Bolt] Step 3: He's On Fire 3-Streak & Backboard Shatter",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        }
+      ],
+      "open_issues_count": 5,
+      "closed_issues_count": 0,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Initial C++20/SDL2 scaffold with UWP & CI"
+        }
+      ],
+      "ai_dlc_units": [],
+      "builds": {
         "status": "success",
         "date": "2026-12-13",
         "targets": [
@@ -582,6 +843,148 @@
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "strikers-roguelite",
+      "name": "Strikers Roguelite",
+      "genre": "Arcade Soccer Roguelite",
+      "inspiration": "Tape to Tape \u00d7 Mario Strikers",
+      "tagline": "3v3 electrified cage soccer roguelite with ricochet walls, Mega-Strikes, and power-up crates.",
+      "accent": "#047857",
+      "repo": "drtootsie/strikers-roguelite",
+      "repo_url": "https://github.com/drtootsie/strikers-roguelite",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [],
+        "queued": [
+          {
+            "title": "Electrified Cage Pitch & Goals",
+            "detail": "Ricochet walls, penalty-free wall slams (electric shock stun), and AI Goalie dive/clear logic.",
+            "category": "Core 3v3 Electrified Cage Soccer"
+          },
+          {
+            "title": "Pass, Lob, Slide Tackle & Turbo",
+            "detail": "Left Stick movement, A pass/switch, B slide tackle/body check, X charged shot, RB turbo.",
+            "category": "Core 3v3 Electrified Cage Soccer"
+          },
+          {
+            "title": "Charged Mega-Strikes",
+            "detail": "Hold shoot for multi-ball super shots that knock the goalie back.",
+            "category": "Core 3v3 Electrified Cage Soccer"
+          },
+          {
+            "title": "On-Pitch Power-Up Crates",
+            "detail": "Freeze Field, Speed Boots, Shockwave, Giant Ball.",
+            "category": "Core 3v3 Electrified Cage Soccer"
+          },
+          {
+            "title": "Captain & Squad Draft",
+            "detail": "Pick Striker, Enforcer, Playmaker, or Speedster with unique Hyper Strikes.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "4-Round Tournament Bracket",
+            "detail": "Knockout bracket leading to Boss Squad (Iron Strikers).",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Between-Match Relic Draft (1-of-3)",
+            "detail": "Bumper Walls, Magnetic Ball, Giant Goalposts, Teleport Pass, Chain Lightning Tackles.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Locker Room Meta-Shop & Persistent Achievements (SDL_GetPrefPath)",
+            "detail": "Unlockable captains, pitches, and toast popups.",
+            "category": "Roguelite Run & Meta-Progression"
+          }
+        ],
+        "total": 8,
+        "shipped_count": 0,
+        "queued_count": 8,
+        "completion_pct": 0
+      },
+      "issues": [
+        {
+          "number": 1,
+          "title": "[Bolt] Step 1: 3v3 Electrified Cage Pitch & Ricochet Walls",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 2,
+          "title": "[Bolt] Step 2: Pass, Charged Mega-Strike & AI Goalie",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "[Bolt] Step 3: Slide Tackle & On-Pitch Power-Up Crates",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        }
+      ],
+      "open_issues_count": 5,
+      "closed_issues_count": 0,
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Initial C++20/SDL2 scaffold with UWP & CI"
+        }
+      ],
+      "ai_dlc_units": [],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-13",
+        "targets": [
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
@@ -810,6 +1213,62 @@
           "closed_date": null
         },
         {
+          "number": 17,
+          "title": "Horde Engine, Melee Feel & Camera Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 18,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 19,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 20,
+          "title": "[Bolt] Step 1: Multi-Room Mall Wing & Smooth Camera",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 21,
+          "title": "[Bolt] Step 2: Spatial-Hash Zombie Horde (300+ Entities)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 22,
+          "title": "[Bolt] Step 3: Melee Swing Arc, Knockback & Weapon Pickups",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 23,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "72-Hour Mall Clock, Zombie Horde & Combo Crafting",
           "state": "CLOSED",
@@ -818,7 +1277,7 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 15,
+      "open_issues_count": 22,
       "closed_issues_count": 1,
       "changelog": [
         {
@@ -1094,6 +1553,62 @@
           "closed_date": null
         },
         {
+          "number": 15,
+          "title": "Heightmap Sculpting, Settlement & Follower AI Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 16,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 17,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 18,
+          "title": "[Bolt] Step 1: Tile Heightmap & Waterline Rendering",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 19,
+          "title": "[Bolt] Step 2: LT/RT Raise/Lower Terrain Sculpting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 20,
+          "title": "[Bolt] Step 3: Auto-Building Huts & Follower Spawning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 21,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Terrain Sculpting, Tribal Huts & Disasters",
           "state": "CLOSED",
@@ -1102,7 +1617,7 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 13,
+      "open_issues_count": 20,
       "closed_issues_count": 1,
       "changelog": [
         {
@@ -1391,6 +1906,62 @@
           "closed_date": null
         },
         {
+          "number": 16,
+          "title": "God Hand Physics, Village Loop & Creature AI Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 17,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 18,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 19,
+          "title": "[Bolt] Step 1: God Hand Stick Cursor & Camera Pan/Zoom",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 20,
+          "title": "[Bolt] Step 2: Grab & Throw Villagers, Trees & Rocks",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 21,
+          "title": "[Bolt] Step 3: Village Totem Prayer & Food/Wood Loop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 22,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Trainable Creature AI, Moral Alignment & Miracles",
           "state": "CLOSED",
@@ -1399,7 +1970,7 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 14,
+      "open_issues_count": 21,
       "closed_issues_count": 1,
       "changelog": [
         {

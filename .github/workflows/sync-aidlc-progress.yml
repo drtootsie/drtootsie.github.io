@@ -29,7 +29,7 @@ jobs:
 
       - name: Validate aidlc_progress.json Schema
         run: |
-          python3 -c "import json; d=json.load(open('src/data/aidlc_progress.json')); assert len(d.get('apps', [])) == 5"
+          python3 -c "import json; d=json.load(open('src/data/aidlc_progress.json')); assert len(d.get('apps', [])) == 7"
 
       - name: Commit and Push Changes
         run: |
