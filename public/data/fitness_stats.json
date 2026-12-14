@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-13T18:30:23.272144Z",
-  "exported_at_ct": "2026-12-13 12:30 PM CST",
+  "exported_at": "2026-12-14T01:30:13.024812Z",
+  "exported_at_ct": "2026-12-13 07:30 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -15,9 +15,9 @@
     "ef_trend_4wk": "+0.81%",
     "total_runs_2026": 96,
     "logged_run_miles_2026": 408.0,
-    "total_cycle_rides_2026": 11,
-    "logged_cycle_miles_2026": 140.7,
-    "total_endurance_miles_2026": 548.7,
+    "total_cycle_rides_2026": 12,
+    "logged_cycle_miles_2026": 148.7,
+    "total_endurance_miles_2026": 556.7,
     "avg_run_speed_mph": 4.99,
     "avg_run_pace": "12:01 /mi",
     "outdoor_cycling_base_miles": "~9,199 mi",
@@ -36,9 +36,9 @@
     "days_to_race": 125,
     "goal": "Sub-2:00:00 Half Marathon (9:09/mi)",
     "primary_shoe": "Whitin Barefoot",
-    "readiness_tier": "red",
-    "readiness_label": "Recovery Priority",
-    "readiness_guidance": "Swap impact run for easy TM Z1/Z2 or 25lb Kettlebell Armor.",
+    "readiness_tier": "amber",
+    "readiness_label": "Controlled Load",
+    "readiness_guidance": "Keep effort strictly aerobic (<145 bpm) and complete daily heel drops.",
     "today": {
       "day": "Sunday",
       "is_hard": false,
@@ -123,7 +123,7 @@
   "goal_tracking": {
     "overall_status": "Watch \u2014 Manage Active Risks",
     "status_level": "warning",
-    "summary": "4/7 goal pillars on track toward Sub-2:00:00; address 4 active guardrail flag(s) to stay ahead of schedule.",
+    "summary": "4/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
     "pillar_counts": {
       "on_track": 4,
       "watch": 2,
@@ -132,9 +132,9 @@
     },
     "risk_counts": {
       "high": 0,
-      "medium": 3,
+      "medium": 2,
       "low": 1,
-      "total": 4
+      "total": 3
     },
     "active_goal": {
       "block_id": "half_marathon_spring_2027",
@@ -232,14 +232,6 @@
         "title": "Moderate Aerobic Drift (7.09% Pa:HR)",
         "metric": "7.09% decoupling (target < 5.0%)",
         "mitigation": "Keep aerobic base runs strictly conversational before layering Half Marathon pace intervals."
-      },
-      {
-        "id": "risk_readiness_low",
-        "severity": "medium",
-        "category": "Recovery & Readiness",
-        "title": "Autonomic Recovery Priority (Readiness 57/100)",
-        "metric": "Readiness 57/100 (RHR +3 bpm vs 7d avg)",
-        "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
       },
       {
         "id": "risk_eccentrics_gap",
@@ -423,9 +415,9 @@
     "window_days": 84,
     "start_date": "2026-09-21",
     "end_date": "2026-12-13",
-    "active_days": 53,
-    "active_pct": 63,
-    "current_streak_days": 2,
+    "active_days": 54,
+    "active_pct": 64,
+    "current_streak_days": 3,
     "longest_streak_days": 14,
     "armor_last_7d": [
       {
@@ -1578,13 +1570,16 @@
         "date": "2026-12-13",
         "short_date": "Dec 13",
         "weekday": "Sun",
-        "level": 0,
-        "miles": 0.0,
+        "level": 4,
+        "miles": 8.0,
         "run_miles": 0.0,
-        "cycle_miles": 0.0,
-        "sessions": 0,
+        "cycle_miles": 8.0,
+        "sessions": 2,
         "armor_done": false,
-        "categories": []
+        "categories": [
+          "armor",
+          "cycle"
+        ]
       }
     ]
   },
@@ -1595,52 +1590,52 @@
     "downhill_label": "Low Downhill Stress",
     "windows": {
       "30d": {
-        "sessions": 19,
+        "sessions": 20,
         "run_sessions": 17,
-        "cycle_sessions": 2,
-        "easy_sessions": 16,
+        "cycle_sessions": 3,
+        "easy_sessions": 17,
         "moderate_sessions": 2,
         "hard_sessions": 1,
-        "easy_pct": 84,
-        "moderate_pct": 11,
+        "easy_pct": 85,
+        "moderate_pct": 10,
         "hard_pct": 5,
-        "aerobic_te_total": 46.8,
+        "aerobic_te_total": 48.3,
         "anaerobic_te_total": 0.9,
-        "aerobic_share_pct": 98.1,
+        "aerobic_share_pct": 98.2,
         "avg_hr": 130,
         "downhill_m": 461.5,
         "polarized_status": "On Target (80/20)",
         "status_level": "on_track"
       },
       "90d": {
-        "sessions": 47,
+        "sessions": 48,
         "run_sessions": 44,
-        "cycle_sessions": 3,
-        "easy_sessions": 38,
+        "cycle_sessions": 4,
+        "easy_sessions": 39,
         "moderate_sessions": 8,
         "hard_sessions": 1,
         "easy_pct": 81,
         "moderate_pct": 17,
         "hard_pct": 2,
-        "aerobic_te_total": 129.2,
+        "aerobic_te_total": 130.7,
         "anaerobic_te_total": 3.1,
         "aerobic_share_pct": 97.7,
-        "avg_hr": 135,
+        "avg_hr": 134,
         "downhill_m": 1135.7,
         "polarized_status": "On Target (80/20)",
         "status_level": "on_track"
       },
       "ytd": {
-        "sessions": 107,
+        "sessions": 108,
         "run_sessions": 96,
-        "cycle_sessions": 11,
-        "easy_sessions": 77,
+        "cycle_sessions": 12,
+        "easy_sessions": 78,
         "moderate_sessions": 22,
         "hard_sessions": 8,
         "easy_pct": 72,
         "moderate_pct": 21,
         "hard_pct": 7,
-        "aerobic_te_total": 306.3,
+        "aerobic_te_total": 307.8,
         "anaerobic_te_total": 23.1,
         "aerobic_share_pct": 93.0,
         "avg_hr": 136,
@@ -1684,7 +1679,7 @@
       "title": "Peak Running Month",
       "value": "70.2 mi",
       "subvalue": "17 runs in November 2026",
-      "detail": "2026 YTD Total: 548.7 mi across all 4 sports",
+      "detail": "2026 YTD Total: 556.7 mi across all 4 sports",
       "accent": "purple"
     },
     {
@@ -1730,7 +1725,7 @@
     "week_label": "HM Week 3 (Dec 14\u201319): Aerobic Efficiency & 7.5mi Long Run",
     "cap_miles": 19.0,
     "completed_run_miles": 14.5,
-    "completed_cycle_miles": 0.0,
+    "completed_cycle_miles": 8.0,
     "cap_pct": 76,
     "cap_status": "building",
     "cap_label": "In Progress (14.5 / 19.0 mi)",
@@ -1850,17 +1845,17 @@
         "planned_outdoor": "Rest or 15/leg Tendon Armor",
         "planned_treadmill": "Optional easy Z1 recovery",
         "actual_run_miles": 0.0,
-        "actual_cycle_miles": 0.0,
-        "sessions": 0,
+        "actual_cycle_miles": 8.0,
+        "sessions": 1,
         "status": "green",
-        "status_label": "Recovery OK",
-        "note": "Rest & Tendon Armor"
+        "status_label": "Active Rec",
+        "note": "0.0 mi run / 8.0 mi bike"
       }
     ]
   },
   "fitness_form_curve": {
-    "current_ctl": 26.2,
-    "current_atl": 28.9,
+    "current_ctl": 26.8,
+    "current_atl": 32.7,
     "current_tsb": -6.9,
     "form_zone": "Optimal Build (-10 to +5)",
     "form_status": "on_track",
@@ -2111,10 +2106,10 @@
       {
         "date": "2026-12-13",
         "label": "Dec 13",
-        "ctl": 26.2,
-        "atl": 28.9,
+        "ctl": 26.8,
+        "atl": 32.7,
         "tsb": -6.9,
-        "load": 0.0
+        "load": 26.5
       }
     ]
   },
@@ -2122,9 +2117,9 @@
     "bike_name": "Specialized Allez",
     "bike_base_miles": 9198.6,
     "peloton_sync_note": "Native Peloton \u2192 Garmin Connect (HR broadcast via Forerunner 945; no duplicate indoor bike watch file).",
-    "recent_14d_cycle_sessions": 2,
-    "recent_14d_cycle_miles": 16.9,
-    "return_status": "Active Hybrid (2 rides / 14d)",
+    "recent_14d_cycle_sessions": 3,
+    "recent_14d_cycle_miles": 24.9,
+    "return_status": "Active Hybrid (3 rides / 14d)",
     "evening_cutoff": "8:30\u20139:00 PM CT (Sleep Protection)",
     "days": [
       {
@@ -2202,20 +2197,20 @@
   "modality_tracking": {
     "year": 2026,
     "totals_ytd": {
-      "sessions": 107,
-      "miles": 548.7,
-      "hours": 90.7,
+      "sessions": 108,
+      "miles": 556.7,
+      "hours": 91.2,
       "run_miles": 408.0,
       "run_sessions": 96,
-      "cycle_miles": 140.7,
-      "cycle_sessions": 11
+      "cycle_miles": 148.7,
+      "cycle_sessions": 12
     },
     "hybrid_guardrail": {
       "hard_leg_48h_clear": true,
       "evening_peloton_clear": false,
       "run_miles_7d": 14.5,
-      "cycle_mins_7d": 0.0,
-      "aerobic_te_7d": 9.1
+      "cycle_mins_7d": 30.0,
+      "aerobic_te_7d": 10.9
     },
     "modalities": [
       {
@@ -2236,7 +2231,7 @@
         "speed_display": "5.04 mph (11:54 /mi)",
         "avg_hr": 144,
         "last_date": "2026-12-06",
-        "share_miles_pct": 41.8,
+        "share_miles_pct": 41.2,
         "status_badge": "Active Core",
         "status_variant": "success"
       },
@@ -2258,7 +2253,7 @@
         "speed_display": "4.93 mph (12:10 /mi)",
         "avg_hr": 131,
         "last_date": "2026-12-12",
-        "share_miles_pct": 32.5,
+        "share_miles_pct": 32.1,
         "status_badge": "Active Core",
         "status_variant": "success"
       },
@@ -2270,19 +2265,19 @@
         "subtitle": "Indoor Cycle \u2022 Native Garmin Sync",
         "color": "#6f42c1",
         "role_note": "Zero-impact aerobic flush & cross-training; honors 48h hard-leg separation before key runs.",
-        "sessions_ytd": 8,
-        "miles_ytd": 94.6,
-        "hours_ytd": 6.1,
-        "sessions_30d": 2,
-        "miles_30d": 16.9,
-        "avg_speed_mph": 15.54,
+        "sessions_ytd": 9,
+        "miles_ytd": 102.6,
+        "hours_ytd": 6.6,
+        "sessions_30d": 3,
+        "miles_30d": 24.9,
+        "avg_speed_mph": 15.58,
         "avg_pace": null,
-        "speed_display": "15.5 mph",
-        "avg_hr": 115,
-        "last_date": "2026-12-05",
-        "share_miles_pct": 17.2,
-        "status_badge": "Active",
-        "status_variant": "primary"
+        "speed_display": "15.6 mph",
+        "avg_hr": 116,
+        "last_date": "2026-12-13",
+        "share_miles_pct": 18.4,
+        "status_badge": "Active Core",
+        "status_variant": "success"
       },
       {
         "id": "outdoor_cycle",
@@ -2302,7 +2297,7 @@
         "speed_display": "15.7 mph",
         "avg_hr": 155,
         "last_date": "2026-06-04",
-        "share_miles_pct": 8.4,
+        "share_miles_pct": 8.3,
         "status_badge": "Paused in Run Peak",
         "status_variant": "secondary"
       }
@@ -2343,12 +2338,12 @@
         "fastest_recent_title": "Treadmill Aerobic Base Session"
       },
       "peloton": {
-        "ytd_mph": 15.54,
+        "ytd_mph": 15.58,
         "best_mph": 17.59,
         "best_date": "2026-09-20",
-        "latest_mph": 15.06,
-        "latest_date": "2026-12-05",
-        "sessions_ytd": 8
+        "latest_mph": 16.02,
+        "latest_date": "2026-12-13",
+        "sessions_ytd": 9
       },
       "outdoor_cycle": {
         "ytd_mph": 15.69,
@@ -2501,7 +2496,7 @@
         "treadmill_run_pace": "12:30 /mi",
         "combined_run_mph": 4.72,
         "combined_run_pace": "12:43 /mi",
-        "peloton_mph": 15.0,
+        "peloton_mph": 15.43,
         "outdoor_cycle_mph": null
       }
     ],
@@ -3111,11 +3106,11 @@
         "label": "Dec",
         "full_label": "December 2026",
         "is_future": false,
-        "total_miles": 35.7,
+        "total_miles": 43.7,
         "run_miles": 25.7,
-        "cycle_miles": 10.0,
-        "total_sessions": 9,
-        "total_hours": 6.1,
+        "cycle_miles": 18.0,
+        "total_sessions": 10,
+        "total_hours": 6.6,
         "combined_run_mph": 4.72,
         "combined_run_pace": "12:43 /mi",
         "outdoor_run": {
@@ -3133,10 +3128,10 @@
           "avg_pace": "12:30 /mi"
         },
         "peloton": {
-          "sessions": 1,
-          "miles": 10.0,
-          "hours": 0.7,
-          "avg_speed_mph": 15.0,
+          "sessions": 2,
+          "miles": 18.0,
+          "hours": 1.2,
+          "avg_speed_mph": 15.43,
           "avg_pace": null
         },
         "outdoor_cycle": {
@@ -3260,6 +3255,38 @@
     }
   ],
   "recent_activities": [
+    {
+      "date": "2026-12-13",
+      "days_ago": 0,
+      "title": "Strength: Pull/Push/Squat/Dip +",
+      "sport": "Armor & Strength",
+      "modality": "strength",
+      "distance_miles": 0.0,
+      "duration": "13m 37s",
+      "pace": null,
+      "speed_mph": null,
+      "avg_hr": 97,
+      "aerobic_te": 0.3,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Posterior chain power and tendon protection."
+    },
+    {
+      "date": "2026-12-13",
+      "days_ago": 0,
+      "title": "30 min Just Ride",
+      "sport": "Peloton",
+      "modality": "peloton",
+      "distance_miles": 8.01,
+      "duration": "30m 0s",
+      "pace": null,
+      "speed_mph": 16.02,
+      "avg_hr": 122,
+      "aerobic_te": 1.5,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Low-impact hybrid aerobic cycling."
+    },
     {
       "date": "2026-12-12",
       "days_ago": 1,
@@ -3707,38 +3734,6 @@
       "anaerobic_te": 0.0,
       "elevation_loss_m": null,
       "notes": "Controlled aerobic effort in minimalist footwear."
-    },
-    {
-      "date": "2026-11-08",
-      "days_ago": 35,
-      "title": "Outdoor Aerobic Run",
-      "sport": "Outdoor Run",
-      "modality": "outdoor_run",
-      "distance_miles": 5.98,
-      "duration": "1h 8m 57s",
-      "pace": "11:32 /mi",
-      "speed_mph": 5.2,
-      "avg_hr": 144,
-      "aerobic_te": 3.8,
-      "anaerobic_te": 0.0,
-      "elevation_loss_m": 88.1,
-      "notes": "Controlled aerobic effort in minimalist footwear."
-    },
-    {
-      "date": "2026-11-07",
-      "days_ago": 36,
-      "title": "Dan John Kettlebell Armor (800+ Swings)",
-      "sport": "Armor & Strength",
-      "modality": "strength",
-      "distance_miles": 0.0,
-      "duration": "33m 58s",
-      "pace": null,
-      "speed_mph": null,
-      "avg_hr": 103,
-      "aerobic_te": 0.6,
-      "anaerobic_te": 0.0,
-      "elevation_loss_m": null,
-      "notes": "Posterior chain power and tendon protection."
     }
   ]
 }
