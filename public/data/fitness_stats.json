@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-14T01:30:13.024812Z",
-  "exported_at_ct": "2026-12-13 07:30 PM CST",
+  "exported_at": "2026-12-14T18:30:48.322282Z",
+  "exported_at_ct": "2026-12-14 12:30 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -12,7 +12,7 @@
     "vo2_max": 45.8,
     "resting_heart_rate_bpm": 65,
     "aerobic_efficiency_factor": 1.0,
-    "ef_trend_4wk": "+0.81%",
+    "ef_trend_4wk": "+0.40%",
     "total_runs_2026": 96,
     "logged_run_miles_2026": 408.0,
     "total_cycle_rides_2026": 12,
@@ -24,8 +24,8 @@
     "tendon_armor_streak_days": 9,
     "tendon_armor_reps_per_leg": 15,
     "primary_shoe": "Whitin Barefoot",
-    "current_status": "HM Week 3 \u2022 Sub-2:00:00 Build (125d to race)",
-    "acwr_weighted": 0.85
+    "current_status": "HM Week 3 \u2022 Sub-2:00:00 Build (124d to race)",
+    "acwr_weighted": 0.72
   },
   "today_mission": {
     "block_name": "Spring 2027 Sub-2:00 Half Marathon Block (Whitin Barefoot Primary)",
@@ -33,27 +33,27 @@
     "total_weeks": 20,
     "week_label": "HM Week 3 (Dec 14\u201319): Aerobic Efficiency & 7.5mi Long Run",
     "race_date": "2027-04-17",
-    "days_to_race": 125,
+    "days_to_race": 124,
     "goal": "Sub-2:00:00 Half Marathon (9:09/mi)",
     "primary_shoe": "Whitin Barefoot",
     "readiness_tier": "amber",
     "readiness_label": "Controlled Load",
     "readiness_guidance": "Keep effort strictly aerobic (<145 bpm) and complete daily heel drops.",
     "today": {
-      "day": "Sunday",
-      "is_hard": false,
-      "focus": "Rest, Mobility & Tendon Recovery",
-      "outdoor": "Active Recovery: Barefoot walking, foam rolling, 15 eccentric heel drops/leg",
-      "treadmill": "Optional Z1/Z2 Peloton flush (Keep easy \u2014 Monday/Tuesday run prep)",
-      "protocol": "Zero-impact tendon remodeling + 15 eccentric heel drops/leg."
-    },
-    "tomorrow": {
       "day": "Monday",
       "is_hard": false,
       "focus": "Recovery Shakeout (2.5 mi)",
       "outdoor": "Outdoor: 2.5 mi easy Zone 1 (<138 bpm) in Whitin Barefoot",
       "treadmill": "TM: 30m Recovery Shakeout (1.0\u20131.5% incline, <138 bpm, Stealth Mode)",
       "protocol": "2.5 mi easy @ <138 bpm + 15 eccentric heel drops/leg."
+    },
+    "tomorrow": {
+      "day": "Tuesday",
+      "is_hard": true,
+      "focus": "Tempo / Speed Session (4.5 mi)",
+      "outdoor": "Outdoor: 4.5 mi Tempo/Intervals (4.5 mi: 1mi warmup, 2 x 1.0mi @ 9:05/mi HM pace w/ 2m easy jog, cooldown.)",
+      "treadmill": "TM: 45m Tempo Rhythm (1.0\u20131.5% incline, Stealth Mode)",
+      "protocol": "4.5 mi: 1mi warmup, 2 x 1.0mi @ 9:05/mi HM pace w/ 2m easy jog, cooldown."
     },
     "week_schedule": [
       {
@@ -90,16 +90,16 @@
       }
     ],
     "weekly_progress": {
-      "completed_miles": 14.5,
+      "completed_miles": 12.4,
       "target_miles": 19.0,
-      "pct": 76
+      "pct": 65
     },
     "acwr_simulator_inputs": {
-      "acute_stress_7d": 14.52,
-      "chronic_weekly_stress": 17.08,
-      "miles_7d": 14.5,
+      "acute_stress_7d": 12.37,
+      "chronic_weekly_stress": 17.18,
+      "miles_7d": 12.4,
       "chronic_weekly_miles": 15.3,
-      "acwr_weighted": 0.85,
+      "acwr_weighted": 0.72,
       "primary_shoe": "Whitin Barefoot",
       "shoes": [
         {
@@ -123,10 +123,10 @@
   "goal_tracking": {
     "overall_status": "Watch \u2014 Manage Active Risks",
     "status_level": "warning",
-    "summary": "4/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
+    "summary": "2/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
     "pillar_counts": {
-      "on_track": 4,
-      "watch": 2,
+      "on_track": 2,
+      "watch": 4,
       "at_risk": 1,
       "total": 7
     },
@@ -143,14 +143,14 @@
       "goal_pace": "9:09 /mi",
       "target_date_iso": "2027-04-17",
       "target_date": "April 17, 2027",
-      "days_remaining": 125,
+      "days_remaining": 124,
       "current_week": 3,
       "total_weeks": 12,
       "block_progress_pct": 25,
       "week_label": "HM Week 3 (Dec 14\u201319): Aerobic Efficiency & 7.5mi Long Run",
       "primary_shoe": "Whitin Barefoot",
       "weekly_target_miles": 19.0,
-      "actual_7d_miles": 14.52
+      "actual_7d_miles": 12.37
     },
     "pillars": [
       {
@@ -161,12 +161,12 @@
         "progress_pct": 97,
         "status": "watch",
         "status_label": "Building",
-        "detail": "1.2 pts to Sub-2:00 HM aerobic ceiling (125d runway)."
+        "detail": "1.2 pts to Sub-2:00 HM aerobic ceiling (124d runway)."
       },
       {
         "id": "aerobic_ef",
         "label": "Aerobic Efficiency (4-Wk EF)",
-        "current": "1.00 (+0.81%)",
+        "current": "1.00 (+0.40%)",
         "target": "\u2265 1.05 & positive trend",
         "progress_pct": 95,
         "status": "on_track",
@@ -186,22 +186,22 @@
       {
         "id": "tendon_acwr",
         "label": "Zero-Drop Tendon Load (ACWR)",
-        "current": "0.85 ratio",
+        "current": "0.72 ratio",
         "target": "0.80 \u2013 1.30 safe zone",
-        "progress_pct": 100,
-        "status": "on_track",
-        "status_label": "On Track",
-        "detail": "Inside the 0.80\u20131.30 zero-drop Achilles safe corridor."
+        "progress_pct": 70,
+        "status": "watch",
+        "status_label": "Underloaded",
+        "detail": "Below 0.80 chronic floor; rebuild gentle Z1/Z2 consistency."
       },
       {
         "id": "weekly_volume",
         "label": "Weekly Run Volume (Wk 3)",
-        "current": "14.5 mi (7d)",
+        "current": "12.4 mi (7d)",
         "target": "19.0 mi plan",
-        "progress_pct": 76,
-        "status": "on_track",
-        "status_label": "On Track",
-        "detail": "Aligned with Week 3 target (19.0 mi/wk)."
+        "progress_pct": 65,
+        "status": "watch",
+        "status_label": "Building",
+        "detail": "Logging toward Week 3 target (19.0 mi/wk)."
       },
       {
         "id": "tendon_armor",
@@ -259,105 +259,105 @@
         "id": "tendon_acwr",
         "title": "Zero-Drop Tendon Load (ACWR)",
         "short_title": "Tendon Load (ACWR)",
-        "status": "on_track",
-        "status_label": "On Track",
-        "current_value": 0.85,
-        "current_display": "0.85 ratio",
+        "status": "watch",
+        "status_label": "Underloaded",
+        "current_value": 0.72,
+        "current_display": "0.72 ratio",
         "target_display": "0.80 \u2013 1.30 safe zone",
         "target_min": 0.8,
         "target_max": 1.3,
         "danger_threshold": 1.5,
         "unit": "ratio",
-        "progress_pct": 100,
-        "delta_vs_prev": 0.03,
-        "delta_label": "+0.03 vs prior wk",
-        "gap_summary": "Inside 0.80\u20131.30 safe zone (14.5 mi 7d vs 15.3 mi/wk chronic)",
+        "progress_pct": 70,
+        "delta_vs_prev": -0.12,
+        "delta_label": "-0.12 vs prior wk",
+        "gap_summary": "Inside 0.80\u20131.30 safe zone (12.4 mi 7d vs 15.3 mi/wk chronic)",
         "recovery_plan": "Cap Week 3 at \u2264 19.0 mi easy Z1/Z2 in Whitin Barefoot (<140 bpm) to return ACWR \u2264 1.30.",
         "progress_wins": [
           "Tendon Armor active: 9d streak (0/7d @ 15 drops/leg)",
-          "9/10 recent weeks kept inside or below safe corridor prior to race-week surge",
+          "5/10 recent weeks kept inside or below safe corridor prior to race-week surge",
           "Zero downhill overload & Whitin Barefoot (1.0x multiplier) primary for deload week"
         ],
         "trend": [
           {
-            "date": "2026-10-11",
-            "label": "Oct 11",
-            "miles_7d": 14.0,
-            "chronic_weekly_miles": 9.1,
-            "value": 1.54,
+            "date": "2026-10-12",
+            "label": "Oct 12",
+            "miles_7d": 16.6,
+            "chronic_weekly_miles": 9.8,
+            "value": 1.71,
             "status": "at_risk"
           },
           {
-            "date": "2026-10-18",
-            "label": "Oct 18",
-            "miles_7d": 10.2,
+            "date": "2026-10-19",
+            "label": "Oct 19",
+            "miles_7d": 7.6,
             "chronic_weekly_miles": 10.0,
-            "value": 1.02,
+            "value": 0.76,
+            "status": "watch"
+          },
+          {
+            "date": "2026-10-26",
+            "label": "Oct 26",
+            "miles_7d": 17.2,
+            "chronic_weekly_miles": 12.2,
+            "value": 1.41,
+            "status": "watch"
+          },
+          {
+            "date": "2026-11-02",
+            "label": "Nov 2",
+            "miles_7d": 13.0,
+            "chronic_weekly_miles": 13.6,
+            "value": 0.95,
             "status": "on_track"
           },
           {
-            "date": "2026-10-25",
-            "label": "Oct 25",
-            "miles_7d": 15.0,
-            "chronic_weekly_miles": 12.4,
-            "value": 1.2,
+            "date": "2026-11-09",
+            "label": "Nov 9",
+            "miles_7d": 11.4,
+            "chronic_weekly_miles": 12.3,
+            "value": 0.93,
             "status": "on_track"
           },
           {
-            "date": "2026-11-01",
-            "label": "Nov 1",
-            "miles_7d": 12.5,
-            "chronic_weekly_miles": 12.9,
-            "value": 0.97,
-            "status": "on_track"
-          },
-          {
-            "date": "2026-11-08",
-            "label": "Nov 8",
-            "miles_7d": 12.2,
-            "chronic_weekly_miles": 12.5,
-            "value": 0.98,
-            "status": "on_track"
-          },
-          {
-            "date": "2026-11-15",
-            "label": "Nov 15",
-            "miles_7d": 16.8,
+            "date": "2026-11-16",
+            "label": "Nov 16",
+            "miles_7d": 14.8,
             "chronic_weekly_miles": 14.1,
-            "value": 1.19,
+            "value": 1.05,
             "status": "on_track"
           },
           {
-            "date": "2026-11-22",
-            "label": "Nov 22",
+            "date": "2026-11-23",
+            "label": "Nov 23",
             "miles_7d": 15.0,
-            "chronic_weekly_miles": 14.1,
-            "value": 1.06,
+            "chronic_weekly_miles": 13.6,
+            "value": 1.11,
             "status": "on_track"
           },
           {
-            "date": "2026-11-29",
-            "label": "Nov 29",
-            "miles_7d": 18.6,
-            "chronic_weekly_miles": 15.7,
-            "value": 1.19,
-            "status": "on_track"
+            "date": "2026-11-30",
+            "label": "Nov 30",
+            "miles_7d": 20.4,
+            "chronic_weekly_miles": 15.4,
+            "value": 1.32,
+            "status": "watch"
           },
           {
-            "date": "2026-12-06",
-            "label": "Dec 6",
-            "miles_7d": 13.1,
+            "date": "2026-12-07",
+            "label": "Dec 7",
+            "miles_7d": 13.4,
             "chronic_weekly_miles": 15.9,
-            "value": 0.82,
+            "value": 0.84,
             "status": "on_track"
           },
           {
-            "date": "2026-12-13",
-            "label": "Dec 13",
-            "miles_7d": 14.5,
+            "date": "2026-12-14",
+            "label": "Dec 14",
+            "miles_7d": 12.4,
             "chronic_weekly_miles": 15.3,
-            "value": 0.85,
-            "status": "on_track"
+            "value": 0.72,
+            "status": "watch"
           }
         ]
       },
@@ -381,7 +381,7 @@
         "recovery_plan": "Log steady 45\u201360m Zone 2 base runs (<145 bpm) before layering Half Marathon pace intervals; re-test Pa:HR coupling.",
         "progress_wins": [
           "Proven coupled baseline: 7.09% drift on Dec 12 (5.39 mi)",
-          "4-week Aerobic Efficiency (EF) climbing: 1.00 (+0.81%)",
+          "4-week Aerobic Efficiency (EF) climbing: 1.00 (+0.40%)",
           "Latest 7.28 mi test improved 4.39% vs prior 45m+ run while holding faster race pace (EF 1.008)"
         ],
         "trend": [
@@ -413,18 +413,13 @@
   },
   "consistency_heatmap": {
     "window_days": 84,
-    "start_date": "2026-09-21",
-    "end_date": "2026-12-13",
+    "start_date": "2026-09-22",
+    "end_date": "2026-12-14",
     "active_days": 54,
     "active_pct": 64,
     "current_streak_days": 3,
     "longest_streak_days": 14,
     "armor_last_7d": [
-      {
-        "date": "2026-12-07",
-        "weekday": "M",
-        "done": false
-      },
       {
         "date": "2026-12-08",
         "weekday": "T",
@@ -454,21 +449,14 @@
         "date": "2026-12-13",
         "weekday": "S",
         "done": false
+      },
+      {
+        "date": "2026-12-14",
+        "weekday": "M",
+        "done": false
       }
     ],
     "days": [
-      {
-        "date": "2026-09-21",
-        "short_date": "Sep 21",
-        "weekday": "Mon",
-        "level": 0,
-        "miles": 0.0,
-        "run_miles": 0.0,
-        "cycle_miles": 0.0,
-        "sessions": 0,
-        "armor_done": false,
-        "categories": []
-      },
       {
         "date": "2026-09-22",
         "short_date": "Sep 22",
@@ -1580,12 +1568,24 @@
           "armor",
           "cycle"
         ]
+      },
+      {
+        "date": "2026-12-14",
+        "short_date": "Dec 14",
+        "weekday": "Mon",
+        "level": 0,
+        "miles": 0.0,
+        "run_miles": 0.0,
+        "cycle_miles": 0.0,
+        "sessions": 0,
+        "armor_done": false,
+        "categories": []
       }
     ]
   },
   "training_balance": {
     "downhill_72h_m": 0.0,
-    "downhill_7d_m": 58.0,
+    "downhill_7d_m": 0,
     "downhill_risk": "low",
     "downhill_label": "Low Downhill Stress",
     "windows": {
@@ -1720,38 +1720,38 @@
     "fastest_5k_pace_str": "9:13 /mi"
   },
   "weekly_compliance": {
-    "week_start": "2026-12-07",
-    "week_end": "2026-12-13",
+    "week_start": "2026-12-14",
+    "week_end": "2026-12-20",
     "week_label": "HM Week 3 (Dec 14\u201319): Aerobic Efficiency & 7.5mi Long Run",
     "cap_miles": 19.0,
-    "completed_run_miles": 14.5,
-    "completed_cycle_miles": 8.0,
-    "cap_pct": 76,
+    "completed_run_miles": 0.0,
+    "completed_cycle_miles": 0.0,
+    "cap_pct": 0,
     "cap_status": "building",
-    "cap_label": "In Progress (14.5 / 19.0 mi)",
-    "hit_count": 3,
-    "scheduled_past_or_today": 4,
+    "cap_label": "In Progress (0.0 / 19.0 mi)",
+    "hit_count": 0,
+    "scheduled_past_or_today": 1,
     "days": [
       {
-        "date": "2026-12-07",
-        "short_date": "Dec 7",
+        "date": "2026-12-14",
+        "short_date": "Dec 14",
         "day": "Mon",
-        "is_today": false,
+        "is_today": true,
         "is_hard": false,
         "planned_miles": 2.5,
         "planned_focus": "Easy Shakeout",
         "planned_outdoor": "2.5 mi easy Z1/Z2",
         "planned_treadmill": "30m TM (1.0\u20131.5%)",
-        "actual_run_miles": 2.1,
+        "actual_run_miles": 0.0,
         "actual_cycle_miles": 0.0,
-        "sessions": 1,
-        "status": "amber",
-        "status_label": "TM Swap",
-        "note": "2.1 mi on Treadmill (target 2.5 mi)"
+        "sessions": 0,
+        "status": "today_pending",
+        "status_label": "Today",
+        "note": "Target: 2.5 mi (Easy Shakeout)"
       },
       {
-        "date": "2026-12-08",
-        "short_date": "Dec 8",
+        "date": "2026-12-15",
+        "short_date": "Dec 15",
         "day": "Tue",
         "is_today": false,
         "is_hard": false,
@@ -1759,16 +1759,16 @@
         "planned_focus": "Aerobic Flush",
         "planned_outdoor": "4.5 mi: 1mi warmup, 2 x 1.0mi @ 9:05/mi HM pace w/ 2m easy jog, cooldown.",
         "planned_treadmill": "45m TM (1.0\u20131.5%)",
-        "actual_run_miles": 3.4,
+        "actual_run_miles": 0.0,
         "actual_cycle_miles": 0.0,
-        "sessions": 1,
-        "status": "amber",
-        "status_label": "Modified",
-        "note": "3.4 mi run / 0.0 mi bike logged"
+        "sessions": 0,
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Planned: 4.5 mi"
       },
       {
-        "date": "2026-12-09",
-        "short_date": "Dec 9",
+        "date": "2026-12-16",
+        "short_date": "Dec 16",
         "day": "Wed",
         "is_today": false,
         "is_hard": false,
@@ -1779,13 +1779,13 @@
         "actual_run_miles": 0.0,
         "actual_cycle_miles": 0.0,
         "sessions": 0,
-        "status": "green",
-        "status_label": "Recovery OK",
-        "note": "Rest & Tendon Armor"
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Rest / Mobility"
       },
       {
-        "date": "2026-12-10",
-        "short_date": "Dec 10",
+        "date": "2026-12-17",
+        "short_date": "Dec 17",
         "day": "Thu",
         "is_today": false,
         "is_hard": false,
@@ -1796,13 +1796,13 @@
         "actual_run_miles": 0.0,
         "actual_cycle_miles": 0.0,
         "sessions": 0,
-        "status": "red",
-        "status_label": "Missed",
-        "note": "Planned 4.5 mi not logged"
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Planned: 4.5 mi"
       },
       {
-        "date": "2026-12-11",
-        "short_date": "Dec 11",
+        "date": "2026-12-18",
+        "short_date": "Dec 18",
         "day": "Fri",
         "is_today": false,
         "is_hard": false,
@@ -1810,16 +1810,16 @@
         "planned_focus": "Rest / Mobility",
         "planned_outdoor": "Rest or 15/leg Tendon Armor",
         "planned_treadmill": "Optional easy Z1 recovery",
-        "actual_run_miles": 3.6,
+        "actual_run_miles": 0.0,
         "actual_cycle_miles": 0.0,
-        "sessions": 1,
-        "status": "green",
-        "status_label": "Active Rec",
-        "note": "3.6 mi run / 0.0 mi bike"
+        "sessions": 0,
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Rest / Mobility"
       },
       {
-        "date": "2026-12-12",
-        "short_date": "Dec 12",
+        "date": "2026-12-19",
+        "short_date": "Dec 19",
         "day": "Sat",
         "is_today": false,
         "is_hard": true,
@@ -1827,36 +1827,36 @@
         "planned_focus": "Long Run",
         "planned_outdoor": "7.5 mi Whitin Long Run: Miles 1-5.5 easy (<148 bpm), final 2.0 mi @ 9:10/mi HM pace.",
         "planned_treadmill": "76m TM Long Run (1.0\u20131.5%)",
-        "actual_run_miles": 5.4,
+        "actual_run_miles": 0.0,
         "actual_cycle_miles": 0.0,
-        "sessions": 1,
-        "status": "amber",
-        "status_label": "Modified",
-        "note": "5.4 mi run / 0.0 mi bike logged"
+        "sessions": 0,
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Planned: 7.5 mi"
       },
       {
-        "date": "2026-12-13",
-        "short_date": "Dec 13",
+        "date": "2026-12-20",
+        "short_date": "Dec 20",
         "day": "Sun",
-        "is_today": true,
+        "is_today": false,
         "is_hard": false,
         "planned_miles": 0.0,
         "planned_focus": "Rest / Mobility",
         "planned_outdoor": "Rest or 15/leg Tendon Armor",
         "planned_treadmill": "Optional easy Z1 recovery",
         "actual_run_miles": 0.0,
-        "actual_cycle_miles": 8.0,
-        "sessions": 1,
-        "status": "green",
-        "status_label": "Active Rec",
-        "note": "0.0 mi run / 8.0 mi bike"
+        "actual_cycle_miles": 0.0,
+        "sessions": 0,
+        "status": "upcoming",
+        "status_label": "Scheduled",
+        "note": "Rest / Mobility"
       }
     ]
   },
   "fitness_form_curve": {
-    "current_ctl": 26.8,
-    "current_atl": 32.7,
-    "current_tsb": -6.9,
+    "current_ctl": 26.3,
+    "current_atl": 28.0,
+    "current_tsb": -5.8,
     "form_zone": "Optimal Build (-10 to +5)",
     "form_status": "on_track",
     "guidance": "Balanced fitness gain vs. fatigue \u2014 steady aerobic remodeling for Spring 2027 HM.",
@@ -1864,252 +1864,252 @@
     "taper_tsb_window": "+8 to +18",
     "points": [
       {
-        "date": "2026-10-15",
-        "label": "Oct 15",
-        "ctl": 16.0,
-        "atl": 17.5,
-        "tsb": -4.0,
-        "load": 0.0
-      },
-      {
-        "date": "2026-10-17",
-        "label": "Oct 17",
-        "ctl": 16.7,
-        "atl": 21.4,
-        "tsb": 0.6,
-        "load": 59.7
-      },
-      {
-        "date": "2026-10-19",
-        "label": "Oct 19",
-        "ctl": 17.0,
-        "atl": 21.3,
-        "tsb": -7.5,
-        "load": 0.0
-      },
-      {
-        "date": "2026-10-21",
-        "label": "Oct 21",
+        "date": "2026-10-16",
+        "label": "Oct 16",
         "ctl": 16.2,
-        "atl": 15.6,
-        "tsb": -1.7,
+        "atl": 15.0,
+        "tsb": -0.9,
         "load": 0.0
       },
       {
-        "date": "2026-10-23",
-        "label": "Oct 23",
-        "ctl": 17.4,
-        "atl": 22.6,
-        "tsb": -4.6,
-        "load": 27.4
+        "date": "2026-10-18",
+        "label": "Oct 18",
+        "ctl": 17.9,
+        "atl": 24.8,
+        "tsb": -4.2,
+        "load": 45.3
       },
       {
-        "date": "2026-10-25",
-        "label": "Oct 25",
-        "ctl": 19.3,
-        "atl": 31.2,
-        "tsb": -12.9,
-        "load": 26.5
-      },
-      {
-        "date": "2026-10-27",
-        "label": "Oct 27",
-        "ctl": 19.1,
-        "atl": 26.5,
-        "tsb": -11.4,
+        "date": "2026-10-20",
+        "label": "Oct 20",
+        "ctl": 17.1,
+        "atl": 18.2,
+        "tsb": -3.8,
         "load": 0.0
       },
       {
-        "date": "2026-10-29",
-        "label": "Oct 29",
-        "ctl": 19.5,
-        "atl": 26.4,
-        "tsb": -10.8,
-        "load": 0.0
-      },
-      {
-        "date": "2026-10-31",
-        "label": "Oct 31",
-        "ctl": 18.6,
-        "atl": 19.4,
-        "tsb": -3.6,
-        "load": 0.0
-      },
-      {
-        "date": "2026-11-02",
-        "label": "Nov 2",
-        "ctl": 20.5,
-        "atl": 29.6,
-        "tsb": -8.6,
-        "load": 35.3
-      },
-      {
-        "date": "2026-11-04",
-        "label": "Nov 4",
-        "ctl": 19.5,
+        "date": "2026-10-22",
+        "label": "Oct 22",
+        "ctl": 17.7,
         "atl": 21.8,
-        "tsb": -5.4,
-        "load": 0.0
+        "tsb": 1.0,
+        "load": 58.5
       },
       {
-        "date": "2026-11-06",
-        "label": "Nov 6",
+        "date": "2026-10-24",
+        "label": "Oct 24",
         "ctl": 19.6,
-        "atl": 21.3,
-        "tsb": -4.8,
+        "atl": 32.0,
+        "tsb": -4.7,
+        "load": 88.5
+      },
+      {
+        "date": "2026-10-26",
+        "label": "Oct 26",
+        "ctl": 20.0,
+        "atl": 30.9,
+        "tsb": -11.5,
+        "load": 29.3
+      },
+      {
+        "date": "2026-10-28",
+        "label": "Oct 28",
+        "ctl": 20.4,
+        "atl": 30.8,
+        "tsb": -7.0,
+        "load": 56.3
+      },
+      {
+        "date": "2026-10-30",
+        "label": "Oct 30",
+        "ctl": 19.4,
+        "atl": 22.6,
+        "tsb": -6.5,
         "load": 0.0
       },
       {
-        "date": "2026-11-08",
-        "label": "Nov 8",
+        "date": "2026-11-01",
+        "label": "Nov 1",
         "ctl": 20.5,
-        "atl": 26.3,
-        "tsb": 0.9,
-        "load": 74.1
+        "atl": 28.7,
+        "tsb": -0.4,
+        "load": 84.6
       },
       {
-        "date": "2026-11-10",
-        "label": "Nov 10",
-        "ctl": 21.4,
-        "atl": 30.0,
-        "tsb": -5.6,
-        "load": 52.6
-      },
-      {
-        "date": "2026-11-12",
-        "label": "Nov 12",
-        "ctl": 21.4,
-        "atl": 28.5,
-        "tsb": -4.9,
-        "load": 45.0
-      },
-      {
-        "date": "2026-11-14",
-        "label": "Nov 14",
+        "date": "2026-11-03",
+        "label": "Nov 3",
         "ctl": 20.4,
-        "atl": 20.9,
+        "atl": 25.4,
+        "tsb": -8.8,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-05",
+        "label": "Nov 5",
+        "ctl": 20.4,
+        "atl": 24.9,
+        "tsb": -1.9,
+        "load": 43.8
+      },
+      {
+        "date": "2026-11-07",
+        "label": "Nov 7",
+        "ctl": 19.5,
+        "atl": 18.3,
+        "tsb": -1.4,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-09",
+        "label": "Nov 9",
+        "ctl": 20.9,
+        "atl": 26.2,
+        "tsb": -5.5,
+        "load": 26.0
+      },
+      {
+        "date": "2026-11-11",
+        "label": "Nov 11",
+        "ctl": 21.2,
+        "atl": 25.7,
+        "tsb": -8.3,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-13",
+        "label": "Nov 13",
+        "ctl": 21.2,
+        "atl": 24.4,
+        "tsb": -6.7,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-15",
+        "label": "Nov 15",
+        "ctl": 22.8,
+        "atl": 33.6,
+        "tsb": -0.2,
+        "load": 109.6
+      },
+      {
+        "date": "2026-11-17",
+        "label": "Nov 17",
+        "ctl": 23.3,
+        "atl": 33.8,
+        "tsb": -6.5,
+        "load": 64.1
+      },
+      {
+        "date": "2026-11-19",
+        "label": "Nov 19",
+        "ctl": 23.2,
+        "atl": 30.5,
+        "tsb": -11.8,
+        "load": 0.0
+      },
+      {
+        "date": "2026-11-21",
+        "label": "Nov 21",
+        "ctl": 22.2,
+        "atl": 22.4,
         "tsb": -3.5,
         "load": 0.0
       },
       {
-        "date": "2026-11-16",
-        "label": "Nov 16",
-        "ctl": 22.0,
-        "atl": 28.8,
-        "tsb": -11.0,
+        "date": "2026-11-23",
+        "label": "Nov 23",
+        "ctl": 22.8,
+        "atl": 25.4,
+        "tsb": -6.2,
         "load": 0.0
       },
       {
-        "date": "2026-11-18",
-        "label": "Nov 18",
-        "ctl": 23.6,
-        "atl": 35.6,
-        "tsb": -10.8,
-        "load": 46.2
+        "date": "2026-11-25",
+        "label": "Nov 25",
+        "ctl": 24.1,
+        "atl": 31.8,
+        "tsb": -7.0,
+        "load": 37.9
       },
       {
-        "date": "2026-11-20",
-        "label": "Nov 20",
-        "ctl": 22.4,
-        "atl": 26.2,
-        "tsb": -7.5,
+        "date": "2026-11-27",
+        "label": "Nov 27",
+        "ctl": 24.1,
+        "atl": 29.3,
+        "tsb": -9.5,
         "load": 0.0
       },
       {
-        "date": "2026-11-22",
-        "label": "Nov 22",
-        "ctl": 23.1,
-        "atl": 29.6,
-        "tsb": -0.5,
-        "load": 72.7
+        "date": "2026-11-29",
+        "label": "Nov 29",
+        "ctl": 25.9,
+        "atl": 37.2,
+        "tsb": -13.4,
+        "load": 24.9
       },
       {
-        "date": "2026-11-24",
-        "label": "Nov 24",
-        "ctl": 23.5,
-        "atl": 30.7,
-        "tsb": -2.8,
-        "load": 63.0
-      },
-      {
-        "date": "2026-11-26",
-        "label": "Nov 26",
-        "ctl": 24.5,
-        "atl": 34.2,
-        "tsb": -7.9,
-        "load": 48.7
-      },
-      {
-        "date": "2026-11-28",
-        "label": "Nov 28",
-        "ctl": 25.7,
-        "atl": 39.3,
-        "tsb": -5.4,
-        "load": 99.0
-      },
-      {
-        "date": "2026-11-30",
-        "label": "Nov 30",
-        "ctl": 25.6,
-        "atl": 35.2,
-        "tsb": -11.6,
-        "load": 23.2
-      },
-      {
-        "date": "2026-12-02",
-        "label": "Dec 2",
+        "date": "2026-12-01",
+        "label": "Dec 1",
         "ctl": 25.2,
-        "atl": 30.6,
-        "tsb": -5.2,
-        "load": 33.1
-      },
-      {
-        "date": "2026-12-04",
-        "label": "Dec 4",
-        "ctl": 24.9,
-        "atl": 28.1,
-        "tsb": -1.6,
-        "load": 39.5
-      },
-      {
-        "date": "2026-12-06",
-        "label": "Dec 6",
-        "ctl": 26.3,
-        "atl": 35.1,
-        "tsb": -3.8,
-        "load": 71.6
-      },
-      {
-        "date": "2026-12-08",
-        "label": "Dec 8",
-        "ctl": 26.7,
-        "atl": 35.1,
-        "tsb": -7.6,
-        "load": 42.3
-      },
-      {
-        "date": "2026-12-10",
-        "label": "Dec 10",
-        "ctl": 25.4,
-        "atl": 25.8,
-        "tsb": -4.1,
+        "atl": 30.2,
+        "tsb": -9.4,
         "load": 0.0
       },
       {
-        "date": "2026-12-12",
-        "label": "Dec 12",
-        "ctl": 26.8,
-        "atl": 33.7,
-        "tsb": -2.7,
-        "load": 64.5
+        "date": "2026-12-03",
+        "label": "Dec 3",
+        "ctl": 24.8,
+        "atl": 26.2,
+        "tsb": -5.2,
+        "load": 0.0
+      },
+      {
+        "date": "2026-12-05",
+        "label": "Dec 5",
+        "ctl": 25.3,
+        "atl": 29.0,
+        "tsb": -3.0,
+        "load": 34.3
+      },
+      {
+        "date": "2026-12-07",
+        "label": "Dec 7",
+        "ctl": 26.4,
+        "atl": 33.9,
+        "tsb": -8.7,
+        "load": 26.7
+      },
+      {
+        "date": "2026-12-09",
+        "label": "Dec 9",
+        "ctl": 26.2,
+        "atl": 30.1,
+        "tsb": -8.3,
+        "load": 0.0
+      },
+      {
+        "date": "2026-12-11",
+        "label": "Dec 11",
+        "ctl": 26.0,
+        "atl": 28.6,
+        "tsb": -0.2,
+        "load": 45.4
       },
       {
         "date": "2026-12-13",
         "label": "Dec 13",
-        "ctl": 26.8,
+        "ctl": 26.9,
         "atl": 32.7,
-        "tsb": -6.9,
+        "tsb": -6.8,
         "load": 26.5
+      },
+      {
+        "date": "2026-12-14",
+        "label": "Dec 14",
+        "ctl": 26.3,
+        "atl": 28.0,
+        "tsb": -5.8,
+        "load": 0.0
       }
     ]
   },
@@ -2117,26 +2117,16 @@
     "bike_name": "Specialized Allez",
     "bike_base_miles": 9198.6,
     "peloton_sync_note": "Native Peloton \u2192 Garmin Connect (HR broadcast via Forerunner 945; no duplicate indoor bike watch file).",
-    "recent_14d_cycle_sessions": 3,
-    "recent_14d_cycle_miles": 24.9,
-    "return_status": "Active Hybrid (3 rides / 14d)",
+    "recent_14d_cycle_sessions": 2,
+    "recent_14d_cycle_miles": 18.0,
+    "return_status": "Active Hybrid (2 rides / 14d)",
     "evening_cutoff": "8:30\u20139:00 PM CT (Sleep Protection)",
     "days": [
-      {
-        "date": "2026-12-13",
-        "short_date": "Dec 13",
-        "day": "Sun",
-        "is_today": true,
-        "clearance": "green_bike",
-        "label": "Green for HIIT/Allez",
-        "run_focus": "Recovery / Flexible",
-        "recommendation": "48h window clear \u2014 Green light for Peloton Power Zone/HIIT or Specialized Allez road ride."
-      },
       {
         "date": "2026-12-14",
         "short_date": "Dec 14",
         "day": "Mon",
-        "is_today": false,
+        "is_today": true,
         "clearance": "green_bike",
         "label": "Green for HIIT/Allez",
         "run_focus": "Easy Shakeout",
@@ -2191,6 +2181,16 @@
         "label": "Run Priority",
         "run_focus": "Long Run",
         "recommendation": "Protect legs for Long Run. Skip Peloton HIIT/Tabata."
+      },
+      {
+        "date": "2026-12-20",
+        "short_date": "Dec 20",
+        "day": "Sun",
+        "is_today": false,
+        "clearance": "green_bike",
+        "label": "Green for HIIT/Allez",
+        "run_focus": "Recovery / Flexible",
+        "recommendation": "48h window clear \u2014 Green light for Peloton Power Zone/HIIT or Specialized Allez road ride."
       }
     ]
   },
@@ -2207,10 +2207,10 @@
     },
     "hybrid_guardrail": {
       "hard_leg_48h_clear": true,
-      "evening_peloton_clear": false,
-      "run_miles_7d": 14.5,
+      "evening_peloton_clear": true,
+      "run_miles_7d": 12.4,
       "cycle_mins_7d": 30.0,
-      "aerobic_te_7d": 10.9
+      "aerobic_te_7d": 9.5
     },
     "modalities": [
       {
@@ -3257,7 +3257,7 @@
   "recent_activities": [
     {
       "date": "2026-12-13",
-      "days_ago": 0,
+      "days_ago": 1,
       "title": "Strength: Pull/Push/Squat/Dip +",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3273,7 +3273,7 @@
     },
     {
       "date": "2026-12-13",
-      "days_ago": 0,
+      "days_ago": 1,
       "title": "30 min Just Ride",
       "sport": "Peloton",
       "modality": "peloton",
@@ -3289,7 +3289,7 @@
     },
     {
       "date": "2026-12-12",
-      "days_ago": 1,
+      "days_ago": 2,
       "title": "HM W2 TM: 66m Long Run",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3305,7 +3305,7 @@
     },
     {
       "date": "2026-12-11",
-      "days_ago": 2,
+      "days_ago": 3,
       "title": "HM W2 TM: 46m Steady Build",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3321,7 +3321,7 @@
     },
     {
       "date": "2026-12-09",
-      "days_ago": 4,
+      "days_ago": 5,
       "title": "Dan John Kettlebell Armor (800+ Swings)",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3337,7 +3337,7 @@
     },
     {
       "date": "2026-12-08",
-      "days_ago": 5,
+      "days_ago": 6,
       "title": "HM W2 TM: 42m Base + Strides",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3353,7 +3353,7 @@
     },
     {
       "date": "2026-12-07",
-      "days_ago": 6,
+      "days_ago": 7,
       "title": "HM W2 TM: 28m Recovery Shakeout",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3369,7 +3369,7 @@
     },
     {
       "date": "2026-12-06",
-      "days_ago": 7,
+      "days_ago": 8,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3385,7 +3385,7 @@
     },
     {
       "date": "2026-12-06",
-      "days_ago": 7,
+      "days_ago": 8,
       "title": "Outdoor Aerobic Run",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3401,7 +3401,7 @@
     },
     {
       "date": "2026-12-05",
-      "days_ago": 8,
+      "days_ago": 9,
       "title": "40 min Just Ride",
       "sport": "Peloton",
       "modality": "peloton",
@@ -3417,7 +3417,7 @@
     },
     {
       "date": "2026-12-04",
-      "days_ago": 9,
+      "days_ago": 10,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3433,7 +3433,7 @@
     },
     {
       "date": "2026-12-03",
-      "days_ago": 10,
+      "days_ago": 11,
       "title": "Dan John Kettlebell Armor (800+ Swings)",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3449,7 +3449,7 @@
     },
     {
       "date": "2026-12-02",
-      "days_ago": 11,
+      "days_ago": 12,
       "title": "Outdoor: 32m Steady Aerobic",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3465,7 +3465,7 @@
     },
     {
       "date": "2026-12-02",
-      "days_ago": 11,
+      "days_ago": 12,
       "title": "Dan John Kettlebell Armor (800+ Swings)",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3481,7 +3481,7 @@
     },
     {
       "date": "2026-11-30",
-      "days_ago": 13,
+      "days_ago": 14,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3497,7 +3497,7 @@
     },
     {
       "date": "2026-11-29",
-      "days_ago": 14,
+      "days_ago": 15,
       "title": "30 min Just Ride",
       "sport": "Peloton",
       "modality": "peloton",
@@ -3513,7 +3513,7 @@
     },
     {
       "date": "2026-11-28",
-      "days_ago": 15,
+      "days_ago": 16,
       "title": "10-Miler Race Pace Checkpoint",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3529,7 +3529,7 @@
     },
     {
       "date": "2026-11-26",
-      "days_ago": 17,
+      "days_ago": 18,
       "title": "5K Dress Rehearsal",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3545,7 +3545,7 @@
     },
     {
       "date": "2026-11-25",
-      "days_ago": 18,
+      "days_ago": 19,
       "title": "Outdoor: 2.0mi Ultra-Light Taper",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3561,7 +3561,7 @@
     },
     {
       "date": "2026-11-24",
-      "days_ago": 19,
+      "days_ago": 20,
       "title": "Outdoor: 3.0mi Taper Sharpening",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3577,7 +3577,7 @@
     },
     {
       "date": "2026-11-22",
-      "days_ago": 21,
+      "days_ago": 22,
       "title": "Outdoor Aerobic Run",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3593,7 +3593,7 @@
     },
     {
       "date": "2026-11-21",
-      "days_ago": 22,
+      "days_ago": 23,
       "title": "Ab ripper",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3609,7 +3609,7 @@
     },
     {
       "date": "2026-11-20",
-      "days_ago": 23,
+      "days_ago": 24,
       "title": "Strength",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3625,7 +3625,7 @@
     },
     {
       "date": "2026-11-19",
-      "days_ago": 24,
+      "days_ago": 25,
       "title": "Strength",
       "sport": "Armor & Strength",
       "modality": "strength",
@@ -3641,7 +3641,7 @@
     },
     {
       "date": "2026-11-18",
-      "days_ago": 25,
+      "days_ago": 26,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3657,7 +3657,7 @@
     },
     {
       "date": "2026-11-17",
-      "days_ago": 26,
+      "days_ago": 27,
       "title": "Treadmill Aerobic Base Session",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3673,7 +3673,7 @@
     },
     {
       "date": "2026-11-15",
-      "days_ago": 28,
+      "days_ago": 29,
       "title": "Outdoor Aerobic Run",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3689,7 +3689,7 @@
     },
     {
       "date": "2026-11-12",
-      "days_ago": 31,
+      "days_ago": 32,
       "title": "Sprint 1: 45m Aerobic Build",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
@@ -3705,7 +3705,7 @@
     },
     {
       "date": "2026-11-10",
-      "days_ago": 33,
+      "days_ago": 34,
       "title": "Sprint 1: 42m Tempo Rhythm",
       "sport": "Outdoor Run",
       "modality": "outdoor_run",
@@ -3721,7 +3721,7 @@
     },
     {
       "date": "2026-11-09",
-      "days_ago": 34,
+      "days_ago": 35,
       "title": "Sprint 1: 30m Recovery Shakeout",
       "sport": "Treadmill Run",
       "modality": "treadmill_run",
