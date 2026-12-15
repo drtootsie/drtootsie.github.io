@@ -1,10 +1,10 @@
 {
-  "generated_date": "2026-12-13",
+  "generated_date": "2026-12-14",
   "summary": {
     "total_games": 7,
-    "total_features_shipped": 9,
-    "total_features_queued": 81,
-    "total_open_issues": 110,
+    "total_features_shipped": 0,
+    "total_features_queued": 78,
+    "total_open_issues": 104,
     "total_closed_issues": 4
   },
   "apps": [
@@ -19,326 +19,22 @@
       "repo_url": "https://github.com/drtootsie/lane-nexus",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [
-          {
-            "title": "3-Lane Map (Top / Mid / Bot)",
-            "detail": "with River, Jungle walls, and 6 Stealth Brushes",
-            "category": "Core Features"
-          },
-          {
-            "title": "Outer / Inner Towers, Inhibitors, and Nexus",
-            "detail": "with LoL-style tower aggro",
-            "category": "Core Features"
-          },
-          {
-            "title": "6 Champions",
-            "detail": "(Vanguard, Arcanist, Ranger, Shadow, Titan, Frost)",
-            "category": "Core Features"
-          },
-          {
-            "title": "3v3 Solo vs AI",
-            "detail": "(allied AI covers the other 2 lanes)",
-            "category": "Core Features"
-          },
-          {
-            "title": "Timed Jungle Buffs",
-            "detail": "(Sentinel Blue, Bramble Red, Drake Team, Herald Siege)",
-            "category": "Core Features"
-          },
-          {
-            "title": "Brush Stealth",
-            "detail": "(hides from enemy AI until proximity/tower reveal)",
-            "category": "Core Features"
-          },
-          {
-            "title": "Leveling (1\u201318)",
-            "detail": "+ Last-Hit Gold + Quick-Buy AD/AP/HP Upgrades",
-            "category": "Core Features"
-          },
-          {
-            "title": "Inhibitor Super Minions",
-            "detail": "Destroying an enemy Inhibitor spawns oversized, high-HP/damage Super Minions in that lane.",
-            "category": "League of Legends Mechanics"
-          },
-          {
-            "title": "River Power Runes",
-            "detail": "Periodic runes (Double Damage, Haste, Regen) spawning in top/bot river every 45s.",
-            "category": "Dota 2 Mechanics"
-          }
-        ],
-        "queued": [
-          {
-            "title": "Summoner Spells (Flash + Heal/Smite)",
-            "detail": "Dedicated blink-flash & burst-heal/jungle-smite on RB / Shift.",
-            "category": "League of Legends Mechanics"
-          },
-          {
-            "title": "Fog of War",
-            "detail": "Dim unexplored/unseen areas outside allied vision (champions, minions, towers, wards).",
-            "category": "League of Legends Mechanics"
-          },
-          {
-            "title": "Stealth Wards (4 / Select)",
-            "detail": "Place temporary vision wards in brushes or river pits.",
-            "category": "League of Legends Mechanics"
-          },
-          {
-            "title": "Baron Nashor (Late-Game Boss)",
-            "detail": "Spawns at 10:00 in Herald pit; empowers nearby allied minions.",
-            "category": "League of Legends Mechanics"
-          },
-          {
-            "title": "AI Jungler Role",
-            "detail": "Dedicated roaming jungler that clears camps and ganks overextended lanes.",
-            "category": "League of Legends Mechanics"
-          },
-          {
-            "title": "Creep Denying",
-            "detail": "Attack your own low-HP (<50%) minions to deny enemy gold & halve XP.",
-            "category": "Dota 2 Mechanics"
-          },
-          {
-            "title": "Town Portal Scroll (TP)",
-            "detail": "Channel to teleport directly to any allied Tower.",
-            "category": "Dota 2 Mechanics"
-          },
-          {
-            "title": "Active Items / 6-Slot Shop",
-            "detail": "Blink Dagger, BKB (spell-immunity shield), Lifesteal, Crit, and Boots.",
-            "category": "Dota 2 Mechanics"
-          },
-          {
-            "title": "Buyback",
-            "detail": "Spend gold while dead to respawn immediately (with cooldown).",
-            "category": "Dota 2 Mechanics"
-          },
-          {
-            "title": "Achievements & Meta-Progression",
-            "detail": "Persistent unlockable achievements (First Blood, Tower Breaker, Jungle King, Rune Hunter, Nexus Slayer) saved via SDL_GetPrefPath with in-game toast popups.",
-            "category": "Dota 2 Mechanics"
-          }
-        ],
-        "total": 19,
-        "shipped_count": 9,
-        "queued_count": 10,
-        "completion_pct": 47
+        "shipped": [],
+        "queued": [],
+        "total": 0,
+        "shipped_count": 0,
+        "queued_count": 0,
+        "completion_pct": 0
       },
-      "issues": [
-        {
-          "number": 1,
-          "title": "U1: Summoner Spells (Flash + Smite/Heal) & Stealth Wards",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 2,
-          "title": "U2: Fog of War & Dota-style Creep Denying",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 3,
-          "title": "U3: Baron Nashor Boss & 6-Slot Active Item Shop",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 4,
-          "title": "U4: Persistent Achievements & Toast Popups",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 5,
-          "title": "5v5 Mode (Top, Jungle, Mid, Bot Carry & Support)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 6,
-          "title": "Game Feel, Audio/SFX & Balance Tuning",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 7,
-          "title": "Xbox Store Availability & Certification Tracker",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 8,
-          "title": "[Bolt] 5v5 Step 1: Spawn 5v5 Teams & Bot Support Role",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 9,
-          "title": "[Bolt] 5v5 Step 2: Dedicated AI Jungler Pathing",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 10,
-          "title": "[Bolt] 5v5 Step 3: 5v5 Scoreboard & Minimap Scaling",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 11,
-          "title": "[Bolt] Tuning: Title Screen, Pause Menu & Rematch Flow",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 12,
-          "title": "[Bolt] Tuning: Combat Hit-Flash, Screen Shake & Controller Deadzone",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 13,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        }
-      ],
-      "open_issues_count": 13,
+      "issues": [],
+      "open_issues_count": 0,
       "closed_issues_count": 0,
-      "changelog": [
-        {
-          "date": "2026-12-13",
-          "change_type": "Fixed",
-          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Fixed",
-          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Fixed",
-          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Fix Windows SDL2 include guard and vcpkg SHA1 for Xbox UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add linux-arm64 build target for PortMaster/TrimUI Smart Pro"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Updated",
-          "summary": "Add achievements and meta-progression to roadmap"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add Xbox One Dev Mode UWP .appx build job"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Removed",
-          "summary": "Remove duplicate rune block in renderMinimap"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Add LoL/Dota roadmap, Inhibitor Super Minions, and River Runes"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Add timed jungle buffs, brush stealth, jungle XP, and HUD badges"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Initial 3-lane MOBA with 6 champions and SDL2 CI"
-        }
-      ],
-      "ai_dlc_units": [
-        {
-          "slug": "incrementally-add-lol-and-dota-2-moba-me",
-          "title": "Incrementally Add Lol And Dota 2 Moba Me",
-          "phase": "Inception"
-        }
-      ],
+      "changelog": [],
+      "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-13",
-        "targets": [
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ]
+        "status": "unknown",
+        "date": null,
+        "targets": []
       }
     },
     {
@@ -367,6 +63,16 @@
           {
             "title": "Between-Match Relic Draft (1-of-3)",
             "detail": "Permanent On Fire, Explosive Tackles, Magnetic Ball, Teleport Pass, Giant Goalposts, Bumper Walls.",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
+            "detail": "Combining compatible relics unlocks evolved Duo Relics (e.g., Explosive Tackles + Magnetic Ball = Shockwave Blitz).",
+            "category": "Roguelite Run & Meta-Progression"
+          },
+          {
+            "title": "Halftime Chaos Modifiers (Mario Party)",
+            "detail": "Random 30-second arcade twists (Golden Ball 2x Pts, Low Gravity, Bumper Turf).",
             "category": "Roguelite Run & Meta-Progression"
           },
           {
@@ -415,9 +121,9 @@
             "category": "Audio, Polish & Local Co-Op"
           }
         ],
-        "total": 12,
+        "total": 14,
         "shipped_count": 0,
-        "queued_count": 12,
+        "queued_count": 14,
         "completion_pct": 0
       },
       "issues": [
@@ -614,6 +320,22 @@
           "closed_date": null
         },
         {
+          "number": 26,
+          "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 27,
+          "title": "Halftime Chaos Modifiers (Mario Party)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Tournament Bracket, Relic Draft & 3-Sport Arcade Modes",
           "state": "CLOSED",
@@ -622,9 +344,14 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 24,
+      "open_issues_count": 26,
       "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add player-DNA inspired features to ROADMAP"
+        },
         {
           "date": "2026-12-13",
           "change_type": "Updated",
@@ -678,12 +405,18 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "in_progress",
+        "status": "success",
         "date": "2026-12-13",
         "targets": [
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           },
@@ -694,16 +427,10 @@
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "in_progress",
-            "conclusion": "in_progress"
           }
         ]
       }
@@ -1041,6 +768,11 @@
             "category": "Weapons, Combo Crafting & Vehicles"
           },
           {
+            "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
+            "detail": "Pair maxed combo weapons with magazine books for evolved horde-clearing ultimates.",
+            "category": "Weapons, Combo Crafting & Vehicles"
+          },
+          {
             "title": "Food, Blenders & Mixed Juices",
             "detail": "Food Court stalls + blenders crafting Quickstep (speed), Spitfire (fire breath), Nectar (heal + queen bees).",
             "category": "Weapons, Combo Crafting & Vehicles"
@@ -1086,9 +818,9 @@
             "category": "Progression, Combat & Achievements"
           }
         ],
-        "total": 15,
+        "total": 16,
         "shipped_count": 0,
-        "queued_count": 15,
+        "queued_count": 16,
         "completion_pct": 0
       },
       "issues": [
@@ -1269,6 +1001,14 @@
           "closed_date": null
         },
         {
+          "number": 24,
+          "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "72-Hour Mall Clock, Zombie Horde & Combo Crafting",
           "state": "CLOSED",
@@ -1277,9 +1017,14 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 22,
+      "open_issues_count": 23,
       "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add player-DNA inspired features to ROADMAP"
+        },
         {
           "date": "2026-12-13",
           "change_type": "Fixed",
@@ -1337,6 +1082,12 @@
         "date": "2026-12-13",
         "targets": [
           {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
             "id": "build-linux",
             "label": "Linux x64",
             "status": "completed",
@@ -1351,12 +1102,6 @@
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1389,6 +1134,16 @@
           {
             "title": "Papal Magnet & Settlement Modes",
             "detail": "Place rally magnet (A), set tribe behavior (Settle, Gather, Fight, Go to Magnet).",
+            "category": "Terrain Engine & Settlements"
+          },
+          {
+            "title": "Dandori Squad Whistle & Charge (Pikmin 4)",
+            "detail": "Quick-whistle nearby followers (X) and command an instant rush (Y) onto enemy castles.",
+            "category": "Terrain Engine & Settlements"
+          },
+          {
+            "title": "Siege Bastion Upgrades (AoE: Castle Siege)",
+            "detail": "Upgrade stone castles with defensive arrow towers and long-range catapults.",
             "category": "Terrain Engine & Settlements"
           },
           {
@@ -1442,9 +1197,9 @@
             "category": "Campaign, AI & Achievements"
           }
         ],
-        "total": 13,
+        "total": 15,
         "shipped_count": 0,
-        "queued_count": 13,
+        "queued_count": 15,
         "completion_pct": 0
       },
       "issues": [
@@ -1609,6 +1364,22 @@
           "closed_date": null
         },
         {
+          "number": 22,
+          "title": "Dandori Squad Whistle & Charge (Pikmin 4)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 23,
+          "title": "Siege Bastion Upgrades (AoE: Castle Siege)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Terrain Sculpting, Tribal Huts & Disasters",
           "state": "CLOSED",
@@ -1617,9 +1388,14 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 20,
+      "open_issues_count": 22,
       "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add player-DNA inspired features to ROADMAP"
+        },
         {
           "date": "2026-12-13",
           "change_type": "Fixed",
@@ -1677,26 +1453,26 @@
         "date": "2026-12-13",
         "targets": [
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
           {
             "id": "build-linux",
             "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1777,6 +1553,16 @@
             "category": "Moral Alignment & Miracles"
           },
           {
+            "title": "Elemental Physics Combos (Zelda: BotW)",
+            "detail": "Lightning chains across rain-soaked ground; Fireballs ignite forests and spread with wind.",
+            "category": "Moral Alignment & Miracles"
+          },
+          {
+            "title": "Creature Trait Boons (Hades)",
+            "detail": "Unlockable passive Titan traits (Sunlit Fur, Storm Claws) earned between islands.",
+            "category": "Moral Alignment & Miracles"
+          },
+          {
             "title": "Multi-Land Island Campaign (5 Lands)",
             "detail": "Escalating neutral towns, rival gods, and environmental puzzles.",
             "category": "Campaign & Achievements"
@@ -1787,9 +1573,9 @@
             "category": "Campaign & Achievements"
           }
         ],
-        "total": 14,
+        "total": 16,
         "shipped_count": 0,
-        "queued_count": 14,
+        "queued_count": 16,
         "completion_pct": 0
       },
       "issues": [
@@ -1962,6 +1748,22 @@
           "closed_date": null
         },
         {
+          "number": 23,
+          "title": "Elemental Physics Combos (Zelda: BotW)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 24,
+          "title": "Creature Trait Boons (Hades)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Trainable Creature AI, Moral Alignment & Miracles",
           "state": "CLOSED",
@@ -1970,9 +1772,14 @@
           "closed_date": "2026-12-13"
         }
       ],
-      "open_issues_count": 21,
+      "open_issues_count": 23,
       "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add player-DNA inspired features to ROADMAP"
+        },
         {
           "date": "2026-12-13",
           "change_type": "Fixed",
@@ -2035,12 +1842,6 @@
         "date": "2026-12-13",
         "targets": [
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-linux",
             "label": "Linux x64",
             "status": "completed",
@@ -2055,6 +1856,12 @@
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           }
