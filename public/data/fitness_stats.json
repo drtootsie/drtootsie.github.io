@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-14T18:30:48.322282Z",
-  "exported_at_ct": "2026-12-14 12:30 PM CST",
+  "exported_at": "2026-12-15T01:31:37.974776Z",
+  "exported_at_ct": "2026-12-14 07:31 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -10,7 +10,7 @@
   },
   "scorecard": {
     "vo2_max": 45.8,
-    "resting_heart_rate_bpm": 65,
+    "resting_heart_rate_bpm": 64,
     "aerobic_efficiency_factor": 1.0,
     "ef_trend_4wk": "+0.40%",
     "total_runs_2026": 96,
