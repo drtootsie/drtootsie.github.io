@@ -530,7 +530,8 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for About (/about) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<link rel="preload" as="image" href="./images/bio-photo.jpg"/>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -3132,7 +3133,8 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Home (/) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<link rel="preload" as="image" href="./images/bio-photo.jpg"/>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>

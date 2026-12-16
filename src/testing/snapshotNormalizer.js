@@ -47,10 +47,10 @@ export function stripFrameworkArtifacts(rawHtml) {
   };
 
   html = html.replace(
-    /\b(id|for|aria-controls|aria-labelledby|aria-describedby)="([^"]*(?::[rR][a-zA-Z0-9]+:|mat-[a-z]+-\d+|cdk-describedby-message-[a-zA-Z0-9-]+|react-aria\d+-\d+)[^"]*)"/g,
+    /\b(id|for|aria-controls|aria-labelledby|aria-describedby)="([^"]*(?::[rR][a-zA-Z0-9]+:|_[rR]_[a-zA-Z0-9]+_|mat-[a-z]+-\d+|cdk-describedby-message-[a-zA-Z0-9-]+|react-aria\d+-\d+)[^"]*)"/g,
     (_, attr, val) => {
       const normalized = val.replace(
-        /(?::[rR][a-zA-Z0-9]+:|mat-[a-z]+-\d+|cdk-describedby-message-[a-zA-Z0-9-]+|react-aria\d+-\d+)/g,
+        /(?::[rR][a-zA-Z0-9]+:|_[rR]_[a-zA-Z0-9]+_|mat-[a-z]+-\d+|cdk-describedby-message-[a-zA-Z0-9-]+|react-aria\d+-\d+)/g,
         (token) => mapVolatileId(token)
       );
       return `${attr}="${normalized}"`;
