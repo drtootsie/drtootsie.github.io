@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-15",
+  "generated_date": "2026-12-16",
   "summary": {
     "total_games": 7,
     "total_features_shipped": 0,
@@ -348,6 +348,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-16",
+          "change_type": "Added",
+          "summary": "Add CTest smoke target for AI-DLC Mode B verification"
+        },
+        {
           "date": "2026-12-13",
           "change_type": "Updated",
           "summary": "Add player-DNA inspired features to ROADMAP"
@@ -406,14 +411,8 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-13",
+        "date": "2026-12-16",
         "targets": [
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
@@ -421,14 +420,20 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -545,6 +550,11 @@
       "closed_issues_count": 0,
       "changelog": [
         {
+          "date": "2026-12-16",
+          "change_type": "Added",
+          "summary": "Add CTest smoke target for AI-DLC Mode B verification"
+        },
+        {
           "date": "2026-12-13",
           "change_type": "Updated",
           "summary": "Initial C++20/SDL2 scaffold with UWP & CI"
@@ -553,14 +563,8 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-13",
+        "date": "2026-12-16",
         "targets": [
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -568,14 +572,20 @@
             "conclusion": "success"
           },
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-windows",
+            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           }
@@ -687,6 +697,11 @@
       "closed_issues_count": 0,
       "changelog": [
         {
+          "date": "2026-12-16",
+          "change_type": "Added",
+          "summary": "Add CTest smoke target for AI-DLC Mode B verification"
+        },
+        {
           "date": "2026-12-13",
           "change_type": "Updated",
           "summary": "Initial C++20/SDL2 scaffold with UWP & CI"
@@ -695,7 +710,7 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-13",
+        "date": "2026-12-16",
         "targets": [
           {
             "id": "build-xbox-uwp",
@@ -1021,6 +1036,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-16",
+          "change_type": "Added",
+          "summary": "Add CTest smoke target for AI-DLC Mode B verification"
+        },
+        {
           "date": "2026-12-13",
           "change_type": "Updated",
           "summary": "Add player-DNA inspired features to ROADMAP"
@@ -1079,11 +1099,11 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-13",
+        "date": "2026-12-16",
         "targets": [
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
@@ -1100,8 +1120,8 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "build-windows",
+            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1776,6 +1796,26 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-15",
+          "change_type": "Added",
+          "summary": "Black-and-white-redux continuous enhancement"
+        },
+        {
+          "date": "2026-12-15",
+          "change_type": "Added",
+          "summary": "Black-and-white-redux continuous enhancement"
+        },
+        {
+          "date": "2026-12-14",
+          "change_type": "Added",
+          "summary": "Black-and-white-redux continuous enhancement"
+        },
+        {
+          "date": "2026-12-14",
+          "change_type": "Added",
+          "summary": "Black-and-white-redux continuous enhancement"
+        },
+        {
           "date": "2026-12-13",
           "change_type": "Updated",
           "summary": "Add player-DNA inspired features to ROADMAP"
@@ -1838,9 +1878,21 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-13",
+        "status": "failure",
+        "date": "2026-12-16",
         "targets": [
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
           {
             "id": "build-linux",
             "label": "Linux x64",
@@ -1850,18 +1902,6 @@
           {
             "id": "build-windows",
             "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           }
