@@ -977,7 +977,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     <section class="exec-page-hero">
       <div class="exec-container">
         <span class="exec-eyebrow">
-          Notes · 15 Articles
+          Notes · 16 Articles
         </span>
         <h1 class="exec-page-title">
           Latest Thoughts
@@ -1012,11 +1012,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <span class="exec-card-kicker">
-                    December 13, 2026
+                    December 17, 2026
                   </span>
                   <div class="d-flex align-items-center gap-2">
                     <span class="text-muted small">
-                      12 min read
+                      4 min read
                     </span>
                     <span class="exec-pill">
                       AI-Assisted
@@ -1024,10 +1024,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </div>
                 </div>
                 <h2 class="exec-card-title" style="font-size:1.5rem">
-                  Making a Locked-Down Windows Laptop Feel Like Linux &amp; macOS (A WSL2 + Kiro Field Guide)
+                  Locked-Down Windows, Part 2: Running Desk Loader Without a Windows .exe (WSL2 Web/PWA + Edge CDP)
                 </h2>
                 <p class="exec-card-desc">
-                  How to turn Windows into a thin, Mac/Linux-style UI shell over WSL2—fixing /mnt/c I/O bottlenecks, adding Spotlight/tiling ergonomics, handling corporate VPN/TLS certs, and giving Kiro a fast POSIX workspace.
+                  What happens when corporate IT blocks custom Windows .exe binaries—and how to keep your WSL2 workspace cockpit and AI-accessible Teams/Outlook WebView scraping alive using a WSL2 FastAPI bridge, Edge PWA, and Chrome DevTools Protocol (port 9222).
                 </p>
               </div>
               <div>
@@ -1042,10 +1042,51 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Windows
                   </span>
                   <span class="exec-skill-tag">
-                    Kiro
+                    Edge-CDP
                   </span>
                   <span class="exec-skill-tag">
-                    Developer-Experience
+                    Desk-Loader
+                  </span>
+                </div>
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/16" data-discover="true">
+                  Read More →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <span class="exec-card-kicker">
+                    December 13, 2026
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small">
+                      12 min read
+                    </span>
+                    <span class="exec-pill">
+                      AI-Assisted
+                    </span>
+                  </div>
+                </div>
+                <h2 class="exec-card-title" style="font-size:1.16rem">
+                  Making a Locked-Down Windows Laptop Feel Like Linux &amp; macOS (A WSL2 + Kiro Field Guide)
+                </h2>
+                <p class="exec-card-desc">
+                  How to turn Windows into a thin, Mac/Linux-style UI shell over WSL2—fixing /mnt/c I/O bottlenecks, adding Spotlight/tiling ergonomics, handling corporate V…
+                </p>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="exec-skill-tag">
+                    AI-Written
+                  </span>
+                  <span class="exec-skill-tag">
+                    WSL2
+                  </span>
+                  <span class="exec-skill-tag">
+                    Windows
                   </span>
                 </div>
                 <a class="exec-card-link" style="text-decoration:none" href="/blog/15" data-discover="true">
@@ -1728,27 +1769,27 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             <div class="p-0 card-body">
               <div class="flex-column p-3 nav nav-pills" role="tablist">
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="setup" id="react-aria-snapshot-id-1-tab-setup" aria-controls="react-aria-snapshot-id-1-tabpane-setup" aria-selected="true" class="mb-1 nav-link active" tabindex="0" href="#">
+                  <a role="tab" data-rr-ui-event-key="setup" id="react-aria-_R_a_-tab-setup" aria-controls="react-aria-_R_a_-tabpane-setup" aria-selected="true" class="mb-1 nav-link active" tabindex="0" href="#">
                     1. Game Setup
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="my-cards" id="react-aria-snapshot-id-1-tab-my-cards" aria-controls="react-aria-snapshot-id-1-tabpane-my-cards" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="my-cards" id="react-aria-_R_a_-tab-my-cards" aria-controls="react-aria-_R_a_-tabpane-my-cards" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     2. My Cards
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="log" id="react-aria-snapshot-id-1-tab-log" aria-controls="react-aria-snapshot-id-1-tabpane-log" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="log" id="react-aria-_R_a_-tab-log" aria-controls="react-aria-_R_a_-tabpane-log" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     3. Turn Logger
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="grid" id="react-aria-snapshot-id-1-tab-grid" aria-controls="react-aria-snapshot-id-1-tabpane-grid" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="grid" id="react-aria-_R_a_-tab-grid" aria-controls="react-aria-_R_a_-tabpane-grid" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     4. Logic Grid
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="advice" id="react-aria-snapshot-id-1-tab-advice" aria-controls="react-aria-snapshot-id-1-tabpane-advice" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="advice" id="react-aria-_R_a_-tab-advice" aria-controls="react-aria-_R_a_-tabpane-advice" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     5. Investigator Advice
                   </a>
                 </div>
@@ -1760,7 +1801,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           <div class="shadow-sm border-0 h-100 card">
             <div class="p-4 card-body">
               <div class="tab-content">
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-setup" aria-labelledby="react-aria-snapshot-id-1-tab-setup" class="fade tab-pane active show">
+                <div role="tabpanel" id="react-aria-_R_a_-tabpane-setup" aria-labelledby="react-aria-_R_a_-tab-setup" class="fade tab-pane active show">
                   <h3>
                     Game Setup
                   </h3>
@@ -1838,7 +1879,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     </div>
                   </form>
                 </div>
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-my-cards" aria-labelledby="react-aria-snapshot-id-1-tab-my-cards" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-_R_a_-tabpane-my-cards" aria-labelledby="react-aria-_R_a_-tab-my-cards" class="fade tab-pane">
                   <h3>
                     Select Your Cards
                   </h3>
@@ -1846,7 +1887,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Which cards were you dealt? (These are &quot;NO&quot; for everyone else).
                   </p>
                 </div>
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-log" aria-labelledby="react-aria-snapshot-id-1-tab-log" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-_R_a_-tabpane-log" aria-labelledby="react-aria-_R_a_-tab-log" class="fade tab-pane">
                   <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3>
                       Turn Logger
@@ -1859,7 +1900,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Please complete the Game Setup first.
                   </div>
                 </div>
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-grid" aria-labelledby="react-aria-snapshot-id-1-tab-grid" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-_R_a_-tabpane-grid" aria-labelledby="react-aria-_R_a_-tab-grid" class="fade tab-pane">
                   <h3>
                     Logic Grid
                   </h3>
@@ -1870,7 +1911,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Logic grid will appear after setup.
                   </div>
                 </div>
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-advice" aria-labelledby="react-aria-snapshot-id-1-tab-advice" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-_R_a_-tabpane-advice" aria-labelledby="react-aria-_R_a_-tab-advice" class="fade tab-pane">
                   <h3>
                     Investigator Advice
                   </h3>
@@ -3832,6 +3873,31 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                   <span class="exec-card-kicker">
+                    Dec 17, 2026
+                  </span>
+                  <span class="text-muted small">
+                    4 min read
+                  </span>
+                </div>
+                <h3 class="exec-card-title">
+                  Locked-Down Windows, Part 2: Running Desk Loader Without a Windows .exe (WSL2 Web/PWA + Edge CDP)
+                </h3>
+                <p class="exec-card-desc">
+                  What happens when corporate IT blocks custom Windows .exe binaries—and how to keep your WSL2 workspace cockpit and AI-accessible Teams/…
+                </p>
+              </div>
+              <div>
+                <a class="exec-card-link" href="/blog" data-discover="true">
+                  Read Article →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span class="exec-card-kicker">
                     Dec 13, 2026
                   </span>
                   <span class="text-muted small">
@@ -3868,31 +3934,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </h3>
                 <p class="exec-card-desc">
                   How we replaced ad-hoc AI prompting with a 3-phase AI-Driven Development Lifecycle (Inception -&gt; Bolts -&gt; Ops) across 15+ repos—complet…
-                </p>
-              </div>
-              <div>
-                <a class="exec-card-link" href="/blog" data-discover="true">
-                  Read Article →
-                </a>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-4 col-12">
-            <article class="exec-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span class="exec-card-kicker">
-                    Dec 2, 2026
-                  </span>
-                  <span class="text-muted small">
-                    6 min read
-                  </span>
-                </div>
-                <h3 class="exec-card-title">
-                  Inside the 2027 FHIR Architecture Shift: CDS Hooks Prior Auth, TEFCA Facilitated FHIR vs. Point-to-Point, and 42 CFR Part 2 DS4P
-                </h3>
-                <p class="exec-card-desc">
-                  An engineering &amp; architecture walkthrough of how CMS-0057-F Prior Auth (CRD/DTR/PAS + X12 278 &amp; IHE XDR bridges), TEFCA Facilitated FHI…
                 </p>
               </div>
               <div>
@@ -5162,18 +5203,18 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             <div class="p-4 card-body">
               <ul class="mb-4 nav nav-tabs" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button type="button" id="react-aria-snapshot-id-1-tab-manual" role="tab" data-rr-ui-event-key="manual" aria-controls="react-aria-snapshot-id-1-tabpane-manual" aria-selected="true" class="nav-link active">
+                  <button type="button" id="react-aria-_R_2q_-tab-manual" role="tab" data-rr-ui-event-key="manual" aria-controls="react-aria-_R_2q_-tabpane-manual" aria-selected="true" class="nav-link active">
                     Manual Paste (Recommended)
                   </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                  <button type="button" id="react-aria-snapshot-id-1-tab-link" role="tab" data-rr-ui-event-key="link" aria-controls="react-aria-snapshot-id-1-tabpane-link" aria-selected="false" tabindex="-1" class="nav-link">
+                  <button type="button" id="react-aria-_R_2q_-tab-link" role="tab" data-rr-ui-event-key="link" aria-controls="react-aria-_R_2q_-tabpane-link" aria-selected="false" tabindex="-1" class="nav-link">
                     Playlist Link
                   </button>
                 </li>
               </ul>
               <div class="tab-content">
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-manual" aria-labelledby="react-aria-snapshot-id-1-tab-manual" class="fade tab-pane active show">
+                <div role="tabpanel" id="react-aria-_R_2q_-tabpane-manual" aria-labelledby="react-aria-_R_2q_-tab-manual" class="fade tab-pane active show">
                   <div role="alert" class="fade small alert alert-info show">
                     <strong>
                       Best Method:
@@ -5195,7 +5236,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Parse Playlist
                   </button>
                 </div>
-                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-link" aria-labelledby="react-aria-snapshot-id-1-tab-link" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-_R_2q_-tabpane-link" aria-labelledby="react-aria-_R_2q_-tab-link" class="fade tab-pane">
                   <form>
                     <div class="mb-3">
                       <label class="form-label" for="playlist-apple-link">
