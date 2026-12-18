@@ -1769,27 +1769,27 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             <div class="p-0 card-body">
               <div class="flex-column p-3 nav nav-pills" role="tablist">
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="setup" id="react-aria-_R_a_-tab-setup" aria-controls="react-aria-_R_a_-tabpane-setup" aria-selected="true" class="mb-1 nav-link active" tabindex="0" href="#">
+                  <a role="tab" data-rr-ui-event-key="setup" id="react-aria-snapshot-id-1-tab-setup" aria-controls="react-aria-snapshot-id-1-tabpane-setup" aria-selected="true" class="mb-1 nav-link active" tabindex="0" href="#">
                     1. Game Setup
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="my-cards" id="react-aria-_R_a_-tab-my-cards" aria-controls="react-aria-_R_a_-tabpane-my-cards" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="my-cards" id="react-aria-snapshot-id-1-tab-my-cards" aria-controls="react-aria-snapshot-id-1-tabpane-my-cards" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     2. My Cards
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="log" id="react-aria-_R_a_-tab-log" aria-controls="react-aria-_R_a_-tabpane-log" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="log" id="react-aria-snapshot-id-1-tab-log" aria-controls="react-aria-snapshot-id-1-tabpane-log" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     3. Turn Logger
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="grid" id="react-aria-_R_a_-tab-grid" aria-controls="react-aria-_R_a_-tabpane-grid" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="grid" id="react-aria-snapshot-id-1-tab-grid" aria-controls="react-aria-snapshot-id-1-tabpane-grid" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     4. Logic Grid
                   </a>
                 </div>
                 <div class="nav-item">
-                  <a role="tab" data-rr-ui-event-key="advice" id="react-aria-_R_a_-tab-advice" aria-controls="react-aria-_R_a_-tabpane-advice" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
+                  <a role="tab" data-rr-ui-event-key="advice" id="react-aria-snapshot-id-1-tab-advice" aria-controls="react-aria-snapshot-id-1-tabpane-advice" aria-selected="false" aria-disabled="true" class="mb-1 nav-link disabled">
                     5. Investigator Advice
                   </a>
                 </div>
@@ -1801,7 +1801,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
           <div class="shadow-sm border-0 h-100 card">
             <div class="p-4 card-body">
               <div class="tab-content">
-                <div role="tabpanel" id="react-aria-_R_a_-tabpane-setup" aria-labelledby="react-aria-_R_a_-tab-setup" class="fade tab-pane active show">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-setup" aria-labelledby="react-aria-snapshot-id-1-tab-setup" class="fade tab-pane active show">
                   <h3>
                     Game Setup
                   </h3>
@@ -1879,7 +1879,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     </div>
                   </form>
                 </div>
-                <div role="tabpanel" id="react-aria-_R_a_-tabpane-my-cards" aria-labelledby="react-aria-_R_a_-tab-my-cards" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-my-cards" aria-labelledby="react-aria-snapshot-id-1-tab-my-cards" class="fade tab-pane">
                   <h3>
                     Select Your Cards
                   </h3>
@@ -1887,7 +1887,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Which cards were you dealt? (These are &quot;NO&quot; for everyone else).
                   </p>
                 </div>
-                <div role="tabpanel" id="react-aria-_R_a_-tabpane-log" aria-labelledby="react-aria-_R_a_-tab-log" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-log" aria-labelledby="react-aria-snapshot-id-1-tab-log" class="fade tab-pane">
                   <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3>
                       Turn Logger
@@ -1900,7 +1900,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Please complete the Game Setup first.
                   </div>
                 </div>
-                <div role="tabpanel" id="react-aria-_R_a_-tabpane-grid" aria-labelledby="react-aria-_R_a_-tab-grid" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-grid" aria-labelledby="react-aria-snapshot-id-1-tab-grid" class="fade tab-pane">
                   <h3>
                     Logic Grid
                   </h3>
@@ -1911,7 +1911,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Logic grid will appear after setup.
                   </div>
                 </div>
-                <div role="tabpanel" id="react-aria-_R_a_-tabpane-advice" aria-labelledby="react-aria-_R_a_-tab-advice" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-advice" aria-labelledby="react-aria-snapshot-id-1-tab-advice" class="fade tab-pane">
                   <h3>
                     Investigator Advice
                   </h3>
@@ -5203,18 +5203,18 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
             <div class="p-4 card-body">
               <ul class="mb-4 nav nav-tabs" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button type="button" id="react-aria-_R_2q_-tab-manual" role="tab" data-rr-ui-event-key="manual" aria-controls="react-aria-_R_2q_-tabpane-manual" aria-selected="true" class="nav-link active">
+                  <button type="button" id="react-aria-snapshot-id-1-tab-manual" role="tab" data-rr-ui-event-key="manual" aria-controls="react-aria-snapshot-id-1-tabpane-manual" aria-selected="true" class="nav-link active">
                     Manual Paste (Recommended)
                   </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                  <button type="button" id="react-aria-_R_2q_-tab-link" role="tab" data-rr-ui-event-key="link" aria-controls="react-aria-_R_2q_-tabpane-link" aria-selected="false" tabindex="-1" class="nav-link">
+                  <button type="button" id="react-aria-snapshot-id-1-tab-link" role="tab" data-rr-ui-event-key="link" aria-controls="react-aria-snapshot-id-1-tabpane-link" aria-selected="false" tabindex="-1" class="nav-link">
                     Playlist Link
                   </button>
                 </li>
               </ul>
               <div class="tab-content">
-                <div role="tabpanel" id="react-aria-_R_2q_-tabpane-manual" aria-labelledby="react-aria-_R_2q_-tab-manual" class="fade tab-pane active show">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-manual" aria-labelledby="react-aria-snapshot-id-1-tab-manual" class="fade tab-pane active show">
                   <div role="alert" class="fade small alert alert-info show">
                     <strong>
                       Best Method:
@@ -5236,7 +5236,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Parse Playlist
                   </button>
                 </div>
-                <div role="tabpanel" id="react-aria-_R_2q_-tabpane-link" aria-labelledby="react-aria-_R_2q_-tab-link" class="fade tab-pane">
+                <div role="tabpanel" id="react-aria-snapshot-id-1-tabpane-link" aria-labelledby="react-aria-snapshot-id-1-tab-link" class="fade tab-pane">
                   <form>
                     <div class="mb-3">
                       <label class="form-label" for="playlist-apple-link">
