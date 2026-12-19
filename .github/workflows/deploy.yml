@@ -4,9 +4,19 @@ on:
   push:
     branches:
       - develop
+    paths-ignore:
+      - '**.md'
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'LICENSE'
   pull_request:
     branches:
       - develop
+    paths-ignore:
+      - '**.md'
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'LICENSE'
   workflow_dispatch:
 
 jobs:

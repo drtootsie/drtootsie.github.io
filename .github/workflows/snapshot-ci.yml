@@ -16,6 +16,15 @@ on:
   pull_request:
     branches:
       - develop
+    paths-ignore:
+      - '**.md'
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'LICENSE'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
