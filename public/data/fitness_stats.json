@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-19T06:06:01.160327Z",
-  "exported_at_ct": "2026-12-19 12:06 AM CST",
+  "exported_at": "2026-12-19T11:06:29.570949Z",
+  "exported_at_ct": "2026-12-19 05:06 AM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -123,7 +123,7 @@
   "goal_tracking": {
     "overall_status": "Watch \u2014 Manage Active Risks",
     "status_level": "warning",
-    "summary": "3/7 goal pillars on track toward Sub-2:00:00; address 2 active guardrail flag(s) to stay ahead of schedule.",
+    "summary": "3/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
     "pillar_counts": {
       "on_track": 3,
       "watch": 3,
@@ -132,9 +132,9 @@
     },
     "risk_counts": {
       "high": 0,
-      "medium": 1,
+      "medium": 2,
       "low": 1,
-      "total": 2
+      "total": 3
     },
     "active_goal": {
       "block_id": "half_marathon_spring_2027",
@@ -225,6 +225,14 @@
       }
     ],
     "risks": [
+      {
+        "id": "risk_readiness_low",
+        "severity": "medium",
+        "category": "Recovery & Readiness",
+        "title": "Autonomic Recovery Priority (Readiness 57/100)",
+        "metric": "Readiness 57/100 (RHR +3 bpm vs 7d avg)",
+        "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
+      },
       {
         "id": "risk_eccentrics_gap",
         "severity": "medium",
