@@ -5,7 +5,17 @@ import { LinkContainer } from 'react-router-bootstrap';
 import { MetroThemeProvider } from '../context/MetroThemeContext';
 import resumeData from '../data/resume.json';
 
-const FULL_BLEED_ROUTES = new Set(['/', '/about', '/blog', '/projects']);
+const FULL_BLEED_ROUTES = new Set([
+  '/',
+  '/about',
+  '/blog',
+  '/hub',
+  '/projects',
+  '/projects/aidlc-studio',
+  '/projects/endurance-lab',
+  '/projects/fitness',
+  '/projects/quakers-track',
+]);
 
 const Layout = () => {
   const [expanded, setExpanded] = useState(false);
@@ -25,6 +35,9 @@ const Layout = () => {
 
   return (
     <MetroThemeProvider>
+      <a className="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+        Skip to main content
+      </a>
       <Navbar
         bg="white"
         variant="light"
@@ -114,7 +127,7 @@ const Layout = () => {
         </Container>
       </Navbar>
 
-      <main className="flex-grow-1">
+      <main id="main-content" className="flex-grow-1">
         {isFullBleed ? (
           <Outlet />
         ) : (

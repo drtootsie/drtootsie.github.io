@@ -167,13 +167,15 @@
       "name": "Multi-Agent AI Workflows",
       "description": "Custom MCP harnesses and model routing for automated PR triage and spec discovery.",
       "keywords": ["Agentic AI", "MCP", "Context Hygiene", "Python", "Developer Velocity"],
-      "url": "#"
+      "url": "/#/projects/aidlc-studio",
+      "linkLabel": "AI-DLC Studio"
     },
     {
       "name": "CareFabric & CareConnect",
       "description": "National AWS cloud backbone and health data exchange across TEFCA, Carequality, and FHIR.",
       "keywords": ["CareFabric", "CareConnect", "FHIR R4", "TEFCA/QHIN", "AWS MSK"],
-      "url": "#"
+      "url": "/#/projects/fhir-radar",
+      "linkLabel": "Interop Tracker"
     },
     {
       "name": "GlutenShield Android App",

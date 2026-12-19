@@ -36,7 +36,8 @@ exports[`Cross-Framework Snapshot Portability (React vs Angular vs Vue) > normal
 `;
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Endurance Lab (/projects/endurance-lab) 1`] = `
-"<nav>
+"[link] Skip to main content -> #main-content
+<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] Interop Tracker -> /projects/fhir-radar
@@ -75,7 +76,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 `;
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Radar Deep Dive — CMS-0057-F (/projects/fhir-radar/cms-0057-f) 1`] = `
-"<nav>
+"[link] Skip to main content -> #main-content
+<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] Interop Tracker -> /projects/fhir-radar
@@ -141,7 +143,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 `;
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Radar Deep Dive — TEFCA Facilitated FHIR (/projects/fhir-radar/tefca-facilitated-fhir) 1`] = `
-"<nav>
+"[link] Skip to main content -> #main-content
+<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] Interop Tracker -> /projects/fhir-radar
@@ -207,7 +210,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 `;
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for FHIR Regulatory Radar (/projects/fhir-radar) 1`] = `
-"<nav>
+"[link] Skip to main content -> #main-content
+<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] Interop Tracker -> /projects/fhir-radar
@@ -286,7 +290,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 `;
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Gaming DNA Lab (/projects/gaming-dna) 1`] = `
-"<nav>
+"[link] Skip to main content -> #main-content
+<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] Interop Tracker -> /projects/fhir-radar
@@ -331,7 +336,8 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 `;
 
 exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matches data-resilient structural skeleton for Quakers Track (/projects/quakers-track) 1`] = `
-"<nav>
+"[link] Skip to main content -> #main-content
+<nav>
   [link] Pepper Pancoast Kansas City -> /
   [link] Home -> /
   [link] Interop Tracker -> /projects/fhir-radar
@@ -394,7 +400,10 @@ exports[`Website Resilient Skeleton Snapshots (Auto-Synced Data Routes) > matche
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for AI Story Studio (/projects/story-time) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -439,7 +448,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-5 container">
       <div class="mb-4 text-center row">
@@ -531,6 +540,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for About (/about) 1`] = `
 "<link rel="preload" as="image" href="./images/bio-photo.jpg"/>
+<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
 <nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
@@ -576,7 +588,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="about-page">
     <section class="exec-page-hero">
       <div class="exec-container">
@@ -927,7 +939,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Blog (/blog) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -972,7 +987,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="blog-page">
     <section class="exec-page-hero">
       <div class="exec-container">
@@ -1705,7 +1720,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Clue Investigator (/projects/clue) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -1750,7 +1768,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-4 container">
       <div class="mb-4 align-items-center row">
@@ -1967,7 +1985,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Family Hub (/hub) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -2012,471 +2033,469 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
-  <div class="mt-3 mt-md-4 px-3 container">
-    <div class="py-3 py-md-5 px-0 px-md-2 container">
-      <section class="metro-shell mb-4" aria-label="Family Fun Hub Start Screen">
-        <div class="metro-header">
-          <div>
-            <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
-              Pancoast Family Start Screen
-            </div>
-            <h1 class="metro-title">
-              Family Fun
-              <strong>
-                Hub 🚀
-              </strong>
-            </h1>
-            <p class="metro-subtitle">
-              Interactive tools, games, and trackers for the Pancoast family adventures.
-            </p>
+<main id="main-content" class="flex-grow-1">
+  <div class="py-3 py-md-5 px-0 px-md-2 container">
+    <section class="metro-shell mb-4" aria-label="Family Fun Hub Start Screen">
+      <div class="metro-header">
+        <div>
+          <div class="tile-kicker" style="color:var(--metro-canvas-subtext)">
+            Pancoast Family Start Screen
           </div>
-          <div class="metro-toolbar">
-            <button type="button" class="metro-ctrl-btn" aria-pressed="false">
-              ☀️ Light Canvas
-            </button>
-          </div>
+          <h1 class="metro-title">
+            Family Fun
+            <strong>
+              Hub 🚀
+            </strong>
+          </h1>
+          <p class="metro-subtitle">
+            Interactive tools, games, and trackers for the Pancoast family adventures.
+          </p>
         </div>
-        <div class="metro-grid">
-          <a class="metro-tile tile-small tile-orange metro-tile-link" href="/projects/kids-corner" data-discover="true">
-            <div class="metro-tile-static-body">
-              <div class="tile-top-row">
-                <span class="tile-kicker">
-                  5 Games
-                </span>
-                <span aria-hidden="true">
-                  🎈
-                </span>
-              </div>
-              <div class="tile-body">
-                <div class="tile-kpi-sm">
-                  Kids Corner
-                </div>
-                <div class="tile-detail">
-                  Emoji Match, Puppy Puzzle &amp; Block Fit
-                </div>
-              </div>
-              <div class="tile-footer">
-                <span class="tile-label">
-                  Play →
-                </span>
-              </div>
-            </div>
-          </a>
-          <a class="metro-tile tile-small tile-purple metro-tile-link" href="/projects/story-time" data-discover="true">
-            <div class="metro-tile-static-body">
-              <div class="tile-top-row">
-                <span class="tile-kicker">
-                  Bedtime
-                </span>
-                <span aria-hidden="true">
-                  ✨
-                </span>
-              </div>
-              <div class="tile-body">
-                <div class="tile-kpi-sm">
-                  Story Studio
-                </div>
-                <div class="tile-detail">
-                  Generate illustrated family tales
-                </div>
-              </div>
-              <div class="tile-footer">
-                <span class="tile-label">
-                  Create →
-                </span>
-              </div>
-            </div>
-          </a>
-          <a class="metro-tile tile-small tile-teal metro-tile-link" href="/projects/mocktail-recipes" data-discover="true">
-            <div class="metro-tile-static-body">
-              <div class="tile-top-row">
-                <span class="tile-kicker">
-                  100% GF
-                </span>
-                <span aria-hidden="true">
-                  🍹
-                </span>
-              </div>
-              <div class="tile-body">
-                <div class="tile-kpi-sm">
-                  Mocktails
-                </div>
-                <div class="tile-detail">
-                  Celiac-safe zero-proof recipes
-                </div>
-              </div>
-              <div class="tile-footer">
-                <span class="tile-label">
-                  Mix →
-                </span>
-              </div>
-            </div>
-          </a>
-          <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
-            <div class="metro-tile-static-body">
-              <div class="tile-top-row">
-                <span class="tile-kicker">
-                  Mystery
-                </span>
-                <span aria-hidden="true">
-                  🧩
-                </span>
-              </div>
-              <div class="tile-body">
-                <div class="tile-kpi-sm">
-                  Murdoku
-                </div>
-                <div class="tile-detail">
-                  Solve the 9×9 deduction grid
-                </div>
-              </div>
-              <div class="tile-footer">
-                <span class="tile-label">
-                  Solve →
-                </span>
-              </div>
-            </div>
-          </a>
+        <div class="metro-toolbar">
+          <button type="button" class="metro-ctrl-btn" aria-pressed="false">
+            ☀️ Light Canvas
+          </button>
         </div>
-      </section>
-      <div class="g-3 g-md-4 mb-3 mb-md-4 row">
-        <div class="col-lg-4">
-          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
-            <div class="bg-primary text-white text-center py-3 card-header">
-              <h4 class="mb-0">
-                Puggle Patrol 🐾
-              </h4>
+      </div>
+      <div class="metro-grid">
+        <a class="metro-tile tile-small tile-orange metro-tile-link" href="/projects/kids-corner" data-discover="true">
+          <div class="metro-tile-static-body">
+            <div class="tile-top-row">
+              <span class="tile-kicker">
+                5 Games
+              </span>
+              <span aria-hidden="true">
+                🎈
+              </span>
             </div>
-            <div class="p-4 card-body">
-              <div class="align-items-center mb-4 row">
-                <div class="text-center col-4">
-                  <div class="display-1">
-                    🐶
-                  </div>
-                  <span class="mt-2 badge text-dark bg-info">
-                    Napping
-                  </span>
-                </div>
-                <div class="col-8">
-                  <div class="mb-3">
-                    <small class="fw-bold">
-                      Energy Level
-                    </small>
-                    <div class="progress">
-                      <div aria-label="Puggle energy level" role="progressbar" class="progress-bar bg-success" style="width:80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <small class="fw-bold">
-                      Hunger Level
-                    </small>
-                    <div class="progress">
-                      <div aria-label="Puggle hunger level" role="progressbar" class="progress-bar bg-warning" style="width:20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            <div class="tile-body">
+              <div class="tile-kpi-sm">
+                Kids Corner
               </div>
-              <div class="d-grid gap-2 mb-4">
-                <div class="g-2 row">
-                  <div class="col">
-                    <button type="button" class="w-100 btn btn-outline-success">
-                      Give Treat 🦴
-                    </button>
-                  </div>
-                  <div class="col">
-                    <button type="button" class="w-100 btn btn-outline-primary">
-                      Throw Ball 🎾
-                    </button>
-                  </div>
-                  <div class="col">
-                    <button type="button" class="w-100 btn btn-outline-secondary">
-                      Go to Bed 💤
-                    </button>
-                  </div>
-                </div>
+              <div class="tile-detail">
+                Emoji Match, Puppy Puzzle &amp; Block Fit
               </div>
-              <div class="text-center p-3 bg-light rounded-3">
-                <h5>
-                  Bark-o-meter
-                </h5>
-                <div class="display-4 fw-bold mb-2">
-                  0
-                </div>
-                <button type="button" style="width:80px;height:80px" class="rounded-circle shadow btn btn-danger btn-lg">
-                  BARK!
-                </button>
-                <p class="mt-2 text-muted small">
-                  Tap to sound the alarm!
-                </p>
-              </div>
+            </div>
+            <div class="tile-footer">
+              <span class="tile-label">
+                Play →
+              </span>
             </div>
           </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
-            <div class="bg-success text-white text-center py-3 card-header">
-              <h4 class="mb-0">
-                Family Adventure Log 🗺️
-              </h4>
+        </a>
+        <a class="metro-tile tile-small tile-purple metro-tile-link" href="/projects/story-time" data-discover="true">
+          <div class="metro-tile-static-body">
+            <div class="tile-top-row">
+              <span class="tile-kicker">
+                Bedtime
+              </span>
+              <span aria-hidden="true">
+                ✨
+              </span>
             </div>
-            <div class="p-4 card-body">
-              <div class="mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <span class="fw-bold">
-                    KC Scavenger Hunt
-                  </span>
-                  <span class="badge bg-success">
-                    0% Complete
-                  </span>
-                </div>
-                <div class="progress">
-                  <div aria-label="KC Scavenger Hunt completion progress" role="progressbar" class="progress-bar bg-success" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                  </div>
-                </div>
-                <p class="small text-muted mt-2">
-                  Check off the places you&#x27;ve visited together!
-                </p>
+            <div class="tile-body">
+              <div class="tile-kpi-sm">
+                Story Studio
               </div>
-              <div class="list-group list-group-flush">
-                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
-                  <div class="d-flex align-items-center">
-                    <div class="fs-3 me-3" aria-hidden="true">
-                      🚀
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        Science City
-                      </div>
-                      <small class="text-muted">
-                        Union Station
-                      </small>
-                    </div>
-                  </div>
-                  <div class="fs-4">
-                    <input aria-label="Mark Science City as visited" type="checkbox" id="adventure-1" class="form-check-input"/>
-                  </div>
-                </div>
-                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
-                  <div class="d-flex align-items-center">
-                    <div class="fs-3 me-3" aria-hidden="true">
-                      🚜
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        Deanna Rose Farmstead
-                      </div>
-                      <small class="text-muted">
-                        Overland Park
-                      </small>
-                    </div>
-                  </div>
-                  <div class="fs-4">
-                    <input aria-label="Mark Deanna Rose Farmstead as visited" type="checkbox" id="adventure-2" class="form-check-input"/>
-                  </div>
-                </div>
-                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
-                  <div class="d-flex align-items-center">
-                    <div class="fs-3 me-3" aria-hidden="true">
-                      🚲
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        Longview Lake Trail
-                      </div>
-                      <small class="text-muted">
-                        Lee&#x27;s Summit
-                      </small>
-                    </div>
-                  </div>
-                  <div class="fs-4">
-                    <input aria-label="Mark Longview Lake Trail as visited" type="checkbox" id="adventure-3" class="form-check-input"/>
-                  </div>
-                </div>
-                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
-                  <div class="d-flex align-items-center">
-                    <div class="fs-3 me-3" aria-hidden="true">
-                      🦁
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        Kansas City Zoo
-                      </div>
-                      <small class="text-muted">
-                        Swope Park
-                      </small>
-                    </div>
-                  </div>
-                  <div class="fs-4">
-                    <input aria-label="Mark Kansas City Zoo as visited" type="checkbox" id="adventure-4" class="form-check-input"/>
-                  </div>
-                </div>
-                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
-                  <div class="d-flex align-items-center">
-                    <div class="fs-3 me-3" aria-hidden="true">
-                      🧱
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        Legoland Discovery Center
-                      </div>
-                      <small class="text-muted">
-                        Crown Center
-                      </small>
-                    </div>
-                  </div>
-                  <div class="fs-4">
-                    <input aria-label="Mark Legoland Discovery Center as visited" type="checkbox" id="adventure-5" class="form-check-input"/>
-                  </div>
-                </div>
-                <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
-                  <div class="d-flex align-items-center">
-                    <div class="fs-3 me-3" aria-hidden="true">
-                      🏸
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        Nelson-Atkins Shuttlecocks
-                      </div>
-                      <small class="text-muted">
-                        KC Mo
-                      </small>
-                    </div>
-                  </div>
-                  <div class="fs-4">
-                    <input aria-label="Mark Nelson-Atkins Shuttlecocks as visited" type="checkbox" id="adventure-6" class="form-check-input"/>
-                  </div>
-                </div>
+              <div class="tile-detail">
+                Generate illustrated family tales
               </div>
+            </div>
+            <div class="tile-footer">
+              <span class="tile-label">
+                Create →
+              </span>
             </div>
           </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
-            <div class="bg-warning text-dark text-center py-3 card-header">
-              <h4 class="mb-0">
-                Mocktail Mixer 🍹
-              </h4>
+        </a>
+        <a class="metro-tile tile-small tile-teal metro-tile-link" href="/projects/mocktail-recipes" data-discover="true">
+          <div class="metro-tile-static-body">
+            <div class="tile-top-row">
+              <span class="tile-kicker">
+                100% GF
+              </span>
+              <span aria-hidden="true">
+                🍹
+              </span>
             </div>
-            <div class="p-4 card-body">
-              <div class="mb-4 row">
-                <div class="col-md-6">
-                  <h6>
-                    Add Ingredients:
-                  </h6>
-                  <div class="d-flex flex-wrap gap-2 mt-2">
-                    <button type="button" class="border shadow-sm p-3 btn btn-light">
-                      <div class="fs-3">
-                        🍋
-                      </div>
-                      <small>
-                        Lemon
-                      </small>
-                    </button>
-                    <button type="button" class="border shadow-sm p-3 btn btn-light">
-                      <div class="fs-3">
-                        🌿
-                      </div>
-                      <small>
-                        Mint
-                      </small>
-                    </button>
-                    <button type="button" class="border shadow-sm p-3 btn btn-light">
-                      <div class="fs-3">
-                        🍓
-                      </div>
-                      <small>
-                        Berries
-                      </small>
-                    </button>
-                    <button type="button" class="border shadow-sm p-3 btn btn-light">
-                      <div class="fs-3">
-                        🫧
-                      </div>
-                      <small>
-                        Club Soda
-                      </small>
-                    </button>
-                    <button type="button" class="border shadow-sm p-3 btn btn-light">
-                      <div class="fs-3">
-                        🍯
-                      </div>
-                      <small>
-                        Sweet Syrup
-                      </small>
-                    </button>
-                    <button type="button" class="border shadow-sm p-3 btn btn-light">
-                      <div class="fs-3">
-                        🧊
-                      </div>
-                      <small>
-                        Ice
-                      </small>
-                    </button>
+            <div class="tile-body">
+              <div class="tile-kpi-sm">
+                Mocktails
+              </div>
+              <div class="tile-detail">
+                Celiac-safe zero-proof recipes
+              </div>
+            </div>
+            <div class="tile-footer">
+              <span class="tile-label">
+                Mix →
+              </span>
+            </div>
+          </div>
+        </a>
+        <a class="metro-tile tile-small tile-crimson metro-tile-link" href="/projects/murdoku" data-discover="true">
+          <div class="metro-tile-static-body">
+            <div class="tile-top-row">
+              <span class="tile-kicker">
+                Mystery
+              </span>
+              <span aria-hidden="true">
+                🧩
+              </span>
+            </div>
+            <div class="tile-body">
+              <div class="tile-kpi-sm">
+                Murdoku
+              </div>
+              <div class="tile-detail">
+                Solve the 9×9 deduction grid
+              </div>
+            </div>
+            <div class="tile-footer">
+              <span class="tile-label">
+                Solve →
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+    <div class="g-3 g-md-4 mb-3 mb-md-4 row">
+      <div class="col-lg-4">
+        <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
+          <div class="bg-primary text-white text-center py-3 card-header">
+            <h4 class="mb-0">
+              Puggle Patrol 🐾
+            </h4>
+          </div>
+          <div class="p-4 card-body">
+            <div class="align-items-center mb-4 row">
+              <div class="text-center col-4">
+                <div class="display-1">
+                  🐶
+                </div>
+                <span class="mt-2 badge text-dark bg-info">
+                  Napping
+                </span>
+              </div>
+              <div class="col-8">
+                <div class="mb-3">
+                  <small class="fw-bold">
+                    Energy Level
+                  </small>
+                  <div class="progress">
+                    <div aria-label="Puggle energy level" role="progressbar" class="progress-bar bg-success" style="width:80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                    </div>
                   </div>
                 </div>
-                <div class="text-center mt-4 mt-md-0 col-md-6">
-                  <div class="mx-auto mb-3" style="width:100px;height:150px;border:4px solid #dee2e6;border-bottom-left-radius:20px;border-bottom-right-radius:20px;position:relative;overflow:hidden;background-color:#fff">
-                  </div>
-                  <div class="d-flex gap-2 justify-content-center">
-                    <button type="button" disabled="" class="btn btn-warning">
-                      SHAKE! 🌪️
-                    </button>
-                    <button type="button" class="btn btn-outline-secondary">
-                      Clear
-                    </button>
+                <div>
+                  <small class="fw-bold">
+                    Hunger Level
+                  </small>
+                  <div class="progress">
+                    <div aria-label="Puggle hunger level" role="progressbar" class="progress-bar bg-warning" style="width:20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                    </div>
                   </div>
                 </div>
               </div>
-              <style>
-                @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } } .animate-shake { animation: shake 0.5s; animation-iteration-count: infinite; }
-              </style>
+            </div>
+            <div class="d-grid gap-2 mb-4">
+              <div class="g-2 row">
+                <div class="col">
+                  <button type="button" class="w-100 btn btn-outline-success">
+                    Give Treat 🦴
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="w-100 btn btn-outline-primary">
+                    Throw Ball 🎾
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="w-100 btn btn-outline-secondary">
+                    Go to Bed 💤
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="text-center p-3 bg-light rounded-3">
+              <h5>
+                Bark-o-meter
+              </h5>
+              <div class="display-4 fw-bold mb-2">
+                0
+              </div>
+              <button type="button" style="width:80px;height:80px" class="rounded-circle shadow btn btn-danger btn-lg">
+                BARK!
+              </button>
+              <p class="mt-2 text-muted small">
+                Tap to sound the alarm!
+              </p>
             </div>
           </div>
         </div>
       </div>
-      <div class="g-3 g-md-4 row">
-        <div class="col-lg-4">
-          <div class="shadow border-0 rounded-4 overflow-hidden mb-4 h-100 card">
-            <div class="bg-danger text-white text-center py-3 card-header">
-              <h4 class="mb-0">
-                Murdoku 🕵️‍♀️
-              </h4>
-            </div>
-            <div class="p-4 d-flex flex-column justify-content-between card-body">
-              <div>
-                <p class="lead mb-4">
-                  A killer is on the loose. Use Sudoku logic and cryptic clues to find the murderer, the weapon, and the room.
-                </p>
-                <div class="bg-light p-3 rounded-3 mb-4">
-                  <h6 class="fw-bold mb-2 text-muted uppercase small">
-                    Today&#x27;s Case
-                  </h6>
-                  <p class="mb-0 italic">
-                    &quot;The Butler was seen near the Conservatory, but not with the Wrench...&quot;
-                  </p>
+      <div class="col-lg-4">
+        <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
+          <div class="bg-success text-white text-center py-3 card-header">
+            <h4 class="mb-0">
+              Family Adventure Log 🗺️
+            </h4>
+          </div>
+          <div class="p-4 card-body">
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold">
+                  KC Scavenger Hunt
+                </span>
+                <span class="badge bg-success">
+                  0% Complete
+                </span>
+              </div>
+              <div class="progress">
+                <div aria-label="KC Scavenger Hunt completion progress" role="progressbar" class="progress-bar bg-success" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
                 </div>
               </div>
-              <a role="button" tabindex="0" href="/projects/murdoku" class="w-100 py-3 fw-bold rounded-3 shadow-sm btn btn-danger btn-lg" data-discover="true">
-                Enter the Crime Scene 🔎
-              </a>
+              <p class="small text-muted mt-2">
+                Check off the places you&#x27;ve visited together!
+              </p>
+            </div>
+            <div class="list-group list-group-flush">
+              <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                <div class="d-flex align-items-center">
+                  <div class="fs-3 me-3" aria-hidden="true">
+                    🚀
+                  </div>
+                  <div>
+                    <div class="fw-bold">
+                      Science City
+                    </div>
+                    <small class="text-muted">
+                      Union Station
+                    </small>
+                  </div>
+                </div>
+                <div class="fs-4">
+                  <input aria-label="Mark Science City as visited" type="checkbox" id="adventure-1" class="form-check-input"/>
+                </div>
+              </div>
+              <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                <div class="d-flex align-items-center">
+                  <div class="fs-3 me-3" aria-hidden="true">
+                    🚜
+                  </div>
+                  <div>
+                    <div class="fw-bold">
+                      Deanna Rose Farmstead
+                    </div>
+                    <small class="text-muted">
+                      Overland Park
+                    </small>
+                  </div>
+                </div>
+                <div class="fs-4">
+                  <input aria-label="Mark Deanna Rose Farmstead as visited" type="checkbox" id="adventure-2" class="form-check-input"/>
+                </div>
+              </div>
+              <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                <div class="d-flex align-items-center">
+                  <div class="fs-3 me-3" aria-hidden="true">
+                    🚲
+                  </div>
+                  <div>
+                    <div class="fw-bold">
+                      Longview Lake Trail
+                    </div>
+                    <small class="text-muted">
+                      Lee&#x27;s Summit
+                    </small>
+                  </div>
+                </div>
+                <div class="fs-4">
+                  <input aria-label="Mark Longview Lake Trail as visited" type="checkbox" id="adventure-3" class="form-check-input"/>
+                </div>
+              </div>
+              <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                <div class="d-flex align-items-center">
+                  <div class="fs-3 me-3" aria-hidden="true">
+                    🦁
+                  </div>
+                  <div>
+                    <div class="fw-bold">
+                      Kansas City Zoo
+                    </div>
+                    <small class="text-muted">
+                      Swope Park
+                    </small>
+                  </div>
+                </div>
+                <div class="fs-4">
+                  <input aria-label="Mark Kansas City Zoo as visited" type="checkbox" id="adventure-4" class="form-check-input"/>
+                </div>
+              </div>
+              <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                <div class="d-flex align-items-center">
+                  <div class="fs-3 me-3" aria-hidden="true">
+                    🧱
+                  </div>
+                  <div>
+                    <div class="fw-bold">
+                      Legoland Discovery Center
+                    </div>
+                    <small class="text-muted">
+                      Crown Center
+                    </small>
+                  </div>
+                </div>
+                <div class="fs-4">
+                  <input aria-label="Mark Legoland Discovery Center as visited" type="checkbox" id="adventure-5" class="form-check-input"/>
+                </div>
+              </div>
+              <div style="background-color:transparent" class="d-flex align-items-center justify-content-between py-3 px-0 border-bottom list-group-item">
+                <div class="d-flex align-items-center">
+                  <div class="fs-3 me-3" aria-hidden="true">
+                    🏸
+                  </div>
+                  <div>
+                    <div class="fw-bold">
+                      Nelson-Atkins Shuttlecocks
+                    </div>
+                    <small class="text-muted">
+                      KC Mo
+                    </small>
+                  </div>
+                </div>
+                <div class="fs-4">
+                  <input aria-label="Mark Nelson-Atkins Shuttlecocks as visited" type="checkbox" id="adventure-6" class="form-check-input"/>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="col-lg-8">
-          <div class="trophy-tile accent-emerald d-flex flex-column justify-content-center p-4">
-            <div class="tile-kicker">
-              Family Milestone
-            </div>
-            <h2 class="fw-bold mt-1 mb-2 text-white">
-              Winning the June Reset! 💰
-            </h2>
-            <p class="mb-0" style="color:rgba(255,255,255,0.94)">
-              Keep pushing! Every treat given to the dog and every mocktail mixed is one step closer to June.
-            </p>
+      </div>
+      <div class="col-lg-4">
+        <div class="shadow border-0 rounded-4 overflow-hidden mb-4 card">
+          <div class="bg-warning text-dark text-center py-3 card-header">
+            <h4 class="mb-0">
+              Mocktail Mixer 🍹
+            </h4>
           </div>
+          <div class="p-4 card-body">
+            <div class="mb-4 row">
+              <div class="col-md-6">
+                <h6>
+                  Add Ingredients:
+                </h6>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <button type="button" class="border shadow-sm p-3 btn btn-light">
+                    <div class="fs-3">
+                      🍋
+                    </div>
+                    <small>
+                      Lemon
+                    </small>
+                  </button>
+                  <button type="button" class="border shadow-sm p-3 btn btn-light">
+                    <div class="fs-3">
+                      🌿
+                    </div>
+                    <small>
+                      Mint
+                    </small>
+                  </button>
+                  <button type="button" class="border shadow-sm p-3 btn btn-light">
+                    <div class="fs-3">
+                      🍓
+                    </div>
+                    <small>
+                      Berries
+                    </small>
+                  </button>
+                  <button type="button" class="border shadow-sm p-3 btn btn-light">
+                    <div class="fs-3">
+                      🫧
+                    </div>
+                    <small>
+                      Club Soda
+                    </small>
+                  </button>
+                  <button type="button" class="border shadow-sm p-3 btn btn-light">
+                    <div class="fs-3">
+                      🍯
+                    </div>
+                    <small>
+                      Sweet Syrup
+                    </small>
+                  </button>
+                  <button type="button" class="border shadow-sm p-3 btn btn-light">
+                    <div class="fs-3">
+                      🧊
+                    </div>
+                    <small>
+                      Ice
+                    </small>
+                  </button>
+                </div>
+              </div>
+              <div class="text-center mt-4 mt-md-0 col-md-6">
+                <div class="mx-auto mb-3" style="width:100px;height:150px;border:4px solid #dee2e6;border-bottom-left-radius:20px;border-bottom-right-radius:20px;position:relative;overflow:hidden;background-color:#fff">
+                </div>
+                <div class="d-flex gap-2 justify-content-center">
+                  <button type="button" disabled="" class="btn btn-warning">
+                    SHAKE! 🌪️
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+            <style>
+              @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } } .animate-shake { animation: shake 0.5s; animation-iteration-count: infinite; }
+            </style>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="g-3 g-md-4 row">
+      <div class="col-lg-4">
+        <div class="shadow border-0 rounded-4 overflow-hidden mb-4 h-100 card">
+          <div class="bg-danger text-white text-center py-3 card-header">
+            <h4 class="mb-0">
+              Murdoku 🕵️‍♀️
+            </h4>
+          </div>
+          <div class="p-4 d-flex flex-column justify-content-between card-body">
+            <div>
+              <p class="lead mb-4">
+                A killer is on the loose. Use Sudoku logic and cryptic clues to find the murderer, the weapon, and the room.
+              </p>
+              <div class="bg-light p-3 rounded-3 mb-4">
+                <h6 class="fw-bold mb-2 text-muted uppercase small">
+                  Today&#x27;s Case
+                </h6>
+                <p class="mb-0 italic">
+                  &quot;The Butler was seen near the Conservatory, but not with the Wrench...&quot;
+                </p>
+              </div>
+            </div>
+            <a role="button" tabindex="0" href="/projects/murdoku" class="w-100 py-3 fw-bold rounded-3 shadow-sm btn btn-danger btn-lg" data-discover="true">
+              Enter the Crime Scene 🔎
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="trophy-tile accent-emerald d-flex flex-column justify-content-center p-4">
+          <div class="tile-kicker">
+            Family Milestone
+          </div>
+          <h2 class="fw-bold mt-1 mb-2 text-white">
+            Winning the June Reset! 💰
+          </h2>
+          <p class="mb-0" style="color:rgba(255,255,255,0.94)">
+            Keep pushing! Every treat given to the dog and every mocktail mixed is one step closer to June.
+          </p>
         </div>
       </div>
     </div>
@@ -2522,7 +2541,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for GitHub Projects (/projects) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -2567,7 +2589,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="projects-page">
     <section class="exec-page-hero">
       <div class="exec-container">
@@ -2885,7 +2907,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   AI-DLC Game Studio
                 </h3>
                 <p class="exec-card-desc">
-                  Live feature changelog, roadmap progress, and multi-platform CI across 5 indie games.
+                  Live feature changelog, roadmap progress, and multi-platform CI across 7 indie games.
                 </p>
               </div>
               <div>
@@ -3175,6 +3197,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Home (/) 1`] = `
 "<link rel="preload" as="image" href="./images/bio-photo.jpg"/>
+<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
 <nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
@@ -3220,7 +3245,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="home-page">
     <section class="exec-hero" aria-label="Introduction">
       <div class="exec-container">
@@ -3598,6 +3623,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     Context Hygiene
                   </span>
                 </div>
+                <a class="exec-card-link" href="/projects/aidlc-studio" data-discover="true">
+                  Open AI-DLC Studio →
+                </a>
               </div>
             </article>
           </div>
@@ -3628,6 +3656,9 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     FHIR R4
                   </span>
                 </div>
+                <a class="exec-card-link" href="/projects/fhir-radar" data-discover="true">
+                  Open Interop Tracker →
+                </a>
               </div>
             </article>
           </div>
@@ -3887,7 +3918,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </p>
               </div>
               <div>
-                <a class="exec-card-link" href="/blog" data-discover="true">
+                <a class="exec-card-link" href="/blog/16" data-discover="true">
                   Read Article →
                 </a>
               </div>
@@ -3912,7 +3943,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </p>
               </div>
               <div>
-                <a class="exec-card-link" href="/blog" data-discover="true">
+                <a class="exec-card-link" href="/blog/15" data-discover="true">
                   Read Article →
                 </a>
               </div>
@@ -3937,7 +3968,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                 </p>
               </div>
               <div>
-                <a class="exec-card-link" href="/blog" data-discover="true">
+                <a class="exec-card-link" href="/blog/14" data-discover="true">
                   Read Article →
                 </a>
               </div>
@@ -4016,7 +4047,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Kids Corner (/projects/kids-corner) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -4061,7 +4095,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-3 py-md-4 px-0 px-md-2 container">
       <section class="metro-shell mb-4" aria-label="Kids Corner Game Launcher Tiles">
@@ -4274,7 +4308,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Mocktail Recipes (/projects/mocktail-recipes) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -4319,7 +4356,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-4 py-md-5 px-0 px-md-2 container">
       <section class="metro-shell mb-4" aria-label="Mocktail Recipes Filter Bar">
@@ -4682,7 +4719,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Murdoku (/projects/murdoku) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -4727,7 +4767,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="p-0 murdoku-game mobile-friendly container-fluid">
       <div class="game-header text-center py-3 bg-white border-bottom sticky-top">
@@ -5139,7 +5179,10 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
 `;
 
 exports[`Website Structural Snapshots (Core Static Routes) > matches canonical HTML snapshot for Playlist Converter (/projects/convert) 1`] = `
-"<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
+"<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+  Skip to main content
+</a>
+<nav class="flex-shrink-0 exec-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="exec-container container">
     <a class="exec-brand navbar-brand" href="/" data-discover="true">
       <span>
@@ -5184,7 +5227,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     </div>
   </div>
 </nav>
-<main class="flex-grow-1">
+<main id="main-content" class="flex-grow-1">
   <div class="mt-3 mt-md-4 px-3 container">
     <div class="py-5 container">
       <div class="mb-4 text-center row">

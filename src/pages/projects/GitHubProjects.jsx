@@ -65,7 +65,7 @@ const INTERACTIVE_LABS = [
     name: 'AI-DLC Game Studio',
     category: 'Gamepad-First C++20 / SDL2',
     description:
-      'Live feature changelog, roadmap progress, and multi-platform CI across 5 indie games.',
+      'Live feature changelog, roadmap progress, and multi-platform CI across 7 indie games.',
     to: '/projects/aidlc-studio',
     tech: ['C++20', 'SDL2', 'Xbox Dev Mode', 'PortMaster ARM64'],
   },

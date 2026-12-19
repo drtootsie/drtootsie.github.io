@@ -84,7 +84,7 @@ const AiDlcStudio = () => {
         </div>
         <h1 className="h2 fw-bold mb-2">AI-DLC Game Studio</h1>
         <p className="aidlc-hero-subtitle mb-4">
-          Live feature-level changelog and roadmap progress across 5 gamepad-first C++20/SDL2 games
+          Live feature-level changelog and roadmap progress across {games.length} gamepad-first C++20/SDL2 games
           built for Xbox One Dev Mode, Linux, Windows, and ARM64 handhelds—tracking what was added,
           updated, fixed, or removed without exposing source code.
         </p>
@@ -152,7 +152,7 @@ const AiDlcStudio = () => {
               onClick={() => setSelectedSlug('all')}
               aria-pressed={selectedSlug === 'all'}
             >
-              All 5 Games
+              All {games.length} Games
             </button>
             {apps.map((app) => (
               <button

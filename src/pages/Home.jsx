@@ -58,7 +58,9 @@ const Home = () => {
     EXECUTIVE_PROJECT_NAMES.has(p.name)
   );
   const visibleProjects = showAllProjects ? curatedProjects : curatedProjects.slice(0, 4);
-  const recentPosts = blogPosts.slice(0, 3);
+  const recentPosts = [...blogPosts]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 3);
 
   return (
     <div className="home-page">
@@ -465,7 +467,7 @@ const Home = () => {
                       </p>
                     </div>
                     <div>
-                      <Link to="/blog" className="exec-card-link">
+                      <Link to={`/blog/${post.id}`} className="exec-card-link">
                         Read Article →
                       </Link>
                     </div>
