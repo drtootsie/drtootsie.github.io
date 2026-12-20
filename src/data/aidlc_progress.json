@@ -1,10 +1,10 @@
 {
-  "generated_date": "2026-12-19",
+  "generated_date": "2026-12-20",
   "summary": {
     "total_games": 7,
-    "total_features_shipped": 58,
+    "total_features_shipped": 82,
     "total_features_queued": 20,
-    "total_open_issues": 102,
+    "total_open_issues": 120,
     "total_closed_issues": 6
   },
   "apps": [
@@ -19,22 +19,439 @@
       "repo_url": "https://github.com/drtootsie/lane-nexus",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
+        "shipped": [
+          {
+            "title": "3-Lane Map (Top / Mid / Bot)",
+            "detail": "with River, Jungle walls, and 6 Stealth Brushes",
+            "category": "Core Features"
+          },
+          {
+            "title": "Outer / Inner Towers, Inhibitors, and Nexus",
+            "detail": "with LoL-style tower aggro",
+            "category": "Core Features"
+          },
+          {
+            "title": "6 Champions",
+            "detail": "(Vanguard, Arcanist, Ranger, Shadow, Titan, Frost)",
+            "category": "Core Features"
+          },
+          {
+            "title": "3v3 Solo vs AI",
+            "detail": "(allied AI covers the other 2 lanes)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Timed Jungle Buffs",
+            "detail": "(Sentinel Blue, Bramble Red, Drake Team, Herald Siege)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Brush Stealth",
+            "detail": "(hides from enemy AI until proximity/tower reveal)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Leveling (1\u201318)",
+            "detail": "+ Last-Hit Gold + Quick-Buy AD/AP/HP Upgrades",
+            "category": "Core Features"
+          },
+          {
+            "title": "Inhibitor Super Minions",
+            "detail": "Destroying an enemy Inhibitor spawns oversized, high-HP/damage Super Minions in that lane.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Summoner Spells (Flash + Heal/Smite)",
+            "detail": "Dedicated blink-flash (RB / Shift) & context-sensitive Heal/Smite (LT / C).",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Fog of War",
+            "detail": "Dim unexplored/unseen areas outside allied vision (champions, minions, towers, wards).",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Stealth Wards (4 / Select)",
+            "detail": "Place temporary vision wards in brushes or river pits.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Baron Nashor (Late-Game Boss)",
+            "detail": "Spawns at 10:00 in Herald pit; empowers nearby allied minions.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "AI Jungler Role",
+            "detail": "Dedicated roaming jungler that clears camps and ganks overextended lanes.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "River Power Runes",
+            "detail": "Periodic runes (Double Damage, Haste, Regen) spawning in top/bot river every 45s.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Creep Denying",
+            "detail": "Attack your own low-HP (<50%) minions to deny enemy gold & halve XP.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Town Portal Scroll (TP)",
+            "detail": "Channel to teleport directly to any allied Tower.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Active Items / 6-Slot Shop",
+            "detail": "Blink Dagger, BKB (spell-immunity shield), Lifesteal, Crit, and Boots.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Buyback",
+            "detail": "Spend gold while dead to respawn immediately (with cooldown).",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Achievements & Meta-Progression",
+            "detail": "Persistent unlockable achievements (First Blood, Tower Breaker, Jungle King, Rune Hunter, Nexus Slayer), Summoner Level XP, and cross-match career metrics (W-L, K/D, CS, Towers, Epics) saved via SDL_GetPrefPath with in-game toast popups.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Summoner Level Perks & Champion Mastery",
+            "detail": "Milestone starter perks at Summoner Levels 3/5/10 + per-champion win/kill mastery saved in career.txt.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Match Scoreboard (Start / Tab)",
+            "detail": "Live 4v4 K/D/A, CS, and Gold modal overlay.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Hades-Style Level-Up Boons (Lvl 6 / 11 / 16)",
+            "detail": "1-of-3 gamepad augment draft (Chain Lightning AA, Vampiric Abilities, Cooldown Dash).",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Nemesis Rival System (Shadow of War)",
+            "detail": "An enemy AI who kills you becomes a crowned Nemesis with a bonus gold bounty until avenged.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Multi-Kill & MVP Callouts (Overwatch / Smash)",
+            "detail": "DOUBLE KILL!, TRIPLE KILL!, RAMPAGE! announcer banners + end-of-match MVP stat line.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          }
+        ],
         "queued": [],
-        "total": 0,
-        "shipped_count": 0,
+        "total": 24,
+        "shipped_count": 24,
         "queued_count": 0,
-        "completion_pct": 0
+        "completion_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
+      "issues": [
+        {
+          "number": 1,
+          "title": "U1: Summoner Spells (Flash + Smite/Heal) & Stealth Wards",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 2,
+          "title": "U2: Fog of War & Dota-style Creep Denying",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "U3: Baron Nashor Boss & 6-Slot Active Item Shop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "U4: Persistent Achievements & Toast Popups",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "5v5 Mode (Top, Jungle, Mid, Bot Carry & Support)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Game Feel, Audio/SFX & Balance Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "[Bolt] 5v5 Step 1: Spawn 5v5 Teams & Bot Support Role",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "[Bolt] 5v5 Step 2: Dedicated AI Jungler Pathing",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "[Bolt] 5v5 Step 3: 5v5 Scoreboard & Minimap Scaling",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "[Bolt] Tuning: Title Screen, Pause Menu & Rematch Flow",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "[Bolt] Tuning: Combat Hit-Flash, Screen Shake & Controller Deadzone",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 14,
+          "title": "Summoner Level Perks & Champion Mastery",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 15,
+          "title": "Match Scoreboard (Start / Tab)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 16,
+          "title": "Hades-Style Level-Up Boons (Lvl 6 / 11 / 16)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 17,
+          "title": "Nemesis Rival System (Shadow of War)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 18,
+          "title": "Multi-Kill & MVP Callouts (Overwatch / Smash)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        }
+      ],
+      "open_issues_count": 18,
       "closed_issues_count": 0,
-      "changelog": [],
+      "changelog": [
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add multi-kill announcer banners and end-of-match MVP stat line (#24)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Hades-style Level-Up Boons and Nemesis Rival system (#23)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Summoner Level perks, champion mastery, and Match Scoreboard (#22)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add 6-slot active items shop and buyback (#21)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Creep Denying and Town Portal Scroll (TP) (#20)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Fixed",
+          "summary": "Define NOMINMAX before windows.h (#19)"
+        },
+        {
+          "date": "2026-12-16",
+          "change_type": "Added",
+          "summary": "Add CTest smoke target for AI-DLC Mode B verification"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add player-DNA inspired features to ROADMAP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add Summoner Levels and cross-match career metrics"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add Baron Nashor, AI Jungler role, and persistent Achievements"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add Fog of War and gamepad-first Stealth Wards"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add gamepad-first Flash and Heal/Smite summoner spells"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Fix Windows SDL2 include guard and vcpkg SHA1 for Xbox UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add linux-arm64 build target for PortMaster/TrimUI Smart Pro"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add achievements and meta-progression to roadmap"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Add Xbox One Dev Mode UWP .appx build job"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Removed",
+          "summary": "Remove duplicate rune block in renderMinimap"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add LoL/Dota roadmap, Inhibitor Super Minions, and River Runes"
+        }
+      ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-19",
+        "targets": [
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
       }
     },
     {
@@ -350,6 +767,11 @@
       "changelog": [
         {
           "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
           "change_type": "Added",
           "summary": "5v5 no-penalty Blitz rules, Turbo meter, wall-juke/spin/hurdle/stiff-arm/diving catch (#34)"
         },
@@ -450,20 +872,14 @@
         "date": "2026-12-19",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -471,7 +887,13 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -587,6 +1009,16 @@
       "changelog": [
         {
           "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Define NOMINMAX globally on Windows (fixes MSVC C2589 with std::min/max)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
           "change_type": "Added",
           "summary": "Add between-match relic draft and locker room meta-shop (#11)"
         },
@@ -638,8 +1070,8 @@
             "conclusion": "success"
           },
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
@@ -650,8 +1082,8 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           }
@@ -764,6 +1196,16 @@
       "changelog": [
         {
           "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Define NOMINMAX globally on Windows (fixes MSVC C2589 with std::min/max)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
           "change_type": "Added",
           "summary": "Add Locker Room meta-shop, unlockable captains/pitches, achievements, and toast popups (#11)"
         },
@@ -809,8 +1251,8 @@
         "date": "2026-12-19",
         "targets": [
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
@@ -821,16 +1263,16 @@
             "conclusion": "success"
           },
           {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
           }
         ]
       }
@@ -1134,6 +1576,11 @@
       "changelog": [
         {
           "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
           "change_type": "Added",
           "summary": "Timed scoops, Otis radio calls, survivor escorts & Security Room safe house (#31)"
         },
@@ -1234,12 +1681,6 @@
         "date": "2026-12-19",
         "targets": [
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-linux",
             "label": "Linux x64",
             "status": "completed",
@@ -1255,7 +1696,13 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -1546,6 +1993,11 @@
       "changelog": [
         {
           "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
           "change_type": "Added",
           "summary": "Fire & sky disasters and blessings/buffs (#30)"
         },
@@ -1653,16 +2105,16 @@
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -1966,6 +2418,11 @@
       "changelog": [
         {
           "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
           "change_type": "Added",
           "summary": "Implement Wave 6 rival creature duels and good/evil alignment morphing (#31)"
         },
@@ -2086,8 +2543,8 @@
         "date": "2026-12-19",
         "targets": [
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -2098,16 +2555,16 @@
             "conclusion": "success"
           },
           {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
           }
         ]
       }
