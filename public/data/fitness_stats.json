@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-21T11:06:21.917914Z",
-  "exported_at_ct": "2026-12-21 05:06 AM CST",
+  "exported_at": "2026-12-21T18:30:21.831879Z",
+  "exported_at_ct": "2026-12-21 12:30 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -230,7 +230,7 @@
         "severity": "medium",
         "category": "Recovery & Readiness",
         "title": "Autonomic Recovery Priority (Readiness 57/100)",
-        "metric": "Readiness 57/100 (RHR +3 bpm vs 7d avg)",
+        "metric": "Readiness 57/100 (RHR +4 bpm vs 7d avg)",
         "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
       },
       {
