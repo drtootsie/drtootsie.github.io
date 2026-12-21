@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-20",
+  "generated_date": "2026-12-21",
   "summary": {
     "total_games": 7,
     "total_features_shipped": 82,
@@ -425,31 +425,13 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "Dependabot",
+            "label": "Dependabot",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
@@ -869,31 +851,13 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "Dependabot",
+            "label": "Dependabot",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
@@ -1061,11 +1025,11 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -1076,16 +1040,16 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -1248,31 +1212,13 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "Dependabot",
+            "label": "Dependabot",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
@@ -1678,31 +1624,13 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "Dependabot",
+            "label": "Dependabot",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
@@ -2090,31 +2018,13 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "Dependabot",
+            "label": "Dependabot",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
@@ -2540,31 +2450,13 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "Dependabot",
+            "label": "Dependabot",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
