@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-22",
+  "generated_date": "2026-12-23",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 83,
@@ -297,6 +297,11 @@
       "closed_issues_count": 0,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
@@ -415,23 +420,36 @@
           "date": "2026-12-13",
           "change_type": "Removed",
           "summary": "Remove duplicate rune block in renderMinimap"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Add LoL/Dota roadmap, Inhibitor Super Minions, and River Runes"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
           {
-            "id": "Dependabot",
-            "label": "Dependabot",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -748,6 +766,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
@@ -851,13 +874,31 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
           {
-            "id": "Dependabot",
-            "label": "Dependabot",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -972,6 +1013,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Define NOMINMAX globally on Windows (fixes MSVC C2589 with std::min/max)"
@@ -1025,14 +1071,8 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -1040,14 +1080,20 @@
             "conclusion": "success"
           },
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           },
           {
             "id": "build-windows",
             "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "skipped"
           }
@@ -1159,6 +1205,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Define NOMINMAX globally on Windows (fixes MSVC C2589 with std::min/max)"
@@ -1212,13 +1263,31 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
           {
-            "id": "Dependabot",
-            "label": "Dependabot",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -1521,6 +1590,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
@@ -1624,13 +1698,31 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
           {
-            "id": "Dependabot",
-            "label": "Dependabot",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -1920,6 +2012,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
@@ -2018,13 +2115,31 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
           {
-            "id": "Dependabot",
-            "label": "Dependabot",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -2327,6 +2442,11 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
           "date": "2026-12-19",
           "change_type": "Platform & CI",
           "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
@@ -2450,13 +2570,31 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "targets": [
           {
-            "id": "Dependabot",
-            "label": "Dependabot",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -2535,6 +2673,11 @@
       "open_issues_count": 0,
       "closed_issues_count": 0,
       "changelog": [
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
         {
           "date": "2026-12-23",
           "change_type": "Added",
@@ -2628,20 +2771,14 @@
         "date": "2026-12-23",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -2650,6 +2787,12 @@
             "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
