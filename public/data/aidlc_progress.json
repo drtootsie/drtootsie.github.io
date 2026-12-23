@@ -1,9 +1,9 @@
 {
   "generated_date": "2026-12-22",
   "summary": {
-    "total_games": 7,
-    "total_features_shipped": 82,
-    "total_features_queued": 20,
+    "total_games": 8,
+    "total_features_shipped": 83,
+    "total_features_queued": 29,
     "total_open_issues": 120,
     "total_closed_issues": 6
   },
@@ -2455,6 +2455,199 @@
           {
             "id": "Dependabot",
             "label": "Dependabot",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "chamberborn",
+      "name": "Chamberborn",
+      "genre": "Twin-Stick Bullet-Hell Roguelite",
+      "inspiration": "Enter the Gungeon \u00d7 Hades",
+      "tagline": "Gamepad-first twin-stick bullet-hell roguelite with active reloads, patron boons, and keepsakes.",
+      "accent": "#B91C1C",
+      "repo": "drtootsie/chamberborn",
+      "repo_url": "https://github.com/drtootsie/chamberborn",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [
+          {
+            "title": "DESIGN.md \u2014 Full GDD, Patron Boon tables, Aspect Weapons, Controls",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          }
+        ],
+        "queued": [
+          {
+            "title": "U1 \u2014 Core Simulation & Combat Loop (chamberborn_core.hpp)",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          },
+          {
+            "title": "U2 \u2014 Room Graph, Biome 1 Enemies & Boss",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          },
+          {
+            "title": "U3 \u2014 SDL2 Renderer, Gamepad HUD & Hub",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          },
+          {
+            "title": "Add Miasma & Kronik Patrons + 6 Duo Synergies",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Add Ricochet Saw, Anvil Cannon, Mirror-Lock sidearms",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Procedural SDL2 audio synthesizer (gunshots, active reload chime, blank boom)",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Flippable cover tables & destructible brass urns",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Persistent JSON save for Casing Foundry unlocks & Pact of Caliber heat levels",
+            "detail": "",
+            "category": "Bolt 3: Biome 2 (The Gunpowder Foundry) & Meta-Progression"
+          },
+          {
+            "title": "Biome 2 enemies, traps, and Boss #2",
+            "detail": "",
+            "category": "Bolt 3: Biome 2 (The Gunpowder Foundry) & Meta-Progression"
+          }
+        ],
+        "total": 10,
+        "shipped_count": 1,
+        "queued_count": 9,
+        "completion_pct": 10
+      },
+      "issues": [],
+      "open_issues_count": 0,
+      "closed_issues_count": 0,
+      "changelog": [
+        {
+          "date": "2026-12-23",
+          "change_type": "Added",
+          "summary": "Equippable keepsakes, elite gold aura, and post-run telemetry (#6)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Updated",
+          "summary": "Bolt 6 inception - Keepsakes, Elite Variants, Post-Run Summary"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Weapon Aspects, Boss HP & Patron HUD, Pause Menu, Endless Chaos Spire (#4)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Updated",
+          "summary": "Bolt 5 inception - Weapon Aspects, HUD/Pause, Endless Chaos Spire"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Bolt 4: Casing Foundry Hub, Boon Shrine Shop, Biome 3 Clockwork Vault & Boss 3 (#3)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Inception for Bolt 4 (Casing Foundry Hub, Boon Shop, Biome 3 Clockwork Vault)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Bolt 3: 6-Weapon Arsenal, 6 Duo Synergies, Brass Urns, Biome 2 Foundry & Meta-Save (#2)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Inception for Bolt 3 (Arsenal, 6 Duos, Urns, Biome 2 Foundry, Meta-Save)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Bolt 2: Combat juice, flippable cover tables, procedural audio, Miasma/Kronik & Duo Synergies (#1)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add AI-DLC Bolt 2 Inception spec (intent.md & units.md)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Initial Chamberborn Bolt 1 vertical slice (C++20/SDL2, GDD, CI)"
+        }
+      ],
+      "ai_dlc_units": [
+        {
+          "slug": "chamberborn-bolt-2-duo-synergies-miasma-",
+          "title": "Chamberborn Bolt 2 Duo Synergies Miasma ",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-3-full-sidearm-arsenal-",
+          "title": "Chamberborn Bolt 3 Full Sidearm Arsenal ",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-4-casing-foundry-hub-ui",
+          "title": "Chamberborn Bolt 4 Casing Foundry Hub Ui",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-5-weapon-aspects-2-unlo",
+          "title": "Chamberborn Bolt 5 Weapon Aspects 2 Unlo",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-6-5-equippable-keepsake",
+          "title": "Chamberborn Bolt 6 5 Equippable Keepsake",
+          "phase": "Inception"
+        }
+      ],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-23",
+        "targets": [
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           }

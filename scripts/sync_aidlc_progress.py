@@ -85,6 +85,15 @@ GAMES = [
         "accent": "#4338CA",
         "repo": "drtootsie/black-and-white-redux",
     },
+    {
+        "slug": "chamberborn",
+        "name": "Chamberborn",
+        "genre": "Twin-Stick Bullet-Hell Roguelite",
+        "inspiration": "Enter the Gungeon × Hades",
+        "tagline": "Gamepad-first twin-stick bullet-hell roguelite with active reloads, patron boons, and keepsakes.",
+        "accent": "#B91C1C",
+        "repo": "drtootsie/chamberborn",
+    },
 ]
 
 
