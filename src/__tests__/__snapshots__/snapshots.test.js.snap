@@ -981,7 +981,7 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
     <section class="exec-page-hero">
       <div class="exec-container">
         <span class="exec-eyebrow">
-          Notes · 16 Articles
+          Notes · 18 Articles
         </span>
         <h1 class="exec-page-title">
           Latest Thoughts
@@ -1016,6 +1016,94 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                   <span class="exec-card-kicker">
+                    December 24, 2026
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small">
+                      5 min read
+                    </span>
+                    <span class="exec-pill">
+                      AI-Assisted
+                    </span>
+                  </div>
+                </div>
+                <h2 class="exec-card-title" style="font-size:1.5rem">
+                  HL7 v2 vs. FHIR: A Feature-by-Feature Field Guide to How They Solve Different Problems
+                </h2>
+                <p class="exec-card-desc">
+                  HL7 v2 and FHIR are not a simple &quot;old vs. new&quot; swap—they solve fundamentally different distributed-systems problems. Here is a feature-by-feature comparison of how each handles transport, Enhanced Ack vs. 202 Async, querying, extensions, and security.
+                </p>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="exec-skill-tag">
+                    AI-Written
+                  </span>
+                  <span class="exec-skill-tag">
+                    HL7v2
+                  </span>
+                  <span class="exec-skill-tag">
+                    FHIR
+                  </span>
+                  <span class="exec-skill-tag">
+                    HealthTech
+                  </span>
+                  <span class="exec-skill-tag">
+                    Interoperability
+                  </span>
+                </div>
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/18" data-discover="true">
+                  Read More →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <span class="exec-card-kicker">
+                    December 24, 2026
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small">
+                      8 min read
+                    </span>
+                    <span class="exec-pill">
+                      AI-Assisted
+                    </span>
+                  </div>
+                </div>
+                <h2 class="exec-card-title" style="font-size:1.16rem">
+                  HL7 v2 at 37: The Pipe-Delimited Workhorse That Refuses to Die (History, Evolution &amp; Where V2+ Goes Next)
+                </h2>
+                <p class="exec-card-desc">
+                  Every few years someone declares HL7 v2 dead, and every year it quietly moves ~90% of hospital ADT, lab, and order traffic. Here is the full history from 1…
+                </p>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="exec-skill-tag">
+                    AI-Written
+                  </span>
+                  <span class="exec-skill-tag">
+                    HL7v2
+                  </span>
+                  <span class="exec-skill-tag">
+                    FHIR
+                  </span>
+                </div>
+                <a class="exec-card-link" style="text-decoration:none" href="/blog/17" data-discover="true">
+                  Read More →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <span class="exec-card-kicker">
                     December 17, 2026
                   </span>
                   <div class="d-flex align-items-center gap-2">
@@ -1027,11 +1115,11 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                     </span>
                   </div>
                 </div>
-                <h2 class="exec-card-title" style="font-size:1.5rem">
+                <h2 class="exec-card-title" style="font-size:1.16rem">
                   Locked-Down Windows, Part 2: Running Desk Loader Without a Windows .exe (WSL2 Web/PWA + Edge CDP)
                 </h2>
                 <p class="exec-card-desc">
-                  What happens when corporate IT blocks custom Windows .exe binaries—and how to keep your WSL2 workspace cockpit and AI-accessible Teams/Outlook WebView scraping alive using a WSL2 FastAPI bridge, Edge PWA, and Chrome DevTools Protocol (port 9222).
+                  What happens when corporate IT blocks custom Windows .exe binaries—and how to keep your WSL2 workspace cockpit and AI-accessible Teams/Outlook WebView scra…
                 </p>
               </div>
               <div>
@@ -1044,12 +1132,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
                   </span>
                   <span class="exec-skill-tag">
                     Windows
-                  </span>
-                  <span class="exec-skill-tag">
-                    Edge-CDP
-                  </span>
-                  <span class="exec-skill-tag">
-                    Desk-Loader
                   </span>
                 </div>
                 <a class="exec-card-link" style="text-decoration:none" href="/blog/16" data-discover="true">
@@ -3893,6 +3975,56 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               <div>
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                   <span class="exec-card-kicker">
+                    Dec 24, 2026
+                  </span>
+                  <span class="text-muted small">
+                    5 min read
+                  </span>
+                </div>
+                <h3 class="exec-card-title">
+                  HL7 v2 vs. FHIR: A Feature-by-Feature Field Guide to How They Solve Different Problems
+                </h3>
+                <p class="exec-card-desc">
+                  HL7 v2 and FHIR are not a simple &quot;old vs. new&quot; swap—they solve fundamentally different distributed-systems problems. Here is a feature-…
+                </p>
+              </div>
+              <div>
+                <a class="exec-card-link" href="/blog/18" data-discover="true">
+                  Read Article →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span class="exec-card-kicker">
+                    Dec 24, 2026
+                  </span>
+                  <span class="text-muted small">
+                    8 min read
+                  </span>
+                </div>
+                <h3 class="exec-card-title">
+                  HL7 v2 at 37: The Pipe-Delimited Workhorse That Refuses to Die (History, Evolution &amp; Where V2+ Goes Next)
+                </h3>
+                <p class="exec-card-desc">
+                  Every few years someone declares HL7 v2 dead, and every year it quietly moves ~90% of hospital ADT, lab, and order traffic. Here is the…
+                </p>
+              </div>
+              <div>
+                <a class="exec-card-link" href="/blog/17" data-discover="true">
+                  Read Article →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4 col-12">
+            <article class="exec-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <span class="exec-card-kicker">
                     Dec 17, 2026
                   </span>
                   <span class="text-muted small">
@@ -3908,56 +4040,6 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
               </div>
               <div>
                 <a class="exec-card-link" href="/blog/16" data-discover="true">
-                  Read Article →
-                </a>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-4 col-12">
-            <article class="exec-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span class="exec-card-kicker">
-                    Dec 13, 2026
-                  </span>
-                  <span class="text-muted small">
-                    12 min read
-                  </span>
-                </div>
-                <h3 class="exec-card-title">
-                  Making a Locked-Down Windows Laptop Feel Like Linux &amp; macOS (A WSL2 + Kiro Field Guide)
-                </h3>
-                <p class="exec-card-desc">
-                  How to turn Windows into a thin, Mac/Linux-style UI shell over WSL2—fixing /mnt/c I/O bottlenecks, adding Spotlight/tiling ergonomics, …
-                </p>
-              </div>
-              <div>
-                <a class="exec-card-link" href="/blog/15" data-discover="true">
-                  Read Article →
-                </a>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-4 col-12">
-            <article class="exec-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span class="exec-card-kicker">
-                    Dec 5, 2026
-                  </span>
-                  <span class="text-muted small">
-                    5 min read
-                  </span>
-                </div>
-                <h3 class="exec-card-title">
-                  Shipping Across 15+ Repos Without Chaos: Building a Personal AI-DLC (Inception, Bolts, Ops &amp; GitHub Issues)
-                </h3>
-                <p class="exec-card-desc">
-                  How we replaced ad-hoc AI prompting with a 3-phase AI-Driven Development Lifecycle (Inception -&gt; Bolts -&gt; Ops) across 15+ repos—complet…
-                </p>
-              </div>
-              <div>
-                <a class="exec-card-link" href="/blog/14" data-discover="true">
                   Read Article →
                 </a>
               </div>
