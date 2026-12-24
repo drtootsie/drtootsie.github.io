@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-23T06:06:06.104444Z",
-  "exported_at_ct": "2026-12-23 12:06 AM CST",
+  "exported_at": "2026-12-24T01:30:22.656661Z",
+  "exported_at_ct": "2026-12-23 07:30 PM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -10,7 +10,7 @@
   },
   "scorecard": {
     "vo2_max": 45.9,
-    "resting_heart_rate_bpm": 63,
+    "resting_heart_rate_bpm": 62,
     "aerobic_efficiency_factor": 1.0,
     "ef_trend_4wk": "-0.20%",
     "total_runs_2026": 102,
@@ -432,9 +432,9 @@
     "window_days": 84,
     "start_date": "2026-10-01",
     "end_date": "2026-12-23",
-    "active_days": 57,
-    "active_pct": 68,
-    "current_streak_days": 5,
+    "active_days": 58,
+    "active_pct": 69,
+    "current_streak_days": 6,
     "longest_streak_days": 14,
     "armor_last_7d": [
       {
@@ -1598,13 +1598,15 @@
         "date": "2026-12-23",
         "short_date": "Dec 23",
         "weekday": "Wed",
-        "level": 0,
+        "level": 2,
         "miles": 0.0,
         "run_miles": 0.0,
         "cycle_miles": 0.0,
-        "sessions": 0,
+        "sessions": 1,
         "armor_done": false,
-        "categories": []
+        "categories": [
+          "armor"
+        ]
       }
     ]
   },
@@ -2235,7 +2237,7 @@
       "evening_peloton_clear": true,
       "run_miles_7d": 15.8,
       "cycle_mins_7d": 35.0,
-      "aerobic_te_7d": 13.9
+      "aerobic_te_7d": 14.7
     },
     "modalities": [
       {
@@ -3307,6 +3309,22 @@
   ],
   "recent_activities": [
     {
+      "date": "2026-12-23",
+      "days_ago": 0,
+      "title": "Dan John Kettlebell Armor (800+ Swings)",
+      "sport": "Armor & Strength",
+      "modality": "strength",
+      "distance_miles": 0.0,
+      "duration": "36m 6s",
+      "pace": null,
+      "speed_mph": null,
+      "avg_hr": 107,
+      "aerobic_te": 0.8,
+      "anaerobic_te": 0.0,
+      "elevation_loss_m": null,
+      "notes": "Posterior chain power and tendon protection."
+    },
+    {
       "date": "2026-12-22",
       "days_ago": 1,
       "title": "Treadmill Aerobic Base Session",
@@ -3768,22 +3786,6 @@
       "aerobic_te": 3.0,
       "anaerobic_te": 0.0,
       "elevation_loss_m": 66.5,
-      "notes": "Controlled aerobic effort in minimalist footwear."
-    },
-    {
-      "date": "2026-11-22",
-      "days_ago": 31,
-      "title": "Outdoor Aerobic Run",
-      "sport": "Outdoor Run",
-      "modality": "outdoor_run",
-      "distance_miles": 6.1,
-      "duration": "1h 10m 36s",
-      "pace": "11:34 /mi",
-      "speed_mph": 5.18,
-      "avg_hr": null,
-      "aerobic_te": 2.7,
-      "anaerobic_te": 0.0,
-      "elevation_loss_m": 100.1,
       "notes": "Controlled aerobic effort in minimalist footwear."
     }
   ]
