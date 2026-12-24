@@ -320,6 +320,17 @@ def main():
         open_issues = [i for i in issues if i["state"] == "OPEN"]
         closed_issues = [i for i in issues if i["state"] == "CLOSED"]
 
+        # Combine ROADMAP.md shipped items with remaining open GitHub issues
+        # so 100% is never reported while open feature/ship issues remain.
+        effective_total = roadmap["shipped_count"] + roadmap["queued_count"] + len(open_issues)
+        ship_readiness_pct = (
+            round((roadmap["shipped_count"] / effective_total) * 100)
+            if effective_total
+            else roadmap["completion_pct"]
+        )
+        roadmap["roadmap_only_pct"] = roadmap["completion_pct"]
+        roadmap["completion_pct"] = ship_readiness_pct
+
         total_shipped += roadmap["shipped_count"]
         total_queued += roadmap["queued_count"]
         total_open_issues += len(open_issues)
@@ -330,6 +341,7 @@ def main():
             "repo_url": f"https://github.com/{repo}",
             "input_mode": "100% Gamepad-First (SDL_GameController)",
             "roadmap": roadmap,
+            "ship_readiness_pct": ship_readiness_pct,
             "issues": issues,
             "open_issues_count": len(open_issues),
             "closed_issues_count": len(closed_issues),
