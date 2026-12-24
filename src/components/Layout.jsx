@@ -35,7 +35,10 @@ const Layout = () => {
 
   return (
     <MetroThemeProvider>
-      <a className="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3" href="#main-content">
+      <a
+        className="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-white text-dark rounded shadow-sm z-3"
+        href="#main-content"
+      >
         Skip to main content
       </a>
       <Navbar

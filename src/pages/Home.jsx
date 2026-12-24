@@ -15,7 +15,10 @@ const EXECUTIVE_PROJECT_NAMES = new Set([
 ]);
 
 const estimateReadMinutes = (content) => {
-  const words = String(content || '').trim().split(/\s+/).filter(Boolean).length;
+  const words = String(content || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
 };
 
@@ -75,13 +78,11 @@ const Home = () => {
                 Kansas City · Healthcare Cloud &amp; Interoperability
               </div>
               <h1 className="exec-hero-title">{resumeData.basics.name}</h1>
-              <p className="exec-hero-subtitle">
-                Senior Director of Engineering at Netsmart
-              </p>
+              <p className="exec-hero-subtitle">Senior Director of Engineering at Netsmart</p>
               <p className="exec-hero-summary">
                 I lead US and India engineering teams running Netsmart&apos;s{' '}
-                <strong>CareFabric</strong> AWS cloud, <strong>CareConnect</strong> national clinical
-                exchange, and practical AI developer tooling.
+                <strong>CareFabric</strong> AWS cloud, <strong>CareConnect</strong> national
+                clinical exchange, and practical AI developer tooling.
               </p>
 
               <div className="exec-btn-row">
@@ -154,7 +155,8 @@ const Home = () => {
               <h2 className="exec-section-title">What I Work On</h2>
             </div>
             <p className="exec-section-lead">
-              Building reliable healthcare infrastructure, keeping teams focused, and shipping practical software.
+              Building reliable healthcare infrastructure, keeping teams focused, and shipping
+              practical software.
             </p>
           </div>
 
@@ -213,7 +215,8 @@ const Home = () => {
               <h2 className="exec-section-title">Core Expertise</h2>
             </div>
             <p className="exec-section-lead">
-              Federal interoperability standards, AWS distributed systems, and engineering operations.
+              Federal interoperability standards, AWS distributed systems, and engineering
+              operations.
             </p>
           </div>
 
@@ -265,7 +268,8 @@ const Home = () => {
               <h2 className="exec-section-title">Selected Work</h2>
             </div>
             <p className="exec-section-lead">
-              Production interoperability platforms, developer workflows, and side projects I maintain.
+              Production interoperability platforms, developer workflows, and side projects I
+              maintain.
             </p>
           </div>
 
@@ -436,7 +440,11 @@ const Home = () => {
                 Notes on FHIR regulation, engineering leadership, and practical AI tooling.
               </p>
             </div>
-            <Link to="/blog" className="exec-btn-secondary py-2 px-3" style={{ fontSize: '0.9rem' }}>
+            <Link
+              to="/blog"
+              className="exec-btn-secondary py-2 px-3"
+              style={{ fontSize: '0.9rem' }}
+            >
               All Articles →
             </Link>
           </div>
@@ -483,7 +491,11 @@ const Home = () => {
               <Col xs={12} lg={7}>
                 <span
                   className="text-uppercase fw-bold small"
-                  style={{ letterSpacing: '0.08em', color: '#fde68a', fontFamily: 'var(--exec-font-mono)' }}
+                  style={{
+                    letterSpacing: '0.08em',
+                    color: '#fde68a',
+                    fontFamily: 'var(--exec-font-mono)',
+                  }}
                 >
                   Connect
                 </span>

@@ -12,11 +12,11 @@ const SingleStickFigure = ({ xOffset = 0, scale = 1, theme, emotion = 'happy' })
     <g transform={`translate(${xOffset}, 0) scale(${scale})`}>
       {/* Head */}
       <circle cx="100" cy="60" r="30" fill="none" stroke="black" strokeWidth="3" />
-      
+
       {/* Eyes */}
       <circle cx="90" cy="55" r="3" fill="black" />
       <circle cx="110" cy="55" r="3" fill="black" />
-      
+
       {/* Mouth */}
       {emotion === 'happy' && (
         <path d="M 85 70 Q 100 85 115 70" fill="none" stroke="black" strokeWidth="2" />
@@ -27,11 +27,11 @@ const SingleStickFigure = ({ xOffset = 0, scale = 1, theme, emotion = 'happy' })
 
       {/* Body */}
       <line x1="100" y1="90" x2="100" y2="170" stroke="black" strokeWidth="3" />
-      
+
       {/* Arms */}
       <line x1="100" y1="110" x2="60" y2="140" stroke="black" strokeWidth="3" />
       <line x1="100" y1="110" x2="140" y2="140" stroke="black" strokeWidth="3" />
-      
+
       {/* Legs */}
       <line x1="100" y1="170" x2="70" y2="220" stroke="black" strokeWidth="3" />
       <line x1="100" y1="170" x2="130" y2="220" stroke="black" strokeWidth="3" />
@@ -39,7 +39,14 @@ const SingleStickFigure = ({ xOffset = 0, scale = 1, theme, emotion = 'happy' })
       {/* Theme Accessories */}
       {isSpace && (
         <>
-          <circle cx="100" cy="60" r="40" fill="rgba(0, 255, 255, 0.2)" stroke="cyan" strokeWidth="1" />
+          <circle
+            cx="100"
+            cy="60"
+            r="40"
+            fill="rgba(0, 255, 255, 0.2)"
+            stroke="cyan"
+            strokeWidth="1"
+          />
           <rect x="135" y="110" width="15" height="40" fill="gray" />
         </>
       )}
@@ -92,14 +99,19 @@ const StickFigure = ({ theme, count = 1 }) => {
     <svg width="250" height="250" viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
       {/* Background for themes */}
       {isBedtime && (
-        <path d="M 230 30 L 235 40 L 245 40 L 237 48 L 240 58 L 230 52 L 220 58 L 223 48 L 215 40 L 225 40 Z" fill="yellow" />
+        <path
+          d="M 230 30 L 235 40 L 245 40 L 237 48 L 240 58 L 230 52 L 220 58 L 223 48 L 215 40 L 225 40 Z"
+          fill="yellow"
+        />
       )}
       {isZoo && (
         <g>
           <rect x="220" y="150" width="60" height="70" fill="none" stroke="brown" strokeWidth="2" />
           <line x1="220" y1="165" x2="280" y2="165" stroke="brown" strokeWidth="2" />
           <line x1="220" y1="180" x2="280" y2="180" stroke="brown" strokeWidth="2" />
-          <text x="235" y="210" style={{ fontSize: '20px' }}>🦁</text>
+          <text x="235" y="210" style={{ fontSize: '20px' }}>
+            🦁
+          </text>
         </g>
       )}
 

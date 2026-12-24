@@ -14,12 +14,14 @@ This is the source code for my personal website, built with React and Vite. It i
 To run the site locally for development:
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/drtootsie/drtootsie.github.io.git
    cd drtootsie.github.io
    ```
 
 2. **Install dependencies:**
+
    ```bash
    npm install
    ```

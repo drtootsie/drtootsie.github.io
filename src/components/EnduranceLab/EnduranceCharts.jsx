@@ -36,7 +36,8 @@ export const MiniAcwrSparkline = ({ points = [], targetMin = 0.8, targetMax = 1.
   const yMin = 0.4;
   const yMax = Math.max(1.75, ...vals, targetMax + 0.25);
 
-  const xFor = (i) => (points.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (points.length - 1)) * plotW);
+  const xFor = (i) =>
+    points.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (points.length - 1)) * plotW;
   const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
 
   const safeTop = yFor(targetMax);
@@ -119,9 +120,15 @@ export const AtRiskTrendChart = ({ item }) => {
 
   const isAcwr = item.id === 'tendon_acwr';
   const values = points.map((p) => Number(p.value || 0));
-  const rawMax = Math.max(...values, Number(item.danger_threshold || 0), Number(item.target_max || 0));
+  const rawMax = Math.max(
+    ...values,
+    Number(item.danger_threshold || 0),
+    Number(item.target_max || 0)
+  );
   const yMin = 0;
-  const yMax = isAcwr ? Math.max(1.85, Math.ceil((rawMax + 0.15) * 10) / 10) : Math.max(10.5, Math.ceil(rawMax + 1.5));
+  const yMax = isAcwr
+    ? Math.max(1.85, Math.ceil((rawMax + 0.15) * 10) / 10)
+    : Math.max(10.5, Math.ceil(rawMax + 1.5));
 
   const xFor = (idx) => {
     if (points.length === 1) return pad.left + plotW / 2;
@@ -133,7 +140,9 @@ export const AtRiskTrendChart = ({ item }) => {
   const safeBottom = yFor(Number(item.target_min ?? (isAcwr ? 0.8 : 0.0)));
   const dangerY = yFor(Number(item.danger_threshold ?? (isAcwr ? 1.5 : 8.0)));
 
-  const polyPoints = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.value).toFixed(1)}`).join(' ');
+  const polyPoints = points
+    .map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.value).toFixed(1)}`)
+    .join(' ');
   const yTicks = isAcwr ? [0.8, 1.3, 1.5] : [0, 5, 8];
 
   const xLabelIndices = new Set([0, points.length - 1]);
@@ -233,14 +242,16 @@ export const AtRiskTrendChart = ({ item }) => {
           const isSelected = idx === safeIdx;
           const isBestDec = !isAcwr && pt.value === Math.min(...values);
           return (
-            <g key={`${pt.date}-${idx}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedIdx(idx)}>
-              {isSelected && (
-                <circle cx={cx} cy={cy} r={8.5} fill="rgba(10, 88, 202, 0.16)" />
-              )}
+            <g
+              key={`${pt.date}-${idx}`}
+              style={{ cursor: 'pointer' }}
+              onClick={() => setSelectedIdx(idx)}
+            >
+              {isSelected && <circle cx={cx} cy={cy} r={8.5} fill="rgba(10, 88, 202, 0.16)" />}
               <circle
                 cx={cx}
                 cy={cy}
-                r={isSelected ? 5.2 : (isLast ? 4.6 : 3.6)}
+                r={isSelected ? 5.2 : isLast ? 4.6 : 3.6}
                 fill={color}
                 stroke="#ffffff"
                 strokeWidth="1.6"
@@ -255,7 +266,7 @@ export const AtRiskTrendChart = ({ item }) => {
                 <text
                   x={cx}
                   y={Math.max(12, cy - 9)}
-                  textAnchor={idx === 0 ? 'start' : (isLast ? 'end' : 'middle')}
+                  textAnchor={idx === 0 ? 'start' : isLast ? 'end' : 'middle'}
                   fontSize="9.5"
                   fontWeight="700"
                   fill={color}
@@ -267,7 +278,7 @@ export const AtRiskTrendChart = ({ item }) => {
                 <text
                   x={cx}
                   y={height - 7}
-                  textAnchor={idx === 0 ? 'start' : (isLast ? 'end' : 'middle')}
+                  textAnchor={idx === 0 ? 'start' : isLast ? 'end' : 'middle'}
                   fontSize="9"
                   fill="#495057"
                 >
@@ -284,7 +295,11 @@ export const AtRiskTrendChart = ({ item }) => {
         <div className="chart-inspector-bar" data-snapshot-mask>
           <span>
             <strong>{activePt.date || activePt.label}</strong>:{' '}
-            <strong>{isAcwr ? `${Number(activePt.value).toFixed(2)} ratio` : `${Number(activePt.value).toFixed(2)}% drift`}</strong>
+            <strong>
+              {isAcwr
+                ? `${Number(activePt.value).toFixed(2)} ratio`
+                : `${Number(activePt.value).toFixed(2)}% drift`}
+            </strong>
             {activePt.ef ? ` • EF ${activePt.ef}` : ''}
             {activePt.miles_7d ? ` • ${activePt.miles_7d} mi (7d)` : ''}
           </span>
@@ -314,17 +329,21 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
   if (mode === 'recent_runs') {
     const runs = speedTrends.recent_runs || [];
     if (runs.length === 0) return null;
-    const activeIdx = selectedRunIdx !== null && selectedRunIdx < runs.length ? selectedRunIdx : runs.length - 1;
+    const activeIdx =
+      selectedRunIdx !== null && selectedRunIdx < runs.length ? selectedRunIdx : runs.length - 1;
     const activeRun = runs[activeIdx];
     const goalMph = Number(speedTrends.goal_speed_mph || 6.56);
     const spds = runs.map((r) => Number(r.speed_mph || 0));
     const yMin = Math.max(3.0, Math.floor((Math.min(...spds) - 0.4) * 2) / 2);
     const yMax = Math.ceil((Math.max(...spds, goalMph) + 0.4) * 2) / 2;
 
-    const xFor = (i) => (runs.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (runs.length - 1)) * plotW);
+    const xFor = (i) =>
+      runs.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (runs.length - 1)) * plotW;
     const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
 
-    const poly = runs.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.speed_mph).toFixed(1)}`).join(' ');
+    const poly = runs
+      .map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.speed_mph).toFixed(1)}`)
+      .join(' ');
     const yTicks = [yMin, Number(((yMin + yMax) / 2).toFixed(1)), yMax];
 
     return (
@@ -340,7 +359,14 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
             const y = yFor(t);
             return (
               <g key={t}>
-                <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#dee2e6" strokeDasharray="3 3" />
+                <line
+                  x1={pad.left}
+                  x2={width - pad.right}
+                  y1={y}
+                  y2={y}
+                  stroke="#dee2e6"
+                  strokeDasharray="3 3"
+                />
                 <text x={pad.left - 7} y={y + 4} textAnchor="end" fontSize="10" fill="#495057">
                   {t.toFixed(1)}
                 </text>
@@ -379,12 +405,16 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
             const isFastest = r.speed_mph === Math.max(...spds);
             const isSelected = i === activeIdx;
             return (
-              <g key={`${r.date}-${i}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedRunIdx(i)}>
+              <g
+                key={`${r.date}-${i}`}
+                style={{ cursor: 'pointer' }}
+                onClick={() => setSelectedRunIdx(i)}
+              >
                 {isSelected && <circle cx={cx} cy={cy} r={10} fill="rgba(10, 88, 202, 0.16)" />}
                 <circle
                   cx={cx}
                   cy={cy}
-                  r={isSelected ? 6 : (isFastest ? 5.5 : 4.2)}
+                  r={isSelected ? 6 : isFastest ? 5.5 : 4.2}
                   fill={color}
                   stroke="#ffffff"
                   strokeWidth="1.6"
@@ -408,7 +438,7 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
                   <text
                     x={cx}
                     y={height - 10}
-                    textAnchor={i === 0 ? 'start' : (i === runs.length - 1 ? 'end' : 'middle')}
+                    textAnchor={i === 0 ? 'start' : i === runs.length - 1 ? 'end' : 'middle'}
                     fontSize="10"
                     fill="#495057"
                   >
@@ -423,8 +453,9 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
         {activeRun && (
           <div className="chart-inspector-bar" data-snapshot-mask>
             <span>
-              <strong>{activeRun.date}</strong> • {activeRun.title} ({MODALITY_NAMES[activeRun.modality] || 'Run'}) •{' '}
-              <strong>{activeRun.pace}</strong> ({activeRun.speed_mph} mph)
+              <strong>{activeRun.date}</strong> • {activeRun.title} (
+              {MODALITY_NAMES[activeRun.modality] || 'Run'}) • <strong>{activeRun.pace}</strong> (
+              {activeRun.speed_mph} mph)
               {activeRun.distance_miles ? ` • ${activeRun.distance_miles} mi` : ''}
               {activeRun.avg_hr ? ` • ${activeRun.avg_hr} bpm` : ''}
             </span>
@@ -442,10 +473,25 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
   const isCycling = mode === 'cycling';
   const seriesA = isCycling
     ? { key: 'peloton_mph', label: 'Peloton', color: MODALITY_COLORS.peloton, dashed: false }
-    : { key: 'outdoor_run_mph', label: 'Outdoor Run', color: MODALITY_COLORS.outdoor_run, dashed: false };
+    : {
+        key: 'outdoor_run_mph',
+        label: 'Outdoor Run',
+        color: MODALITY_COLORS.outdoor_run,
+        dashed: false,
+      };
   const seriesB = isCycling
-    ? { key: 'outdoor_cycle_mph', label: 'Outdoor Cycle', color: MODALITY_COLORS.outdoor_cycle, dashed: true }
-    : { key: 'treadmill_run_mph', label: 'Treadmill Run', color: MODALITY_COLORS.treadmill_run, dashed: true };
+    ? {
+        key: 'outdoor_cycle_mph',
+        label: 'Outdoor Cycle',
+        color: MODALITY_COLORS.outdoor_cycle,
+        dashed: true,
+      }
+    : {
+        key: 'treadmill_run_mph',
+        label: 'Treadmill Run',
+        color: MODALITY_COLORS.treadmill_run,
+        dashed: true,
+      };
 
   const allVals = [];
   for (const m of monthly) {
@@ -453,7 +499,11 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
     if (m[seriesB.key]) allVals.push(Number(m[seriesB.key]));
   }
   if (allVals.length === 0) {
-    return <div className="text-muted small py-3 text-center">No speed sessions logged yet for this modality.</div>;
+    return (
+      <div className="text-muted small py-3 text-center">
+        No speed sessions logged yet for this modality.
+      </div>
+    );
   }
 
   const yMin = isCycling
@@ -463,7 +513,8 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
     ? Math.ceil(Math.max(...allVals) + 1.5)
     : Math.ceil((Math.max(...allVals) + 0.5) * 2) / 2;
 
-  const xFor = (i) => (monthly.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (monthly.length - 1)) * plotW);
+  const xFor = (i) =>
+    monthly.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (monthly.length - 1)) * plotW;
   const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
   const yTicks = [yMin, Number(((yMin + yMax) / 2).toFixed(1)), yMax];
 
@@ -473,7 +524,10 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
     }
     return monthly.length - 1;
   })();
-  const activeMIdx = selectedMonthIdx !== null && selectedMonthIdx < monthly.length ? selectedMonthIdx : defaultMonthIdx;
+  const activeMIdx =
+    selectedMonthIdx !== null && selectedMonthIdx < monthly.length
+      ? selectedMonthIdx
+      : defaultMonthIdx;
   const activeMonth = monthly[activeMIdx];
 
   const renderSeries = (series) => {
@@ -499,12 +553,18 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
         {pts.map((p) => {
           const isSel = p.idx === activeMIdx;
           return (
-            <g key={`${series.key}-${p.idx}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedMonthIdx(p.idx)}>
-              {isSel && <circle cx={xFor(p.idx)} cy={yFor(p.val)} r={9} fill="rgba(10, 88, 202, 0.14)" />}
+            <g
+              key={`${series.key}-${p.idx}`}
+              style={{ cursor: 'pointer' }}
+              onClick={() => setSelectedMonthIdx(p.idx)}
+            >
+              {isSel && (
+                <circle cx={xFor(p.idx)} cy={yFor(p.val)} r={9} fill="rgba(10, 88, 202, 0.14)" />
+              )}
               <circle
                 cx={xFor(p.idx)}
                 cy={yFor(p.val)}
-                r={isSel ? 5.6 : (p.idx === lastPt.idx ? 5 : 3.8)}
+                r={isSel ? 5.6 : p.idx === lastPt.idx ? 5 : 3.8}
                 fill={series.color}
                 stroke="#ffffff"
                 strokeWidth="1.5"
@@ -542,7 +602,14 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
           const y = yFor(t);
           return (
             <g key={t}>
-              <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#dee2e6" strokeDasharray="3 3" />
+              <line
+                x1={pad.left}
+                x2={width - pad.right}
+                y1={y}
+                y2={y}
+                stroke="#dee2e6"
+                strokeDasharray="3 3"
+              />
               <text x={pad.left - 7} y={y + 4} textAnchor="end" fontSize="10" fill="#495057">
                 {t.toFixed(1)}
               </text>
@@ -577,9 +644,18 @@ export const SpeedTrendChart = ({ speedTrends, mode = 'monthly_runs' }) => {
       {activeMonth && (
         <div className="chart-inspector-bar" data-snapshot-mask>
           <span>
-            <strong>{activeMonth.label} 2026</strong> •{' '}
-            {seriesA.label}: <strong>{activeMonth[seriesA.key] ? `${Number(activeMonth[seriesA.key]).toFixed(2)} mph` : '—'}</strong> •{' '}
-            {seriesB.label}: <strong>{activeMonth[seriesB.key] ? `${Number(activeMonth[seriesB.key]).toFixed(2)} mph` : '—'}</strong>
+            <strong>{activeMonth.label} 2026</strong> • {seriesA.label}:{' '}
+            <strong>
+              {activeMonth[seriesA.key]
+                ? `${Number(activeMonth[seriesA.key]).toFixed(2)} mph`
+                : '—'}
+            </strong>{' '}
+            • {seriesB.label}:{' '}
+            <strong>
+              {activeMonth[seriesB.key]
+                ? `${Number(activeMonth[seriesB.key]).toFixed(2)} mph`
+                : '—'}
+            </strong>
           </span>
           <span className="text-muted">Tap any month point to inspect</span>
         </div>
@@ -622,7 +698,14 @@ export const MonthlyStackedBarChart = ({ months, selectedMonth, onSelectMonth })
           const y = yFor(t);
           return (
             <g key={t}>
-              <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#dee2e6" strokeDasharray="3 3" />
+              <line
+                x1={pad.left}
+                x2={width - pad.right}
+                y1={y}
+                y2={y}
+                stroke="#dee2e6"
+                strokeDasharray="3 3"
+              />
               <text x={pad.left - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#495057">
                 {t}
               </text>
@@ -724,11 +807,16 @@ export const FitnessFormChart = ({ curve }) => {
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
-  const allVals = points.flatMap((p) => [Number(p.ctl || 0), Number(p.atl || 0), Number(p.tsb || 0)]);
+  const allVals = points.flatMap((p) => [
+    Number(p.ctl || 0),
+    Number(p.atl || 0),
+    Number(p.tsb || 0),
+  ]);
   const yMin = Math.min(-25, Math.floor((Math.min(...allVals) - 5) / 10) * 10);
   const yMax = Math.max(45, Math.ceil((Math.max(...allVals) + 5) / 10) * 10);
 
-  const xFor = (i) => (points.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (points.length - 1)) * plotW);
+  const xFor = (i) =>
+    points.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (points.length - 1)) * plotW;
   const yFor = (v) => pad.top + plotH - ((v - yMin) / Math.max(1, yMax - yMin)) * plotH;
 
   const ctlPoly = points.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.ctl).toFixed(1)}`).join(' ');
@@ -757,7 +845,13 @@ export const FitnessFormChart = ({ curve }) => {
           fill="rgba(20, 108, 67, 0.12)"
           rx="2"
         />
-        <text x={pad.left + 6} y={Math.max(pad.top + 10, taperTop + 11)} fontSize="9" fontWeight="700" fill="#146c43">
+        <text
+          x={pad.left + 6}
+          y={Math.max(pad.top + 10, taperTop + 11)}
+          fontSize="9"
+          fontWeight="700"
+          fill="#146c43"
+        >
           Taper Freshness Band (+5 to +25 TSB)
         </text>
 
@@ -776,7 +870,14 @@ export const FitnessFormChart = ({ curve }) => {
                 strokeWidth={isZero ? '1.1' : '0.8'}
                 strokeDasharray={isZero ? '4 3' : '2 2'}
               />
-              <text x={pad.left - 7} y={y + 3.5} textAnchor="end" fontSize="9.5" fill="#495057" fontWeight={isZero ? '700' : '400'}>
+              <text
+                x={pad.left - 7}
+                y={y + 3.5}
+                textAnchor="end"
+                fontSize="9.5"
+                fill="#495057"
+                fontWeight={isZero ? '700' : '400'}
+              >
                 {t}
               </text>
             </g>
@@ -786,9 +887,28 @@ export const FitnessFormChart = ({ curve }) => {
         {/* Series Polylines */}
         {points.length > 1 && (
           <>
-            <polyline fill="none" stroke="#0a58ca" strokeWidth="2.4" strokeLinejoin="round" points={ctlPoly} />
-            <polyline fill="none" stroke="#b03200" strokeWidth="2.0" strokeDasharray="5 3" strokeLinejoin="round" points={atlPoly} />
-            <polyline fill="none" stroke="#146c43" strokeWidth="2.0" strokeLinejoin="round" points={tsbPoly} />
+            <polyline
+              fill="none"
+              stroke="#0a58ca"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+              points={ctlPoly}
+            />
+            <polyline
+              fill="none"
+              stroke="#b03200"
+              strokeWidth="2.0"
+              strokeDasharray="5 3"
+              strokeLinejoin="round"
+              points={atlPoly}
+            />
+            <polyline
+              fill="none"
+              stroke="#146c43"
+              strokeWidth="2.0"
+              strokeLinejoin="round"
+              points={tsbPoly}
+            />
           </>
         )}
 
@@ -796,15 +916,51 @@ export const FitnessFormChart = ({ curve }) => {
         {points.map((pt, i) => {
           const cx = xFor(i);
           const isSel = i === safeIdx;
-          const showX = i === 0 || i === points.length - 1 || i % Math.max(1, Math.floor(points.length / 5)) === 0;
+          const showX =
+            i === 0 ||
+            i === points.length - 1 ||
+            i % Math.max(1, Math.floor(points.length / 5)) === 0;
           return (
-            <g key={`${pt.date}-${i}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedIdx(i)}>
+            <g
+              key={`${pt.date}-${i}`}
+              style={{ cursor: 'pointer' }}
+              onClick={() => setSelectedIdx(i)}
+            >
               {isSel && (
-                <line x1={cx} x2={cx} y1={pad.top} y2={pad.top + plotH} stroke="#0a58ca" strokeWidth="1" strokeDasharray="3 2" />
+                <line
+                  x1={cx}
+                  x2={cx}
+                  y1={pad.top}
+                  y2={pad.top + plotH}
+                  stroke="#0a58ca"
+                  strokeWidth="1"
+                  strokeDasharray="3 2"
+                />
               )}
-              <circle cx={cx} cy={yFor(pt.ctl)} r={isSel ? 4.8 : 2.5} fill="#0a58ca" stroke="#fff" strokeWidth="1.2" />
-              <circle cx={cx} cy={yFor(pt.atl)} r={isSel ? 4.4 : 2.2} fill="#b03200" stroke="#fff" strokeWidth="1.1" />
-              <circle cx={cx} cy={yFor(pt.tsb)} r={isSel ? 4.4 : 2.2} fill="#146c43" stroke="#fff" strokeWidth="1.1" />
+              <circle
+                cx={cx}
+                cy={yFor(pt.ctl)}
+                r={isSel ? 4.8 : 2.5}
+                fill="#0a58ca"
+                stroke="#fff"
+                strokeWidth="1.2"
+              />
+              <circle
+                cx={cx}
+                cy={yFor(pt.atl)}
+                r={isSel ? 4.4 : 2.2}
+                fill="#b03200"
+                stroke="#fff"
+                strokeWidth="1.1"
+              />
+              <circle
+                cx={cx}
+                cy={yFor(pt.tsb)}
+                r={isSel ? 4.4 : 2.2}
+                fill="#146c43"
+                stroke="#fff"
+                strokeWidth="1.1"
+              />
               <rect x={cx - 8} y={pad.top} width="16" height={plotH} fill="transparent" />
               {showX && (
                 <text
@@ -823,16 +979,24 @@ export const FitnessFormChart = ({ curve }) => {
       </svg>
 
       <div className="d-flex flex-wrap gap-3 small px-1 mt-1">
-        <span><strong style={{ color: '#0a58ca' }}>● Fitness (CTL 42d):</strong> {curve.current_ctl}</span>
-        <span><strong style={{ color: '#b03200' }}>● Fatigue (ATL 7d):</strong> {curve.current_atl}</span>
-        <span><strong style={{ color: '#146c43' }}>● Form (TSB):</strong> {curve.current_tsb > 0 ? `+${curve.current_tsb}` : curve.current_tsb}</span>
+        <span>
+          <strong style={{ color: '#0a58ca' }}>● Fitness (CTL 42d):</strong> {curve.current_ctl}
+        </span>
+        <span>
+          <strong style={{ color: '#b03200' }}>● Fatigue (ATL 7d):</strong> {curve.current_atl}
+        </span>
+        <span>
+          <strong style={{ color: '#146c43' }}>● Form (TSB):</strong>{' '}
+          {curve.current_tsb > 0 ? `+${curve.current_tsb}` : curve.current_tsb}
+        </span>
       </div>
 
       {activePt && (
         <div className="chart-inspector-bar" data-snapshot-mask>
           <span>
             <strong>{activePt.date}</strong> • Fitness <strong>{activePt.ctl}</strong> • Fatigue{' '}
-            <strong>{activePt.atl}</strong> • Form <strong>{activePt.tsb > 0 ? `+${activePt.tsb}` : activePt.tsb}</strong>
+            <strong>{activePt.atl}</strong> • Form{' '}
+            <strong>{activePt.tsb > 0 ? `+${activePt.tsb}` : activePt.tsb}</strong>
             {activePt.load > 0 ? ` • Day Load ${activePt.load}` : ''}
           </span>
           <span className="text-muted">Tap any date to inspect</span>

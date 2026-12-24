@@ -8,9 +8,7 @@
     "desktop": { "width": 1280, "height": 800 },
     "mobile": { "width": 375, "height": 812 }
   },
-  "globalMasks": [
-    "[data-snapshot-mask]"
-  ],
+  "globalMasks": ["[data-snapshot-mask]"],
   "routes": [
     { "name": "home", "path": "/", "viewports": ["desktop", "mobile"] },
     { "name": "about", "path": "/#/about", "viewports": ["desktop", "mobile"] },

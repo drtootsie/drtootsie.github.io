@@ -12,8 +12,20 @@ const KID_GAMES = [
   { id: 'emoji', title: 'Emoji Match', subtitle: 'Memory card pairs', icon: '😀', color: 'cobalt' },
   { id: 'picture', title: 'Puppy Puzzle', subtitle: 'Slide to solve', icon: '🐶', color: 'teal' },
   { id: 'simon', title: 'Color Copy', subtitle: 'Repeat the pattern', icon: '🎨', color: 'purple' },
-  { id: 'treasure', title: 'Treasure Hunt', subtitle: 'Follow map clues', icon: '🗺️', color: 'orange' },
-  { id: 'blocks', title: 'Block Fit', subtitle: 'Fit shapes in grid', icon: '🧱', color: 'emerald' },
+  {
+    id: 'treasure',
+    title: 'Treasure Hunt',
+    subtitle: 'Follow map clues',
+    icon: '🗺️',
+    color: 'orange',
+  },
+  {
+    id: 'blocks',
+    title: 'Block Fit',
+    subtitle: 'Fit shapes in grid',
+    icon: '🧱',
+    color: 'emerald',
+  },
 ];
 
 const KidsCorner = () => {
@@ -35,9 +47,7 @@ const KidsCorner = () => {
             <h1 className="metro-title">
               Kids <strong>Corner 🎈</strong>
             </h1>
-            <p className="metro-subtitle">
-              Fun puzzles and games for the little investigator!
-            </p>
+            <p className="metro-subtitle">Fun puzzles and games for the little investigator!</p>
           </div>
           <div className="metro-toolbar">
             <button
@@ -66,10 +76,14 @@ const KidsCorner = () => {
               >
                 <div className="tile-top-row">
                   <span className="tile-kicker">{isSelected ? 'Playing Now' : 'Game'}</span>
-                  <span aria-hidden="true" style={{ fontSize: '1.5rem' }}>{game.icon}</span>
+                  <span aria-hidden="true" style={{ fontSize: '1.5rem' }}>
+                    {game.icon}
+                  </span>
                 </div>
                 <div className="tile-body">
-                  <div className="tile-kpi-sm" style={{ fontSize: '1.2rem' }}>{game.title}</div>
+                  <div className="tile-kpi-sm" style={{ fontSize: '1.2rem' }}>
+                    {game.title}
+                  </div>
                   <div className="tile-detail">{game.subtitle}</div>
                 </div>
                 <div className="tile-footer">

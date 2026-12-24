@@ -52,7 +52,7 @@ function getInitialPrefs() {
   }
 }
 
-function platformBadgeClass(platformLabel) {
+function _platformBadgeClass(platformLabel) {
   const low = String(platformLabel || '').toLowerCase();
   if (low.includes('game pass')) return 'gdna-badge-gamepass';
   if (low.includes('xbox')) return 'gdna-badge-xbox';
@@ -171,15 +171,7 @@ const GamingDnaLab = () => {
       }
       return (b.match_pct ?? 0) - (a.match_pct ?? 0) || a.title.localeCompare(b.title);
     });
-  }, [
-    activeCatalogRecs,
-    recPillar,
-    recPlatform,
-    coopOnly,
-    under20Only,
-    recSearch,
-    recSort,
-  ]);
+  }, [activeCatalogRecs, recPillar, recPlatform, coopOnly, under20Only, recSearch, recSort]);
 
   const filteredGames = useMemo(() => {
     const q = libSearch.trim().toLowerCase();
@@ -205,7 +197,11 @@ const GamingDnaLab = () => {
       if (libSort === 'metacritic') {
         const ma = typeof a.metacritic_score === 'number' ? a.metacritic_score : -1;
         const mb = typeof b.metacritic_score === 'number' ? b.metacritic_score : -1;
-        return mb - ma || (b.total_minutes ?? 0) - (a.total_minutes ?? 0) || a.title.localeCompare(b.title);
+        return (
+          mb - ma ||
+          (b.total_minutes ?? 0) - (a.total_minutes ?? 0) ||
+          a.title.localeCompare(b.title)
+        );
       }
       return (b.total_minutes ?? 0) - (a.total_minutes ?? 0) || a.title.localeCompare(b.title);
     });
@@ -263,9 +259,7 @@ const GamingDnaLab = () => {
       const exists = prev.wishlisted.includes(slug);
       return {
         ...prev,
-        wishlisted: exists
-          ? prev.wishlisted.filter((s) => s !== slug)
-          : [...prev.wishlisted, slug],
+        wishlisted: exists ? prev.wishlisted.filter((s) => s !== slug) : [...prev.wishlisted, slug],
       };
     });
   };
@@ -527,7 +521,10 @@ const GamingDnaLab = () => {
       {/* ================================================================= */}
       {/* INTERACTIVE 3-TAB WORKSPACE                                       */}
       {/* ================================================================= */}
-      <section className="exec-section-alt gdna-section-compact" aria-label="Interactive Gaming Workspace">
+      <section
+        className="exec-section-alt gdna-section-compact"
+        aria-label="Interactive Gaming Workspace"
+      >
         <div className="exec-container">
           <div className="gdna-tabs-bar" role="tablist" aria-label="Gaming DNA Workspace Tabs">
             <button
@@ -588,7 +585,10 @@ const GamingDnaLab = () => {
               >
                 <Row className="g-3 align-items-end">
                   <Col xs={12} md={4}>
-                    <Form.Label htmlFor="gaming-rec-search" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-rec-search"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       Search Curated Picks
                     </Form.Label>
                     <Form.Control
@@ -603,7 +603,10 @@ const GamingDnaLab = () => {
                   </Col>
 
                   <Col xs={12} sm={4} md={3}>
-                    <Form.Label htmlFor="gaming-rec-platform" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-rec-platform"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       Platform
                     </Form.Label>
                     <Form.Select
@@ -621,7 +624,10 @@ const GamingDnaLab = () => {
                   </Col>
 
                   <Col xs={12} sm={4} md={3}>
-                    <Form.Label htmlFor="gaming-rec-pillar" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-rec-pillar"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       DNA Pillar
                     </Form.Label>
                     <Form.Select
@@ -640,7 +646,10 @@ const GamingDnaLab = () => {
                   </Col>
 
                   <Col xs={12} sm={4} md={2}>
-                    <Form.Label htmlFor="gaming-rec-sort" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-rec-sort"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       Sort By
                     </Form.Label>
                     <Form.Select
@@ -860,10 +869,17 @@ const GamingDnaLab = () => {
           {/* --------------------------------------------------------------- */}
           {activeTab === 'library' && (
             <div role="tabpanel" id="panel-library" aria-labelledby="tab-library">
-              <div className="gdna-filter-panel" role="region" aria-label="Filter synced game library">
+              <div
+                className="gdna-filter-panel"
+                role="region"
+                aria-label="Filter synced game library"
+              >
                 <Row className="g-3 align-items-end">
                   <Col xs={12} md={4}>
-                    <Form.Label htmlFor="gaming-lib-search" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-lib-search"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       Search Synced Library
                     </Form.Label>
                     <Form.Control
@@ -881,7 +897,10 @@ const GamingDnaLab = () => {
                   </Col>
 
                   <Col xs={12} sm={4} md={3}>
-                    <Form.Label htmlFor="gaming-lib-platform" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-lib-platform"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       Platform
                     </Form.Label>
                     <Form.Select
@@ -901,7 +920,10 @@ const GamingDnaLab = () => {
                   </Col>
 
                   <Col xs={12} sm={4} md={3}>
-                    <Form.Label htmlFor="gaming-lib-pillar" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-lib-pillar"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       DNA Pillar
                     </Form.Label>
                     <Form.Select
@@ -923,7 +945,10 @@ const GamingDnaLab = () => {
                   </Col>
 
                   <Col xs={12} sm={4} md={2}>
-                    <Form.Label htmlFor="gaming-lib-sort" className="fw-semibold small mb-1 text-dark">
+                    <Form.Label
+                      htmlFor="gaming-lib-sort"
+                      className="fw-semibold small mb-1 text-dark"
+                    >
                       Sort By
                     </Form.Label>
                     <Form.Select
@@ -990,32 +1015,33 @@ const GamingDnaLab = () => {
                               <span className={`gdna-badge ${platBadge}`}>
                                 {platLabel} &bull; {game.device_type}
                               </span>
-                              {typeof game.metacritic_score === 'number' && (() => {
-                                const mcClass =
-                                  game.metacritic_score >= 75
-                                    ? 'gdna-badge-mc-high'
-                                    : game.metacritic_score >= 50
-                                      ? 'gdna-badge-mc-mid'
-                                      : 'gdna-badge-mc-low';
-                                return game.metacritic_url ? (
-                                  <a
-                                    href={game.metacritic_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`gdna-badge ${mcClass} text-decoration-none`}
-                                    aria-label={`MC ${game.metacritic_score} on Metacritic for ${game.title}`}
-                                  >
-                                    MC {game.metacritic_score}
-                                  </a>
-                                ) : (
-                                  <span
-                                    className={`gdna-badge ${mcClass}`}
-                                    aria-label={`MC ${game.metacritic_score} on Metacritic for ${game.title}`}
-                                  >
-                                    MC {game.metacritic_score}
-                                  </span>
-                                );
-                              })()}
+                              {typeof game.metacritic_score === 'number' &&
+                                (() => {
+                                  const mcClass =
+                                    game.metacritic_score >= 75
+                                      ? 'gdna-badge-mc-high'
+                                      : game.metacritic_score >= 50
+                                        ? 'gdna-badge-mc-mid'
+                                        : 'gdna-badge-mc-low';
+                                  return game.metacritic_url ? (
+                                    <a
+                                      href={game.metacritic_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`gdna-badge ${mcClass} text-decoration-none`}
+                                      aria-label={`MC ${game.metacritic_score} on Metacritic for ${game.title}`}
+                                    >
+                                      MC {game.metacritic_score}
+                                    </a>
+                                  ) : (
+                                    <span
+                                      className={`gdna-badge ${mcClass}`}
+                                      aria-label={`MC ${game.metacritic_score} on Metacritic for ${game.title}`}
+                                    >
+                                      MC {game.metacritic_score}
+                                    </span>
+                                  );
+                                })()}
                               {(game.pillar_badges || []).map((pb) => (
                                 <span
                                   key={pb.id}
@@ -1044,13 +1070,17 @@ const GamingDnaLab = () => {
                             >
                               <div
                                 className="gdna-lib-bar-fill"
-                                style={{ width: `${Math.min(100, Math.max(0, game.bar_pct || 0))}%` }}
+                                style={{
+                                  width: `${Math.min(100, Math.max(0, game.bar_pct || 0))}%`,
+                                }}
                               />
                             </div>
                           </div>
 
                           <div className="small gdna-subtle-text text-md-end" data-snapshot-mask>
-                            {game.last_played_date ? `Last: ${game.last_played_date}` : 'No recent date'}
+                            {game.last_played_date
+                              ? `Last: ${game.last_played_date}`
+                              : 'No recent date'}
                           </div>
                         </article>
                       );
@@ -1091,7 +1121,9 @@ const GamingDnaLab = () => {
                   </div>
                 </div>
                 <div className="gdna-wishlist-stat">
-                  <div className="small fw-semibold gdna-subtle-text">Est. Sale Savings vs MSRP</div>
+                  <div className="small fw-semibold gdna-subtle-text">
+                    Est. Sale Savings vs MSRP
+                  </div>
                   <div className="h4 fw-bold mb-0" style={{ color: '#0052a3' }} data-snapshot-mask>
                     ${wishlistTotals.savings.toFixed(2)} (MSRP ${wishlistTotals.msrp.toFixed(2)})
                   </div>
@@ -1101,7 +1133,8 @@ const GamingDnaLab = () => {
               {wishlistedRecs.length === 0 ? (
                 <div className="bg-white border rounded-3 p-4 text-center">
                   <p className="fw-semibold mb-2 text-dark">
-                    Your wishlist is empty. Save picks from the Discovery tab to track target sale prices.
+                    Your wishlist is empty. Save picks from the Discovery tab to track target sale
+                    prices.
                   </p>
                   <Button variant="primary" size="sm" onClick={() => setActiveTab('discovery')}>
                     Browse Discovery Picks

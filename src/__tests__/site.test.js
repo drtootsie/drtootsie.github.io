@@ -117,7 +117,7 @@ describe('Clue Deduction Engine', () => {
     // Because Player 1 passed on Plum & Wrench in Turn 2, Turn 1 forces Player 1 to hold Hall!
     const matrix = solveClueKnowledge(fourPlayerConfig, ['Scarlet'], turns);
     expect(matrix[3]['Plum']).toBe(-1); // Passed in Turn 1
-    expect(matrix[1]['Hall']).toBe(1);  // Deduced via Rule of 3 chain!
+    expect(matrix[1]['Hall']).toBe(1); // Deduced via Rule of 3 chain!
     expect(matrix[2]['Hall']).toBe(-1);
     expect(matrix[4]['Hall']).toBe(-1); // Envelope cannot have Hall
   });
@@ -296,10 +296,19 @@ describe('Resume & Blog Data Integrity', () => {
     for (const req of fhirRadar.requirements) {
       expect(typeof req.tweet_summary === 'string' && req.tweet_summary.length > 30).toBe(true);
       expect(Array.isArray(req.due_dates) && req.due_dates.length >= 2).toBe(true);
-      expect(Array.isArray(req.workflow_diagram?.steps) && req.workflow_diagram.steps.length >= 4).toBe(true);
-      expect(Array.isArray(req.impacted_integrations) && req.impacted_integrations.length >= 3).toBe(true);
-      expect(Array.isArray(req.certification_requirements?.criteria) && req.certification_requirements.criteria.length >= 3).toBe(true);
-      expect(Array.isArray(req.fhir_resource_details) && req.fhir_resource_details.length >= 4).toBe(true);
+      expect(
+        Array.isArray(req.workflow_diagram?.steps) && req.workflow_diagram.steps.length >= 4
+      ).toBe(true);
+      expect(
+        Array.isArray(req.impacted_integrations) && req.impacted_integrations.length >= 3
+      ).toBe(true);
+      expect(
+        Array.isArray(req.certification_requirements?.criteria) &&
+          req.certification_requirements.criteria.length >= 3
+      ).toBe(true);
+      expect(
+        Array.isArray(req.fhir_resource_details) && req.fhir_resource_details.length >= 4
+      ).toBe(true);
       expect(Array.isArray(req.comparison?.rows) && req.comparison.rows.length >= 4).toBe(true);
     }
     const tefcaRule = fhirRadar.requirements.find((r) => r.id === 'tefca-facilitated-fhir');

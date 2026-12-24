@@ -19,11 +19,11 @@ const FhirWorkflowDiagram = ({
   const reactId = useId();
   const safeDiagramId = useMemo(
     () => `fhir-mermaid-${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`,
-    [reactId],
+    [reactId]
   );
   const mermaidDefinition = useMemo(
     () => buildMermaidSequenceDiagram(workflowDiagram),
-    [workflowDiagram],
+    [workflowDiagram]
   );
 
   const [svgMarkup, setSvgMarkup] = useState('');
@@ -243,10 +243,7 @@ const FhirWorkflowDiagram = ({
               tabIndex={0}
               aria-label={`Mermaid sequence diagram: ${workflowDiagram.title}`}
             >
-              <div
-                className="fhir-mermaid-svg"
-                dangerouslySetInnerHTML={{ __html: svgMarkup }}
-              />
+              <div className="fhir-mermaid-svg" dangerouslySetInnerHTML={{ __html: svgMarkup }} />
             </div>
           )}
 
@@ -279,7 +276,11 @@ const FhirWorkflowDiagram = ({
                           <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
                             <div className="fw-bold fhir-navy-heading">
                               <span>{s.from}</span>
-                              <span className="mx-2" style={{ color: '#0052a3' }} aria-hidden="true">
+                              <span
+                                className="mx-2"
+                                style={{ color: '#0052a3' }}
+                                aria-hidden="true"
+                              >
                                 &rarr;
                               </span>
                               <span>{s.to}</span>

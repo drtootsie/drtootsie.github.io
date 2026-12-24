@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Row, Col, Card, Button } from 'react-bootstrap';
+import { Button } from 'react-bootstrap';
 
 const PicturePuzzle = () => {
   const [pieces, setPieces] = useState([]);
   const [solved, setSolved] = useState(false);
-  
+
   // Local bundled puppy illustration (zero external CDN dependency)
   const imageUrl = `${import.meta.env.BASE_URL}images/puppy-puzzle.svg`;
 
@@ -23,7 +23,7 @@ const PicturePuzzle = () => {
     const newPieces = [...pieces];
     [newPieces[idx1], newPieces[idx2]] = [newPieces[idx2], newPieces[idx1]];
     setPieces(newPieces);
-    
+
     if (newPieces.every((p, i) => p === i)) {
       setSolved(true);
     }
@@ -45,12 +45,22 @@ const PicturePuzzle = () => {
     <div className="text-center">
       <h4 className="mb-4">Puppy Puzzle 🧩</h4>
       <p className="small text-muted mb-3">Tap two squares to swap them!</p>
-      <div className="mx-auto shadow" style={{ width: '300px', height: '300px', display: 'flex', flexWrap: 'wrap', overflow: 'hidden', borderRadius: '8px' }}>
+      <div
+        className="mx-auto shadow"
+        style={{
+          width: '300px',
+          height: '300px',
+          display: 'flex',
+          flexWrap: 'wrap',
+          overflow: 'hidden',
+          borderRadius: '8px',
+        }}
+      >
         {pieces.map((piece, index) => {
           const row = Math.floor(piece / 2);
           const col = piece % 2;
           return (
-            <div 
+            <div
               key={index}
               onClick={() => handlePieceClick(index)}
               style={{
@@ -61,7 +71,7 @@ const PicturePuzzle = () => {
                 backgroundPosition: `-${col * 150}px -${row * 150}px`,
                 border: selected === index ? '4px solid #ffc107' : '1px solid #fff',
                 cursor: 'pointer',
-                transition: 'all 0.2s'
+                transition: 'all 0.2s',
               }}
             />
           );

@@ -32,7 +32,7 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
   const activeShoeObj = shoes.find((s) => s.name === selectedShoe) || shoes[0];
   const baseAcute = Number(simInputs?.acute_stress_7d || 30.5);
   const chronic = Math.max(8, Number(simInputs?.chronic_weekly_stress || 19.7));
-  const currentAcwr = Number(simInputs?.acwr_weighted || (baseAcute / chronic));
+  const currentAcwr = Number(simInputs?.acwr_weighted || baseAcute / chronic);
 
   // Rolling 7d window simulation:
   // Tomorrow drops ~1/7 of current acute load before adding the planned run;
@@ -55,33 +55,42 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
       label: 'High Spike (> 1.50)',
       badgeBg: 'danger',
       textColor: '#bb2d3b',
-      advice: 'Overload zone — shorten run, shift to Whitin Barefoot, or swap to easy Peloton Z1/Z2.',
+      advice:
+        'Overload zone — shorten run, shift to Whitin Barefoot, or swap to easy Peloton Z1/Z2.',
     };
   } else if (projectedAcwr > 1.3) {
     statusMeta = {
       label: 'Watch Band (1.31–1.50)',
       badgeBg: 'warning',
       textColor: '#92400e',
-      advice: 'Elevated tendon stress — keep strictly easy <140 bpm and complete 15/leg heel drops.',
+      advice:
+        'Elevated tendon stress — keep strictly easy <140 bpm and complete 15/leg heel drops.',
     };
   } else if (projectedAcwr < 0.8) {
     statusMeta = {
       label: 'Underloaded (< 0.80)',
       badgeBg: 'secondary',
       textColor: '#495057',
-      advice: 'Light tissue stimulus — safe during post-race deload, then gradually rebuild volume.',
+      advice:
+        'Light tissue stimulus — safe during post-race deload, then gradually rebuild volume.',
     };
   }
 
   // Exact max miles to hit 1.30 ceiling under current horizon & shoe
   const maxStressFor130 = Math.max(0, 1.3 * chronic - baseAcute * decayFactor);
-  const maxSafeMiles = Number((maxStressFor130 / Math.max(0.5, activeShoeObj.multiplier)).toFixed(1));
+  const maxSafeMiles = Number(
+    (maxStressFor130 / Math.max(0.5, activeShoeObj.multiplier)).toFixed(1)
+  );
 
   return (
     <Card className="shadow-sm border-0 mb-3">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-        <span className="fw-bold small">🎛️ Interactive &ldquo;What-If&rdquo; ACWR Load Simulator</span>
-        <Badge bg="light" text="dark">Target: 0.80–1.30</Badge>
+        <span className="fw-bold small">
+          🎛️ Interactive &ldquo;What-If&rdquo; ACWR Load Simulator
+        </span>
+        <Badge bg="light" text="dark">
+          Target: 0.80–1.30
+        </Badge>
       </Card.Header>
       <Card.Body className="p-3">
         <Row className="g-3 align-items-center">
@@ -89,7 +98,8 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
             <div className="mb-3">
               <div className="d-flex justify-content-between align-items-center mb-1">
                 <Form.Label htmlFor="acwr-miles-slider" className="fw-semibold small mb-0">
-                  Planned Run Distance: <strong className="text-primary">{plannedMiles.toFixed(1)} mi</strong>
+                  Planned Run Distance:{' '}
+                  <strong className="text-primary">{plannedMiles.toFixed(1)} mi</strong>
                 </Form.Label>
                 <div className="d-flex flex-wrap gap-2">
                   {[0, 3, 5, 8].map((preset) => (
@@ -115,8 +125,14 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
             </div>
 
             <div className="mb-3">
-              <div className="small fw-semibold mb-1">Zero-Drop Shoe Selection (Tendon Multiplier)</div>
-              <div className="d-flex flex-wrap gap-2" role="group" aria-label="Choose footwear for simulation">
+              <div className="small fw-semibold mb-1">
+                Zero-Drop Shoe Selection (Tendon Multiplier)
+              </div>
+              <div
+                className="d-flex flex-wrap gap-2"
+                role="group"
+                aria-label="Choose footwear for simulation"
+              >
                 {shoes.map((shoe) => (
                   <button
                     key={shoe.name}
@@ -158,7 +174,10 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
             <div className="p-3 bg-light rounded-3 border h-100">
               <div className="d-flex justify-content-between align-items-center mb-1">
                 <span className="text-muted small fw-semibold text-uppercase">Projected ACWR</span>
-                <Badge bg={statusMeta.badgeBg} text={statusMeta.badgeBg === 'warning' ? 'dark' : 'white'}>
+                <Badge
+                  bg={statusMeta.badgeBg}
+                  text={statusMeta.badgeBg === 'warning' ? 'dark' : 'white'}
+                >
                   {statusMeta.label}
                 </Badge>
               </div>
@@ -166,8 +185,9 @@ export const AcwrWhatIfSimulator = ({ simInputs }) => {
                 {projectedAcwr.toFixed(2)}
               </div>
               <div className="small text-muted mb-2">
-                vs Current <strong>{currentAcwr.toFixed(2)}</strong> ({delta <= 0 ? `${delta.toFixed(2)}` : `+${delta.toFixed(2)}`})
-                {' '}• +{addedStress.toFixed(1)} weighted stress
+                vs Current <strong>{currentAcwr.toFixed(2)}</strong> (
+                {delta <= 0 ? `${delta.toFixed(2)}` : `+${delta.toFixed(2)}`}) • +
+                {addedStress.toFixed(1)} weighted stress
               </div>
               <div className="small mb-2">{statusMeta.advice}</div>
               <div className="small bg-white border rounded-2 p-2">
@@ -217,16 +237,24 @@ export const ConsistencyHeatmap = ({ heatmap }) => {
   return (
     <Card className="shadow-sm border-0 mb-3">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-        <span className="fw-bold small">🔥 &ldquo;No Zero Days&rdquo; 12-Week Consistency Heatmap</span>
+        <span className="fw-bold small">
+          🔥 &ldquo;No Zero Days&rdquo; 12-Week Consistency Heatmap
+        </span>
         <div className="d-flex flex-wrap gap-2">
           <Badge bg="success">{heatmap.current_streak_days}d Active Streak</Badge>
-          <Badge bg="light" text="dark">{heatmap.active_days}/{heatmap.window_days} Days ({heatmap.active_pct}%)</Badge>
+          <Badge bg="light" text="dark">
+            {heatmap.active_days}/{heatmap.window_days} Days ({heatmap.active_pct}%)
+          </Badge>
         </div>
       </Card.Header>
       <Card.Body className="p-3">
         <div className="d-flex flex-column flex-md-row gap-3 align-items-start justify-content-between">
           <div className="w-100">
-            <div className="full-heatmap-grid" role="group" aria-label="12-week daily training consistency grid">
+            <div
+              className="full-heatmap-grid"
+              role="group"
+              aria-label="12-week daily training consistency grid"
+            >
               {days.map((d, idx) => (
                 <button
                   key={d.date}
@@ -241,26 +269,46 @@ export const ConsistencyHeatmap = ({ heatmap }) => {
             </div>
             <div className="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
               <span>Rest</span>
-              <span className="d-inline-block rounded-1 border" style={{ width: 12, height: 12, background: '#e2e8f0' }} />
-              <span className="d-inline-block rounded-1" style={{ width: 12, height: 12, background: '#93c5fd' }} />
-              <span className="d-inline-block rounded-1" style={{ width: 12, height: 12, background: '#3b82f6' }} />
-              <span className="d-inline-block rounded-1" style={{ width: 12, height: 12, background: '#16a34a' }} />
-              <span className="d-inline-block rounded-1" style={{ width: 12, height: 12, background: '#14532d' }} />
+              <span
+                className="d-inline-block rounded-1 border"
+                style={{ width: 12, height: 12, background: '#e2e8f0' }}
+              />
+              <span
+                className="d-inline-block rounded-1"
+                style={{ width: 12, height: 12, background: '#93c5fd' }}
+              />
+              <span
+                className="d-inline-block rounded-1"
+                style={{ width: 12, height: 12, background: '#3b82f6' }}
+              />
+              <span
+                className="d-inline-block rounded-1"
+                style={{ width: 12, height: 12, background: '#16a34a' }}
+              />
+              <span
+                className="d-inline-block rounded-1"
+                style={{ width: 12, height: 12, background: '#14532d' }}
+              />
               <span>Big / Dual Session</span>
             </div>
           </div>
 
           {activeDay && (
-            <div className="p-3 bg-light rounded-3 border w-100" style={{ maxWidth: '300px' }} data-snapshot-mask>
+            <div
+              className="p-3 bg-light rounded-3 border w-100"
+              style={{ maxWidth: '300px' }}
+              data-snapshot-mask
+            >
               <div className="fw-bold text-primary small text-uppercase mb-1">
                 {activeDay.weekday} • {activeDay.date}
               </div>
               <div className="small mb-1">
-                <strong>Run:</strong> {activeDay.run_miles} mi • <strong>Bike:</strong> {activeDay.cycle_miles} mi
+                <strong>Run:</strong> {activeDay.run_miles} mi • <strong>Bike:</strong>{' '}
+                {activeDay.cycle_miles} mi
               </div>
               <div className="small mb-2">
-                <strong>Sessions:</strong> {activeDay.sessions} •{' '}
-                <strong>Tendon Armor:</strong> {activeDay.armor_done ? 'Completed ✅' : 'Not logged'}
+                <strong>Sessions:</strong> {activeDay.sessions} • <strong>Tendon Armor:</strong>{' '}
+                {activeDay.armor_done ? 'Completed ✅' : 'Not logged'}
               </div>
               <div className="small text-muted">
                 Longest 12-week streak: <strong>{heatmap.longest_streak_days} days</strong>
@@ -291,8 +339,14 @@ export const TrainingBalancePanel = ({ trainingBalance }) => {
   return (
     <Card className="shadow-sm border-0 mb-3">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-        <span className="fw-bold small">⚖️ 80/20 Aerobic vs. Anaerobic Balance &amp; Downhill Stress</span>
-        <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select training balance time range">
+        <span className="fw-bold small">
+          ⚖️ 80/20 Aerobic vs. Anaerobic Balance &amp; Downhill Stress
+        </span>
+        <div
+          className="d-flex flex-wrap gap-2"
+          role="group"
+          aria-label="Select training balance time range"
+        >
           {['30d', '90d', 'ytd'].map((key) => (
             <button
               key={key}
@@ -310,28 +364,67 @@ export const TrainingBalancePanel = ({ trainingBalance }) => {
         <Row className="g-3">
           <Col md={7}>
             <div className="d-flex justify-content-between align-items-center mb-1">
-              <span className="fw-semibold small">HR Intensity Polarization ({rangeKey.toUpperCase()})</span>
+              <span className="fw-semibold small">
+                HR Intensity Polarization ({rangeKey.toUpperCase()})
+              </span>
               <Badge
-                bg={win.status_level === 'on_track' ? 'success' : win.status_level === 'watch' ? 'warning' : 'danger'}
+                bg={
+                  win.status_level === 'on_track'
+                    ? 'success'
+                    : win.status_level === 'watch'
+                      ? 'warning'
+                      : 'danger'
+                }
                 text={win.status_level === 'watch' ? 'dark' : 'white'}
               >
                 {win.polarized_status}
               </Badge>
             </div>
-            <div className="modality-mix-bar mb-2" style={{ height: '16px' }} role="img" aria-label={`Easy ${win.easy_pct} percent, Moderate ${win.moderate_pct} percent, Hard ${win.hard_pct} percent`}>
-              {win.easy_pct > 0 && <div style={{ width: `${win.easy_pct}%`, backgroundColor: '#146c43' }} title={`Easy Z1/Z2: ${win.easy_pct}%`} />}
-              {win.moderate_pct > 0 && <div style={{ width: `${win.moderate_pct}%`, backgroundColor: '#b45309' }} title={`Moderate Grey Zone: ${win.moderate_pct}%`} />}
-              {win.hard_pct > 0 && <div style={{ width: `${win.hard_pct}%`, backgroundColor: '#bb2d3b' }} title={`Hard Z4+: ${win.hard_pct}%`} />}
+            <div
+              className="modality-mix-bar mb-2"
+              style={{ height: '16px' }}
+              role="img"
+              aria-label={`Easy ${win.easy_pct} percent, Moderate ${win.moderate_pct} percent, Hard ${win.hard_pct} percent`}
+            >
+              {win.easy_pct > 0 && (
+                <div
+                  style={{ width: `${win.easy_pct}%`, backgroundColor: '#146c43' }}
+                  title={`Easy Z1/Z2: ${win.easy_pct}%`}
+                />
+              )}
+              {win.moderate_pct > 0 && (
+                <div
+                  style={{ width: `${win.moderate_pct}%`, backgroundColor: '#b45309' }}
+                  title={`Moderate Grey Zone: ${win.moderate_pct}%`}
+                />
+              )}
+              {win.hard_pct > 0 && (
+                <div
+                  style={{ width: `${win.hard_pct}%`, backgroundColor: '#bb2d3b' }}
+                  title={`Hard Z4+: ${win.hard_pct}%`}
+                />
+              )}
             </div>
             <div className="d-flex flex-wrap gap-3 small mb-3">
-              <span><strong style={{ color: '#146c43' }}>Easy Z1/Z2 (&le;145):</strong> {win.easy_pct}% ({win.easy_sessions})</span>
-              <span><strong style={{ color: '#92400e' }}>Moderate (146–157):</strong> {win.moderate_pct}% ({win.moderate_sessions})</span>
-              <span><strong style={{ color: '#bb2d3b' }}>Hard (&ge;158 / High TE):</strong> {win.hard_pct}% ({win.hard_sessions})</span>
+              <span>
+                <strong style={{ color: '#146c43' }}>Easy Z1/Z2 (&le;145):</strong> {win.easy_pct}%
+                ({win.easy_sessions})
+              </span>
+              <span>
+                <strong style={{ color: '#92400e' }}>Moderate (146–157):</strong> {win.moderate_pct}
+                % ({win.moderate_sessions})
+              </span>
+              <span>
+                <strong style={{ color: '#bb2d3b' }}>Hard (&ge;158 / High TE):</strong>{' '}
+                {win.hard_pct}% ({win.hard_sessions})
+              </span>
             </div>
 
             <div className="p-2 bg-light rounded-2 border small">
               <div className="d-flex justify-content-between mb-1">
-                <span className="fw-semibold">Garmin Training Effect Split (Aerobic vs Anaerobic)</span>
+                <span className="fw-semibold">
+                  Garmin Training Effect Split (Aerobic vs Anaerobic)
+                </span>
                 <strong>{win.aerobic_share_pct}% Aerobic</strong>
               </div>
               <div className="progress" style={{ height: '10px' }}>
@@ -355,9 +448,15 @@ export const TrainingBalancePanel = ({ trainingBalance }) => {
                 />
               </div>
               <div className="d-flex justify-content-between text-muted mt-1">
-                <span>Aerobic TE: <strong>{win.aerobic_te_total}</strong></span>
-                <span>Anaerobic TE: <strong>{win.anaerobic_te_total}</strong></span>
-                <span>Avg HR: <strong>{win.avg_hr ? `${win.avg_hr} bpm` : '—'}</strong></span>
+                <span>
+                  Aerobic TE: <strong>{win.aerobic_te_total}</strong>
+                </span>
+                <span>
+                  Anaerobic TE: <strong>{win.anaerobic_te_total}</strong>
+                </span>
+                <span>
+                  Avg HR: <strong>{win.avg_hr ? `${win.avg_hr} bpm` : '—'}</strong>
+                </span>
               </div>
             </div>
           </Col>
@@ -365,16 +464,25 @@ export const TrainingBalancePanel = ({ trainingBalance }) => {
           <Col md={5}>
             <div className="p-3 bg-light rounded-3 border h-100">
               <div className="d-flex justify-content-between align-items-center mb-2">
-                <span className="fw-bold small text-uppercase text-muted">Downhill Tendon Stress</span>
+                <span className="fw-bold small text-uppercase text-muted">
+                  Downhill Tendon Stress
+                </span>
                 <Badge bg={dhColor} text={dhColor === 'warning' ? 'dark' : 'white'}>
                   {trainingBalance.downhill_label}
                 </Badge>
               </div>
               <div className="h4 fw-bold text-primary mb-1">{trainingBalance.downhill_72h_m} m</div>
-              <div className="small text-muted mb-2">Elevation loss over last 72h (eccentric Achilles load)</div>
+              <div className="small text-muted mb-2">
+                Elevation loss over last 72h (eccentric Achilles load)
+              </div>
               <div className="small">
-                <div><strong>Last 7 Days:</strong> {trainingBalance.downhill_7d_m} m descent</div>
-                <div><strong>{rangeKey.toUpperCase()} Window:</strong> {win.downhill_m} m across {win.sessions} sessions</div>
+                <div>
+                  <strong>Last 7 Days:</strong> {trainingBalance.downhill_7d_m} m descent
+                </div>
+                <div>
+                  <strong>{rangeKey.toUpperCase()} Window:</strong> {win.downhill_m} m across{' '}
+                  {win.sessions} sessions
+                </div>
               </div>
             </div>
           </Col>
@@ -430,9 +538,7 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
     <Card className="shadow-sm border-0 mb-3">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
         <span className="fw-bold small">🏁 Sub-2:00 Half Marathon Pace &amp; Split Planner</span>
-        {raceProjection && (
-          <Badge bg="success">HM Shape: {raceProjection.hm_shape_pct}%</Badge>
-        )}
+        {raceProjection && <Badge bg="success">HM Shape: {raceProjection.hm_shape_pct}%</Badge>}
       </Card.Header>
       <Card.Body className="p-3">
         {raceProjection && (
@@ -440,7 +546,9 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
             <Col xs={6} md={3}>
               <div className="p-2 bg-light rounded-2 border h-100">
                 <div className="small text-muted">Current Projection</div>
-                <div className="h5 fw-bold text-primary mb-0">{raceProjection.projected_time_str}</div>
+                <div className="h5 fw-bold text-primary mb-0">
+                  {raceProjection.projected_time_str}
+                </div>
                 <div className="small text-muted">{raceProjection.projected_pace_str}</div>
               </div>
             </Col>
@@ -454,8 +562,12 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
             <Col xs={6} md={3}>
               <div className="p-2 bg-light rounded-2 border h-100">
                 <div className="small text-muted">5K Speed Ceiling</div>
-                <div className="h5 fw-bold text-dark mb-0">{raceProjection.fastest_5k_pace_str}</div>
-                <div className="small text-muted">VO2 {raceProjection.vo2_max} • EF {raceProjection.ef_current}</div>
+                <div className="h5 fw-bold text-dark mb-0">
+                  {raceProjection.fastest_5k_pace_str}
+                </div>
+                <div className="small text-muted">
+                  VO2 {raceProjection.vo2_max} • EF {raceProjection.ef_current}
+                </div>
               </div>
             </Col>
             <Col xs={6} md={3}>
@@ -479,7 +591,11 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
         )}
 
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select Half Marathon target finish time">
+          <div
+            className="d-flex flex-wrap gap-2"
+            role="group"
+            aria-label="Select Half Marathon target finish time"
+          >
             {[
               { label: '1:55:00', sec: 6900 },
               { label: '1:59:59 (Goal)', sec: 7199 },
@@ -498,7 +614,11 @@ export const HalfMarathonPlanner = ({ raceProjection }) => {
             ))}
           </div>
 
-          <div className="d-flex flex-wrap gap-2" role="group" aria-label="Select race pacing strategy">
+          <div
+            className="d-flex flex-wrap gap-2"
+            role="group"
+            aria-label="Select race pacing strategy"
+          >
             <button
               type="button"
               className={`month-pill-btn ${strategy === 'negative' ? 'is-selected' : ''}`}
@@ -552,7 +672,9 @@ export const PrTrophyShelf = ({ trophies = [] }) => {
     <Card className="shadow-sm border-0 mb-3">
       <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
         <span className="fw-bold small">🏆 2026 PR &amp; Milestone Trophy Shelf</span>
-        <Badge bg="light" text="dark">{trophies.length} Highlights</Badge>
+        <Badge bg="light" text="dark">
+          {trophies.length} Highlights
+        </Badge>
       </Card.Header>
       <Card.Body className="p-3">
         <Row className="g-2">
@@ -562,8 +684,15 @@ export const PrTrophyShelf = ({ trophies = [] }) => {
                 <div className="tile-kicker">{t.category}</div>
                 <div className="tile-kpi-sm my-1">{t.value}</div>
                 <div className="fw-bold small">{t.title}</div>
-                <div className="small" style={{ color: 'rgba(255,255,255,0.92)' }}>{t.subvalue}</div>
-                <div className="mt-1" style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.9)' }}>{t.detail}</div>
+                <div className="small" style={{ color: 'rgba(255,255,255,0.92)' }}>
+                  {t.subvalue}
+                </div>
+                <div
+                  className="mt-1"
+                  style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.9)' }}
+                >
+                  {t.detail}
+                </div>
               </div>
             </Col>
           ))}
@@ -604,12 +733,15 @@ export const WeeklyComplianceStrip = ({ compliance }) => {
       <Card.Body className="p-3">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small">
           <span>
-            <strong>{compliance.week_label}</strong> ({compliance.week_start} → {compliance.week_end})
+            <strong>{compliance.week_label}</strong> ({compliance.week_start} →{' '}
+            {compliance.week_end})
           </span>
           <span className="text-muted">
             Completed: <strong>{compliance.completed_run_miles} mi run</strong>
-            {compliance.completed_cycle_miles > 0 ? ` + ${compliance.completed_cycle_miles} mi bike` : ''} • Cap:{' '}
-            <strong>≤ {compliance.cap_miles} mi</strong>
+            {compliance.completed_cycle_miles > 0
+              ? ` + ${compliance.completed_cycle_miles} mi bike`
+              : ''}{' '}
+            • Cap: <strong>≤ {compliance.cap_miles} mi</strong>
           </span>
         </div>
 
@@ -625,7 +757,11 @@ export const WeeklyComplianceStrip = ({ compliance }) => {
           />
         </div>
 
-        <div className="compliance-strip-grid" role="list" aria-label="Monday through Sunday workout compliance">
+        <div
+          className="compliance-strip-grid"
+          role="list"
+          aria-label="Monday through Sunday workout compliance"
+        >
           {compliance.days.map((d) => {
             const meta = statusMeta[d.status] || statusMeta.upcoming;
             return (
@@ -636,13 +772,18 @@ export const WeeklyComplianceStrip = ({ compliance }) => {
               >
                 <div className="d-flex justify-content-between align-items-center gap-1">
                   <span className="fw-bold small">
-                    {d.day} <span className="text-muted fw-normal">{d.short_date.split(' ')[1]}</span>
+                    {d.day}{' '}
+                    <span className="text-muted fw-normal">{d.short_date.split(' ')[1]}</span>
                   </span>
                   <span aria-hidden="true">{meta.icon}</span>
                 </div>
                 <div className="my-1">
                   <div className="fw-bold" style={{ fontSize: '0.82rem' }}>
-                    {d.actual_run_miles > 0 ? `${d.actual_run_miles} mi` : d.planned_miles > 0 ? `Plan ${d.planned_miles} mi` : 'Recovery'}
+                    {d.actual_run_miles > 0
+                      ? `${d.actual_run_miles} mi`
+                      : d.planned_miles > 0
+                        ? `Plan ${d.planned_miles} mi`
+                        : 'Recovery'}
                   </div>
                   <div className="text-muted" style={{ fontSize: '0.72rem', lineHeight: 1.2 }}>
                     {d.note}
@@ -688,14 +829,20 @@ export const TreadmillPaceConverter = ({ idPrefix = 'tm-conv' }) => {
     <Card className="shadow-sm border-0 mb-3 metro-flat-card">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
         <span className="fw-bold small">🏃 Dual-Option Treadmill ↔ Outdoor Pace Converter</span>
-        <Badge bg="light" text="dark">Stealth Mode • Time-Tracked</Badge>
+        <Badge bg="light" text="dark">
+          Stealth Mode • Time-Tracked
+        </Badge>
       </Card.Header>
       <Card.Body className="p-3">
         <Row className="g-3 align-items-center">
           <Col md={7}>
             <div className="mb-2">
               <div className="small fw-semibold mb-1">Quick Outdoor Pace Presets</div>
-              <div className="d-flex flex-wrap gap-2" role="group" aria-label="Outdoor pace presets">
+              <div
+                className="d-flex flex-wrap gap-2"
+                role="group"
+                aria-label="Outdoor pace presets"
+              >
                 {presets.map((p) => (
                   <button
                     key={p.sec}
@@ -713,7 +860,8 @@ export const TreadmillPaceConverter = ({ idPrefix = 'tm-conv' }) => {
             <Row className="g-2 mb-2">
               <Col sm={6}>
                 <Form.Label htmlFor={`${idPrefix}-pace`} className="small fw-semibold mb-1">
-                  Target Outdoor Pace: <strong className="text-primary">{formatClock(paceSec)} /mi</strong>
+                  Target Outdoor Pace:{' '}
+                  <strong className="text-primary">{formatClock(paceSec)} /mi</strong>
                 </Form.Label>
                 <Form.Range
                   id={`${idPrefix}-pace`}
@@ -726,7 +874,8 @@ export const TreadmillPaceConverter = ({ idPrefix = 'tm-conv' }) => {
               </Col>
               <Col sm={6}>
                 <Form.Label htmlFor={`${idPrefix}-dist`} className="small fw-semibold mb-1">
-                  Target Distance: <strong className="text-primary">{distanceMi.toFixed(1)} mi</strong>
+                  Target Distance:{' '}
+                  <strong className="text-primary">{distanceMi.toFixed(1)} mi</strong>
                 </Form.Label>
                 <Form.Range
                   id={`${idPrefix}-dist`}
@@ -757,13 +906,21 @@ export const TreadmillPaceConverter = ({ idPrefix = 'tm-conv' }) => {
 
           <Col md={5}>
             <div className="p-3 bg-light rounded-2 border h-100">
-              <div className="small text-uppercase fw-bold text-muted mb-1">Stealth Mode Belt Target</div>
+              <div className="small text-uppercase fw-bold text-muted mb-1">
+                Stealth Mode Belt Target
+              </div>
               <div className="h2 fw-bold text-primary mb-1">{beltMph.toFixed(1)} mph</div>
               <div className="small mb-2">
-                <strong>Forerunner 945 Timer:</strong> {formatClock(totalTimeSec)} ({Math.round(totalTimeSec / 60)} min)
+                <strong>Forerunner 945 Timer:</strong> {formatClock(totalTimeSec)} (
+                {Math.round(totalTimeSec / 60)} min)
               </div>
               <div className="small text-muted">
-                Set treadmill to <strong>{beltMph.toFixed(1)} mph @ {inclinePct.toFixed(1)}%</strong> incline. Track strictly by time and use <em>Calibrate &amp; Save</em> at finish to prevent footpod drift.
+                Set treadmill to{' '}
+                <strong>
+                  {beltMph.toFixed(1)} mph @ {inclinePct.toFixed(1)}%
+                </strong>{' '}
+                incline. Track strictly by time and use <em>Calibrate &amp; Save</em> at finish to
+                prevent footpod drift.
               </div>
             </div>
           </Col>
@@ -785,10 +942,26 @@ export const CeliacFuelingPlanner = () => {
       carbsPerHr: '45–50 g/hr',
       fluidPerHr: '16–20 oz electrolyte/hr',
       cues: [
-        { mile: 'Pre-Run (-60m)', item: 'GF oatmeal or banana + 1 tbsp almond butter + 12 oz water', carbs: '35–45g GF' },
-        { mile: 'Mile 3.5 (~34m)', item: '1× Certified GF Gel (Maurten 100 or GU GF) + 4–6 oz water', carbs: '22–25g GF' },
-        { mile: 'Mile 6.0 (~58m)', item: '3× Certified GF Energy Chews + electrolyte sip', carbs: '20g GF' },
-        { mile: 'Post-Run (+20m)', item: 'Celiac-safe whey/pea protein + rice cakes or berries (3:1 carb:protein)', carbs: '45g + 20g Pro' },
+        {
+          mile: 'Pre-Run (-60m)',
+          item: 'GF oatmeal or banana + 1 tbsp almond butter + 12 oz water',
+          carbs: '35–45g GF',
+        },
+        {
+          mile: 'Mile 3.5 (~34m)',
+          item: '1× Certified GF Gel (Maurten 100 or GU GF) + 4–6 oz water',
+          carbs: '22–25g GF',
+        },
+        {
+          mile: 'Mile 6.0 (~58m)',
+          item: '3× Certified GF Energy Chews + electrolyte sip',
+          carbs: '20g GF',
+        },
+        {
+          mile: 'Post-Run (+20m)',
+          item: 'Celiac-safe whey/pea protein + rice cakes or berries (3:1 carb:protein)',
+          carbs: '45g + 20g Pro',
+        },
       ],
     },
     '10mi': {
@@ -796,11 +969,31 @@ export const CeliacFuelingPlanner = () => {
       carbsPerHr: '55–60 g/hr',
       fluidPerHr: '18–22 oz electrolyte/hr',
       cues: [
-        { mile: 'Pre-Run (-75m)', item: 'GF toast/rice bowl + honey + banana + pinch of sea salt', carbs: '50–60g GF' },
-        { mile: 'Mile 3.0 (~28m)', item: '1× Certified GF Gel (Maurten / Huma / GU GF) + water', carbs: '25g GF' },
-        { mile: 'Mile 6.0 (~56m)', item: '1× Certified GF Gel + 6 oz Skratch / LMNT electrolyte', carbs: '25g GF' },
-        { mile: 'Mile 8.5 (~80m)', item: '1× Certified GF Gel (caffeine optional) + water', carbs: '25g GF' },
-        { mile: 'Post-Run (+25m)', item: 'GF recovery shake + eggs/potatoes or GF rice & chicken', carbs: '60g + 25g Pro' },
+        {
+          mile: 'Pre-Run (-75m)',
+          item: 'GF toast/rice bowl + honey + banana + pinch of sea salt',
+          carbs: '50–60g GF',
+        },
+        {
+          mile: 'Mile 3.0 (~28m)',
+          item: '1× Certified GF Gel (Maurten / Huma / GU GF) + water',
+          carbs: '25g GF',
+        },
+        {
+          mile: 'Mile 6.0 (~56m)',
+          item: '1× Certified GF Gel + 6 oz Skratch / LMNT electrolyte',
+          carbs: '25g GF',
+        },
+        {
+          mile: 'Mile 8.5 (~80m)',
+          item: '1× Certified GF Gel (caffeine optional) + water',
+          carbs: '25g GF',
+        },
+        {
+          mile: 'Post-Run (+25m)',
+          item: 'GF recovery shake + eggs/potatoes or GF rice & chicken',
+          carbs: '60g + 25g Pro',
+        },
       ],
     },
     hm: {
@@ -808,12 +1001,36 @@ export const CeliacFuelingPlanner = () => {
       carbsPerHr: '60–70 g/hr',
       fluidPerHr: '20–24 oz electrolyte/hr',
       cues: [
-        { mile: 'Race Morning (-2h)', item: 'Certified GF oats or GF bagel + banana + honey + electrolytes (zero wheat/barley/rye/malt)', carbs: '70–85g GF' },
-        { mile: 'Start Line (-15m)', item: 'Half GF gel or 2 GF chews + small sip water', carbs: '15g GF' },
-        { mile: 'Mile 3.5 (~32m)', item: 'Gel #1: Certified GF Maurten 100 / Huma + aid-station water', carbs: '25g GF' },
-        { mile: 'Mile 7.0 (~64m)', item: 'Gel #2: Certified GF Gel + electrolyte cup (stay ahead of drift)', carbs: '25g GF' },
-        { mile: 'Mile 10.0 (~91m)', item: 'Gel #3: Certified GF Gel (caffeine boost for final 5K kick)', carbs: '25g GF' },
-        { mile: 'Finish (+20m)', item: 'Bring own 100% GF recovery pack (skip unverified finish-line pretzels/beer)', carbs: '65g + 25g Pro' },
+        {
+          mile: 'Race Morning (-2h)',
+          item: 'Certified GF oats or GF bagel + banana + honey + electrolytes (zero wheat/barley/rye/malt)',
+          carbs: '70–85g GF',
+        },
+        {
+          mile: 'Start Line (-15m)',
+          item: 'Half GF gel or 2 GF chews + small sip water',
+          carbs: '15g GF',
+        },
+        {
+          mile: 'Mile 3.5 (~32m)',
+          item: 'Gel #1: Certified GF Maurten 100 / Huma + aid-station water',
+          carbs: '25g GF',
+        },
+        {
+          mile: 'Mile 7.0 (~64m)',
+          item: 'Gel #2: Certified GF Gel + electrolyte cup (stay ahead of drift)',
+          carbs: '25g GF',
+        },
+        {
+          mile: 'Mile 10.0 (~91m)',
+          item: 'Gel #3: Certified GF Gel (caffeine boost for final 5K kick)',
+          carbs: '25g GF',
+        },
+        {
+          mile: 'Finish (+20m)',
+          item: 'Bring own 100% GF recovery pack (skip unverified finish-line pretzels/beer)',
+          carbs: '65g + 25g Pro',
+        },
       ],
     },
   };
@@ -869,7 +1086,9 @@ export const CeliacFuelingPlanner = () => {
           </tbody>
         </Table>
         <div className="small text-muted">
-          <strong>Celiac Guardrail:</strong> Zero wheat, barley, rye, or malt. Carry self-sealed certified GF gels (Maurten, Huma, GU GF, Skratch) — never rely on unverified race-course handouts.
+          <strong>Celiac Guardrail:</strong> Zero wheat, barley, rye, or malt. Carry self-sealed
+          certified GF gels (Maurten, Huma, GU GF, Skratch) — never rely on unverified race-course
+          handouts.
         </div>
       </Card.Body>
     </Card>
@@ -885,24 +1104,46 @@ export const HybridCyclingGuardrail = ({ calendar }) => {
   return (
     <Card className="shadow-sm border-0 mb-3 metro-flat-card">
       <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-        <span className="fw-bold small">🚴 48-Hour Hard-Leg Cycling Guardrail (Peloton &amp; Allez)</span>
-        <Badge bg="light" text="dark">{calendar.bike_name}: {calendar.bike_base_miles.toLocaleString()} mi base</Badge>
+        <span className="fw-bold small">
+          🚴 48-Hour Hard-Leg Cycling Guardrail (Peloton &amp; Allez)
+        </span>
+        <Badge bg="light" text="dark">
+          {calendar.bike_name}: {calendar.bike_base_miles.toLocaleString()} mi base
+        </Badge>
       </Card.Header>
       <Card.Body className="p-3">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small">
-          <span><strong>Status:</strong> {calendar.return_status}</span>
-          <span className="text-muted"><strong>Evening Cutoff:</strong> {calendar.evening_cutoff}</span>
+          <span>
+            <strong>Status:</strong> {calendar.return_status}
+          </span>
+          <span className="text-muted">
+            <strong>Evening Cutoff:</strong> {calendar.evening_cutoff}
+          </span>
         </div>
 
-        <div className="cycling-guardrail-grid mb-2" role="list" aria-label="7-day cycling clearance calendar">
+        <div
+          className="cycling-guardrail-grid mb-2"
+          role="list"
+          aria-label="7-day cycling clearance calendar"
+        >
           {calendar.days.map((d) => (
-            <div key={d.date} role="listitem" className={`cycling-day-tile clearance-${d.clearance}`}>
+            <div
+              key={d.date}
+              role="listitem"
+              className={`cycling-day-tile clearance-${d.clearance}`}
+            >
               <div className="d-flex justify-content-between align-items-center">
-                <span className="fw-bold small">{d.day} {d.short_date.split(' ')[1]}</span>
+                <span className="fw-bold small">
+                  {d.day} {d.short_date.split(' ')[1]}
+                </span>
                 {d.is_today && <span className="tile-badge-pill">TODAY</span>}
               </div>
-              <div className="fw-bold my-1" style={{ fontSize: '0.82rem' }}>{d.label}</div>
-              <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.22 }}>
+              <div className="fw-bold my-1" style={{ fontSize: '0.82rem' }}>
+                {d.label}
+              </div>
+              <div
+                style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.22 }}
+              >
                 {d.recommendation}
               </div>
             </div>

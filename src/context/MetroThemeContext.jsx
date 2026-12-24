@@ -36,7 +36,9 @@ const MetroThemeContext = createContext({
 });
 
 export const MetroThemeProvider = ({ children }) => {
-  const [lightCanvas, setLightCanvasState] = useState(() => readBoolPref(STORAGE_KEY_CANVAS, false));
+  const [lightCanvas, setLightCanvasState] = useState(() =>
+    readBoolPref(STORAGE_KEY_CANVAS, false)
+  );
   const [isPaused, setIsPausedState] = useState(() => readBoolPref(STORAGE_KEY_PAUSED, false));
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -111,9 +113,12 @@ export function useLiveTileCycle(tileConfigs, enabled = true) {
       return undefined;
     }
     const timers = tileConfigs.map((cfg, idx) =>
-      setInterval(() => {
-        setFlippedTiles((prev) => ({ ...prev, [cfg.id]: !prev[cfg.id] }));
-      }, cfg.ms + idx * 700)
+      setInterval(
+        () => {
+          setFlippedTiles((prev) => ({ ...prev, [cfg.id]: !prev[cfg.id] }));
+        },
+        cfg.ms + idx * 700
+      )
     );
     return () => {
       timers.forEach((t) => clearInterval(t));

@@ -113,9 +113,7 @@ const BlogMermaidDiagram = ({ definition, caption }) => {
   return (
     <figure className="blog-diagram-card">
       <div className="blog-diagram-header">
-        <span className="blog-diagram-label">
-          {caption || 'Architecture Diagram'}
-        </span>
+        <span className="blog-diagram-label">{caption || 'Architecture Diagram'}</span>
         <div className="blog-diagram-actions">
           <button
             type="button"
@@ -125,11 +123,7 @@ const BlogMermaidDiagram = ({ definition, caption }) => {
           >
             {showSource ? 'Hide Source' : 'Mermaid Source'}
           </button>
-          <button
-            type="button"
-            className="blog-diagram-btn"
-            onClick={handleCopy}
-          >
+          <button type="button" className="blog-diagram-btn" onClick={handleCopy}>
             {copied ? 'Copied' : 'Copy'}
           </button>
         </div>
