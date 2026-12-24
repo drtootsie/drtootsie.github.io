@@ -3143,6 +3143,28 @@ exports[`Website Structural Snapshots (Core Static Routes) > matches canonical H
         </div>
       </div>
     </section>
+    <section class="exec-section" aria-labelledby="public-github-repos-heading">
+      <div class="exec-container">
+        <div class="exec-section-header is-left">
+          <span class="exec-eyebrow">
+            Live GitHub REST API (@drtootsie)
+          </span>
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <h2 id="public-github-repos-heading" class="exec-section-title mb-0">
+              Public GitHub Repositories
+            </h2>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-dark" disabled="">
+                Syncing…
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+          [MASKED]
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 <footer class="footer mt-auto py-4 exec-footer">
