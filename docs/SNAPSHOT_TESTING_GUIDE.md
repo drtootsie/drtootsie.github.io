@@ -6,18 +6,18 @@ This repository implements a **2-Tier, Framework-Agnostic Snapshot Testing Archi
 
 ## Why 2 Tiers?
 
-| Tier | Engine | What It Catches | OS / Font Flake? | React / Angular / Vue Portability |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Fast Structural Snapshots** | **Vitest** + `snapshotNormalizer.js` | Missing headings/buttons/routes, broken templates, accidental DOM deletions | **Zero** | **100% shared normalizer**; swap only the 3-line render helper |
-| **Tier 2A: Browser ARIA Snapshots** | **Playwright** + `snapshot-manifest.json` | Accessibility regressions, hydration bugs, broken client routing, real rendered UI structure | **Zero** (semantic YAML) | **100% identical runner** — swap only `readySelector` & `routes` |
-| **Tier 2B: Visual Pixel Snapshots** | **Playwright** (`--visual`) | CSS layout breakage, responsive overflow, z-index bugs, theme/color regressions | Controlled via Linux CI baselines | **100% identical runner** — framework-invisible |
+| Tier                                  | Engine                                    | What It Catches                                                                              | OS / Font Flake?                  | React / Angular / Vue Portability                                |
+| :------------------------------------ | :---------------------------------------- | :------------------------------------------------------------------------------------------- | :-------------------------------- | :--------------------------------------------------------------- |
+| **Tier 1: Fast Structural Snapshots** | **Vitest** + `snapshotNormalizer.js`      | Missing headings/buttons/routes, broken templates, accidental DOM deletions                  | **Zero**                          | **100% shared normalizer**; swap only the 3-line render helper   |
+| **Tier 2A: Browser ARIA Snapshots**   | **Playwright** + `snapshot-manifest.json` | Accessibility regressions, hydration bugs, broken client routing, real rendered UI structure | **Zero** (semantic YAML)          | **100% identical runner** — swap only `readySelector` & `routes` |
+| **Tier 2B: Visual Pixel Snapshots**   | **Playwright** (`--visual`)               | CSS layout breakage, responsive overflow, z-index bugs, theme/color regressions              | Controlled via Linux CI baselines | **100% identical runner** — framework-invisible                  |
 
 ---
 
 ## Key Engineering Guardrails Built In
 
 1. **Framework Noise Stripping (`src/testing/snapshotNormalizer.js`)**
-   - Automatically strips React (`<!-- -->`, `data-reactroot`, `:r0:` IDs), Angular (`_ngcontent-*`, `_nghost-*`, `ng-reflect-*`, `ng-version`, `ng-tns-*`), and Vue (`data-v-*`, `<!--[-->`, `<!---->`) artifacts so snapshots reflect *your UI*, not framework internals.
+   - Automatically strips React (`<!-- -->`, `data-reactroot`, `:r0:` IDs), Angular (`_ngcontent-*`, `_nghost-*`, `ng-reflect-*`, `ng-version`, `ng-tns-*`), and Vue (`data-v-*`, `<!--[-->`, `<!---->`) artifacts so snapshots reflect _your UI_, not framework internals.
 2. **Auto-Sync Data Resilience (`extractStructuralSkeleton`)**
    - Routes backed by daily automated JSON syncs (`EnduranceLab`, `MosesBrownTrack`) use **Structural Skeleton Snapshots** that mask live telemetry numbers and dates (`<NUM>`, `<METRIC>`, `<DATE>`, `<YEAR>`), preventing false-positive CI failures on data refreshes.
 3. **Deterministic Browser Baselines (`e2e/snapshots.spec.mjs`)**
@@ -28,6 +28,7 @@ This repository implements a **2-Tier, Framework-Agnostic Snapshot Testing Archi
 ## Porting to Angular (v17–v21+)
 
 ### 1. Tier 1 — Vitest Component Snapshots
+
 Modern Angular supports Vitest natively (`@angular/build:unit-test` in Angular 20/21, or `@analogjs/vitest-angular` for Angular 17–19). Copy `src/testing/snapshotNormalizer.js` into your Angular repo:
 
 ```ts
@@ -44,6 +45,7 @@ it('matches canonical HTML snapshot', async () => {
 ```
 
 ### 2. Tier 2 — Playwright ARIA & Visual Snapshots
+
 Copy `e2e/snapshots.spec.mjs` unchanged and update `e2e/snapshot-manifest.json`:
 
 ```json
@@ -69,6 +71,7 @@ Copy `e2e/snapshots.spec.mjs` unchanged and update `e2e/snapshot-manifest.json`:
 ## Porting to Vue 3 (Vite / Nuxt)
 
 ### 1. Tier 1 — Vitest + `@vue/test-utils`
+
 Vitest is maintained by the Vue/Vite core team—zero extra runner config needed. Copy `src/testing/snapshotNormalizer.js` into your Vue repo:
 
 ```ts
@@ -84,6 +87,7 @@ it('matches canonical HTML snapshot', () => {
 ```
 
 ### 2. Tier 2 — Playwright ARIA & Visual Snapshots
+
 Copy `e2e/snapshots.spec.mjs` unchanged and point `readySelector` at Vue's mount root (`#app` for Vite, `#__nuxt` for Nuxt):
 
 ```json
@@ -97,9 +101,7 @@ Copy `e2e/snapshots.spec.mjs` unchanged and point `readySelector` at Vue's mount
     "desktop": { "width": 1280, "height": 800 },
     "mobile": { "width": 375, "height": 812 }
   },
-  "routes": [
-    { "name": "home", "path": "/", "viewports": ["desktop", "mobile"] }
-  ]
+  "routes": [{ "name": "home", "path": "/", "viewports": ["desktop", "mobile"] }]
 }
 ```
 

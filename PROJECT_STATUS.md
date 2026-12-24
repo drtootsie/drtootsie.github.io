@@ -16,10 +16,10 @@ The website is a modern single-page application built using:
 
 - **Website is Live:** Successfully deployed at **`www.pepperpancoast.com`**.
 - **Automated Deployments:** A GitHub Actions workflow (`deploy.yml`) builds and deploys the site whenever changes are pushed to the `develop` branch.
-- **Dynamic Track Stats Scraper:** 
-    - A Python-based scraping engine (`sync_track_stats.py`) is now functional.
-    - It targets Moses Brown School (ID 14717) and extracts real-time results from MileSplit.
-    - Automated daily sync runs at 3:00 AM UTC via `sync_stats.yml`.
+- **Dynamic Track Stats Scraper:**
+  - A Python-based scraping engine (`sync_track_stats.py`) is now functional.
+  - It targets Moses Brown School (ID 14717) and extracts real-time results from MileSplit.
+  - Automated daily sync runs at 3:00 AM UTC via `sync_stats.yml`.
 - **Custom Domain:** Configured and secured with HTTPS via GitHub Pages.
 
 ## 3. Your Development Workflow

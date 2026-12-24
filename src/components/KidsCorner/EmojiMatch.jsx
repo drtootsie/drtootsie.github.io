@@ -49,18 +49,22 @@ const EmojiMatch = () => {
       <Row className="g-2 justify-content-center mx-auto" style={{ maxWidth: '400px' }}>
         {cards.map((card, index) => (
           <Col xs={3} key={index}>
-            <Card 
+            <Card
               className={`h-100 d-flex align-items-center justify-content-center shadow-sm border-0`}
-              style={{ 
-                height: '80px', 
+              style={{
+                height: '80px',
                 cursor: 'pointer',
-                backgroundColor: solved.includes(index) ? '#d4edda' : (flipped.includes(index) ? '#fff' : '#007bff'),
+                backgroundColor: solved.includes(index)
+                  ? '#d4edda'
+                  : flipped.includes(index)
+                    ? '#fff'
+                    : '#007bff',
                 fontSize: '2rem',
-                minHeight: '80px'
+                minHeight: '80px',
               }}
               onClick={() => handleCardClick(index)}
             >
-              {(flipped.includes(index) || solved.includes(index)) ? card.emoji : '?'}
+              {flipped.includes(index) || solved.includes(index) ? card.emoji : '?'}
             </Card>
           </Col>
         ))}

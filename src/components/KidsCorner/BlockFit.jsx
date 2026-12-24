@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Badge } from 'react-bootstrap';
+import { Button } from 'react-bootstrap';
 
 const ROWS = 10;
 const COLS = 10;
 
 const BlockFit = () => {
-  const [grid, setGrid] = useState(Array(ROWS).fill().map(() => Array(COLS).fill(0)));
+  const [grid, setGrid] = useState(
+    Array(ROWS)
+      .fill()
+      .map(() => Array(COLS).fill(0))
+  );
   const [blocks, setBlocks] = useState([]);
   const [score, setScore] = useState(0);
-  const [gameOver, setGameOver] = useState(false);
+  const [_gameOver, _setGameOver] = useState(false);
 
   useEffect(() => {
     generateNewBlocks();
@@ -24,14 +28,25 @@ const BlockFit = () => {
 
   const generateRandomBlock = () => {
     const types = [
-      [[1, 1], [1, 1]], // Square
+      [
+        [1, 1],
+        [1, 1],
+      ], // Square
       [[1], [1], [1]], // Line Vertical
-      [[1, 1, 1]],     // Line Horizontal
-      [[1, 0], [1, 1]], // L Small
-      [[1, 1], [0, 1]], // L Small Flip
-      [[1]]             // Dot
+      [[1, 1, 1]], // Line Horizontal
+      [
+        [1, 0],
+        [1, 1],
+      ], // L Small
+      [
+        [1, 1],
+        [0, 1],
+      ], // L Small Flip
+      [[1]], // Dot
     ];
-    const color = ['#FF5733', '#33FF57', '#3357FF', '#F333FF', '#FFD700'][Math.floor(Math.random() * 5)];
+    const color = ['#FF5733', '#33FF57', '#3357FF', '#F333FF', '#FFD700'][
+      Math.floor(Math.random() * 5)
+    ];
     return { shape: types[Math.floor(Math.random() * types.length)], color };
   };
 
@@ -39,7 +54,7 @@ const BlockFit = () => {
     const block = blocks[blockIdx];
     if (!canPlace(block.shape, startR, startC)) return;
 
-    const newGrid = [...grid.map(r => [...r])];
+    const newGrid = [...grid.map((r) => [...r])];
     block.shape.forEach((row, r) => {
       row.forEach((cell, c) => {
         if (cell) newGrid[startR + r][startC + c] = block.color;
@@ -50,7 +65,7 @@ const BlockFit = () => {
     let clearedLines = 0;
     // Check rows
     for (let r = 0; r < ROWS; r++) {
-      if (newGrid[r].every(cell => cell !== 0)) {
+      if (newGrid[r].every((cell) => cell !== 0)) {
         newGrid[r] = Array(COLS).fill(0);
         clearedLines++;
       }
@@ -71,8 +86,8 @@ const BlockFit = () => {
     }
 
     setGrid(newGrid);
-    setScore(score + (clearedLines * 100) + 10);
-    
+    setScore(score + clearedLines * 100 + 10);
+
     const newBlocks = [...blocks];
     newBlocks.splice(blockIdx, 1);
     if (newBlocks.length === 0) {
@@ -106,56 +121,81 @@ const BlockFit = () => {
     <div className="text-center">
       <h4 className="mb-4">Block Fit 🧩</h4>
       <div className="mb-3 fs-5 fw-bold">Score: {score}</div>
-      
-      <div className="mx-auto border bg-light shadow-sm mb-4" style={{ 
-        display: 'grid', 
-        gridTemplateColumns: `repeat(${COLS}, 1fr)`, 
-        width: '300px', 
-        height: '300px',
-        gap: '1px'
-      }}>
-        {grid.map((row, r) => row.map((cell, c) => (
-          <div 
-            key={`${r}-${c}`} 
-            onClick={() => handleCellClick(r, c)}
-            style={{ 
-              backgroundColor: cell === 0 ? 'white' : cell,
-              border: '0.1px solid #eee'
-            }}
-          />
-        )))}
+
+      <div
+        className="mx-auto border bg-light shadow-sm mb-4"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(${COLS}, 1fr)`,
+          width: '300px',
+          height: '300px',
+          gap: '1px',
+        }}
+      >
+        {grid.map((row, r) =>
+          row.map((cell, c) => (
+            <div
+              key={`${r}-${c}`}
+              onClick={() => handleCellClick(r, c)}
+              style={{
+                backgroundColor: cell === 0 ? 'white' : cell,
+                border: '0.1px solid #eee',
+              }}
+            />
+          ))
+        )}
       </div>
 
       <div className="d-flex justify-content-center gap-3 mb-4" style={{ minHeight: '80px' }}>
         {blocks.map((block, idx) => (
-          <div 
+          <div
             key={idx}
             onClick={() => setSelectedBlock(idx === selectedBlock ? null : idx)}
             className={`p-2 border rounded ${selectedBlock === idx ? 'bg-primary' : 'bg-white'}`}
-            style={{ cursor: 'pointer', opacity: selectedBlock !== null && selectedBlock !== idx ? 0.5 : 1 }}
+            style={{
+              cursor: 'pointer',
+              opacity: selectedBlock !== null && selectedBlock !== idx ? 0.5 : 1,
+            }}
           >
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${block.shape[0].length}, 15px)` }}>
-              {block.shape.map((row, r) => row.map((cell, c) => (
-                <div 
-                  key={`${r}-${c}`} 
-                  style={{ 
-                    width: '15px', 
-                    height: '15px', 
-                    backgroundColor: cell ? block.color : 'transparent' 
-                  }} 
-                />
-              )))}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${block.shape[0].length}, 15px)`,
+              }}
+            >
+              {block.shape.map((row, r) =>
+                row.map((cell, c) => (
+                  <div
+                    key={`${r}-${c}`}
+                    style={{
+                      width: '15px',
+                      height: '15px',
+                      backgroundColor: cell ? block.color : 'transparent',
+                    }}
+                  />
+                ))
+              )}
             </div>
           </div>
         ))}
       </div>
 
       <p className="small text-muted">Tap a block, then tap the grid to place it!</p>
-      <Button variant="outline-danger" size="sm" onClick={() => {
-        setGrid(Array(ROWS).fill().map(() => Array(COLS).fill(0)));
-        setScore(0);
-        generateNewBlocks();
-      }}>Reset</Button>
+      <Button
+        variant="outline-danger"
+        size="sm"
+        onClick={() => {
+          setGrid(
+            Array(ROWS)
+              .fill()
+              .map(() => Array(COLS).fill(0))
+          );
+          setScore(0);
+          generateNewBlocks();
+        }}
+      >
+        Reset
+      </Button>
     </div>
   );
 };

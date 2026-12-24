@@ -39,11 +39,7 @@ function padPng(src, targetWidth, targetHeight) {
  * }}
  */
 export function comparePngBuffers(baselineBuf, actualBuf, options = {}) {
-  const {
-    threshold = 0.1,
-    includeAA = false,
-    maxDiffPct = 0.15,
-  } = options;
+  const { threshold = 0.1, includeAA = false, maxDiffPct = 0.15 } = options;
 
   const baseImg = PNG.sync.read(baselineBuf);
   const actualImg = PNG.sync.read(actualBuf);
@@ -58,20 +54,13 @@ export function comparePngBuffers(baselineBuf, actualBuf, options = {}) {
   const normActual = padPng(actualImg, width, height);
   const diffImg = new PNG({ width, height });
 
-  const changedPixels = pixelmatch(
-    normBase.data,
-    normActual.data,
-    diffImg.data,
-    width,
-    height,
-    {
-      threshold,
-      includeAA,
-      alpha: 0.15,
-      diffColor: [255, 0, 128], // vivid magenta highlight for changed pixels
-      diffColorAlt: [0, 180, 255],
-    }
-  );
+  const changedPixels = pixelmatch(normBase.data, normActual.data, diffImg.data, width, height, {
+    threshold,
+    includeAA,
+    alpha: 0.15,
+    diffColor: [255, 0, 128], // vivid magenta highlight for changed pixels
+    diffColorAlt: [0, 180, 255],
+  });
 
   const totalPixels = width * height;
   const diffPct = totalPixels > 0 ? Number(((changedPixels / totalPixels) * 100).toFixed(4)) : 0;
@@ -97,11 +86,7 @@ export function renderVisualDiffReportHtml(summary) {
   const rows = summary.results
     .map((r) => {
       const badgeClass =
-        r.status === 'pass'
-          ? 'pass'
-          : r.status === 'baseline-created'
-            ? 'created'
-            : 'fail';
+        r.status === 'pass' ? 'pass' : r.status === 'baseline-created' ? 'created' : 'fail';
       const badgeLabel =
         r.status === 'pass'
           ? 'PASS'
@@ -195,11 +180,7 @@ export function createSolidPngBuffer(width, height, rgba = [255, 255, 255, 255],
     for (let x = 0; x < width; x++) {
       const idx = (width * y + x) << 2;
       const inRect =
-        rect &&
-        x >= rect.x &&
-        x < rect.x + rect.w &&
-        y >= rect.y &&
-        y < rect.y + rect.h;
+        rect && x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
       const color = inRect ? rect.rgba : rgba;
       png.data[idx] = color[0];
       png.data[idx + 1] = color[1];

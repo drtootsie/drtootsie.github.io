@@ -1,0 +1,14 @@
+dist
+node_modules
+package-lock.json
+coverage
+test-results
+playwright-report
+.visual-baselines
+_site
+.aidlc
+venv
+src/data
+public/data
+src/__tests__/__snapshots__
+*.min.*

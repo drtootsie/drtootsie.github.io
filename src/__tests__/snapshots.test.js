@@ -68,7 +68,11 @@ describe('Website Structural Snapshots (Core Static Routes)', () => {
     ['Kids Corner (/projects/kids-corner)', '/projects/kids-corner', KidsCorner],
     ['Playlist Converter (/projects/convert)', '/projects/convert', PlaylistConverter],
     ['AI Story Studio (/projects/story-time)', '/projects/story-time', StoryTime],
-    ['Mocktail Recipes (/projects/mocktail-recipes)', '/projects/mocktail-recipes', MocktailRecipes],
+    [
+      'Mocktail Recipes (/projects/mocktail-recipes)',
+      '/projects/mocktail-recipes',
+      MocktailRecipes,
+    ],
   ];
 
   for (const [label, routePath, Component] of staticRoutes) {

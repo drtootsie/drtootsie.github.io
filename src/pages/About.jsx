@@ -98,21 +98,25 @@ const About = () => {
         <div className="exec-container">
           <div className="exec-about-grid">
             <div className="exec-prose">
-              <h2 className="h3 fw-bold mb-3" style={{ color: 'var(--exec-navy)', fontFamily: 'var(--exec-font-serif)' }}>
+              <h2
+                className="h3 fw-bold mb-3"
+                style={{ color: 'var(--exec-navy)', fontFamily: 'var(--exec-font-serif)' }}
+              >
                 From Electrical Engineering to Healthcare Cloud
               </h2>
               <p>
                 Originally from Hanford, California, I came to Missouri to study{' '}
-                <strong>Electrical Engineering at the University of Missouri</strong> and got hooked on
-                building large-scale healthcare software. Today my wife and I live in{' '}
+                <strong>Electrical Engineering at the University of Missouri</strong> and got hooked
+                on building large-scale healthcare software. Today my wife and I live in{' '}
                 <strong>Lee&apos;s Summit, Missouri</strong> with our two kids and our puggle.
               </p>
               <p>
                 Over 12+ years across <strong>Cerner</strong> and <strong>Netsmart</strong>, I grew
-                from a platform engineer into a <strong>Senior Director of Engineering</strong> leading
-                teams in the US and India. At Netsmart, my teams run CareFabric and CareConnect,
-                connecting thousands of behavioral health, post-acute, and human services organizations
-                to national exchange networks including TEFCA, Carequality, and FHIR R4.
+                from a platform engineer into a <strong>Senior Director of Engineering</strong>{' '}
+                leading teams in the US and India. At Netsmart, my teams run CareFabric and
+                CareConnect, connecting thousands of behavioral health, post-acute, and human
+                services organizations to national exchange networks including TEFCA, Carequality,
+                and FHIR R4.
               </p>
               <p className="mb-0">
                 I try to stay close to the actual work. Whether we are untangling multi-region AWS
@@ -133,7 +137,9 @@ const About = () => {
                 </div>
                 <div className="exec-glance-item">
                   <div className="exec-glance-label">Alma Mater</div>
-                  <div className="exec-glance-value">University of Missouri (B.S. Electrical Engineering)</div>
+                  <div className="exec-glance-value">
+                    University of Missouri (B.S. Electrical Engineering)
+                  </div>
                 </div>
                 <div className="exec-glance-item">
                   <div className="exec-glance-label">Off the Clock</div>
@@ -156,7 +162,8 @@ const About = () => {
               <h2 className="exec-section-title">How I Work With AI</h2>
             </div>
             <p className="exec-section-lead">
-              What has actually held up in practice across team engineering workflows and personal automation.
+              What has actually held up in practice across team engineering workflows and personal
+              automation.
             </p>
           </div>
 

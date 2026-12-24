@@ -1,7 +1,7 @@
 import React from 'react';
 import { Table, Badge } from 'react-bootstrap';
 
-const TrackingGrid = ({ config, knowledge, allCards }) => {
+const TrackingGrid = ({ config, knowledge, allCards: _allCards }) => {
   if (!config || !knowledge) return null;
 
   const numPlayers = config.players.length;

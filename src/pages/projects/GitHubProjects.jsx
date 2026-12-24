@@ -7,8 +7,7 @@ const PLATFORM_PROJECTS = [
     name: 'Healthcare Interop Tracker',
     category: 'Healthcare Interoperability',
     status: 'Live App',
-    description:
-      'Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.',
+    description: 'Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.',
     internalTo: '/projects/fhir-radar',
     ctaLabel: 'Open Live Radar',
     tech: ['FHIR R4', 'TEFCA / QHIN', 'CMS-0057-F', '42 CFR Part 2', 'React', 'Python'],
@@ -17,8 +16,7 @@ const PLATFORM_PROJECTS = [
     name: 'Personal Portfolio Site',
     category: 'Site & Telemetry',
     status: 'Public Repo',
-    description:
-      'React site hosting FHIR Radar, Endurance Lab, Gaming DNA, and WCAG gates.',
+    description: 'React site hosting FHIR Radar, Endurance Lab, Gaming DNA, and WCAG gates.',
     url: 'https://github.com/drtootsie/drtootsie.github.io',
     tech: ['React', 'Vite', 'Bootstrap', 'Vitest', 'Playwright', 'axe-core'],
   },
@@ -26,8 +24,7 @@ const PLATFORM_PROJECTS = [
     name: 'Turn-Based Besties Hub',
     category: 'Automated Media Pipeline',
     status: 'Public Repo',
-    description:
-      'Podcast companion with daily GitHub Actions RSS sync and Playwright checks.',
+    description: 'Podcast companion with daily GitHub Actions RSS sync and Playwright checks.',
     url: 'https://github.com/turnbasedbesties/turn-based-besties',
     liveUrl: 'https://turnbasedbesties.github.io/turn-based-besties/',
     tech: ['React', 'Vite', 'GitHub Actions', 'RSS Automation', 'Playwright'],
@@ -80,16 +77,14 @@ const INTERACTIVE_LABS = [
   {
     name: 'Gaming DNA Lab',
     category: 'Cross-Platform Telemetry & Recs',
-    description:
-      '505+ synced Nintendo and Xbox titles paired with an anti-bloat discovery engine.',
+    description: '505+ synced Nintendo and Xbox titles paired with an anti-bloat discovery engine.',
     to: '/projects/gaming-dna',
     tech: ['Nintendo & Xbox Sync', 'Recommendation Engine', 'React'],
   },
   {
     name: 'Quakers Track Analytics',
     category: 'Sports Analytics',
-    description:
-      'Automated high school track and XC dashboard powered by Python and React.',
+    description: 'Automated high school track and XC dashboard powered by Python and React.',
     to: '/projects/quakers-track',
     tech: ['Python', 'Playwright', 'React', 'Analytics'],
   },
@@ -135,7 +130,8 @@ const GitHubProjects = () => {
           <span className="exec-eyebrow">Code &amp; Side Projects</span>
           <h1 className="exec-page-title">Projects &amp; Technical Labs</h1>
           <p className="exec-page-subtitle">
-            Healthcare interoperability tools, automated web pipelines, Android utilities, and React experiments.
+            Healthcare interoperability tools, automated web pipelines, Android utilities, and React
+            experiments.
           </p>
         </div>
       </section>
@@ -198,7 +194,9 @@ const GitHubProjects = () => {
                         </a>
                       )}
                       {!project.internalTo && !project.url && !project.liveUrl && (
-                        <span className="text-muted small fw-semibold">Private / Local Repository</span>
+                        <span className="text-muted small fw-semibold">
+                          Private / Local Repository
+                        </span>
                       )}
                     </div>
                   </div>
