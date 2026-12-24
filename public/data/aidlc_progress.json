@@ -1,11 +1,11 @@
 {
-  "generated_date": "2026-12-23",
+  "generated_date": "2026-12-24",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 83,
     "total_features_queued": 29,
-    "total_open_issues": 120,
-    "total_closed_issues": 6
+    "total_open_issues": 113,
+    "total_closed_issues": 13
   },
   "apps": [
     {
@@ -279,23 +279,43 @@
         {
           "number": 17,
           "title": "Nemesis Rival System (Shadow of War)",
-          "state": "OPEN",
-          "stage": "idea",
+          "state": "CLOSED",
+          "stage": "shipped",
           "created_date": "2026-12-13",
-          "closed_date": null
+          "closed_date": "2026-12-24"
         },
         {
           "number": 18,
           "title": "Multi-Kill & MVP Callouts (Overwatch / Smash)",
-          "state": "OPEN",
-          "stage": "idea",
+          "state": "CLOSED",
+          "stage": "shipped",
           "created_date": "2026-12-13",
-          "closed_date": null
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 18,
-      "closed_issues_count": 0,
+      "open_issues_count": 16,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add 5v5 scoreboard and minimap scaling (#10) (#29)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add combat hit-flash, screen shake, and controller deadzone (#12) (#28)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add title screen, pause menu, and rematch flow (#11) (#27)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#13) (#26)"
+        },
         {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
@@ -400,32 +420,12 @@
           "date": "2026-12-13",
           "change_type": "Platform & CI",
           "summary": "Fix Windows SDL2 include guard and vcpkg SHA1 for Xbox UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add linux-arm64 build target for PortMaster/TrimUI Smart Pro"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Updated",
-          "summary": "Add achievements and meta-progression to roadmap"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add Xbox One Dev Mode UWP .appx build job"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Removed",
-          "summary": "Remove duplicate rune block in renderMinimap"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "targets": [
           {
             "id": "build-linux",
@@ -443,13 +443,13 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           }
         ]
       }
@@ -738,33 +738,48 @@
           "closed_date": null
         },
         {
-          "number": 26,
-          "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 27,
-          "title": "Halftime Chaos Modifiers (Mario Party)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 1,
           "title": "Tournament Bracket, Relic Draft & 3-Sport Arcade Modes",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 26,
+          "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 27,
+          "title": "Halftime Chaos Modifiers (Mario Party)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 26,
-      "closed_issues_count": 1,
+      "open_issues_count": 24,
+      "closed_issues_count": 3,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#21) (#38)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#20) (#37)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#25) (#36)"
+        },
         {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
@@ -874,14 +889,8 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "targets": [
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux",
             "label": "Linux x64",
@@ -889,16 +898,22 @@
             "conclusion": "success"
           },
           {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           }
         ]
       }
@@ -1013,6 +1028,21 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Xbox Store availability & certification tracker (#5) (#15)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#4) (#14)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add He's On Fire 3-streak and backboard shatter (#3) (#13)"
+        },
+        {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
           "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
@@ -1071,7 +1101,7 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "targets": [
           {
             "id": "build-linux-arm64",
@@ -1080,8 +1110,8 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           },
@@ -1089,13 +1119,13 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           },
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           }
         ]
       }
@@ -1205,6 +1235,21 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Xbox Store availability & certification tracker (#5) (#15)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add slide tackle & power-up crate tests and fix (#3) (#14)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#4) (#13)"
+        },
+        {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
           "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
@@ -1263,7 +1308,7 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "targets": [
           {
             "id": "build-linux",
@@ -1272,22 +1317,22 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
@@ -1570,25 +1615,45 @@
           "closed_date": null
         },
         {
-          "number": 24,
-          "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 1,
           "title": "72-Hour Mall Clock, Zombie Horde & Combo Crafting",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 24,
+          "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 23,
-      "closed_issues_count": 1,
+      "open_issues_count": 22,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#19) (#36)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add photography and PP sticker system (#15) (#35)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#18) (#34)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#23) (#33)"
+        },
         {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
@@ -1697,8 +1762,8 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-23",
+        "status": "failure",
+        "date": "2026-12-24",
         "targets": [
           {
             "id": "build-linux",
@@ -1716,13 +1781,13 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "failure"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           }
         ]
       }
@@ -1984,33 +2049,48 @@
           "closed_date": null
         },
         {
-          "number": 22,
-          "title": "Dandori Squad Whistle & Charge (Pikmin 4)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 23,
-          "title": "Siege Bastion Upgrades (AoE: Castle Siege)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 1,
           "title": "Terrain Sculpting, Tribal Huts & Disasters",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 22,
+          "title": "Dandori Squad Whistle & Charge (Pikmin 4)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 23,
+          "title": "Siege Bastion Upgrades (AoE: Castle Siege)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 22,
-      "closed_issues_count": 1,
+      "open_issues_count": 20,
+      "closed_issues_count": 3,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#17) (#34)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#16) (#33)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#21) (#32)"
+        },
         {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
@@ -2114,9 +2194,15 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-23",
+        "status": "failure",
+        "date": "2026-12-24",
         "targets": [
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "failure"
+          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -2124,22 +2210,16 @@
             "conclusion": "success"
           },
           {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
             "id": "build-linux",
             "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
           }
         ]
       }
@@ -2442,6 +2522,26 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#18) (#36)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#17) (#35)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#22) (#34)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Hades-style creature trait boons (#24) (#33)"
+        },
+        {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
           "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
@@ -2545,33 +2645,19 @@
           "date": "2026-12-13",
           "change_type": "Platform & CI",
           "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Updated",
-          "summary": "Expand ROADMAP.md with full feature backlog"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Initial Black & White Redux C++20 + SDL2 + Xbox UWP scaffold"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "targets": [
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -2588,13 +2674,7 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "success"
           }
         ]
       }
