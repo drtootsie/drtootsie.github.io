@@ -116,7 +116,9 @@ export function buildGapReportMarkdown(rules, checkedMap = {}, customGapsMap = {
     if (stats.total === 0) continue;
 
     const statusLabel = stats.gaps === 0 ? 'READY (0 gaps)' : `${stats.gaps}/${stats.total} open`;
-    lines.push(`## ${req.short_name || req.title} (${req.deadline_label || 'Ongoing'}) — ${statusLabel}`);
+    lines.push(
+      `## ${req.short_name || req.title} (${req.deadline_label || 'Ongoing'}) — ${statusLabel}`
+    );
     if (stats.openItems.length > 0) {
       for (const item of stats.openItems) {
         lines.push(`- [ ] ${item}`);
@@ -127,6 +129,11 @@ export function buildGapReportMarkdown(rules, checkedMap = {}, customGapsMap = {
     lines.push('');
   }
 
-  lines.splice(1, 0, `**Summary:** ${totalOpen} open gaps remaining (${totalAll - totalOpen}/${totalAll} checks verified)`, '');
+  lines.splice(
+    1,
+    0,
+    `**Summary:** ${totalOpen} open gaps remaining (${totalAll - totalOpen}/${totalAll} checks verified)`,
+    ''
+  );
   return lines.join('\n').trim();
 }

@@ -6,8 +6,20 @@
  */
 
 const VOID_TAGS = new Set([
-  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
-  'link', 'meta', 'param', 'source', 'track', 'wbr',
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
 ]);
 
 /**
@@ -137,11 +149,7 @@ function maskTaggedSubtrees(html) {
  * daily automated data syncs and clock rollovers never trigger false snapshot failures.
  */
 export function maskDynamicValues(html, options = {}) {
-  const {
-    maskCopyrightYear = true,
-    maskIsoTimestamps = true,
-    customMasks = [],
-  } = options;
+  const { maskCopyrightYear = true, maskIsoTimestamps = true, customMasks = [] } = options;
 
   let out = String(html ?? '');
 
@@ -150,7 +158,10 @@ export function maskDynamicValues(html, options = {}) {
   }
 
   if (maskIsoTimestamps) {
-    out = out.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\b/g, '[TIMESTAMP]');
+    out = out.replace(
+      /\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\b/g,
+      '[TIMESTAMP]'
+    );
   }
 
   // Mask contents of any element explicitly tagged with data-snapshot-mask (supports nested tags)
@@ -221,8 +232,14 @@ export function extractStructuralSkeleton(rawHtml, options = {}) {
     if (maskDynamicText) {
       text = text
         .replace(/\b\d{4}-\d{2}-\d{2}\b/g, '<DATE>')
-        .replace(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?\b/g, '<DATE>')
-        .replace(/\b\d+(?:\.\d+)?\s*(?:%|mi|km|min|hr|hrs|d|days|bpm|ml\/kg\/min|ratio|s|ms)\b/gi, '<METRIC>')
+        .replace(
+          /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?\b/g,
+          '<DATE>'
+        )
+        .replace(
+          /\b\d+(?:\.\d+)?\s*(?:%|mi|km|min|hr|hrs|d|days|bpm|ml\/kg\/min|ratio|s|ms)\b/gi,
+          '<METRIC>'
+        )
         .replace(/\b\d+:\d{2}(?::\d{2})?(?:\/mi)?\b/g, '<TIME>')
         .replace(/\b\d+(?:\.\d+)?\b/g, '<NUM>');
     }
@@ -282,7 +299,11 @@ export function extractStructuralSkeleton(rawHtml, options = {}) {
 
       if (INPUTS.has(tag)) {
         const type = getAttr(attrs, 'type') || tag;
-        const placeholder = getAttr(attrs, 'placeholder') || getAttr(attrs, 'aria-label') || getAttr(attrs, 'name') || '';
+        const placeholder =
+          getAttr(attrs, 'placeholder') ||
+          getAttr(attrs, 'aria-label') ||
+          getAttr(attrs, 'name') ||
+          '';
         lines.push(`${indent()}[${tag}:${type}] ${normalizeText(placeholder)}`.trim());
         continue;
       }

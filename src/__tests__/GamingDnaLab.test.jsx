@@ -71,12 +71,11 @@ describe('GamingDnaLab', () => {
     renderLab();
 
     const targetRec =
-      gamingData.recommendations.find((r) => !gamingData.server_prefs.wishlisted.includes(r.slug)) ||
-      gamingData.recommendations[0];
+      gamingData.recommendations.find(
+        (r) => !gamingData.server_prefs.wishlisted.includes(r.slug)
+      ) || gamingData.recommendations[0];
 
-    const card = screen
-      .getByRole('heading', { name: targetRec.title })
-      .closest('article');
+    const card = screen.getByRole('heading', { name: targetRec.title }).closest('article');
 
     // Toggle wishlist on & verify wishlist tab count updates
     const wishlistBtn = within(card).getByRole('button', { name: /Wishlist/i });

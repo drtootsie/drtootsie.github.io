@@ -40,14 +40,26 @@
   border-radius: 1px;
 }
 
-.metro-brand-grid span:nth-child(1) { background: #38bdf8; }
-.metro-brand-grid span:nth-child(2) { background: #4ade80; }
-.metro-brand-grid span:nth-child(3) { background: #fb923c; }
-.metro-brand-grid span:nth-child(4) { background: #c084fc; }
+.metro-brand-grid span:nth-child(1) {
+  background: #38bdf8;
+}
+.metro-brand-grid span:nth-child(2) {
+  background: #4ade80;
+}
+.metro-brand-grid span:nth-child(3) {
+  background: #fb923c;
+}
+.metro-brand-grid span:nth-child(4) {
+  background: #c084fc;
+}
 
 /* Extra calibrated tile colors */
-.metro-tile.tile-indigo { background-color: var(--metro-indigo); }
-.metro-tile.tile-plum { background-color: var(--metro-plum); }
+.metro-tile.tile-indigo {
+  background-color: var(--metro-indigo);
+}
+.metro-tile.tile-plum {
+  background-color: var(--metro-plum);
+}
 
 .metro-tile.tile-full {
   grid-column: 1 / -1;
@@ -437,21 +449,49 @@ a.metro-ctrl-btn:hover {
 }
 
 /* Subtle 3px Top Accent Hairlines for Minimalist Surface Tiles */
-.metro-tile.tile-surface.tile-accent-cobalt { border-top: 3px solid #38bdf8; }
-.metro-tile.tile-surface.tile-accent-teal { border-top: 3px solid #2dd4bf; }
-.metro-tile.tile-surface.tile-accent-purple { border-top: 3px solid #c084fc; }
-.metro-tile.tile-surface.tile-accent-orange { border-top: 3px solid #fb923c; }
-.metro-tile.tile-surface.tile-accent-emerald { border-top: 3px solid #4ade80; }
-.metro-tile.tile-surface.tile-accent-crimson { border-top: 3px solid #f87171; }
-.metro-tile.tile-surface.tile-accent-slate { border-top: 3px solid #94a3b8; }
+.metro-tile.tile-surface.tile-accent-cobalt {
+  border-top: 3px solid #38bdf8;
+}
+.metro-tile.tile-surface.tile-accent-teal {
+  border-top: 3px solid #2dd4bf;
+}
+.metro-tile.tile-surface.tile-accent-purple {
+  border-top: 3px solid #c084fc;
+}
+.metro-tile.tile-surface.tile-accent-orange {
+  border-top: 3px solid #fb923c;
+}
+.metro-tile.tile-surface.tile-accent-emerald {
+  border-top: 3px solid #4ade80;
+}
+.metro-tile.tile-surface.tile-accent-crimson {
+  border-top: 3px solid #f87171;
+}
+.metro-tile.tile-surface.tile-accent-slate {
+  border-top: 3px solid #94a3b8;
+}
 
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-cobalt { border-top-color: #005a9e; }
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-teal { border-top-color: #006b5e; }
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-purple { border-top-color: #5b21b6; }
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-orange { border-top-color: #b03200; }
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-emerald { border-top-color: #0b6a0b; }
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-crimson { border-top-color: #a4262c; }
-.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-slate { border-top-color: #475569; }
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-cobalt {
+  border-top-color: #005a9e;
+}
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-teal {
+  border-top-color: #006b5e;
+}
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-purple {
+  border-top-color: #5b21b6;
+}
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-orange {
+  border-top-color: #b03200;
+}
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-emerald {
+  border-top-color: #0b6a0b;
+}
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-crimson {
+  border-top-color: #a4262c;
+}
+.metro-shell.is-light-canvas .metro-tile.tile-surface.tile-accent-slate {
+  border-top-color: #475569;
+}
 
 /* Compact Minimalist Grid option (tighter vertical rhythm on static pages) */
 .metro-grid.is-minimal {

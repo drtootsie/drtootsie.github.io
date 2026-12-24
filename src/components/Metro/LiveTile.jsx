@@ -15,7 +15,7 @@ const LiveTile = ({
   color = 'cobalt', // 'surface' | 'cobalt' | 'teal' | 'crimson' | 'emerald' | 'purple' | 'orange' | 'slate' | 'indigo' | 'plum'
   accent = '', // Optional subtle top accent stripe for 'surface' tiles
   flipped = false,
-  ariaLabel,
+  ariaLabel: _ariaLabel,
   className = '',
   front,
   back,
@@ -40,7 +40,8 @@ const LiveTile = ({
     <div className="metro-tile-static-body">{front || children}</div>
   );
 
-  const baseClass = `metro-tile ${sizeClass} ${colorClass} ${accentClass} ${flipClass} ${className}`.trim();
+  const baseClass =
+    `metro-tile ${sizeClass} ${colorClass} ${accentClass} ${flipClass} ${className}`.trim();
 
   if (as === 'link' && to) {
     return (
@@ -64,11 +65,7 @@ const LiveTile = ({
   }
 
   if (as === 'div') {
-    return (
-      <div className={`${baseClass} metro-tile-container`}>
-        {content}
-      </div>
-    );
+    return <div className={`${baseClass} metro-tile-container`}>{content}</div>;
   }
 
   return (

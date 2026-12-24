@@ -163,7 +163,9 @@ const FhirRadarDetail = () => {
             <Badge bg={meta.bg}>{req.code}</Badge>
             <Badge bg="secondary">{req.agency}</Badge>
             <Badge bg="dark">{req.status}</Badge>
-            {req.highlight_badge && <span className="fhir-protocol-pill">{req.highlight_badge}</span>}
+            {req.highlight_badge && (
+              <span className="fhir-protocol-pill">{req.highlight_badge}</span>
+            )}
           </div>
 
           <h1 className="exec-page-title mb-2">{req.title}</h1>
@@ -212,9 +214,7 @@ const FhirRadarDetail = () => {
 
                 <div className="fhir-tldr-col">
                   <div className="fhir-tldr-col-title">2. Who Is Impacted?</div>
-                  <p className="small text-dark mb-2">
-                    {req.dummy_guide?.who || cert.applies_to}
-                  </p>
+                  <p className="small text-dark mb-2">{req.dummy_guide?.who || cert.applies_to}</p>
                   <div className="fhir-tldr-col-title">3. Why Are They Impacted?</div>
                   <p className="small fhir-subtle-text mb-0">{req.dummy_guide?.why}</p>
                 </div>
@@ -276,7 +276,11 @@ const FhirRadarDetail = () => {
                     'Automated conformance testing checks auth, FHIR profiles, and real workflows.'}
                 </p>
                 {req.dummy_guide?.compliance_testing?.checks?.length > 0 && (
-                  <div className="d-flex flex-column gap-2 mb-2" role="group" aria-label="Inferno test gap checklist">
+                  <div
+                    className="d-flex flex-column gap-2 mb-2"
+                    role="group"
+                    aria-label="Inferno test gap checklist"
+                  >
                     {req.dummy_guide.compliance_testing.checks.map((chk, idx) => {
                       const key = makeTestCheckKey(req.id, idx);
                       const isDone = Boolean(checkedTests[key]);
@@ -297,7 +301,9 @@ const FhirRadarDetail = () => {
                             }}
                           />
                           <span
-                            className={isDone ? 'text-decoration-line-through fhir-subtle-text' : 'text-dark'}
+                            className={
+                              isDone ? 'text-decoration-line-through fhir-subtle-text' : 'text-dark'
+                            }
                           >
                             {chk}
                           </span>
@@ -307,10 +313,20 @@ const FhirRadarDetail = () => {
                   </div>
                 )}
                 {(customGaps[req.id] || []).length > 0 && (
-                  <div className="d-flex flex-column gap-2 mb-2 pt-2 border-top" role="group" aria-label="Custom logged gaps">
+                  <div
+                    className="d-flex flex-column gap-2 mb-2 pt-2 border-top"
+                    role="group"
+                    aria-label="Custom logged gaps"
+                  >
                     {(customGaps[req.id] || []).map((item) => (
-                      <div key={item.id} className="d-flex align-items-start justify-content-between gap-2 small">
-                        <label className="d-flex align-items-start gap-2 mb-0" style={{ cursor: 'pointer' }}>
+                      <div
+                        key={item.id}
+                        className="d-flex align-items-start justify-content-between gap-2 small"
+                      >
+                        <label
+                          className="d-flex align-items-start gap-2 mb-0"
+                          style={{ cursor: 'pointer' }}
+                        >
                           <input
                             type="checkbox"
                             className="form-check-input mt-1 flex-shrink-0"
@@ -324,7 +340,13 @@ const FhirRadarDetail = () => {
                               saveCustomGaps(next);
                             }}
                           />
-                          <span className={item.done ? 'text-decoration-line-through fhir-subtle-text' : 'text-dark'}>
+                          <span
+                            className={
+                              item.done
+                                ? 'text-decoration-line-through fhir-subtle-text'
+                                : 'text-dark'
+                            }
+                          >
                             <strong>[Custom Gap]</strong> {item.text}
                           </span>
                         </label>
@@ -333,7 +355,9 @@ const FhirRadarDetail = () => {
                           className="btn btn-link btn-sm p-0 text-danger text-decoration-none"
                           aria-label={`Remove custom gap ${item.text}`}
                           onClick={() => {
-                            const nextList = (customGaps[req.id] || []).filter((g) => g.id !== item.id);
+                            const nextList = (customGaps[req.id] || []).filter(
+                              (g) => g.id !== item.id
+                            );
                             const next = { ...customGaps, [req.id]: nextList };
                             setCustomGaps(next);
                             saveCustomGaps(next);
@@ -407,13 +431,13 @@ const FhirRadarDetail = () => {
                         <div className="fw-bold mb-2" style={{ color: '#065f46' }}>
                           Needed for Compliance
                         </div>
-                        {Array.isArray(
-                          req.dummy_guide.netsmart_readiness.needed_for_compliance
-                        ) ? (
+                        {Array.isArray(req.dummy_guide.netsmart_readiness.needed_for_compliance) ? (
                           <ul className="fhir-tldr-list mb-0">
-                            {req.dummy_guide.netsmart_readiness.needed_for_compliance.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
+                            {req.dummy_guide.netsmart_readiness.needed_for_compliance.map(
+                              (item) => (
+                                <li key={item}>{item}</li>
+                              )
+                            )}
                           </ul>
                         ) : (
                           <div className="text-dark">
@@ -446,9 +470,7 @@ const FhirRadarDetail = () => {
                     </Col>
                     <Col xs={12} md={6}>
                       <div className="p-3 bg-light border rounded-3 h-100 small">
-                        <div className="fw-bold fhir-navy-heading mb-2">
-                          EHR / Provider Owns
-                        </div>
+                        <div className="fw-bold fhir-navy-heading mb-2">EHR / Provider Owns</div>
                         <ul className="mb-0 ps-3 text-dark">
                           {req.dummy_guide.ownership_split.ehr_provider.map((item) => (
                             <li key={item}>{item}</li>
@@ -479,12 +501,8 @@ const FhirRadarDetail = () => {
                   <Row className="g-2">
                     <Col xs={12} md={6}>
                       <div className="p-3 bg-light border rounded-3 h-100 small">
-                        <div className="fw-bold fhir-navy-heading mb-1">
-                          User Story Starter
-                        </div>
-                        <div className="text-dark">
-                          {req.dummy_guide.pm_translation.user_story}
-                        </div>
+                        <div className="fw-bold fhir-navy-heading mb-1">User Story Starter</div>
+                        <div className="text-dark">{req.dummy_guide.pm_translation.user_story}</div>
                       </div>
                     </Col>
                     <Col xs={12} md={6}>
@@ -636,8 +654,8 @@ const FhirRadarDetail = () => {
           <details className="fhir-details-toggle mb-4">
             <summary>
               <span>
-                Certification Requirements &amp; Compliance Verification ({(cert.criteria || []).length}{' '}
-                Criteria)
+                Certification Requirements &amp; Compliance Verification (
+                {(cert.criteria || []).length} Criteria)
               </span>
             </summary>
             <div className="fhir-details-body">
@@ -652,10 +670,7 @@ const FhirRadarDetail = () => {
                 </Col>
                 <Col xs={12} md={6}>
                   <div className="p-3 bg-light border rounded-3 h-100">
-                    <div
-                      className="small fw-bold text-uppercase mb-1"
-                      style={{ color: '#006b5e' }}
-                    >
+                    <div className="small fw-bold text-uppercase mb-1" style={{ color: '#006b5e' }}>
                       Test Suite &amp; Verification
                     </div>
                     <div className="small mb-2" data-snapshot-mask>
@@ -668,10 +683,7 @@ const FhirRadarDetail = () => {
                         {cert.verification || req.testability?.inferno_suite} &#8599;
                       </a>
                     </div>
-                    <div
-                      className="small fw-bold text-uppercase mb-1"
-                      style={{ color: '#991b1b' }}
-                    >
+                    <div className="small fw-bold text-uppercase mb-1" style={{ color: '#991b1b' }}>
                       Enforcement &amp; Penalties
                     </div>
                     <div className="small text-dark">{cert.enforcement}</div>
@@ -722,8 +734,8 @@ const FhirRadarDetail = () => {
           <details className="fhir-details-toggle mb-4">
             <summary>
               <span>
-                Technical Spec: FHIR R4 Resources, Auth &amp; USCDI Deltas (
-                {resourceDetails.length} Resources)
+                Technical Spec: FHIR R4 Resources, Auth &amp; USCDI Deltas ({resourceDetails.length}{' '}
+                Resources)
               </span>
             </summary>
             <div className="fhir-details-body">

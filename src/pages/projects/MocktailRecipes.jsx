@@ -5,91 +5,101 @@ import { useMetroPreferences } from '../../context/MetroThemeContext';
 export const MOCKTAIL_RECIPES = [
   {
     title: "Tart Cherry Runner's Spritz",
-    category: "Citrus & Bright",
-    prepTime: "3 min",
-    description: "Crisp, antioxidant-rich recovery spritz with bright lime and a touch of pure maple.",
+    category: 'Citrus & Bright',
+    prepTime: '3 min',
+    description:
+      'Crisp, antioxidant-rich recovery spritz with bright lime and a touch of pure maple.',
     ingredients: [
-      "3 oz 100% pure tart cherry juice",
-      "0.5 oz fresh lime juice",
-      "1 tsp pure maple syrup",
-      "4 oz chilled plain sparkling water",
-      "Fresh mint sprig & lime wheel"
+      '3 oz 100% pure tart cherry juice',
+      '0.5 oz fresh lime juice',
+      '1 tsp pure maple syrup',
+      '4 oz chilled plain sparkling water',
+      'Fresh mint sprig & lime wheel',
     ],
-    method: "Build over pebble ice in a tall glass, stir gently, and top with sparkling water and slapped mint."
+    method:
+      'Build over pebble ice in a tall glass, stir gently, and top with sparkling water and slapped mint.',
   },
   {
-    title: "Cucumber Rosemary Tonic",
-    category: "Herbal & Crisp",
-    prepTime: "4 min",
-    description: "Spa-clean botanical refresher balancing muddled cucumber, piney rosemary, and dry citrus.",
+    title: 'Cucumber Rosemary Tonic',
+    category: 'Herbal & Crisp',
+    prepTime: '4 min',
+    description:
+      'Spa-clean botanical refresher balancing muddled cucumber, piney rosemary, and dry citrus.',
     ingredients: [
-      "4 fresh English cucumber slices",
-      "1 fresh rosemary sprig",
-      "0.75 oz fresh lemon juice",
-      "0.5 oz agave nectar",
-      "4 oz gluten-free tonic water"
+      '4 fresh English cucumber slices',
+      '1 fresh rosemary sprig',
+      '0.75 oz fresh lemon juice',
+      '0.5 oz agave nectar',
+      '4 oz gluten-free tonic water',
     ],
-    method: "Lightly muddle cucumber and rosemary with lemon and agave, strain over fresh ice, and top with tonic."
+    method:
+      'Lightly muddle cucumber and rosemary with lemon and agave, strain over fresh ice, and top with tonic.',
   },
   {
-    title: "Ginger Peach Porch Fizz",
-    category: "Spiced & Cozy",
-    prepTime: "5 min",
-    description: "Bright orchard peach paired with fiery certified gluten-free ginger beer and bright lime.",
+    title: 'Ginger Peach Porch Fizz',
+    category: 'Spiced & Cozy',
+    prepTime: '5 min',
+    description:
+      'Bright orchard peach paired with fiery certified gluten-free ginger beer and bright lime.',
     ingredients: [
-      "2 oz 100% peach nectar (no additives)",
-      "0.5 oz fresh lime juice",
-      "4 oz certified gluten-free ginger beer",
-      "Pinch of flaky sea salt",
-      "Fresh peach slice or candied ginger"
+      '2 oz 100% peach nectar (no additives)',
+      '0.5 oz fresh lime juice',
+      '4 oz certified gluten-free ginger beer',
+      'Pinch of flaky sea salt',
+      'Fresh peach slice or candied ginger',
     ],
-    method: "Shake peach nectar and lime with ice, pour into a chilled copper mug or rocks glass, and top with ginger beer."
+    method:
+      'Shake peach nectar and lime with ice, pour into a chilled copper mug or rocks glass, and top with ginger beer.',
   },
   {
-    title: "Hibiscus Blood Orange Cooler",
-    category: "Citrus & Bright",
-    prepTime: "5 min",
-    description: "Ruby-red brewed hibiscus tea layered with juicy citrus and a crisp sparkling finish.",
+    title: 'Hibiscus Blood Orange Cooler',
+    category: 'Citrus & Bright',
+    prepTime: '5 min',
+    description:
+      'Ruby-red brewed hibiscus tea layered with juicy citrus and a crisp sparkling finish.',
     ingredients: [
-      "3 oz chilled brewed hibiscus tea (certified GF)",
-      "2 oz fresh blood orange or navel orange juice",
-      "0.5 oz honey syrup (1:1 honey & warm water)",
-      "3 oz club soda",
-      "Dehydrated or fresh orange wheel"
+      '3 oz chilled brewed hibiscus tea (certified GF)',
+      '2 oz fresh blood orange or navel orange juice',
+      '0.5 oz honey syrup (1:1 honey & warm water)',
+      '3 oz club soda',
+      'Dehydrated or fresh orange wheel',
     ],
-    method: "Combine tea, orange juice, and honey syrup over large ice cubes, stir, and float club soda on top."
+    method:
+      'Combine tea, orange juice, and honey syrup over large ice cubes, stir, and float club soda on top.',
   },
   {
-    title: "Blackberry Basil Smash",
-    category: "Herbal & Crisp",
-    prepTime: "4 min",
-    description: "Deep berry richness lifted by sweet garden basil and bright lemon acidity.",
+    title: 'Blackberry Basil Smash',
+    category: 'Herbal & Crisp',
+    prepTime: '4 min',
+    description: 'Deep berry richness lifted by sweet garden basil and bright lemon acidity.',
     ingredients: [
-      "6 fresh blackberries",
-      "4 fresh basil leaves",
-      "0.75 oz fresh lemon juice",
-      "0.5 oz simple syrup (sugar & water)",
-      "3 oz sparkling mineral water"
+      '6 fresh blackberries',
+      '4 fresh basil leaves',
+      '0.75 oz fresh lemon juice',
+      '0.5 oz simple syrup (sugar & water)',
+      '3 oz sparkling mineral water',
     ],
-    method: "Muddle blackberries, basil, lemon, and simple syrup, double-strain over ice, and lengthen with sparkling water."
+    method:
+      'Muddle blackberries, basil, lemon, and simple syrup, double-strain over ice, and lengthen with sparkling water.',
   },
   {
-    title: "Spiced Apple Cinnamon Mule",
-    category: "Spiced & Cozy",
-    prepTime: "3 min",
-    description: "Crisp Midwest orchard cider brightened with fresh lemon and warm cinnamon aroma.",
+    title: 'Spiced Apple Cinnamon Mule',
+    category: 'Spiced & Cozy',
+    prepTime: '3 min',
+    description: 'Crisp Midwest orchard cider brightened with fresh lemon and warm cinnamon aroma.',
     ingredients: [
-      "3 oz 100% pressed apple cider",
-      "0.5 oz fresh lemon juice",
-      "3 oz certified gluten-free ginger beer",
-      "1 whole cinnamon stick",
-      "Thin Honeycrisp apple fan"
+      '3 oz 100% pressed apple cider',
+      '0.5 oz fresh lemon juice',
+      '3 oz certified gluten-free ginger beer',
+      '1 whole cinnamon stick',
+      'Thin Honeycrisp apple fan',
     ],
-    method: "Stir apple cider and lemon over ice, top with ginger beer, and garnish with a cinnamon stick and apple slices."
-  }
+    method:
+      'Stir apple cider and lemon over ice, top with ginger beer, and garnish with a cinnamon stick and apple slices.',
+  },
 ];
 
-const CATEGORIES = ["All", "Citrus & Bright", "Herbal & Crisp", "Spiced & Cozy"];
+const CATEGORIES = ['All', 'Citrus & Bright', 'Herbal & Crisp', 'Spiced & Cozy'];
 
 const CATEGORY_ACCENT = {
   'Citrus & Bright': '#006b5e',
@@ -98,26 +108,33 @@ const CATEGORY_ACCENT = {
 };
 
 const MocktailRecipes = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState('All');
   const { lightCanvas, toggleLightCanvas } = useMetroPreferences();
 
-  const filteredRecipes = activeCategory === "All"
-    ? MOCKTAIL_RECIPES
-    : MOCKTAIL_RECIPES.filter((r) => r.category === activeCategory);
+  const filteredRecipes =
+    activeCategory === 'All'
+      ? MOCKTAIL_RECIPES
+      : MOCKTAIL_RECIPES.filter((r) => r.category === activeCategory);
 
   return (
     <Container className="py-4 py-md-5 px-0 px-md-2">
-      <section className={`metro-shell mb-4 ${lightCanvas ? 'is-light-canvas' : ''}`} aria-label="Mocktail Recipes Filter Bar">
+      <section
+        className={`metro-shell mb-4 ${lightCanvas ? 'is-light-canvas' : ''}`}
+        aria-label="Mocktail Recipes Filter Bar"
+      >
         <div className="metro-header">
           <div>
             <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
-              <span className="metro-readiness-pill tier-green">100% Gluten-Free &amp; Zero-Proof</span>
+              <span className="metro-readiness-pill tier-green">
+                100% Gluten-Free &amp; Zero-Proof
+              </span>
             </div>
             <h1 className="metro-title">
               Mocktail <strong>Recipes</strong>
             </h1>
             <p className="metro-subtitle">
-              Craft non-alcoholic blends built from naturally gluten-free juices, fresh herbs, and sparkling mixers.
+              Craft non-alcoholic blends built from naturally gluten-free juices, fresh herbs, and
+              sparkling mixers.
             </p>
           </div>
           <div className="metro-toolbar">
@@ -131,7 +148,11 @@ const MocktailRecipes = () => {
             </button>
           </div>
         </div>
-        <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter mocktail recipes by flavor category">
+        <div
+          className="d-flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter mocktail recipes by flavor category"
+        >
           {CATEGORIES.map((category) => (
             <button
               key={category}
@@ -151,10 +172,15 @@ const MocktailRecipes = () => {
           const accent = CATEGORY_ACCENT[recipe.category] || '#005a9e';
           return (
             <Col key={recipe.title} md={6} lg={4}>
-              <Card className="h-100 shadow-sm metro-flat-card" style={{ borderTop: `5px solid ${accent}` }}>
+              <Card
+                className="h-100 shadow-sm metro-flat-card"
+                style={{ borderTop: `5px solid ${accent}` }}
+              >
                 <Card.Body className="d-flex flex-column">
                   <div className="d-flex justify-content-between align-items-center mb-2">
-                    <Badge bg="" style={{ backgroundColor: accent, color: '#ffffff' }}>{recipe.category}</Badge>
+                    <Badge bg="" style={{ backgroundColor: accent, color: '#ffffff' }}>
+                      {recipe.category}
+                    </Badge>
                     <small className="text-muted">⏱ {recipe.prepTime}</small>
                   </div>
                   <Card.Title className="fw-bold">{recipe.title}</Card.Title>

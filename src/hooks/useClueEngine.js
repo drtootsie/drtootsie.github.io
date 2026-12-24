@@ -11,31 +11,31 @@ export const solveClueKnowledge = (config, myCards = [], turns = []) => {
   const initialMatrix = {};
   const playerIndices = Array.from({ length: numPlayers + 1 }, (_, i) => i);
 
-  playerIndices.forEach(pIdx => {
+  playerIndices.forEach((pIdx) => {
     initialMatrix[pIdx] = {};
-    allCards.forEach(card => {
+    allCards.forEach((card) => {
       initialMatrix[pIdx][card] = 0; // Unknown
     });
   });
 
   // 1. Fill in my own cards
-  myCards.forEach(card => {
+  myCards.forEach((card) => {
     initialMatrix[config.userIndex][card] = 1; // I have it
     // No one else has it
-    playerIndices.forEach(pIdx => {
+    playerIndices.forEach((pIdx) => {
       if (pIdx !== config.userIndex) initialMatrix[pIdx][card] = -1;
     });
   });
 
   // 2. Process turns for "Doesn't Have" (passes)
-  turns.forEach(turn => {
+  turns.forEach((turn) => {
     const { suggesterIndex, cards, disproverIndex } = turn;
     const suggestedList = [cards.suspect, cards.weapon, cards.room];
 
     // Everyone between suggester and disprover (exclusive) doesn't have any of the cards
     let currentIdx = (suggesterIndex + 1) % numPlayers;
     while (currentIdx !== (disproverIndex === -1 ? suggesterIndex : disproverIndex)) {
-      suggestedList.forEach(card => {
+      suggestedList.forEach((card) => {
         initialMatrix[currentIdx][card] = -1;
       });
       currentIdx = (currentIdx + 1) % numPlayers;
@@ -48,7 +48,7 @@ export const solveClueKnowledge = (config, myCards = [], turns = []) => {
     changed = false;
 
     // Rule: If we know a card is in the envelope, no one has it.
-    allCards.forEach(card => {
+    allCards.forEach((card) => {
       if (initialMatrix[ENVELOPE_INDEX][card] === 1) {
         for (let i = 0; i < numPlayers; i++) {
           if (initialMatrix[i][card] !== -1) {
@@ -60,7 +60,7 @@ export const solveClueKnowledge = (config, myCards = [], turns = []) => {
     });
 
     // Rule: If every player doesn't have a card, it's in the envelope.
-    allCards.forEach(card => {
+    allCards.forEach((card) => {
       if (initialMatrix[ENVELOPE_INDEX][card] === 0) {
         let canHave = false;
         for (let i = 0; i < numPlayers; i++) {
@@ -77,17 +77,17 @@ export const solveClueKnowledge = (config, myCards = [], turns = []) => {
     });
 
     // Rule: If a player disproved {A,B,C} and we know they don't have 2 of them, they MUST have the 3rd.
-    turns.forEach(turn => {
+    turns.forEach((turn) => {
       if (turn.disproverIndex !== -1) {
         const { disproverIndex, cards } = turn;
         const suggestedList = [cards.suspect, cards.weapon, cards.room];
 
         if (initialMatrix[disproverIndex][turn.shownCard] === 1) return; // Already know
 
-        const unknownOrHas = suggestedList.filter(c => initialMatrix[disproverIndex][c] !== -1);
+        const unknownOrHas = suggestedList.filter((c) => initialMatrix[disproverIndex][c] !== -1);
         if (unknownOrHas.length === 1 && initialMatrix[disproverIndex][unknownOrHas[0]] === 0) {
           initialMatrix[disproverIndex][unknownOrHas[0]] = 1;
-          playerIndices.forEach(pIdx => {
+          playerIndices.forEach((pIdx) => {
             if (pIdx !== disproverIndex) initialMatrix[pIdx][unknownOrHas[0]] = -1;
           });
           changed = true;
@@ -96,7 +96,7 @@ export const solveClueKnowledge = (config, myCards = [], turns = []) => {
     });
 
     // Rule: If a card is definitely held by one player, no one else has it.
-    allCards.forEach(card => {
+    allCards.forEach((card) => {
       let owner = -1;
       for (let i = 0; i <= numPlayers; i++) {
         if (initialMatrix[i][card] === 1) {
@@ -146,7 +146,7 @@ export const useClueEngine = () => {
   }, [turns]);
 
   // knowledge matrix: [playerIndex][cardName] = status (1: Has, -1: Doesn't Have, 0: Unknown)
-  const [matrix, setMatrix] = useState({});
+  const [_matrix, setMatrix] = useState({});
 
   const allCards = useMemo(() => {
     if (!config) return [];
@@ -166,7 +166,7 @@ export const useClueEngine = () => {
   };
 
   const addTurn = (turn) => {
-    setTurns(prev => [...prev, turn]);
+    setTurns((prev) => [...prev, turn]);
   };
 
   const updateMyCards = (cards) => {
@@ -174,7 +174,10 @@ export const useClueEngine = () => {
   };
 
   // The Solver
-  const knowledge = useMemo(() => solveClueKnowledge(config, myCards, turns), [config, myCards, turns]);
+  const knowledge = useMemo(
+    () => solveClueKnowledge(config, myCards, turns),
+    [config, myCards, turns]
+  );
 
   return {
     config,
@@ -184,6 +187,6 @@ export const useClueEngine = () => {
     allCards,
     resetGame,
     addTurn,
-    updateMyCards
+    updateMyCards,
   };
 };

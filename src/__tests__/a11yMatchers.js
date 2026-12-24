@@ -22,7 +22,10 @@ function formatViolations(violations) {
     .map((v) => {
       const targets = v.nodes
         .slice(0, 3)
-        .map((n) => `    - ${n.target.join(' ')}: ${n.failureSummary?.replace(/\s+/g, ' ').trim() || ''}`)
+        .map(
+          (n) =>
+            `    - ${n.target.join(' ')}: ${n.failureSummary?.replace(/\s+/g, ' ').trim() || ''}`
+        )
         .join('\n');
       return `[${v.impact?.toUpperCase() || 'UNKNOWN'}] ${v.id}: ${v.help} (${v.helpUrl})\n${targets}`;
     })

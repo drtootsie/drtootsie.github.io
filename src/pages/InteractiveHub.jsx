@@ -42,7 +42,13 @@ const InteractiveHub = () => {
 
         {/* Quick-Launch Family App Tiles */}
         <div className="metro-grid">
-          <LiveTile as="link" to="/projects/kids-corner" size="small" color="orange" ariaLabel="Open Kids Corner Games">
+          <LiveTile
+            as="link"
+            to="/projects/kids-corner"
+            size="small"
+            color="orange"
+            ariaLabel="Open Kids Corner Games"
+          >
             <div className="tile-top-row">
               <span className="tile-kicker">5 Games</span>
               <span aria-hidden="true">🎈</span>
@@ -56,7 +62,13 @@ const InteractiveHub = () => {
             </div>
           </LiveTile>
 
-          <LiveTile as="link" to="/projects/story-time" size="small" color="purple" ariaLabel="Open AI Story Studio">
+          <LiveTile
+            as="link"
+            to="/projects/story-time"
+            size="small"
+            color="purple"
+            ariaLabel="Open AI Story Studio"
+          >
             <div className="tile-top-row">
               <span className="tile-kicker">Bedtime</span>
               <span aria-hidden="true">✨</span>
@@ -70,7 +82,13 @@ const InteractiveHub = () => {
             </div>
           </LiveTile>
 
-          <LiveTile as="link" to="/projects/mocktail-recipes" size="small" color="teal" ariaLabel="Open 100% Gluten-Free Mocktail Recipes">
+          <LiveTile
+            as="link"
+            to="/projects/mocktail-recipes"
+            size="small"
+            color="teal"
+            ariaLabel="Open 100% Gluten-Free Mocktail Recipes"
+          >
             <div className="tile-top-row">
               <span className="tile-kicker">100% GF</span>
               <span aria-hidden="true">🍹</span>
@@ -84,7 +102,13 @@ const InteractiveHub = () => {
             </div>
           </LiveTile>
 
-          <LiveTile as="link" to="/projects/murdoku" size="small" color="crimson" ariaLabel="Open Murdoku Puzzle">
+          <LiveTile
+            as="link"
+            to="/projects/murdoku"
+            size="small"
+            color="crimson"
+            ariaLabel="Open Murdoku Puzzle"
+          >
             <div className="tile-top-row">
               <span className="tile-kicker">Mystery</span>
               <span aria-hidden="true">🧩</span>
@@ -122,7 +146,8 @@ const InteractiveHub = () => {
             <div className="tile-kicker">Family Milestone</div>
             <h2 className="fw-bold mt-1 mb-2 text-white">Winning the June Reset! 💰</h2>
             <p className="mb-0" style={{ color: 'rgba(255,255,255,0.94)' }}>
-              Keep pushing! Every treat given to the dog and every mocktail mixed is one step closer to June.
+              Keep pushing! Every treat given to the dog and every mocktail mixed is one step closer
+              to June.
             </p>
           </div>
         </Col>
