@@ -1,11 +1,11 @@
 {
-  "generated_date": "2026-12-18",
+  "generated_date": "2026-12-24",
   "summary": {
-    "total_games": 7,
-    "total_features_shipped": 0,
-    "total_features_queued": 78,
-    "total_open_issues": 104,
-    "total_closed_issues": 4
+    "total_games": 8,
+    "total_features_shipped": 83,
+    "total_features_queued": 29,
+    "total_open_issues": 113,
+    "total_closed_issues": 13
   },
   "apps": [
     {
@@ -19,22 +19,439 @@
       "repo_url": "https://github.com/drtootsie/lane-nexus",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
+        "shipped": [
+          {
+            "title": "3-Lane Map (Top / Mid / Bot)",
+            "detail": "with River, Jungle walls, and 6 Stealth Brushes",
+            "category": "Core Features"
+          },
+          {
+            "title": "Outer / Inner Towers, Inhibitors, and Nexus",
+            "detail": "with LoL-style tower aggro",
+            "category": "Core Features"
+          },
+          {
+            "title": "6 Champions",
+            "detail": "(Vanguard, Arcanist, Ranger, Shadow, Titan, Frost)",
+            "category": "Core Features"
+          },
+          {
+            "title": "3v3 Solo vs AI",
+            "detail": "(allied AI covers the other 2 lanes)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Timed Jungle Buffs",
+            "detail": "(Sentinel Blue, Bramble Red, Drake Team, Herald Siege)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Brush Stealth",
+            "detail": "(hides from enemy AI until proximity/tower reveal)",
+            "category": "Core Features"
+          },
+          {
+            "title": "Leveling (1\u201318)",
+            "detail": "+ Last-Hit Gold + Quick-Buy AD/AP/HP Upgrades",
+            "category": "Core Features"
+          },
+          {
+            "title": "Inhibitor Super Minions",
+            "detail": "Destroying an enemy Inhibitor spawns oversized, high-HP/damage Super Minions in that lane.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Summoner Spells (Flash + Heal/Smite)",
+            "detail": "Dedicated blink-flash (RB / Shift) & context-sensitive Heal/Smite (LT / C).",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Fog of War",
+            "detail": "Dim unexplored/unseen areas outside allied vision (champions, minions, towers, wards).",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Stealth Wards (4 / Select)",
+            "detail": "Place temporary vision wards in brushes or river pits.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "Baron Nashor (Late-Game Boss)",
+            "detail": "Spawns at 10:00 in Herald pit; empowers nearby allied minions.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "AI Jungler Role",
+            "detail": "Dedicated roaming jungler that clears camps and ganks overextended lanes.",
+            "category": "League of Legends Mechanics"
+          },
+          {
+            "title": "River Power Runes",
+            "detail": "Periodic runes (Double Damage, Haste, Regen) spawning in top/bot river every 45s.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Creep Denying",
+            "detail": "Attack your own low-HP (<50%) minions to deny enemy gold & halve XP.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Town Portal Scroll (TP)",
+            "detail": "Channel to teleport directly to any allied Tower.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Active Items / 6-Slot Shop",
+            "detail": "Blink Dagger, BKB (spell-immunity shield), Lifesteal, Crit, and Boots.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Buyback",
+            "detail": "Spend gold while dead to respawn immediately (with cooldown).",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Achievements & Meta-Progression",
+            "detail": "Persistent unlockable achievements (First Blood, Tower Breaker, Jungle King, Rune Hunter, Nexus Slayer), Summoner Level XP, and cross-match career metrics (W-L, K/D, CS, Towers, Epics) saved via SDL_GetPrefPath with in-game toast popups.",
+            "category": "Dota 2 Mechanics"
+          },
+          {
+            "title": "Summoner Level Perks & Champion Mastery",
+            "detail": "Milestone starter perks at Summoner Levels 3/5/10 + per-champion win/kill mastery saved in career.txt.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Match Scoreboard (Start / Tab)",
+            "detail": "Live 4v4 K/D/A, CS, and Gold modal overlay.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Hades-Style Level-Up Boons (Lvl 6 / 11 / 16)",
+            "detail": "1-of-3 gamepad augment draft (Chain Lightning AA, Vampiric Abilities, Cooldown Dash).",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Nemesis Rival System (Shadow of War)",
+            "detail": "An enemy AI who kills you becomes a crowned Nemesis with a bonus gold bounty until avenged.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          },
+          {
+            "title": "Multi-Kill & MVP Callouts (Overwatch / Smash)",
+            "detail": "DOUBLE KILL!, TRIPLE KILL!, RAMPAGE! announcer banners + end-of-match MVP stat line.",
+            "category": "Progression, Polish & Player-DNA Mechanics"
+          }
+        ],
         "queued": [],
-        "total": 0,
-        "shipped_count": 0,
+        "total": 24,
+        "shipped_count": 24,
         "queued_count": 0,
-        "completion_pct": 0
+        "completion_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
-      "changelog": [],
+      "issues": [
+        {
+          "number": 1,
+          "title": "U1: Summoner Spells (Flash + Smite/Heal) & Stealth Wards",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 2,
+          "title": "U2: Fog of War & Dota-style Creep Denying",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "U3: Baron Nashor Boss & 6-Slot Active Item Shop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "U4: Persistent Achievements & Toast Popups",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "5v5 Mode (Top, Jungle, Mid, Bot Carry & Support)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Game Feel, Audio/SFX & Balance Tuning",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "[Bolt] 5v5 Step 1: Spawn 5v5 Teams & Bot Support Role",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "[Bolt] 5v5 Step 2: Dedicated AI Jungler Pathing",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "[Bolt] 5v5 Step 3: 5v5 Scoreboard & Minimap Scaling",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 11,
+          "title": "[Bolt] Tuning: Title Screen, Pause Menu & Rematch Flow",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 12,
+          "title": "[Bolt] Tuning: Combat Hit-Flash, Screen Shake & Controller Deadzone",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 13,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 14,
+          "title": "Summoner Level Perks & Champion Mastery",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 15,
+          "title": "Match Scoreboard (Start / Tab)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 16,
+          "title": "Hades-Style Level-Up Boons (Lvl 6 / 11 / 16)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-13",
+          "closed_date": null
+        },
+        {
+          "number": 17,
+          "title": "Nemesis Rival System (Shadow of War)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 18,
+          "title": "Multi-Kill & MVP Callouts (Overwatch / Smash)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        }
+      ],
+      "open_issues_count": 16,
+      "closed_issues_count": 2,
+      "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add 5v5 scoreboard and minimap scaling (#10) (#29)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add combat hit-flash, screen shake, and controller deadzone (#12) (#28)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add title screen, pause menu, and rematch flow (#11) (#27)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#13) (#26)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add multi-kill announcer banners and end-of-match MVP stat line (#24)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Hades-style Level-Up Boons and Nemesis Rival system (#23)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Summoner Level perks, champion mastery, and Match Scoreboard (#22)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add 6-slot active items shop and buyback (#21)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Creep Denying and Town Portal Scroll (TP) (#20)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Fixed",
+          "summary": "Define NOMINMAX before windows.h (#19)"
+        },
+        {
+          "date": "2026-12-16",
+          "change_type": "Added",
+          "summary": "Add CTest smoke target for AI-DLC Mode B verification"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Updated",
+          "summary": "Add player-DNA inspired features to ROADMAP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add Summoner Levels and cross-match career metrics"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add Baron Nashor, AI Jungler role, and persistent Achievements"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add Fog of War and gamepad-first Stealth Wards"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Added",
+          "summary": "Add gamepad-first Flash and Heal/Smite summoner spells"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Fixed",
+          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
+        },
+        {
+          "date": "2026-12-13",
+          "change_type": "Platform & CI",
+          "summary": "Fix Windows SDL2 include guard and vcpkg SHA1 for Xbox UWP"
+        }
+      ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-24",
+        "targets": [
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -48,8 +465,7 @@
       "repo_url": "https://github.com/drtootsie/blitz-roguelite",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
-        "queued": [
+        "shipped": [
           {
             "title": "Captain & Archetype Draft",
             "detail": "Pick Speedster, Enforcer, Sharpshooter, or Playmaker with unique active signatures.",
@@ -99,7 +515,9 @@
             "title": "Turbo Meter & Wall-Juke / Spin Moves",
             "detail": "Street-style wall-runs, hurdles, stiff-arms, and diving catches.",
             "category": "Football Mode (NFL Blitz / NFL Street)"
-          },
+          }
+        ],
+        "queued": [
           {
             "title": "Arcade Playbook & Audibles",
             "detail": "4-button quick playbook (Da Bomb, Hail Mary, QB Sweep, Blitz Package).",
@@ -122,9 +540,9 @@
           }
         ],
         "total": 14,
-        "shipped_count": 0,
-        "queued_count": 14,
-        "completion_pct": 0
+        "shipped_count": 10,
+        "queued_count": 4,
+        "completion_pct": 71
       },
       "issues": [
         {
@@ -320,33 +738,93 @@
           "closed_date": null
         },
         {
-          "number": 26,
-          "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 27,
-          "title": "Halftime Chaos Modifiers (Mario Party)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 1,
           "title": "Tournament Bracket, Relic Draft & 3-Sport Arcade Modes",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 26,
+          "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 27,
+          "title": "Halftime Chaos Modifiers (Mario Party)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 26,
-      "closed_issues_count": 1,
+      "open_issues_count": 24,
+      "closed_issues_count": 3,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#21) (#38)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#20) (#37)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#25) (#36)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "5v5 no-penalty Blitz rules, Turbo meter, wall-juke/spin/hurdle/stiff-arm/diving catch (#34)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Locker Room Meta-Shop and persistent achievements (#33)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add halftime chaos modifiers and curse risk-reward pacts (#32)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add between-match 1-of-3 relic draft and duo synergy relics (#31)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement 4-round tournament bracket and rival scouting (Step 2) (#30)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Step 1 Captain & Archetype Draft and core arcade gridiron loop (#29)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Fixed",
+          "summary": "Define NOMINMAX before windows.h (#28)"
+        },
         {
           "date": "2026-12-16",
           "change_type": "Added",
@@ -411,17 +889,11 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-18",
+        "date": "2026-12-24",
         "targets": [
           {
             "id": "build-linux",
             "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           },
@@ -434,6 +906,12 @@
           {
             "id": "build-windows",
             "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
             "conclusion": "success"
           }
@@ -451,8 +929,7 @@
       "repo_url": "https://github.com/drtootsie/jam-roguelite",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
-        "queued": [
+        "shipped": [
           {
             "title": "Hardwood Court & Hoop Geometry",
             "detail": "Half-court / full-court bounds, 3-point arc, rim/backboard physics.",
@@ -499,20 +976,13 @@
             "category": "Roguelite Run & Meta-Progression"
           }
         ],
+        "queued": [],
         "total": 9,
-        "shipped_count": 0,
-        "queued_count": 9,
-        "completion_pct": 0
+        "shipped_count": 9,
+        "queued_count": 0,
+        "completion_pct": 100
       },
       "issues": [
-        {
-          "number": 1,
-          "title": "[Bolt] Step 1: Hardwood Court, 3PT Arc & Hoop Physics",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
         {
           "number": 2,
           "title": "[Bolt] Step 2: 2v2 Dribble, Pass, Shot Timing & Dunk",
@@ -544,11 +1014,79 @@
           "stage": "idea",
           "created_date": "2026-12-13",
           "closed_date": null
+        },
+        {
+          "number": 1,
+          "title": "[Bolt] Step 1: Hardwood Court, 3PT Arc & Hoop Physics",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-19"
         }
       ],
-      "open_issues_count": 5,
-      "closed_issues_count": 0,
+      "open_issues_count": 4,
+      "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Xbox Store availability & certification tracker (#5) (#15)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#4) (#14)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add He's On Fire 3-streak and backboard shatter (#3) (#13)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Define NOMINMAX globally on Windows (fixes MSVC C2589 with std::min/max)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add between-match relic draft and locker room meta-shop (#11)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Captain & Archetype Draft and 4-Round Tournament Bracket (#10)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Wave 3 On Fire 3-streak, 24s shot clock, and goaltending chaos (#9)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Step 3 dunks, alley-oops, shot timing & glass shatter (#8)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Step 2 dribble, pass, turbo, shove & block mechanics (#7)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Hardwood court, 3PT arc, and 2.5D hoop physics (#1) (#6)"
+        },
         {
           "date": "2026-12-16",
           "change_type": "Added",
@@ -563,14 +1101,8 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-18",
+        "date": "2026-12-24",
         "targets": [
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -588,6 +1120,12 @@
             "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
@@ -603,8 +1141,7 @@
       "repo_url": "https://github.com/drtootsie/strikers-roguelite",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
-        "queued": [
+        "shipped": [
           {
             "title": "Electrified Cage Pitch & Goals",
             "detail": "Ricochet walls, penalty-free wall slams (electric shock stun), and AI Goalie dive/clear logic.",
@@ -646,20 +1183,13 @@
             "category": "Roguelite Run & Meta-Progression"
           }
         ],
+        "queued": [],
         "total": 8,
-        "shipped_count": 0,
-        "queued_count": 8,
-        "completion_pct": 0
+        "shipped_count": 8,
+        "queued_count": 0,
+        "completion_pct": 100
       },
       "issues": [
-        {
-          "number": 1,
-          "title": "[Bolt] Step 1: 3v3 Electrified Cage Pitch & Ricochet Walls",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
         {
           "number": 2,
           "title": "[Bolt] Step 2: Pass, Charged Mega-Strike & AI Goalie",
@@ -691,11 +1221,79 @@
           "stage": "idea",
           "created_date": "2026-12-13",
           "closed_date": null
+        },
+        {
+          "number": 1,
+          "title": "[Bolt] Step 1: 3v3 Electrified Cage Pitch & Ricochet Walls",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-19"
         }
       ],
-      "open_issues_count": 5,
-      "closed_issues_count": 0,
+      "open_issues_count": 4,
+      "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Xbox Store availability & certification tracker (#5) (#15)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add slide tackle & power-up crate tests and fix (#3) (#14)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#4) (#13)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Define NOMINMAX globally on Windows (fixes MSVC C2589 with std::min/max)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Locker Room meta-shop, unlockable captains/pitches, achievements, and toast popups (#11)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add 4-round knockout bracket and 1-of-3 relic draft (#10)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Wave 3 power-up crates and captain draft with Hyper Strikes (#9)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement charged mega-strikes, skill-shot timing, curve, and goalie knockback (#8)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement pass, lob, slide tackle, charged shot & turbo (#7)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "3v3 electrified cage pitch, wall-ricochet physics, and SDL2 integration (#1) (#6)"
+        },
         {
           "date": "2026-12-16",
           "change_type": "Added",
@@ -710,17 +1308,11 @@
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-18",
+        "date": "2026-12-24",
         "targets": [
           {
             "id": "build-linux",
             "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
@@ -733,6 +1325,12 @@
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           }
@@ -750,8 +1348,7 @@
       "repo_url": "https://github.com/drtootsie/mall-outbreak",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
-        "queued": [
+        "shipped": [
           {
             "title": "Spatial-Hash Zombie Horde (300\u2013600+)",
             "detail": "Contiguous entity array + grid partitioning for 60 FPS crowd simulation and knockback.",
@@ -806,7 +1403,9 @@
             "title": "Survivor Escorts & Safe House",
             "detail": "Carry injured survivors or hand them weapons; escort them to the Security Room for massive PP.",
             "category": "Survivors, Psychopaths & Story Scoops"
-          },
+          }
+        ],
+        "queued": [
           {
             "title": "Psychopath Wing Bosses",
             "detail": "Crazed Butcher (Food Court), Chainsaw Clown (Toy Plaza), Rogue Security Chief (Plaza), Sniper Family.",
@@ -834,9 +1433,9 @@
           }
         ],
         "total": 16,
-        "shipped_count": 0,
-        "queued_count": 16,
-        "completion_pct": 0
+        "shipped_count": 11,
+        "queued_count": 5,
+        "completion_pct": 69
       },
       "issues": [
         {
@@ -1016,25 +1615,90 @@
           "closed_date": null
         },
         {
-          "number": 24,
-          "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 1,
           "title": "72-Hour Mall Clock, Zombie Horde & Combo Crafting",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 24,
+          "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 23,
-      "closed_issues_count": 1,
+      "open_issues_count": 22,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#19) (#36)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add photography and PP sticker system (#15) (#35)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#18) (#34)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#23) (#33)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Timed scoops, Otis radio calls, survivor escorts & Security Room safe house (#31)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Food Court blenders, mixed juices, and rideable mall vehicles (#30)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add maintenance tunnels, bathroom shortcuts, and weapon evolutions (#29)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Wave 3 multi-wing mall map, weapon pickups, and combo crafting (#28)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement 72-hour mall clock, night rage, and case file system (#27)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add spatial-hash zombie horde simulation and melee knockback (#26)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Fixed",
+          "summary": "Define NOMINMAX before windows.h (#25)"
+        },
         {
           "date": "2026-12-16",
           "change_type": "Added",
@@ -1098,15 +1762,9 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-18",
+        "status": "failure",
+        "date": "2026-12-24",
         "targets": [
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux",
             "label": "Linux x64",
@@ -1118,6 +1776,12 @@
             "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "failure"
           },
           {
             "id": "build-xbox-uwp",
@@ -1139,8 +1803,7 @@
       "repo_url": "https://github.com/drtootsie/populous-redux",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
-        "queued": [
+        "shipped": [
           {
             "title": "Fast Tile Heightmap & Waterline",
             "detail": "Instant raise/lower sculpting (LT/RT), coastal erosion, and flatland plateau detection.",
@@ -1190,7 +1853,9 @@
             "title": "Blessings & Buffs",
             "detail": "Fertile Land, Shield Aura, Convert Wildmen, and Speed March.",
             "category": "Mana Economy & Disasters / Miracles"
-          },
+          }
+        ],
+        "queued": [
           {
             "title": "Armageddon End-Game",
             "detail": "Both gods' tribes abandon huts and charge to the center for a final winner-take-all battle.",
@@ -1218,9 +1883,9 @@
           }
         ],
         "total": 15,
-        "shipped_count": 0,
-        "queued_count": 15,
-        "completion_pct": 0
+        "shipped_count": 10,
+        "queued_count": 5,
+        "completion_pct": 67
       },
       "issues": [
         {
@@ -1384,33 +2049,93 @@
           "closed_date": null
         },
         {
-          "number": 22,
-          "title": "Dandori Squad Whistle & Charge (Pikmin 4)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 23,
-          "title": "Siege Bastion Upgrades (AoE: Castle Siege)",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 1,
           "title": "Terrain Sculpting, Tribal Huts & Disasters",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 22,
+          "title": "Dandori Squad Whistle & Charge (Pikmin 4)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 23,
+          "title": "Siege Bastion Upgrades (AoE: Castle Siege)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 22,
-      "closed_issues_count": 1,
+      "open_issues_count": 20,
+      "closed_issues_count": 3,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#17) (#34)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#16) (#33)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#21) (#32)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Fire & sky disasters and blessings/buffs (#30)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Mana population scaling and earth/nature disasters (#29)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add Siege Bastion castle upgrades and Paladin/Knight promotion (#28)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Wave 3 Papal Magnet, Tribe Modes, and Dandori Whistle & Charge (#27)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Step 2 auto-building huts & castles (#26)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement fast tile heightmap, waterline, erosion, and plateau detection (#25)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Fixed",
+          "summary": "Define NOMINMAX before windows.h (#24)"
+        },
         {
           "date": "2026-12-13",
           "change_type": "Updated",
@@ -1469,20 +2194,14 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-18",
+        "status": "failure",
+        "date": "2026-12-24",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "success"
+            "conclusion": "failure"
           },
           {
             "id": "build-linux-arm64",
@@ -1491,8 +2210,14 @@
             "conclusion": "success"
           },
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1510,8 +2235,7 @@
       "repo_url": "https://github.com/drtootsie/black-and-white-redux",
       "input_mode": "100% Gamepad-First (SDL_GameController)",
       "roadmap": {
-        "shipped": [],
-        "queued": [
+        "shipped": [
           {
             "title": "Controller-First God Hand",
             "detail": "Smooth Left Stick cursor, A to grab/throw villagers, trees, rocks, fish, and grain.",
@@ -1561,7 +2285,9 @@
             "title": "Good vs. Evil Alignment Morphing",
             "detail": "Benevolent actions turn your God Hand, Temple, and Creature radiant gold/cyan; wrathful acts turn them crimson/obsidian.",
             "category": "Moral Alignment & Miracles"
-          },
+          }
+        ],
+        "queued": [
           {
             "title": "Benevolent Miracles",
             "detail": "Rain Cloud, Food Bounty, Forest Growth, Heal Wave, Shield Dome.",
@@ -1594,9 +2320,9 @@
           }
         ],
         "total": 16,
-        "shipped_count": 0,
-        "queued_count": 16,
-        "completion_pct": 0
+        "shipped_count": 10,
+        "queued_count": 6,
+        "completion_pct": 62
       },
       "issues": [
         {
@@ -1796,6 +2522,71 @@
       "closed_issues_count": 1,
       "changelog": [
         {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Xbox Store availability & certification tracker (#18) (#36)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add audio/SFX, menus, and game-feel polish (#17) (#35)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add JSON save store and toast banner (#22) (#34)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add Hades-style creature trait boons (#24) (#33)"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Wave 6 rival creature duels and good/evil alignment morphing (#31)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement Wave 5 chores, leashes, and creature miracles (#30)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Implement creature selection and pet/slap learning loop (#29)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Complete Wave 3 village needs, totem worship, and influence ring (#28)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Complete Step 2 gesture & radial wheel miracle casting (#27)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Extract god_hand.hpp with pseudo-3D throw physics and unit tests (#26)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Fixed",
+          "summary": "Define NOMINMAX before windows.h (#25)"
+        },
+        {
           "date": "2026-12-15",
           "change_type": "Added",
           "summary": "Black-and-white-redux continuous enhancement"
@@ -1854,33 +2645,19 @@
           "date": "2026-12-13",
           "change_type": "Platform & CI",
           "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Updated",
-          "summary": "Expand ROADMAP.md with full feature backlog"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Initial Black & White Redux C++20 + SDL2 + Xbox UWP scaffold"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-18",
+        "date": "2026-12-24",
         "targets": [
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -1898,12 +2675,204 @@
             "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "chamberborn",
+      "name": "Chamberborn",
+      "genre": "Twin-Stick Bullet-Hell Roguelite",
+      "inspiration": "Enter the Gungeon \u00d7 Hades",
+      "tagline": "Gamepad-first twin-stick bullet-hell roguelite with active reloads, patron boons, and keepsakes.",
+      "accent": "#B91C1C",
+      "repo": "drtootsie/chamberborn",
+      "repo_url": "https://github.com/drtootsie/chamberborn",
+      "input_mode": "100% Gamepad-First (SDL_GameController)",
+      "roadmap": {
+        "shipped": [
+          {
+            "title": "DESIGN.md \u2014 Full GDD, Patron Boon tables, Aspect Weapons, Controls",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          }
+        ],
+        "queued": [
+          {
+            "title": "U1 \u2014 Core Simulation & Combat Loop (chamberborn_core.hpp)",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
           },
+          {
+            "title": "U2 \u2014 Room Graph, Biome 1 Enemies & Boss",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          },
+          {
+            "title": "U3 \u2014 SDL2 Renderer, Gamepad HUD & Hub",
+            "detail": "",
+            "category": "Bolt 1: Vertical Slice (Core Twin-Stick + Boons + Biome 1)"
+          },
+          {
+            "title": "Add Miasma & Kronik Patrons + 6 Duo Synergies",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Add Ricochet Saw, Anvil Cannon, Mirror-Lock sidearms",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Procedural SDL2 audio synthesizer (gunshots, active reload chime, blank boom)",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Flippable cover tables & destructible brass urns",
+            "detail": "",
+            "category": "Bolt 2: Duo Synergies, Sidearms & Audio Polish"
+          },
+          {
+            "title": "Persistent JSON save for Casing Foundry unlocks & Pact of Caliber heat levels",
+            "detail": "",
+            "category": "Bolt 3: Biome 2 (The Gunpowder Foundry) & Meta-Progression"
+          },
+          {
+            "title": "Biome 2 enemies, traps, and Boss #2",
+            "detail": "",
+            "category": "Bolt 3: Biome 2 (The Gunpowder Foundry) & Meta-Progression"
+          }
+        ],
+        "total": 10,
+        "shipped_count": 1,
+        "queued_count": 9,
+        "completion_pct": 10
+      },
+      "issues": [],
+      "open_issues_count": 0,
+      "closed_issues_count": 0,
+      "changelog": [
+        {
+          "date": "2026-12-23",
+          "change_type": "Platform & CI",
+          "summary": "Set 3-day artifact retention to prevent Actions storage exhaustion"
+        },
+        {
+          "date": "2026-12-23",
+          "change_type": "Added",
+          "summary": "Equippable keepsakes, elite gold aura, and post-run telemetry (#6)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Platform & CI",
+          "summary": "Optimize GitHub Actions concurrency, path filters, and Dependabot"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Updated",
+          "summary": "Bolt 6 inception - Keepsakes, Elite Variants, Post-Run Summary"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Weapon Aspects, Boss HP & Patron HUD, Pause Menu, Endless Chaos Spire (#4)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Updated",
+          "summary": "Bolt 5 inception - Weapon Aspects, HUD/Pause, Endless Chaos Spire"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Bolt 4: Casing Foundry Hub, Boon Shrine Shop, Biome 3 Clockwork Vault & Boss 3 (#3)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Inception for Bolt 4 (Casing Foundry Hub, Boon Shop, Biome 3 Clockwork Vault)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Bolt 3: 6-Weapon Arsenal, 6 Duo Synergies, Brass Urns, Biome 2 Foundry & Meta-Save (#2)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Inception for Bolt 3 (Arsenal, 6 Duos, Urns, Biome 2 Foundry, Meta-Save)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Bolt 2: Combat juice, flippable cover tables, procedural audio, Miasma/Kronik & Duo Synergies (#1)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Add AI-DLC Bolt 2 Inception spec (intent.md & units.md)"
+        },
+        {
+          "date": "2026-12-19",
+          "change_type": "Added",
+          "summary": "Initial Chamberborn Bolt 1 vertical slice (C++20/SDL2, GDD, CI)"
+        }
+      ],
+      "ai_dlc_units": [
+        {
+          "slug": "chamberborn-bolt-2-duo-synergies-miasma-",
+          "title": "Chamberborn Bolt 2 Duo Synergies Miasma ",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-3-full-sidearm-arsenal-",
+          "title": "Chamberborn Bolt 3 Full Sidearm Arsenal ",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-4-casing-foundry-hub-ui",
+          "title": "Chamberborn Bolt 4 Casing Foundry Hub Ui",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-5-weapon-aspects-2-unlo",
+          "title": "Chamberborn Bolt 5 Weapon Aspects 2 Unlo",
+          "phase": "Inception"
+        },
+        {
+          "slug": "chamberborn-bolt-6-5-equippable-keepsake",
+          "title": "Chamberborn Bolt 6 5 Equippable Keepsake",
+          "phase": "Inception"
+        }
+      ],
+      "builds": {
+        "status": "success",
+        "date": "2026-12-23",
+        "targets": [
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }

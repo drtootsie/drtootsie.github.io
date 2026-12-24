@@ -1,0 +1,1 @@
+import{Q as e,U as t,V as n,Y as r,z as i}from"./index-CPC-yx4u.js";var a=e(t()),o=e(r()),s=n(),c=o.forwardRef(({bsPrefix:e,variant:t,animation:n=`border`,size:r,as:o=`div`,className:c,...l},u)=>{e=i(e,`spinner`);let d=`${e}-${n}`;return(0,s.jsx)(o,{ref:u,...l,className:(0,a.default)(c,d,r&&`${d}-${r}`,t&&`text-${t}`)})});c.displayName=`Spinner`;export{c as t};
