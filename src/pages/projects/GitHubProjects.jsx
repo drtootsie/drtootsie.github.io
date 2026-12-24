@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { fetchPublicRepos, GITHUB_USERNAME } from '../../services/githubRepos';
 
 const PLATFORM_PROJECTS = [
   {
@@ -127,7 +128,87 @@ const INTERACTIVE_LABS = [
   },
 ];
 
+function formatRepoDate(isoString) {
+  if (!isoString) return '';
+  const timestamp = Date.parse(isoString);
+  if (Number.isNaN(timestamp)) return '';
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
 const GitHubProjects = () => {
+  const [repos, setRepos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [refreshNonce, setRefreshNonce] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+
+    async function loadRepos() {
+      setLoading(true);
+      setError('');
+      try {
+        const result = await fetchPublicRepos({
+          username: GITHUB_USERNAME,
+          forceRefresh: refreshNonce > 0,
+          signal: controller.signal,
+        });
+        if (active) {
+          setRepos(result.repos);
+        }
+      } catch (err) {
+        if (active && err?.name !== 'AbortError') {
+          setError(err?.message || 'Unable to load public repositories from GitHub.');
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadRepos();
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [refreshNonce]);
+
+  const availableLanguages = useMemo(() => {
+    const counts = new Map();
+    for (const repo of repos) {
+      const lang = repo.language || 'Other';
+      counts.set(lang, (counts.get(lang) || 0) + 1);
+    }
+    const sorted = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([lang]) => lang);
+    return ['All', ...sorted];
+  }, [repos]);
+
+  const filteredRepos = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return repos.filter((repo) => {
+      const matchesLang =
+        selectedLanguage === 'All' || (repo.language || 'Other') === selectedLanguage;
+      if (!matchesLang) return false;
+      if (!q) return true;
+      const haystack = [
+        repo.name,
+        repo.description,
+        repo.language,
+        ...(repo.topics || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [repos, selectedLanguage, searchQuery]);
+
   return (
     <div className="projects-page">
       <section className="exec-page-hero">
@@ -244,6 +325,153 @@ const GitHubProjects = () => {
               </Col>
             ))}
           </Row>
+        </div>
+      </section>
+
+      {/* Automated Public GitHub Repositories Feed */}
+      <section className="exec-section" aria-labelledby="public-github-repos-heading">
+        <div className="exec-container">
+          <div className="exec-section-header is-left">
+            <span className="exec-eyebrow">Live GitHub REST API (@{GITHUB_USERNAME})</span>
+            <div className="d-flex flex-wrap justify-content-between align-items-end gap-3">
+              <h2 id="public-github-repos-heading" className="exec-section-title mb-0">
+                Public GitHub Repositories
+              </h2>
+              <div className="d-flex align-items-center gap-2">
+                {!loading && !error && (
+                  <span className="exec-pill" data-snapshot-mask="true">
+                    {filteredRepos.length} of {repos.length} public repos
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-dark"
+                  onClick={() => setRefreshNonce((n) => n + 1)}
+                  disabled={loading}
+                >
+                  {loading ? 'Syncing…' : 'Refresh GitHub Feed'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {!loading && !error && repos.length > 0 && (
+            <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+              <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter repositories by language">
+                {availableLanguages.map((lang) => {
+                  const isActive = selectedLanguage === lang;
+                  return (
+                    <button
+                      key={lang}
+                      type="button"
+                      className={`btn btn-sm ${isActive ? 'btn-dark' : 'btn-outline-dark'}`}
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedLanguage(lang)}
+                    >
+                      {lang}
+                    </button>
+                  );
+                })}
+              </div>
+              <div style={{ minWidth: '240px' }}>
+                <input
+                  type="search"
+                  className="form-control form-control-sm"
+                  placeholder="Filter repositories..."
+                  aria-label="Filter public GitHub repositories"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+            </div>
+          )}
+
+          {loading && (
+            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+              Loading public repositories from GitHub…
+            </div>
+          )}
+
+          {!loading && error && (
+            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+              <p className="mb-2 fw-semibold">
+                Live GitHub repository feed is temporarily unavailable ({error})
+              </p>
+              <a
+                href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
+                className="exec-card-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse @{GITHUB_USERNAME} repositories on GitHub ↗
+              </a>
+            </div>
+          )}
+
+          {!loading && !error && filteredRepos.length === 0 && (
+            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+              No public repositories match the current filter.
+            </div>
+          )}
+
+          {!loading && !error && filteredRepos.length > 0 && (
+            <Row className="g-4" data-snapshot-mask="true">
+              {filteredRepos.map((repo) => {
+                const updatedDate = formatRepoDate(repo.pushedAt || repo.updatedAt);
+                return (
+                  <Col xs={12} md={6} lg={4} key={repo.id || repo.name}>
+                    <article className="exec-card">
+                      <div>
+                        <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
+                          <span className="exec-card-kicker">{repo.language || 'Repository'}</span>
+                          <span className="exec-pill">
+                            {repo.stargazersCount > 0 ? `★ ${repo.stargazersCount}` : 'Public'}
+                          </span>
+                        </div>
+                        <h3 className="exec-card-title">{repo.name}</h3>
+                        <p className="exec-card-desc">
+                          {repo.description || 'Public repository on GitHub.'}
+                        </p>
+                      </div>
+
+                      <div>
+                        <div className="d-flex flex-wrap gap-1 mb-3">
+                          {repo.topics.slice(0, 4).map((topic) => (
+                            <span className="exec-skill-tag" key={topic}>
+                              {topic}
+                            </span>
+                          ))}
+                          {updatedDate && (
+                            <span className="exec-skill-tag">Updated {updatedDate}</span>
+                          )}
+                        </div>
+                        <div className="d-flex flex-wrap gap-3 align-items-center">
+                          <a
+                            href={repo.htmlUrl}
+                            className="exec-card-link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View on GitHub ↗
+                          </a>
+                          {repo.homepage && (
+                            <a
+                              href={repo.homepage}
+                              className="exec-card-link"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Visit Live Site ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  </Col>
+                );
+              })}
+            </Row>
+          )}
         </div>
       </section>
     </div>
