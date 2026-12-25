@@ -1,11 +1,11 @@
 {
-  "generated_date": "2026-12-24",
+  "generated_date": "2026-12-25",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 83,
     "total_features_queued": 29,
-    "total_open_issues": 113,
-    "total_closed_issues": 13
+    "total_open_issues": 99,
+    "total_closed_issues": 35
   },
   "apps": [
     {
@@ -189,14 +189,6 @@
           "closed_date": null
         },
         {
-          "number": 6,
-          "title": "Game Feel, Audio/SFX & Balance Tuning",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 7,
           "title": "Xbox Store Availability & Certification Tracker",
           "state": "OPEN",
@@ -215,38 +207,6 @@
         {
           "number": 9,
           "title": "[Bolt] 5v5 Step 2: Dedicated AI Jungler Pathing",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 10,
-          "title": "[Bolt] 5v5 Step 3: 5v5 Scoreboard & Minimap Scaling",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 11,
-          "title": "[Bolt] Tuning: Title Screen, Pause Menu & Rematch Flow",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 12,
-          "title": "[Bolt] Tuning: Combat Hit-Flash, Screen Shake & Controller Deadzone",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 13,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
           "state": "OPEN",
           "stage": "idea",
           "created_date": "2026-12-13",
@@ -277,6 +237,54 @@
           "closed_date": null
         },
         {
+          "number": 30,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-24",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Game Feel, Audio/SFX & Balance Tuning",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 10,
+          "title": "[Bolt] 5v5 Step 3: 5v5 Scoreboard & Minimap Scaling",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 11,
+          "title": "[Bolt] Tuning: Title Screen, Pause Menu & Rematch Flow",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 12,
+          "title": "[Bolt] Tuning: Combat Hit-Flash, Screen Shake & Controller Deadzone",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 13,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
           "number": 17,
           "title": "Nemesis Rival System (Shadow of War)",
           "state": "CLOSED",
@@ -293,9 +301,24 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 16,
-      "closed_issues_count": 2,
+      "open_issues_count": 12,
+      "closed_issues_count": 7,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Updated",
+          "summary": "Add PortMaster aarch64 bundle and bump UWP manifest to v1.0.0.0 (#30) (#33)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add BotDifficulty (Casual/Normal/Hard) and MapVariant (Classic/Blitz) (#30) (#32)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add procedural SDL2 SFX/BGM engine and pause audio settings (#6) (#31)"
+        },
         {
           "date": "2026-12-24",
           "change_type": "Added",
@@ -405,21 +428,6 @@
           "date": "2026-12-13",
           "change_type": "Platform & CI",
           "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Fix Windows SDL2 include guard and vcpkg SHA1 for Xbox UWP"
         }
       ],
       "ai_dlc_units": [],
@@ -428,14 +436,14 @@
         "date": "2026-12-24",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -443,13 +451,13 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "skipped"
           }
         ]
       }
@@ -690,22 +698,6 @@
           "closed_date": null
         },
         {
-          "number": 20,
-          "title": "Audio/SFX, Menus & Game-Feel Polish",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 21,
-          "title": "Xbox Store Availability & Certification Tracker",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 22,
           "title": "[Bolt] Step 1: 5v5 Gridiron Field, Yard Lines & Endzones",
           "state": "OPEN",
@@ -730,11 +722,11 @@
           "closed_date": null
         },
         {
-          "number": 25,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "number": 39,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "OPEN",
           "stage": "idea",
-          "created_date": "2026-12-13",
+          "created_date": "2026-12-24",
           "closed_date": null
         },
         {
@@ -744,6 +736,30 @@
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 20,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 21,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 25,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         },
         {
           "number": 26,
@@ -762,8 +778,8 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 24,
-      "closed_issues_count": 3,
+      "open_issues_count": 22,
+      "closed_issues_count": 6,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -992,14 +1008,6 @@
           "closed_date": null
         },
         {
-          "number": 3,
-          "title": "[Bolt] Step 3: He's On Fire 3-Streak & Backboard Shatter",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 4,
           "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
           "state": "OPEN",
@@ -1016,16 +1024,32 @@
           "closed_date": null
         },
         {
+          "number": 16,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-24",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "[Bolt] Step 1: Hardwood Court, 3PT Arc & Hoop Physics",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-19"
+        },
+        {
+          "number": 3,
+          "title": "[Bolt] Step 3: He's On Fire 3-Streak & Backboard Shatter",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
       "open_issues_count": 4,
-      "closed_issues_count": 1,
+      "closed_issues_count": 2,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -1199,14 +1223,6 @@
           "closed_date": null
         },
         {
-          "number": 3,
-          "title": "[Bolt] Step 3: Slide Tackle & On-Pitch Power-Up Crates",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 4,
           "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
           "state": "OPEN",
@@ -1223,17 +1239,38 @@
           "closed_date": null
         },
         {
+          "number": 17,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-24",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "[Bolt] Step 1: 3v3 Electrified Cage Pitch & Ricochet Walls",
           "state": "CLOSED",
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-19"
+        },
+        {
+          "number": 3,
+          "title": "[Bolt] Step 3: Slide Tackle & On-Pitch Power-Up Crates",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
       "open_issues_count": 4,
-      "closed_issues_count": 1,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add slide tackle ball steal/knock-loose and unit test (#3) (#16)"
+        },
         {
           "date": "2026-12-24",
           "change_type": "Added",
@@ -1311,14 +1348,14 @@
         "date": "2026-12-24",
         "targets": [
           {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -1329,8 +1366,8 @@
             "conclusion": "success"
           },
           {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
+            "id": "build-windows",
+            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1543,14 +1580,6 @@
           "closed_date": null
         },
         {
-          "number": 15,
-          "title": "Photography / PP Sticker System",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 16,
           "title": "Persistent Achievements (SDL_GetPrefPath)",
           "state": "OPEN",
@@ -1561,22 +1590,6 @@
         {
           "number": 17,
           "title": "Horde Engine, Melee Feel & Camera Tuning",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 18,
-          "title": "Audio/SFX, Menus & Game-Feel Polish",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 19,
-          "title": "Xbox Store Availability & Certification Tracker",
           "state": "OPEN",
           "stage": "idea",
           "created_date": "2026-12-13",
@@ -1607,11 +1620,11 @@
           "closed_date": null
         },
         {
-          "number": 23,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "number": 37,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "OPEN",
           "stage": "idea",
-          "created_date": "2026-12-13",
+          "created_date": "2026-12-24",
           "closed_date": null
         },
         {
@@ -1623,6 +1636,38 @@
           "closed_date": "2026-12-13"
         },
         {
+          "number": 15,
+          "title": "Photography / PP Sticker System",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 18,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 19,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 23,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
           "number": 24,
           "title": "Weapon Evolutions (Vampire Survivors / Hyrule Warriors)",
           "state": "CLOSED",
@@ -1631,8 +1676,8 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 22,
-      "closed_issues_count": 2,
+      "open_issues_count": 19,
+      "closed_issues_count": 6,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -2001,22 +2046,6 @@
           "closed_date": null
         },
         {
-          "number": 16,
-          "title": "Audio/SFX, Menus & Game-Feel Polish",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 17,
-          "title": "Xbox Store Availability & Certification Tracker",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 18,
           "title": "[Bolt] Step 1: Tile Heightmap & Waterline Rendering",
           "state": "OPEN",
@@ -2041,11 +2070,11 @@
           "closed_date": null
         },
         {
-          "number": 21,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "number": 36,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "OPEN",
           "stage": "idea",
-          "created_date": "2026-12-13",
+          "created_date": "2026-12-24",
           "closed_date": null
         },
         {
@@ -2055,6 +2084,30 @@
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 16,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 17,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 21,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         },
         {
           "number": 22,
@@ -2073,8 +2126,8 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 20,
-      "closed_issues_count": 3,
+      "open_issues_count": 18,
+      "closed_issues_count": 6,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -2194,15 +2247,9 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "failure",
+        "status": "success",
         "date": "2026-12-24",
         "targets": [
-          {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "failure"
-          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -2210,16 +2257,22 @@
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
-            "status": "completed",
-            "conclusion": "failure"
-          },
-          {
             "id": "build-linux",
             "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "skipped"
           }
         ]
       }
@@ -2446,22 +2499,6 @@
           "closed_date": null
         },
         {
-          "number": 17,
-          "title": "Audio/SFX, Menus & Game-Feel Polish",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 18,
-          "title": "Xbox Store Availability & Certification Tracker",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 19,
           "title": "[Bolt] Step 1: God Hand Stick Cursor & Camera Pan/Zoom",
           "state": "OPEN",
@@ -2486,14 +2523,6 @@
           "closed_date": null
         },
         {
-          "number": 22,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 23,
           "title": "Elemental Physics Combos (Zelda: BotW)",
           "state": "OPEN",
@@ -2502,11 +2531,11 @@
           "closed_date": null
         },
         {
-          "number": 24,
-          "title": "Creature Trait Boons (Hades)",
+          "number": 37,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "OPEN",
           "stage": "idea",
-          "created_date": "2026-12-13",
+          "created_date": "2026-12-24",
           "closed_date": null
         },
         {
@@ -2516,10 +2545,42 @@
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-13"
+        },
+        {
+          "number": 17,
+          "title": "Audio/SFX, Menus & Game-Feel Polish",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 18,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 22,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
+        },
+        {
+          "number": 24,
+          "title": "Creature Trait Boons (Hades)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 23,
-      "closed_issues_count": 1,
+      "open_issues_count": 20,
+      "closed_issues_count": 5,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -2749,10 +2810,39 @@
         "queued_count": 9,
         "completion_pct": 10
       },
-      "issues": [],
+      "issues": [
+        {
+          "number": 7,
+          "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-24",
+          "closed_date": "2026-12-24"
+        }
+      ],
       "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "change_type": "Updated",
+          "summary": "Track v1.0 spec and ignore ops-status.json (#11)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Updated",
+          "summary": "Bump the actions group across 1 directory with 4 updates (#10)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Add controller rumble haptics, biome/boss intro banners, and v* release workflow (#9)"
+        },
+        {
+          "date": "2026-12-24",
+          "change_type": "Added",
+          "summary": "Title & Settings Menu, Procedural BGM/Hit-Stop/VFX, and PortMaster/UWP 1.0 Packaging (#8)"
+        },
         {
           "date": "2026-12-23",
           "change_type": "Platform & CI",
@@ -2844,21 +2934,20 @@
           "slug": "chamberborn-bolt-6-5-equippable-keepsake",
           "title": "Chamberborn Bolt 6 5 Equippable Keepsake",
           "phase": "Inception"
+        },
+        {
+          "slug": "v1-0-ship-readiness-checklist-menus-audi",
+          "title": "V1 0 Ship Readiness Checklist Menus Audi",
+          "phase": "Inception"
         }
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "targets": [
           {
-            "id": "build-xbox-uwp",
-            "label": "Xbox UWP (.appx)",
-            "status": "completed",
-            "conclusion": "skipped"
-          },
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
+            "id": "build-windows",
+            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -2869,8 +2958,20 @@
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux",
+            "label": "Linux x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-xbox-uwp",
+            "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "release",
+            "label": "release",
             "status": "completed",
             "conclusion": "skipped"
           }
