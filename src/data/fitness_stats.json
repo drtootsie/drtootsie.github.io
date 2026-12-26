@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-26T06:06:11.867882Z",
-  "exported_at_ct": "2026-12-26 12:06 AM CST",
+  "exported_at": "2026-12-26T11:07:10.118641Z",
+  "exported_at_ct": "2026-12-26 05:07 AM CST",
   "athlete": {
     "name": "Paul Pancoast",
     "philosophy": "Zero-Drop Minimalist Running & Hybrid Cycling Engine",
@@ -123,7 +123,7 @@
   "goal_tracking": {
     "overall_status": "Watch \u2014 Manage Active Risks",
     "status_level": "warning",
-    "summary": "3/7 goal pillars on track toward Sub-2:00:00; address 4 active guardrail flag(s) to stay ahead of schedule.",
+    "summary": "3/7 goal pillars on track toward Sub-2:00:00; address 3 active guardrail flag(s) to stay ahead of schedule.",
     "pillar_counts": {
       "on_track": 3,
       "watch": 2,
@@ -133,8 +133,8 @@
     "risk_counts": {
       "high": 0,
       "medium": 3,
-      "low": 1,
-      "total": 4
+      "low": 0,
+      "total": 3
     },
     "active_goal": {
       "block_id": "half_marathon_spring_2027",
@@ -237,8 +237,8 @@
         "id": "risk_readiness_low",
         "severity": "medium",
         "category": "Recovery & Readiness",
-        "title": "Autonomic Recovery Priority (Readiness 57/100)",
-        "metric": "Readiness 57/100 (RHR +3 bpm vs 7d avg)",
+        "title": "Autonomic Recovery Priority (Readiness 47/100)",
+        "metric": "Readiness 47/100 (RHR +3 bpm vs 7d avg)",
         "mitigation": "Favor an active recovery walk or easy Z1 Peloton spin (<120 bpm) before starting the next hard run."
       },
       {
@@ -248,14 +248,6 @@
         "title": "Tendon Armor Consistency Dip (0/7 days)",
         "metric": "0/7 days logged (target \u2265 6/7)",
         "mitigation": "Restore daily 15 slow eccentric heel drops/leg immediately to protect zero-drop volume."
-      },
-      {
-        "id": "risk_sleep_sync_stale",
-        "severity": "low",
-        "category": "Telemetry Pipeline",
-        "title": "Sleep Recovery Sync Stale (Health Connect)",
-        "metric": "RingConn \u2192 Health Connect sync paused",
-        "mitigation": "Open RingConn app on mobile to refresh Health Connect sleep & RHR telemetry."
       }
     ]
   },
