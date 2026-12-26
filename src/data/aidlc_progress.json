@@ -1,10 +1,10 @@
 {
-  "generated_date": "2026-12-25",
+  "generated_date": "2026-12-26",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 83,
     "total_features_queued": 29,
-    "total_open_issues": 99,
+    "total_open_issues": 128,
     "total_closed_issues": 35
   },
   "apps": [
@@ -245,6 +245,14 @@
           "closed_date": null
         },
         {
+          "number": 34,
+          "title": "Retro Gap Review: MOBA Hero/Minion Sprites, Ability Clarity & Tutorial",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 6,
           "title": "Game Feel, Audio/SFX & Balance Tuning",
           "state": "CLOSED",
@@ -301,7 +309,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 12,
+      "open_issues_count": 13,
       "closed_issues_count": 7,
       "changelog": [
         {
@@ -730,6 +738,182 @@
           "closed_date": null
         },
         {
+          "number": 40,
+          "title": "Playtest v1 Feedback: Play Calling, Route Lines, Passing Icons, Defense, Quarters & Tutorial",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 41,
+          "title": "NFL Blitz Look-Alike Visuals: Football Sprites, Animations, Stadium Turf & Camera",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 48,
+          "title": "Visuals: Multi-frame pixel-art player spritesheets (Idle/Run/Throw/Catch/Dive/Hit)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 49,
+          "title": "Visuals: 3D ball height (ball.z) arc physics & turf shadow",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 50,
+          "title": "Visuals: Painted midfield team logo & endzone pylon flashes",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 51,
+          "title": "Visuals: Animated sideline chain gang, referees & bench players",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 52,
+          "title": "Visuals: Angled broadcast camera perspective & turf depth",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 53,
+          "title": "Gameplay: Lob vs Bullet passing (tap vs hold receiver button)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 54,
+          "title": "Gameplay: User-timed interceptions & DB pass breakups",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 55,
+          "title": "Gameplay: Pre-snap 2-point conversion / Blitz PATs after Touchdowns",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 56,
+          "title": "Gameplay: Expand Offensive Playbook to 8+ plays across 3 formations",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 57,
+          "title": "Gameplay: Pre-snap hot routes & receiver motion",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 58,
+          "title": "Gameplay: Smarter AI Defense zone handoffs & QB spy containment",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 59,
+          "title": "Gameplay: Onside kick / desperation 4th-quarter comeback mechanic",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 60,
+          "title": "Roguelite: Add 6 new Blitz Relics (Rocket Arm, Greased Pig, 4th-Down Assassin, etc.)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 61,
+          "title": "Roguelite: Add 4 new Duo Synergy Relics",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 62,
+          "title": "Roguelite: Distinct Boss Team mechanics (Gridiron Titans, Monstar Five, Iron Strikers)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 63,
+          "title": "Roguelite: Post-match Box Score & Run MVP stats screen",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 64,
+          "title": "Roguelite: Mid-run Locker Room / Mystery Event node between rounds",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 65,
+          "title": "Audio: Procedural arcade synth soundtrack with Q4 tempo ramp",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 66,
+          "title": "Audio: Distinct announcer-style synth stingers for 1st Down, 4th Down & Turnover",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
+          "number": 67,
+          "title": "Hardware: 8BitDo Micro, TrimUI Smart Pro (aarch64) & Xbox UWP playtest polish",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Tournament Bracket, Relic Draft & 3-Sport Arcade Modes",
           "state": "CLOSED",
@@ -778,9 +962,24 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 22,
+      "open_issues_count": 44,
       "closed_issues_count": 6,
       "changelog": [
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Add lateral pitches, Gamebreaker/lateral SFX, jumbotron, and TD celebrations (#47)"
+        },
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Add Gamebreaker meter, trench blocking, pass ring, and broadcast HUD (#11, #18) (#46)"
+        },
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Pre-snap playbook, route lines, passing icons, and tutorial (#40) (#42)"
+        },
         {
           "date": "2026-12-24",
           "change_type": "Added",
@@ -890,29 +1089,13 @@
           "date": "2026-12-13",
           "change_type": "Platform & CI",
           "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Updated",
-          "summary": "Expand ROADMAP.md with full feature backlog"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Initial Blitz Roguelite C++20 + SDL2 + Xbox UWP scaffold"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-24",
+        "date": "2026-12-26",
         "targets": [
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
@@ -920,14 +1103,20 @@
             "conclusion": "success"
           },
           {
-            "id": "build-windows",
-            "label": "Windows x64",
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-windows",
+            "label": "Windows x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1032,6 +1221,14 @@
           "closed_date": null
         },
         {
+          "number": 17,
+          "title": "Playtest v1 Feedback: Controls Onboarding, Higher Difficulty & Anti-Spam Defense",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "[Bolt] Step 1: Hardwood Court, 3PT Arc & Hoop Physics",
           "state": "CLOSED",
@@ -1048,7 +1245,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 4,
+      "open_issues_count": 5,
       "closed_issues_count": 2,
       "changelog": [
         {
@@ -1247,6 +1444,14 @@
           "closed_date": null
         },
         {
+          "number": 18,
+          "title": "Playtest v1 Feedback: Soccer Feel (vs Pong), Teammate AI, Readability & Tutorial",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "[Bolt] Step 1: 3v3 Electrified Cage Pitch & Ricochet Walls",
           "state": "CLOSED",
@@ -1263,7 +1468,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 4,
+      "open_issues_count": 5,
       "closed_issues_count": 2,
       "changelog": [
         {
@@ -1628,6 +1833,14 @@
           "closed_date": null
         },
         {
+          "number": 38,
+          "title": "Retro Gap Review: Fix SIGSEGV Crash, Dead Rising Sprites/Animations & Tutorial",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "72-Hour Mall Clock, Zombie Horde & Combo Crafting",
           "state": "CLOSED",
@@ -1676,7 +1889,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 19,
+      "open_issues_count": 20,
       "closed_issues_count": 6,
       "changelog": [
         {
@@ -2078,6 +2291,14 @@
           "closed_date": null
         },
         {
+          "number": 37,
+          "title": "Retro Gap Review: Populous/Pikmin Sprites, Readability & Tutorial Onboarding",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Terrain Sculpting, Tribal Huts & Disasters",
           "state": "CLOSED",
@@ -2126,7 +2347,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 18,
+      "open_issues_count": 19,
       "closed_issues_count": 6,
       "changelog": [
         {
@@ -2539,6 +2760,14 @@
           "closed_date": null
         },
         {
+          "number": 38,
+          "title": "Retro Gap Review: Creature/Villager Sprites, God-Hand Feedback & Tutorial",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 1,
           "title": "Trainable Creature AI, Moral Alignment & Miracles",
           "state": "CLOSED",
@@ -2579,7 +2808,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 20,
+      "open_issues_count": 21,
       "closed_issues_count": 5,
       "changelog": [
         {
@@ -2812,6 +3041,14 @@
       },
       "issues": [
         {
+          "number": 12,
+          "title": "Playtest v1 Feedback: Gungeon-Style Gunplay, D-Pad Aiming/Auto-Aim & Onboarding",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2026-12-26",
+          "closed_date": null
+        },
+        {
           "number": 7,
           "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "CLOSED",
@@ -2820,7 +3057,7 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 0,
+      "open_issues_count": 1,
       "closed_issues_count": 1,
       "changelog": [
         {
