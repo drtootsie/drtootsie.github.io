@@ -1,11 +1,11 @@
 {
-  "generated_date": "2026-12-26",
+  "generated_date": "2026-12-27",
   "summary": {
     "total_games": 8,
-    "total_features_shipped": 83,
-    "total_features_queued": 29,
-    "total_open_issues": 128,
-    "total_closed_issues": 35
+    "total_features_shipped": 88,
+    "total_features_queued": 24,
+    "total_open_issues": 123,
+    "total_closed_issues": 40
   },
   "apps": [
     {
@@ -494,12 +494,12 @@
           },
           {
             "title": "Between-Match Relic Draft (1-of-3)",
-            "detail": "Permanent On Fire, Explosive Tackles, Magnetic Ball, Teleport Pass, Giant Goalposts, Bumper Walls.",
+            "detail": "Permanent On Fire, Explosive Tackles, Magnetic Ball, Teleport Pass, Giant Goalposts, Bumper Walls, Rocket Arm, Greased Pig, 4th-Down Assassin, Blitzkrieg, Ice in Veins, Chain Mover. (#60)",
             "category": "Roguelite Run & Meta-Progression"
           },
           {
             "title": "Duo / Synergy Relics (Hades / Enter the Gungeon)",
-            "detail": "Combining compatible relics unlocks evolved Duo Relics (e.g., Explosive Tackles + Magnetic Ball = Shockwave Blitz).",
+            "detail": "Combining compatible relics unlocks evolved Duo Relics (Shockwave Blitz, Warp Inferno, Pinball Fortress, Cryo Cannon, Phantom Chain, Thunder Blitz, Clutch Reaper) with distinct on-field effects and HUD badges. (#61)",
             "category": "Roguelite Run & Meta-Progression"
           },
           {
@@ -531,9 +531,7 @@
             "title": "Turbo Meter & Wall-Juke / Spin Moves",
             "detail": "Street-style wall-runs, hurdles, stiff-arms, and diving catches.",
             "category": "Football Mode (NFL Blitz / NFL Street)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "Arcade Playbook & Audibles",
             "detail": "4-button quick playbook (Da Bomb, Hail Mary, QB Sweep, Blitz Package).",
@@ -555,10 +553,11 @@
             "category": "Audio, Polish & Local Co-Op"
           }
         ],
+        "queued": [],
         "total": 14,
-        "shipped_count": 10,
-        "queued_count": 4,
-        "completion_pct": 71
+        "shipped_count": 14,
+        "queued_count": 0,
+        "completion_pct": 100
       },
       "issues": [
         {
@@ -966,6 +965,26 @@
       "closed_issues_count": 6,
       "changelog": [
         {
+          "date": "2026-12-27",
+          "change_type": "Added",
+          "summary": "Add 6 Blitz Relics (#60) and 4 Duo Synergies (#61)"
+        },
+        {
+          "date": "2026-12-26",
+          "change_type": "Fixed",
+          "summary": "Refine bullet pass arc, pass breakup vs leap INT, and CouchVersus alignment/PAT"
+        },
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Add 3D ball arc, lob/bullet passes, DB leap INTs, 2pt PATs, 8-play playbook, and stingers (#49, #53, #54, #55, #56, #66)"
+        },
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Add 2-4P couch co-op/versus, audibles, callout polish, and CI ctest"
+        },
+        {
           "date": "2026-12-26",
           "change_type": "Added",
           "summary": "Add lateral pitches, Gamebreaker/lateral SFX, jumbotron, and TD celebrations (#47)"
@@ -1059,52 +1078,16 @@
           "date": "2026-12-13",
           "change_type": "Fixed",
           "summary": "Set concrete Executable name in Package.appxmanifest for makeappx"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Fixed",
-          "summary": "Stage Package.appxmanifest as AppxManifest.xml for makeappx"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Fixed",
-          "summary": "Add WinMain -> SDL_WinRTRunApp entry point for WindowsStore"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Bump vcpkgGitCommitId for VS 2026 (18.0) x64-uwp support"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Clear VCPKG_BINARY_SOURCES and quote CMAKE_SYSTEM_VERSION=10.0"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Disable vcpkg GHA binary cache and auto-detect VS generator for UWP"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Platform & CI",
-          "summary": "Add linux-arm64 build target and vcpkg SHA1 for Xbox UWP"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "targets": [
           {
             "id": "build-linux-arm64",
             "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "id": "build-linux",
-            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           },
@@ -1117,6 +1100,12 @@
           {
             "id": "build-windows",
             "label": "Windows x64",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": "build-linux",
+            "label": "Linux x64",
             "status": "completed",
             "conclusion": "success"
           }
@@ -1197,22 +1186,6 @@
           "closed_date": null
         },
         {
-          "number": 4,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 5,
-          "title": "Xbox Store Availability & Certification Tracker",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 16,
           "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "OPEN",
@@ -1243,10 +1216,26 @@
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-24"
+        },
+        {
+          "number": 4,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-26"
+        },
+        {
+          "number": 5,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-26"
         }
       ],
-      "open_issues_count": 5,
-      "closed_issues_count": 2,
+      "open_issues_count": 3,
+      "closed_issues_count": 4,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -1420,22 +1409,6 @@
           "closed_date": null
         },
         {
-          "number": 4,
-          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 5,
-          "title": "Xbox Store Availability & Certification Tracker",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
           "number": 17,
           "title": "v1.0 Ship Readiness Checklist (Menus, Audio, Content, Playtest, Packaging)",
           "state": "OPEN",
@@ -1466,10 +1439,26 @@
           "stage": "shipped",
           "created_date": "2026-12-13",
           "closed_date": "2026-12-24"
+        },
+        {
+          "number": 4,
+          "title": "[Bolt] Achievements Step 1: JSON Save Store & Toast Banner",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-26"
+        },
+        {
+          "number": 5,
+          "title": "Xbox Store Availability & Certification Tracker",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-26"
         }
       ],
-      "open_issues_count": 5,
-      "closed_issues_count": 2,
+      "open_issues_count": 3,
+      "closed_issues_count": 4,
       "changelog": [
         {
           "date": "2026-12-24",
@@ -2111,14 +2100,14 @@
             "title": "Blessings & Buffs",
             "detail": "Fertile Land, Shield Aura, Convert Wildmen, and Speed March.",
             "category": "Mana Economy & Disasters / Miracles"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "Armageddon End-Game",
             "detail": "Both gods' tribes abandon huts and charge to the center for a final winner-take-all battle.",
             "category": "Mana Economy & Disasters / Miracles"
-          },
+          }
+        ],
+        "queued": [
           {
             "title": "Rival God AI",
             "detail": "Competing god that sculpts its own flatlands, builds castles, sends Knights, and casts counter-disasters.",
@@ -2141,9 +2130,9 @@
           }
         ],
         "total": 15,
-        "shipped_count": 10,
-        "queued_count": 5,
-        "completion_pct": 67
+        "shipped_count": 11,
+        "queued_count": 4,
+        "completion_pct": 73
       },
       "issues": [
         {
@@ -2181,14 +2170,6 @@
         {
           "number": 6,
           "title": "Mana Pool & Population Scaling",
-          "state": "OPEN",
-          "stage": "idea",
-          "created_date": "2026-12-13",
-          "closed_date": null
-        },
-        {
-          "number": 7,
-          "title": "Earth & Nature Disasters",
           "state": "OPEN",
           "stage": "idea",
           "created_date": "2026-12-13",
@@ -2307,6 +2288,14 @@
           "closed_date": "2026-12-13"
         },
         {
+          "number": 7,
+          "title": "Earth & Nature Disasters",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2026-12-13",
+          "closed_date": "2026-12-26"
+        },
+        {
           "number": 16,
           "title": "Audio/SFX, Menus & Game-Feel Polish",
           "state": "CLOSED",
@@ -2347,9 +2336,19 @@
           "closed_date": "2026-12-24"
         }
       ],
-      "open_issues_count": 19,
-      "closed_issues_count": 6,
+      "open_issues_count": 18,
+      "closed_issues_count": 7,
       "changelog": [
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Implement Armageddon end-game battle and outcome resolution"
+        },
+        {
+          "date": "2026-12-26",
+          "change_type": "Added",
+          "summary": "Add EarthquakeTremor & FloodSurge visual/rumble feedback and edge-case tests (#7) (#35)"
+        },
         {
           "date": "2026-12-24",
           "change_type": "Added",
@@ -2459,24 +2458,13 @@
           "date": "2026-12-13",
           "change_type": "Updated",
           "summary": "Expand ROADMAP.md with full feature backlog"
-        },
-        {
-          "date": "2026-12-13",
-          "change_type": "Added",
-          "summary": "Initial Populous Redux C++20 + SDL2 + Xbox UWP scaffold"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "success",
-        "date": "2026-12-24",
+        "status": "failure",
+        "date": "2026-12-26",
         "targets": [
-          {
-            "id": "build-linux-arm64",
-            "label": "ARM64 Handheld",
-            "status": "completed",
-            "conclusion": "success"
-          },
           {
             "id": "build-linux",
             "label": "Linux x64",
@@ -2487,13 +2475,19 @@
             "id": "build-windows",
             "label": "Windows x64",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "failure"
           },
           {
             "id": "build-xbox-uwp",
             "label": "Xbox UWP (.appx)",
             "status": "completed",
-            "conclusion": "skipped"
+            "conclusion": "failure"
+          },
+          {
+            "id": "build-linux-arm64",
+            "label": "ARM64 Handheld",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
