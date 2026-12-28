@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "synced_at": "2026-12-21T00:01:56Z",
-  "sync_date": "2026-12-21",
+  "synced_at": "2026-12-28T00:00:12Z",
+  "sync_date": "2026-12-28",
   "market_lens": {
     "focus": "Post-Acute Care, Behavioral Health / SUD, Human Services & Cloud-Native QHIN (TEFCA)",
     "disclaimer": "100% public regulatory analysis synthesized from Federal Register, ASTP/ONC, CMS, SAMHSA, OCR, HL7 FHIR IGs, and Sequoia RCE sources. Personal engineering leadership radar.",
@@ -25,7 +25,7 @@
     ]
   },
   "summary_metrics": {
-    "total_requirements": 10,
+    "total_requirements": 11,
     "imminent_45d": 6,
     "active_enforcement": 1,
     "tracked_repos": 4,
@@ -283,7 +283,7 @@
       },
       "source_label": "CMS-0057-F Fact Sheet & Final Rule",
       "source_url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
-      "days_to_deadline": 11,
+      "days_to_deadline": 4,
       "tldr_actions": [
         {
           "title": "1. Payer-to-Payer API",
@@ -579,7 +579,7 @@
       },
       "source_label": "ASTP/ONC Health IT Certification Program",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-certification-program",
-      "days_to_deadline": 7,
+      "days_to_deadline": 0,
       "tldr_actions": [
         {
           "title": "1. Drop 14 Legacy Criteria",
@@ -856,7 +856,7 @@
       },
       "source_label": "HHS OCR 42 CFR Part 2 Fact Sheet",
       "source_url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html",
-      "days_to_deadline": -308,
+      "days_to_deadline": -315,
       "tldr_actions": [
         {
           "title": "1. Single TPO Consent",
@@ -1147,7 +1147,7 @@
       },
       "source_label": "CA DHCS Behavioral Health Information Notices (BHIN)",
       "source_url": "https://www.dhcs.ca.gov/formsandpubs/Pages/BehavioralHealthInformationNotice.aspx",
-      "days_to_deadline": 11,
+      "days_to_deadline": 4,
       "tldr_actions": [
         {
           "title": "1. Patient & Provider APIs",
@@ -1446,7 +1446,7 @@
       },
       "source_label": "CA DHCS BHIN 26-013 & CalHHS DxF",
       "source_url": "https://www.dhcs.ca.gov/formsandpubs/Pages/BehavioralHealthInformationNotice.aspx",
-      "days_to_deadline": 11,
+      "days_to_deadline": 4,
       "tldr_actions": [
         {
           "title": "1. Real-Time ADT Alerts",
@@ -1740,7 +1740,7 @@
       },
       "source_label": "Sequoia RCE — TEFCA & QTF Specifications",
       "source_url": "https://rce.sequoiaproject.org/tefca/",
-      "days_to_deadline": 191,
+      "days_to_deadline": 184,
       "tldr_actions": [
         {
           "title": "1. UDAP Trust & RCE Directory",
@@ -2023,7 +2023,7 @@
       },
       "source_label": "HL7 PACIO Project & FHIR IGs",
       "source_url": "https://pacioproject.org/",
-      "days_to_deadline": 11,
+      "days_to_deadline": 4,
       "tldr_actions": [
         {
           "title": "1. Transitions of Care (TOC)",
@@ -2303,7 +2303,7 @@
       },
       "source_label": "ASTP/ONC Behavioral Health IT Initiative",
       "source_url": "https://www.healthit.gov/topic/behavioral-health",
-      "days_to_deadline": 283,
+      "days_to_deadline": 276,
       "tldr_actions": [
         {
           "title": "1. BH Screening Profiles",
@@ -2572,7 +2572,7 @@
       },
       "source_label": "ASTP/ONC HTI-4 Final Rule Overview",
       "source_url": "https://www.healthit.gov/topic/laws-regulation-and-policy/health-data-technology-and-interoperability-electronic-prescribing",
-      "days_to_deadline": 376,
+      "days_to_deadline": 369,
       "tldr_actions": [
         {
           "title": "1. Real-Time Benefit (RTPB)",
@@ -2867,7 +2867,7 @@
       },
       "source_label": "HL7 US Core Implementation Guide",
       "source_url": "https://hl7.org/fhir/us/core/",
-      "days_to_deadline": 11,
+      "days_to_deadline": 4,
       "tldr_actions": [
         {
           "title": "1. SDOH & Functional Status",
@@ -3122,7 +3122,7 @@
       },
       "source_label": "HHS OCR HIPAA Security Rule NPRM (90 FR 898)",
       "source_url": "https://www.hhs.gov/hipaa/for-professionals/security/hipaa-security-rule-nprm/index.html",
-      "days_to_deadline": 555,
+      "days_to_deadline": 184,
       "tldr_actions": [
         {
           "title": "1. Mandatory MFA Everywhere",
@@ -3373,7 +3373,6 @@
       "url": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards"
     }
   ],
-  "content_hash": "8706b76013c57e16",
   "netsmart_products": [
     "All Products",
     "myAvatar",
@@ -3381,5 +3380,6 @@
     "myUnity",
     "CareConnect",
     "TheraOffice"
-  ]
+  ],
+  "content_hash": "485b833217d61a06"
 }
