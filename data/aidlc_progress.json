@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-28",
+  "generated_date": "2026-12-29",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 14,
@@ -116,6 +116,21 @@
       "closed_issues_count": 0,
       "changelog": [
         {
+          "date": "2026-12-29",
+          "change_type": "Added",
+          "summary": "Widen field to 54 yds and add pill badges to WR pass icons"
+        },
+        {
+          "date": "2026-12-29",
+          "change_type": "Fixed",
+          "summary": "Tune YARD_SCALE to 0.036 and pass flight min 0.55s for Blitz/Street speed"
+        },
+        {
+          "date": "2026-12-29",
+          "change_type": "Added",
+          "summary": "3D cross-ribbon pass arc and vertical drop-beacon (#1)"
+        },
+        {
           "date": "2026-12-27",
           "change_type": "Added",
           "summary": "Add hurdle, stiff-arm, power shove, rumble, FG meter, PAT/2pt, and play flip"
@@ -128,14 +143,14 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "failure",
-        "date": "2026-12-28",
+        "status": "success",
+        "date": "2026-12-29",
         "targets": [
           {
             "id": "headless-tests",
             "label": "headless-tests",
             "status": "completed",
-            "conclusion": "failure"
+            "conclusion": "success"
           }
         ]
       }

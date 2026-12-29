@@ -1,1 +1,0 @@
-import{J as e,U as t,V as n,Z as r,z as i}from"./index-BbWyPRZ6.js";var a=r(t()),o=r(e()),s=n(),c=o.forwardRef(({bsPrefix:e,variant:t,animation:n=`border`,size:r,as:o=`div`,className:c,...l},u)=>{e=i(e,`spinner`);let d=`${e}-${n}`;return(0,s.jsx)(o,{ref:u,...l,className:(0,a.default)(c,d,r&&`${d}-${r}`,t&&`text-${t}`)})});c.displayName=`Spinner`;export{c as t};
