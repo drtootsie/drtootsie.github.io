@@ -1,32 +1,32 @@
 {
   "schema_version": "1.0.0",
-  "exported_at": "2026-12-20T14:00:31.999036Z",
-  "exported_at_ct": "2026-12-20 08:00 AM CST",
+  "exported_at": "2026-12-27T14:01:28.413404Z",
+  "exported_at_ct": "2026-12-27 08:01 AM CST",
   "connections": {
     "nintendo": {
       "connected": true,
       "scope": "Switch 2 • Switch • 3DS • Wii U",
-      "last_sync_date": "2026-12-20"
+      "last_sync_date": "2026-12-27"
     },
     "xbox": {
       "connected": true,
       "scope": "Xbox Series X|S • One • 360 • Game Pass",
-      "last_sync_date": "2026-12-20"
+      "last_sync_date": "2026-12-27"
     }
   },
   "summary": {
-    "total_minutes": 216134,
-    "total_hours": 3602.2,
-    "total_duration": "3602h 14m",
-    "nintendo_minutes": 134211,
-    "nintendo_hours": 2236.8,
-    "nintendo_count": 177,
+    "total_minutes": 216552,
+    "total_hours": 3609.2,
+    "total_duration": "3609h 12m",
+    "nintendo_minutes": 134629,
+    "nintendo_hours": 2243.8,
+    "nintendo_count": 178,
     "xbox_minutes": 81923,
     "xbox_hours": 1365.4,
     "xbox_count": 329,
-    "total_games": 506,
-    "tracked_with_hours": 315,
-    "top5_share_pct": 19.6
+    "total_games": 507,
+    "tracked_with_hours": 316,
+    "top5_share_pct": 19.5
   },
   "dna": {
     "mode": "live_playtime",
@@ -45,13 +45,13 @@
           "The Legend of Zelda: Link's Awakening",
           "Cadence of Hyrule"
         ],
-        "percentage": 36.6,
-        "hours": 992.3,
+        "percentage": 36.5,
+        "hours": 992.9,
         "game_count": 50,
         "top_titles": [
           {
             "title": "Super Smash Bros. Ultimate",
-            "hours": 150.2,
+            "hours": 150.6,
             "platform": "nintendo"
           },
           {
@@ -84,7 +84,7 @@
           "Halo",
           "Left 4 Dead"
         ],
-        "percentage": 30.6,
+        "percentage": 30.5,
         "hours": 837.0,
         "game_count": 73,
         "top_titles": [
@@ -125,7 +125,7 @@
           "Cult of the Lamb"
         ],
         "percentage": 27.3,
-        "hours": 740.9,
+        "hours": 742.4,
         "game_count": 54,
         "top_titles": [
           {
@@ -161,8 +161,8 @@
           "Super Blood Hockey",
           "Retro Bowl"
         ],
-        "percentage": 5.6,
-        "hours": 150.0,
+        "percentage": 5.7,
+        "hours": 154.4,
         "game_count": 32,
         "top_titles": [
           {
@@ -171,13 +171,13 @@
             "platform": "nintendo"
           },
           {
-            "title": "Retro Bowl",
-            "hours": 24.8,
+            "title": "Tape to Tape",
+            "hours": 28.6,
             "platform": "nintendo"
           },
           {
-            "title": "Tape to Tape",
-            "hours": 24.4,
+            "title": "Retro Bowl",
+            "hours": 24.8,
             "platform": "nintendo"
           },
           {
@@ -189,10 +189,10 @@
       }
     ],
     "weights": {
-      "nintendo_charm": 0.366,
-      "kinetic_action": 0.306,
+      "nintendo_charm": 0.365,
+      "kinetic_action": 0.305,
       "synergy_roguelite": 0.273,
-      "arcade_sports": 0.055999999999999994
+      "arcade_sports": 0.057
     },
     "negative_signals": [
       {
@@ -251,6 +251,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 1,
       "share_pct": 4.4,
       "bar_pct": 100.0
@@ -269,6 +271,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 2,
       "share_pct": 4.3,
       "bar_pct": 96.6
@@ -278,11 +282,11 @@
       "title": "Super Smash Bros. Ultimate",
       "platform": "nintendo",
       "device_type": "Switch",
-      "total_minutes": 9011,
-      "hours": 150.2,
-      "duration_label": "150h 11m",
+      "total_minutes": 9038,
+      "hours": 150.6,
+      "duration_label": "150h 38m",
       "first_played_date": "2019-05-05",
-      "last_played_date": "2026-09-08",
+      "last_played_date": "2026-12-27",
       "pillars": [
         "nintendo_charm"
       ],
@@ -296,9 +300,11 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/67e9794abb1d43eda8f96f07c4612ece_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 3,
       "share_pct": 4.2,
-      "bar_pct": 94.5
+      "bar_pct": 94.8
     },
     {
       "id": "xbox:enter-the-gungeon",
@@ -330,6 +336,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 4,
       "share_pct": 3.4,
       "bar_pct": 78.1
@@ -357,6 +365,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3416f66b6c2e47dc885351e33018ff87_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 5,
       "share_pct": 3.3,
       "bar_pct": 74.3
@@ -384,6 +394,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 6,
       "share_pct": 3.3,
       "bar_pct": 73.9
@@ -411,6 +423,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/28a00842948641a6be0f54ca8b91c215_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 7,
       "share_pct": 2.2,
       "bar_pct": 50.2
@@ -438,6 +452,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 8,
       "share_pct": 2.2,
       "bar_pct": 49.8
@@ -465,6 +481,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/029dfb34cd9d478ca09ea860e0c3ca32_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 9,
       "share_pct": 2.2,
       "bar_pct": 49.3
@@ -483,6 +501,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 10,
       "share_pct": 2.0,
       "bar_pct": 44.3
@@ -517,6 +537,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/63ee0ae55ab6402db829e75b4b997919_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 11,
       "share_pct": 1.9,
       "bar_pct": 43.3
@@ -544,6 +566,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b698547597854bbd8b72e2b0189135e2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 12,
       "share_pct": 1.7,
       "bar_pct": 38.6
@@ -562,6 +586,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 13,
       "share_pct": 1.6,
       "bar_pct": 35.6
@@ -580,6 +606,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a75ba30b11564c84814aadb565bad116_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 14,
       "share_pct": 1.6,
       "bar_pct": 35.5
@@ -607,6 +635,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/f8777a10fc0440e0b4da680ff5ea73e2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 15,
       "share_pct": 1.5,
       "bar_pct": 33.6
@@ -625,6 +655,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 16,
       "share_pct": 1.3,
       "bar_pct": 29.3
@@ -652,6 +684,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ed75cddd677b4c438160575c259ead09_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 17,
       "share_pct": 1.3,
       "bar_pct": 28.7
@@ -679,6 +713,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/2fb55a8cc8042d37dae00a84ce2f6ebc.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 18,
       "share_pct": 1.2,
       "bar_pct": 28.1
@@ -697,6 +733,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/90bf20908eb54b008b932f99bb607a02_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 19,
       "share_pct": 1.2,
       "bar_pct": 27.5
@@ -724,6 +762,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/6f0984e5a24d4769abd23615eec3e59b_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 20,
       "share_pct": 1.2,
       "bar_pct": 26.4
@@ -742,6 +782,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 21,
       "share_pct": 1.1,
       "bar_pct": 25.6
@@ -769,6 +811,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/a967dc282102b77d400b88a8bf29a837.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 22,
       "share_pct": 1.1,
       "bar_pct": 25.0
@@ -796,6 +840,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 23,
       "share_pct": 1.1,
       "bar_pct": 24.3
@@ -823,6 +869,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/7b04a655bfb9426380a0b711edf93db3_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 24,
       "share_pct": 1.1,
       "bar_pct": 24.2
@@ -841,6 +889,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 25,
       "share_pct": 1.1,
       "bar_pct": 24.1
@@ -859,8 +909,10 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/cd6a36ac9c3145868096c4c96a0c0f7e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 26,
-      "share_pct": 1.1,
+      "share_pct": 1.0,
       "bar_pct": 23.8
     },
     {
@@ -886,6 +938,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/be2c8d5f9bcf4e478596df921326a536_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 27,
       "share_pct": 1.0,
       "bar_pct": 23.6
@@ -913,6 +967,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d03c4d51cd3b4a7c8fcecb3a3905db6f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 28,
       "share_pct": 1.0,
       "bar_pct": 23.3
@@ -940,6 +996,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5486b1f6ec2c4fa1bffa0398206f8a34_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 29,
       "share_pct": 1.0,
       "bar_pct": 21.8
@@ -958,6 +1016,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 30,
       "share_pct": 1.0,
       "bar_pct": 21.8
@@ -985,6 +1045,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ece0303bc9ff4efb9c6fa4f5b5b4fc93_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 31,
       "share_pct": 1.0,
       "bar_pct": 21.8
@@ -1012,6 +1074,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/4f30c9597d834efdb4d62050d9e0cf1c_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 32,
       "share_pct": 0.9,
       "bar_pct": 20.3
@@ -1039,6 +1103,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 33,
       "share_pct": 0.9,
       "bar_pct": 19.4
@@ -1066,6 +1132,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/794cf7efdcac9cb1b22eec888bfd3d42.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 34,
       "share_pct": 0.9,
       "bar_pct": 19.4
@@ -1093,7 +1161,38 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 35,
+      "share_pct": 0.8,
+      "bar_pct": 18.0
+    },
+    {
+      "id": "nintendo:tape-to-tape",
+      "title": "Tape to Tape",
+      "platform": "nintendo",
+      "device_type": "Switch",
+      "total_minutes": 1719,
+      "hours": 28.6,
+      "duration_label": "28h 39m",
+      "first_played_date": "2026-11-07",
+      "last_played_date": "2026-12-27",
+      "pillars": [
+        "arcade_sports"
+      ],
+      "pillar_badges": [
+        {
+          "id": "arcade_sports",
+          "short": "Arcade Sports",
+          "icon": "🏈",
+          "color": "#34a853"
+        }
+      ],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b6f440e66b041ed90da5561463b65f7_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 36,
       "share_pct": 0.8,
       "bar_pct": 18.0
     },
@@ -1127,7 +1226,9 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/dfb9856998504ca48ba164b5a4f37edf_512",
-      "rank": 36,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 37,
       "share_pct": 0.8,
       "bar_pct": 17.2
     },
@@ -1136,18 +1237,20 @@
       "title": "Assassin's Creed® Shadows",
       "platform": "nintendo",
       "device_type": "Switch 2",
-      "total_minutes": 1590,
-      "hours": 26.5,
-      "duration_label": "26h 30m",
+      "total_minutes": 1602,
+      "hours": 26.7,
+      "duration_label": "26h 42m",
       "first_played_date": "2026-08-23",
-      "last_played_date": "2026-12-12",
+      "last_played_date": "2026-12-27",
       "pillars": [],
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e30f1cf788464ef78232837cb4e9b1f2_512",
-      "rank": 37,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 38,
       "share_pct": 0.7,
-      "bar_pct": 16.7
+      "bar_pct": 16.8
     },
     {
       "id": "nintendo:dead-cells",
@@ -1179,7 +1282,9 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/9fb4cfb8678a4d198daec6467b61b259_512",
-      "rank": 38,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 39,
       "share_pct": 0.7,
       "bar_pct": 16.4
     },
@@ -1206,7 +1311,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b281582394840709bc133e31e02c6dc_512",
-      "rank": 39,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 40,
       "share_pct": 0.7,
       "bar_pct": 16.4
     },
@@ -1233,7 +1340,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/6470c713855f47408325d73608a8f5c7_512",
-      "rank": 40,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 41,
       "share_pct": 0.7,
       "bar_pct": 16.1
     },
@@ -1260,7 +1369,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/7642abba40804e84a115e3e36e230bc1_512",
-      "rank": 41,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 42,
       "share_pct": 0.7,
       "bar_pct": 16.0
     },
@@ -1287,7 +1398,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 42,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 43,
       "share_pct": 0.7,
       "bar_pct": 15.9
     },
@@ -1314,7 +1427,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d295fd55f1b64da3931fdbe056f45800_512",
-      "rank": 43,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 44,
       "share_pct": 0.7,
       "bar_pct": 15.7
     },
@@ -1323,11 +1438,11 @@
       "title": "Retro Bowl",
       "platform": "nintendo",
       "device_type": "Switch",
-      "total_minutes": 1486,
+      "total_minutes": 1487,
       "hours": 24.8,
-      "duration_label": "24h 46m",
+      "duration_label": "24h 47m",
       "first_played_date": "2023-11-18",
-      "last_played_date": "2026-10-21",
+      "last_played_date": "2026-12-21",
       "pillars": [
         "arcade_sports"
       ],
@@ -1341,7 +1456,9 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/342ddeb68c3b42839555f8f50bf951b0_512",
-      "rank": 44,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 45,
       "share_pct": 0.7,
       "bar_pct": 15.6
     },
@@ -1368,33 +1485,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ba48fa0a86b04b17abe897af3774352f_512",
-      "rank": 45,
-      "share_pct": 0.7,
-      "bar_pct": 15.4
-    },
-    {
-      "id": "nintendo:tape-to-tape",
-      "title": "Tape to Tape",
-      "platform": "nintendo",
-      "device_type": "Switch",
-      "total_minutes": 1467,
-      "hours": 24.4,
-      "duration_label": "24h 27m",
-      "first_played_date": "2026-11-07",
-      "last_played_date": "2026-12-20",
-      "pillars": [
-        "arcade_sports"
-      ],
-      "pillar_badges": [
-        {
-          "id": "arcade_sports",
-          "short": "Arcade Sports",
-          "icon": "🏈",
-          "color": "#34a853"
-        }
-      ],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b6f440e66b041ed90da5561463b65f7_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 46,
       "share_pct": 0.7,
       "bar_pct": 15.4
@@ -1422,6 +1514,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 47,
       "share_pct": 0.7,
       "bar_pct": 15.3
@@ -1449,6 +1543,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e3186a8890b84c6a8f9575afed89495f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 48,
       "share_pct": 0.6,
       "bar_pct": 14.7
@@ -1476,6 +1572,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b2caa22578c44cb2a4df5046d3ae502c_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 49,
       "share_pct": 0.6,
       "bar_pct": 14.4
@@ -1503,6 +1601,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e075e9008a474a20b08d1dd0a36639f3_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 50,
       "share_pct": 0.6,
       "bar_pct": 13.7
@@ -1530,6 +1630,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 51,
       "share_pct": 0.6,
       "bar_pct": 13.6
@@ -1564,6 +1666,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/3591c401558dcb4d62e548a7acecc61c.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 52,
       "share_pct": 0.6,
       "bar_pct": 13.1
@@ -1591,6 +1695,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/954643dbb113400198cacb3e2ba65f01_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 53,
       "share_pct": 0.6,
       "bar_pct": 12.8
@@ -1618,6 +1724,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/c0d753bc7e5642edb419ec23e5619106_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 54,
       "share_pct": 0.5,
       "bar_pct": 12.3
@@ -1645,6 +1753,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/2cdc9929bca2436c81b15002958dfd69_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 55,
       "share_pct": 0.5,
       "bar_pct": 12.2
@@ -1672,6 +1782,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/410ecd90c81747338c6caadd48156b41_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 56,
       "share_pct": 0.5,
       "bar_pct": 11.7
@@ -1699,6 +1811,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/aff272cc18c84f418ea8693bdecac17c_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 57,
       "share_pct": 0.5,
       "bar_pct": 11.7
@@ -1733,6 +1847,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3c9f3b4920d240dc99226fa5374142ac_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 58,
       "share_pct": 0.5,
       "bar_pct": 11.3
@@ -1760,6 +1876,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/793fb646ead4421e81c6fa1da4890500_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 59,
       "share_pct": 0.5,
       "bar_pct": 11.3
@@ -1787,6 +1905,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d2c40b899ddc4f4bab624e5702ef3726_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 60,
       "share_pct": 0.5,
       "bar_pct": 11.2
@@ -1805,6 +1925,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/0a101d88b52a42c088bd411a9498057b_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 61,
       "share_pct": 0.5,
       "bar_pct": 10.7
@@ -1832,6 +1954,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 62,
       "share_pct": 0.5,
       "bar_pct": 10.4
@@ -1859,8 +1983,10 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 63,
-      "share_pct": 0.5,
+      "share_pct": 0.4,
       "bar_pct": 10.2
     },
     {
@@ -1877,9 +2003,47 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/2c4320ed0ace9d64c4eb5d6ba54f2a33.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 64,
       "share_pct": 0.4,
       "bar_pct": 10.2
+    },
+    {
+      "id": "nintendo:mario-kart-world",
+      "title": "Mario Kart World",
+      "platform": "nintendo",
+      "device_type": "Switch 2",
+      "total_minutes": 968,
+      "hours": 16.1,
+      "duration_label": "16h 8m",
+      "first_played_date": "2025-07-26",
+      "last_played_date": "2026-12-24",
+      "pillars": [
+        "nintendo_charm",
+        "arcade_sports"
+      ],
+      "pillar_badges": [
+        {
+          "id": "nintendo_charm",
+          "short": "Nintendo Craft",
+          "icon": "🌟",
+          "color": "#f472b6"
+        },
+        {
+          "id": "arcade_sports",
+          "short": "Arcade Sports",
+          "icon": "🏈",
+          "color": "#34a853"
+        }
+      ],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/973f4f7dcce244589e21d8ec7980ed2e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 65,
+      "share_pct": 0.4,
+      "bar_pct": 10.1
     },
     {
       "id": "nintendo:super-mario-bros-wonder",
@@ -1904,40 +2068,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/20214234c7b34a2e9d782c853a1ecd6f_512",
-      "rank": 65,
-      "share_pct": 0.4,
-      "bar_pct": 10.0
-    },
-    {
-      "id": "nintendo:mario-kart-world",
-      "title": "Mario Kart World",
-      "platform": "nintendo",
-      "device_type": "Switch 2",
-      "total_minutes": 953,
-      "hours": 15.9,
-      "duration_label": "15h 53m",
-      "first_played_date": "2025-07-26",
-      "last_played_date": "2026-12-05",
-      "pillars": [
-        "nintendo_charm",
-        "arcade_sports"
-      ],
-      "pillar_badges": [
-        {
-          "id": "nintendo_charm",
-          "short": "Nintendo Craft",
-          "icon": "🌟",
-          "color": "#f472b6"
-        },
-        {
-          "id": "arcade_sports",
-          "short": "Arcade Sports",
-          "icon": "🏈",
-          "color": "#34a853"
-        }
-      ],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/973f4f7dcce244589e21d8ec7980ed2e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 66,
       "share_pct": 0.4,
       "bar_pct": 10.0
@@ -1972,6 +2104,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a97eabfe36374f1aa1876619f708b3e0_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 67,
       "share_pct": 0.4,
       "bar_pct": 9.9
@@ -1990,6 +2124,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 68,
       "share_pct": 0.4,
       "bar_pct": 9.4
@@ -2017,6 +2153,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 69,
       "share_pct": 0.4,
       "bar_pct": 9.0
@@ -2035,6 +2173,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/46c5695a701d44f6b38f8d42a4dd0a59_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 70,
       "share_pct": 0.4,
       "bar_pct": 9.0
@@ -2062,6 +2202,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/95ec1c5ffa4645739c7ade5a9948abf8_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 71,
       "share_pct": 0.4,
       "bar_pct": 8.8
@@ -2089,6 +2231,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d9545e780e8c44358e8fa7ac6b26b2ba_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 72,
       "share_pct": 0.4,
       "bar_pct": 8.7
@@ -2116,6 +2260,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/8aa66e2461c1482f8ec2e254c1224533_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 73,
       "share_pct": 0.4,
       "bar_pct": 8.4
@@ -2143,6 +2289,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 74,
       "share_pct": 0.4,
       "bar_pct": 8.4
@@ -2170,6 +2318,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/8dfc8e5747044f3983be259335d9e70a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 75,
       "share_pct": 0.4,
       "bar_pct": 8.3
@@ -2188,6 +2338,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/116cb1b17338457ebbfc541ccfca4159_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 76,
       "share_pct": 0.4,
       "bar_pct": 8.3
@@ -2206,6 +2358,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/caaadb10d6b340e88971fd7d69402b51_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 77,
       "share_pct": 0.4,
       "bar_pct": 8.2
@@ -2233,6 +2387,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/95fad12a61106f46bbc640ceb0386c2a.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 78,
       "share_pct": 0.4,
       "bar_pct": 8.1
@@ -2251,6 +2407,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1f28d59642024ff1919955d15c423f09_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 79,
       "share_pct": 0.3,
       "bar_pct": 7.7
@@ -2278,6 +2436,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/52bdb6cf034e4a33b669624b0da0620f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 80,
       "share_pct": 0.3,
       "bar_pct": 7.7
@@ -2305,6 +2465,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d920d555d77d4118b982de6438ba3ac2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 81,
       "share_pct": 0.3,
       "bar_pct": 7.7
@@ -2332,6 +2494,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 82,
       "share_pct": 0.3,
       "bar_pct": 7.6
@@ -2359,6 +2523,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 83,
       "share_pct": 0.3,
       "bar_pct": 7.6
@@ -2386,6 +2552,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1d8b4ea7d62942a0beefdf6bf01ac5ca_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 84,
       "share_pct": 0.3,
       "bar_pct": 7.4
@@ -2404,6 +2572,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/dbc1a95a95379b70495c6b355f93318c.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 85,
       "share_pct": 0.3,
       "bar_pct": 7.3
@@ -2431,6 +2601,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/506c876af57f23723595342c63f16352.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 86,
       "share_pct": 0.3,
       "bar_pct": 7.3
@@ -2449,6 +2621,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d54a46c7398c494eadbb6a89ed45a7a8_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 87,
       "share_pct": 0.3,
       "bar_pct": 7.1
@@ -2467,6 +2641,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 88,
       "share_pct": 0.3,
       "bar_pct": 7.0
@@ -2494,6 +2670,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/006085faaf4c4e2ab757e9d83363d330_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 89,
       "share_pct": 0.3,
       "bar_pct": 7.0
@@ -2521,6 +2699,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 90,
       "share_pct": 0.3,
       "bar_pct": 6.9
@@ -2548,6 +2728,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/387b120aa7e64e419e8cc0123178a8b0_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 91,
       "share_pct": 0.3,
       "bar_pct": 6.8
@@ -2575,6 +2757,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/feee5b7c6d3e418882ca3cd28f59f45b_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 92,
       "share_pct": 0.3,
       "bar_pct": 6.8
@@ -2602,6 +2786,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/928530ddedab62ae4dad537b8624d029.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 93,
       "share_pct": 0.3,
       "bar_pct": 6.7
@@ -2629,6 +2815,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/4520504c24f14a97bd3a01217a5537e5_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 94,
       "share_pct": 0.3,
       "bar_pct": 6.5
@@ -2656,6 +2844,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/2e1d503de5154da0a4c8d591c2a90a90_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 95,
       "share_pct": 0.3,
       "bar_pct": 6.5
@@ -2683,6 +2873,8 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/4fdeb2fe1c86f7205856437535a8f890.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 96,
       "share_pct": 0.3,
       "bar_pct": 6.4
@@ -2701,6 +2893,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/07751f86ef4b4b8ebbac1fd74a274153_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 97,
       "share_pct": 0.3,
       "bar_pct": 6.4
@@ -2728,6 +2922,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 98,
       "share_pct": 0.3,
       "bar_pct": 6.3
@@ -2755,6 +2951,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/2f7ef41319064b84b61664da7199cd3f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 99,
       "share_pct": 0.3,
       "bar_pct": 6.3
@@ -2782,6 +2980,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1376c7dfd36745f6af4261eae3287be6_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 100,
       "share_pct": 0.3,
       "bar_pct": 6.3
@@ -2809,6 +3009,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/001abd7f96f045778d54eaac8a80aeb3_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 101,
       "share_pct": 0.3,
       "bar_pct": 6.1
@@ -2827,6 +3029,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://images-eds-ssl.xboxlive.com/image?url=8Oaj9Ryq1G1_p3lLnXlsaZgGzAie6Mnu24_PawYuDYIoH77pJ.X5Z.MqQPibUVTcaHJXxkf32ztGmMvz3wHhWFurz1oY0UTtO_aEBRMyMbw7t0rjsB1hhNlE94dr2t1DmnUJ6EWksO9q.Naou59cl6fQIsuKUddBaABGYdhOJaQtn3LqdQJlamuvR_IbUkJUaF5Nd.atAdXBdpDqYvgvV3Yb2JaQUlzfg6f.bOvedXM-",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 102,
       "share_pct": 0.3,
       "bar_pct": 6.0
@@ -2861,6 +3065,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/84456599a56842e9bbd6c738138a9987_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 103,
       "share_pct": 0.3,
       "bar_pct": 5.9
@@ -2888,6 +3094,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a4f23313514f4266afa832c73bd8526a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 104,
       "share_pct": 0.2,
       "bar_pct": 5.0
@@ -2915,6 +3123,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/7c09e420032e47c5b396c5cffd255616_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 105,
       "share_pct": 0.2,
       "bar_pct": 5.0
@@ -2942,6 +3152,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/69e9a37e23b946cba36488ee94efe7a6_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 106,
       "share_pct": 0.2,
       "bar_pct": 4.9
@@ -2960,6 +3172,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 107,
       "share_pct": 0.2,
       "bar_pct": 4.8
@@ -2987,6 +3201,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 108,
       "share_pct": 0.2,
       "bar_pct": 4.7
@@ -3014,6 +3230,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/7d3135b9953f43e193ab11aaef19213c_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 109,
       "share_pct": 0.2,
       "bar_pct": 4.7
@@ -3041,6 +3259,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/c22a3cd8b80c43499a07434280061357_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 110,
       "share_pct": 0.2,
       "bar_pct": 4.6
@@ -3059,6 +3279,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 111,
       "share_pct": 0.2,
       "bar_pct": 4.6
@@ -3077,6 +3299,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 112,
       "share_pct": 0.2,
       "bar_pct": 4.4
@@ -3104,6 +3328,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/0f65491f191b40a9b5b4c31da6355980_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 113,
       "share_pct": 0.2,
       "bar_pct": 4.3
@@ -3131,6 +3357,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 114,
       "share_pct": 0.2,
       "bar_pct": 4.3
@@ -3158,6 +3386,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/107686f30d0649d8a1005f7f9b4bd8d0_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 115,
       "share_pct": 0.2,
       "bar_pct": 4.1
@@ -3185,6 +3415,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ccf61fe370324e53aa3311116573a962_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 116,
       "share_pct": 0.2,
       "bar_pct": 4.0
@@ -3212,6 +3444,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 117,
       "share_pct": 0.2,
       "bar_pct": 3.6
@@ -3239,6 +3473,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b0c182a0d380417db243105f51071acc_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 118,
       "share_pct": 0.2,
       "bar_pct": 3.6
@@ -3266,6 +3502,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 119,
       "share_pct": 0.2,
       "bar_pct": 3.5
@@ -3293,9 +3531,40 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 120,
       "share_pct": 0.2,
       "bar_pct": 3.5
+    },
+    {
+      "id": "nintendo:diablo-ii-resurrected",
+      "title": "Diablo® II: Resurrected™",
+      "platform": "nintendo",
+      "device_type": "Switch",
+      "total_minutes": 305,
+      "hours": 5.1,
+      "duration_label": "5h 5m",
+      "first_played_date": "2024-08-02",
+      "last_played_date": "2026-12-26",
+      "pillars": [
+        "synergy_roguelite"
+      ],
+      "pillar_badges": [
+        {
+          "id": "synergy_roguelite",
+          "short": "Roguelite Synergy",
+          "icon": "🎲",
+          "color": "#c58af9"
+        }
+      ],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/62b747e57342451e8f57791a44f3c3df_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 121,
+      "share_pct": 0.1,
+      "bar_pct": 3.2
     },
     {
       "id": "xbox:star-wars-battlefront",
@@ -3311,7 +3580,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 121,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 122,
       "share_pct": 0.1,
       "bar_pct": 3.1
     },
@@ -3338,7 +3609,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/252ea15108534647ab5cc064870dfe10_512",
-      "rank": 122,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 123,
       "share_pct": 0.1,
       "bar_pct": 3.0
     },
@@ -3365,7 +3638,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 123,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 124,
       "share_pct": 0.1,
       "bar_pct": 3.0
     },
@@ -3392,7 +3667,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/85e791c9865d4568ba82f305ed68ff1c_512",
-      "rank": 124,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 125,
       "share_pct": 0.1,
       "bar_pct": 2.9
     },
@@ -3419,7 +3696,9 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/2b8ad60f99a244e065643411cc5e858e.png",
-      "rank": 125,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 126,
       "share_pct": 0.1,
       "bar_pct": 2.9
     },
@@ -3446,7 +3725,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1962bd0bb1d54593a9e9905497882603_512",
-      "rank": 126,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 127,
       "share_pct": 0.1,
       "bar_pct": 2.8
     },
@@ -3473,7 +3754,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 127,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 128,
       "share_pct": 0.1,
       "bar_pct": 2.7
     },
@@ -3491,7 +3774,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 128,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 129,
       "share_pct": 0.1,
       "bar_pct": 2.7
     },
@@ -3509,7 +3794,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 129,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 130,
       "share_pct": 0.1,
       "bar_pct": 2.6
     },
@@ -3536,7 +3823,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/f91c3d60c07d42f9b845076005e19eb5_512",
-      "rank": 130,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 131,
       "share_pct": 0.1,
       "bar_pct": 2.6
     },
@@ -3563,7 +3852,9 @@
       ],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/5054035b10d1362f10b34f600aec1f6b.png",
-      "rank": 131,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 132,
       "share_pct": 0.1,
       "bar_pct": 2.6
     },
@@ -3590,7 +3881,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/074cae495b6a44669874638efa746f17_512",
-      "rank": 132,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 133,
       "share_pct": 0.1,
       "bar_pct": 2.6
     },
@@ -3617,7 +3910,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 133,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 134,
       "share_pct": 0.1,
       "bar_pct": 2.5
     },
@@ -3635,7 +3930,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 134,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 135,
       "share_pct": 0.1,
       "bar_pct": 2.4
     },
@@ -3653,33 +3950,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/7b9015776c624ed49bb0443825e4cea2_512",
-      "rank": 135,
-      "share_pct": 0.1,
-      "bar_pct": 2.3
-    },
-    {
-      "id": "nintendo:diablo-ii-resurrected",
-      "title": "Diablo® II: Resurrected™",
-      "platform": "nintendo",
-      "device_type": "Switch",
-      "total_minutes": 217,
-      "hours": 3.6,
-      "duration_label": "3h 37m",
-      "first_played_date": "2024-08-02",
-      "last_played_date": "2025-04-19",
-      "pillars": [
-        "synergy_roguelite"
-      ],
-      "pillar_badges": [
-        {
-          "id": "synergy_roguelite",
-          "short": "Roguelite Synergy",
-          "icon": "🎲",
-          "color": "#c58af9"
-        }
-      ],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/62b747e57342451e8f57791a44f3c3df_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 136,
       "share_pct": 0.1,
       "bar_pct": 2.3
@@ -3698,6 +3970,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 137,
       "share_pct": 0.1,
       "bar_pct": 2.3
@@ -3725,6 +3999,8 @@
       ],
       "verdict": "loved",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ccbcef226a194e8882855ad1bf7924e1_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 138,
       "share_pct": 0.1,
       "bar_pct": 2.2
@@ -3752,6 +4028,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b71b0f5fd9f8472a83fac858517cd133_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 139,
       "share_pct": 0.1,
       "bar_pct": 2.2
@@ -3779,6 +4057,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a8ebb454b32f479fadfac2c0cd8812fa_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 140,
       "share_pct": 0.1,
       "bar_pct": 2.1
@@ -3797,6 +4077,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/6507249df9a14f219ab92744fb470f5a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 141,
       "share_pct": 0.1,
       "bar_pct": 2.1
@@ -3824,6 +4106,8 @@
       ],
       "verdict": "dropped",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a8577142bb354d2c9f5f9289f464393e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 142,
       "share_pct": 0.1,
       "bar_pct": 2.1
@@ -3851,6 +4135,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/569f94e28d3d47f79d40da6e002ca7c3_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 143,
       "share_pct": 0.1,
       "bar_pct": 2.0
@@ -3869,6 +4155,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/9692b4d9c20842df89bdd2622a96fec3_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 144,
       "share_pct": 0.1,
       "bar_pct": 2.0
@@ -3896,6 +4184,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/2b2c498e7ce24d8483e5d1e2c2540a10_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 145,
       "share_pct": 0.1,
       "bar_pct": 1.9
@@ -3923,6 +4213,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1bd7432d33564f85833d17df45e5d678_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 146,
       "share_pct": 0.1,
       "bar_pct": 1.9
@@ -3941,6 +4233,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 147,
       "share_pct": 0.1,
       "bar_pct": 1.7
@@ -3968,6 +4262,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/4fba016c781146718d9192db01dc5857_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 148,
       "share_pct": 0.1,
       "bar_pct": 1.6
@@ -3986,6 +4282,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/f558f8b7b09e4890b3a4d76403c153b9_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 149,
       "share_pct": 0.1,
       "bar_pct": 1.6
@@ -4013,6 +4311,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a5f92fb293cf49108539b02144d37556_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 150,
       "share_pct": 0.1,
       "bar_pct": 1.6
@@ -4040,6 +4340,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 151,
       "share_pct": 0.1,
       "bar_pct": 1.5
@@ -4067,6 +4369,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b47450fa0b73475293af68359e4a788a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 152,
       "share_pct": 0.1,
       "bar_pct": 1.5
@@ -4094,6 +4398,8 @@
       ],
       "verdict": "dropped",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/de0df648de804e088cd69288057a8321_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 153,
       "share_pct": 0.1,
       "bar_pct": 1.3
@@ -4112,6 +4418,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 154,
       "share_pct": 0.1,
       "bar_pct": 1.3
@@ -4139,6 +4447,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 155,
       "share_pct": 0.1,
       "bar_pct": 1.3
@@ -4157,6 +4467,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/1fad943ec47d84c96b9a2aa6935d2696.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 156,
       "share_pct": 0.1,
       "bar_pct": 1.2
@@ -4184,6 +4496,8 @@
       ],
       "verdict": "dropped",
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 157,
       "share_pct": 0.1,
       "bar_pct": 1.2
@@ -4202,6 +4516,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/fb00151611064610a92005cb1d4de83d_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 158,
       "share_pct": 0.1,
       "bar_pct": 1.2
@@ -4220,6 +4536,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 159,
       "share_pct": 0.1,
       "bar_pct": 1.2
@@ -4238,6 +4556,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5b81dfd56198458ba8aa5e9195265e3a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 160,
       "share_pct": 0.0,
       "bar_pct": 1.1
@@ -4265,6 +4585,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 161,
       "share_pct": 0.0,
       "bar_pct": 1.1
@@ -4283,6 +4605,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1c78026466904a5f87b96724979b7d85_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 162,
       "share_pct": 0.0,
       "bar_pct": 1.1
@@ -4301,9 +4625,31 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/49dda3df81ee4d1289cdecc7f8f70174_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 163,
       "share_pct": 0.0,
       "bar_pct": 1.1
+    },
+    {
+      "id": "nintendo:thronefall",
+      "title": "Thronefall",
+      "platform": "nintendo",
+      "device_type": "Switch",
+      "total_minutes": 92,
+      "hours": 1.5,
+      "duration_label": "1h 32m",
+      "first_played_date": "2026-11-07",
+      "last_played_date": "2026-12-26",
+      "pillars": [],
+      "pillar_badges": [],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d1f3de848460441fa78e59372fdae0e2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 164,
+      "share_pct": 0.0,
+      "bar_pct": 1.0
     },
     {
       "id": "nintendo:doom-eternal",
@@ -4328,7 +4674,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/59f1cb510c1846d0b29fd2be45364499_512",
-      "rank": 164,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 165,
       "share_pct": 0.0,
       "bar_pct": 0.9
     },
@@ -4346,7 +4694,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 165,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 166,
       "share_pct": 0.0,
       "bar_pct": 0.9
     },
@@ -4364,7 +4714,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/fcec566428484c0eb2010a975d77ba28_512",
-      "rank": 166,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 167,
       "share_pct": 0.0,
       "bar_pct": 0.9
     },
@@ -4382,7 +4734,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 167,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 168,
       "share_pct": 0.0,
       "bar_pct": 0.9
     },
@@ -4400,7 +4754,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 168,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 169,
       "share_pct": 0.0,
       "bar_pct": 0.8
     },
@@ -4418,24 +4774,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 169,
-      "share_pct": 0.0,
-      "bar_pct": 0.8
-    },
-    {
-      "id": "nintendo:thronefall",
-      "title": "Thronefall",
-      "platform": "nintendo",
-      "device_type": "Switch",
-      "total_minutes": 78,
-      "hours": 1.3,
-      "duration_label": "1h 18m",
-      "first_played_date": "2026-11-07",
-      "last_played_date": "2026-11-28",
-      "pillars": [],
-      "pillar_badges": [],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d1f3de848460441fa78e59372fdae0e2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 170,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4454,6 +4794,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/136e4a28bb4c46bc9e0ce0aff521538f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 171,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4481,6 +4823,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 172,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4499,6 +4843,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 173,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4526,6 +4872,8 @@
       ],
       "verdict": "liked",
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3cc530d7752f483ba7a1e771518c95c1_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 174,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4544,6 +4892,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 175,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4562,6 +4912,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/677e90800ae14653a7d3c17879984223_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 176,
       "share_pct": 0.0,
       "bar_pct": 0.8
@@ -4580,6 +4932,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ff3bfdf90e164c0dbe1349b57dc95e6a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 177,
       "share_pct": 0.0,
       "bar_pct": 0.7
@@ -4614,6 +4968,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/886afc9b5a9f4ab6874e25161f759534_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 178,
       "share_pct": 0.0,
       "bar_pct": 0.7
@@ -4632,6 +4988,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/34b7296d00a848859c0b4b8391cab1c0_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 179,
       "share_pct": 0.0,
       "bar_pct": 0.7
@@ -4659,6 +5017,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/cfc9434412ae4d0b90c1247e2b9ae5a0_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 180,
       "share_pct": 0.0,
       "bar_pct": 0.7
@@ -4686,6 +5046,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b18afa3f47f244ac8f5112d0a66c959e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 181,
       "share_pct": 0.0,
       "bar_pct": 0.7
@@ -4713,6 +5075,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/78679b974e664533b4cd3154e3851b86_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 182,
       "share_pct": 0.0,
       "bar_pct": 0.7
@@ -4740,6 +5104,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 183,
       "share_pct": 0.0,
       "bar_pct": 0.6
@@ -4758,6 +5124,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 184,
       "share_pct": 0.0,
       "bar_pct": 0.6
@@ -4776,6 +5144,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 185,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4794,6 +5164,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ac52b777876947e0963822bee988eddd_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 186,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4812,6 +5184,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 187,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4830,6 +5204,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 188,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4857,6 +5233,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 189,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4875,6 +5253,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 190,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4893,6 +5273,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/6640dfb0eb344a919273d4382e87252d_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 191,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4911,6 +5293,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5f0d9018c23e4397827088c85fea5cf5_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 192,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4938,6 +5322,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 193,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4956,6 +5342,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/340ba0cbb2db4e78a7966c9b4f0934ac_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 194,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4974,6 +5362,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/af61afb105ba418781a63be0280233c2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 195,
       "share_pct": 0.0,
       "bar_pct": 0.5
@@ -4992,6 +5382,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/6d4f904fc8df47829b4056b3b943100e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 196,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5010,6 +5402,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 197,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5028,6 +5422,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/9fde02ca989cda0c20fbaafb71865da5.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 198,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5046,6 +5442,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 199,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5073,6 +5471,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 200,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5100,6 +5500,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 201,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5118,6 +5520,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/c61fc3517ac5489da8c7b90a5b969b1f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 202,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5136,6 +5540,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/81c27f15c61f4ea7a09276e7d49aeb9d_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 203,
       "share_pct": 0.0,
       "bar_pct": 0.4
@@ -5163,6 +5569,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ad0e43c34a924357b13e46232571675a_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 204,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5190,6 +5598,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 205,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5217,6 +5627,8 @@
       ],
       "verdict": "dropped",
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 206,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5235,6 +5647,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 207,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5262,6 +5676,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 208,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5289,6 +5705,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 209,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5316,6 +5734,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 210,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5334,6 +5754,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/464f973c8f5d48529f90c9c1990b0a17_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 211,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5352,6 +5774,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 212,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5370,6 +5794,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5d4014b702c04a3c81b49055f2beb8bc_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 213,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5388,6 +5814,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/aa3f0ba0cc1cce02f95a44c76001c0ed.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 214,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5406,6 +5834,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 215,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5424,6 +5854,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5eed487995034d0f96cedfa7ad3d30e6_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 216,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5442,6 +5874,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 217,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5460,6 +5894,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 218,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5478,6 +5914,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ebc9b9b31f99464081b565b908465472_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 219,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5496,6 +5934,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 220,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5523,6 +5963,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/758d76638d6e43ca8e6158b9befdf4cb_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 221,
       "share_pct": 0.0,
       "bar_pct": 0.3
@@ -5541,7 +5983,29 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 222,
+      "share_pct": 0.0,
+      "bar_pct": 0.3
+    },
+    {
+      "id": "nintendo:robodunk",
+      "title": "RoboDunk",
+      "platform": "nintendo",
+      "device_type": "Switch",
+      "total_minutes": 24,
+      "hours": 0.4,
+      "duration_label": "24m",
+      "first_played_date": "2026-12-12",
+      "last_played_date": "2026-12-21",
+      "pillars": [],
+      "pillar_badges": [],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e85082767e3141f1b22fcb9a263380b6_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 223,
       "share_pct": 0.0,
       "bar_pct": 0.3
     },
@@ -5568,7 +6032,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/c34aa7c693cd4e20bd2f1cd31f42e71c_512",
-      "rank": 223,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 224,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5586,7 +6052,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 224,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 225,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5613,7 +6081,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 225,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 226,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5640,7 +6110,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 226,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 227,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5658,7 +6130,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a21c2af6200349089b8e031aa2ae181e_512",
-      "rank": 227,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 228,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5685,7 +6159,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/8b38e5ba3e9f4b748a499f48b5f2c3c7_512",
-      "rank": 228,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 229,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5712,7 +6188,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 229,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 230,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5730,7 +6208,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 230,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 231,
       "share_pct": 0.0,
       "bar_pct": 0.2
     },
@@ -5757,24 +6237,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/f93a348d780b463c84057ba1a53cf5ec_512",
-      "rank": 231,
-      "share_pct": 0.0,
-      "bar_pct": 0.2
-    },
-    {
-      "id": "nintendo:robodunk",
-      "title": "RoboDunk",
-      "platform": "nintendo",
-      "device_type": "Switch",
-      "total_minutes": 18,
-      "hours": 0.3,
-      "duration_label": "18m",
-      "first_played_date": "2026-12-12",
-      "last_played_date": "2026-12-15",
-      "pillars": [],
-      "pillar_badges": [],
-      "verdict": null,
-      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e85082767e3141f1b22fcb9a263380b6_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 232,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5802,6 +6266,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d24fa6c371c946e29d8515555ed6dac1_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 233,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5820,6 +6286,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 234,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5838,6 +6306,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e34db417ce5f468ca773196399f1aef8_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 235,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5856,6 +6326,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 236,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5874,6 +6346,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 237,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5892,6 +6366,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 238,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5910,6 +6386,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b83ff05dd01746e6959bb99191c3e411_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 239,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5928,6 +6406,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 240,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5946,6 +6426,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 241,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5964,6 +6446,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 242,
       "share_pct": 0.0,
       "bar_pct": 0.2
@@ -5982,6 +6466,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/0f02afe8d133435aa56a8ccb5b109b4b_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 243,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6000,6 +6486,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 244,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6018,6 +6506,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 245,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6036,6 +6526,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/fb43f1ff1dc743e79998c32e5d2bca0d_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 246,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6054,6 +6546,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/b27b933f1dbf45b6a7b1b47cfa17983e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 247,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6081,6 +6575,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/2746f92e85654be89a596bc36d738a4c_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 248,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6099,6 +6595,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 249,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6117,6 +6615,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 250,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6135,6 +6635,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 251,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6153,6 +6655,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/63d7e696bdcf4f9bb06c1af99f104ae2_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 252,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6171,6 +6675,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 253,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6189,6 +6695,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/cc4181404abf4fe08a462f6f6ed30d0e_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 254,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6207,6 +6715,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 255,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6225,6 +6735,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 256,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6243,6 +6755,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 257,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6261,6 +6775,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/4dcadf4d6d0646098e1b132dd128528d_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 258,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6279,6 +6795,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 259,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6306,6 +6824,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 260,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6324,6 +6844,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/31311060fe9b4e5b9f689470b3093723_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 261,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6342,6 +6864,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/529c9b23cbb648bcb5c3431aed84f576_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 262,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6369,6 +6893,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 263,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6387,6 +6913,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 264,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6405,6 +6933,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 265,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6423,6 +6953,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/1a9e53dd2c191b065f91bb5cb3ced88f.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 266,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6441,6 +6973,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 267,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6459,6 +6993,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/16166c6700c218a392cbb75d6bd0c612.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 268,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6477,6 +7013,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 269,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6495,6 +7033,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 270,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6522,6 +7062,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3c0380d11d7c4c80862504f3fd999a71_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 271,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6540,6 +7082,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 272,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6567,6 +7111,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 273,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6594,6 +7140,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e282ca8cd2da4b699f06950ae031bf07_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 274,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6612,6 +7160,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 275,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6630,6 +7180,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 276,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6657,6 +7209,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 277,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6675,6 +7229,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/8ef359bed4fe414eb71ff4e1adfe3eb1_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 278,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6693,6 +7249,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 279,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6711,6 +7269,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 280,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6729,6 +7289,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 281,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6756,6 +7318,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 282,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6774,6 +7338,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 283,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6792,6 +7358,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 284,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6810,6 +7378,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 285,
       "share_pct": 0.0,
       "bar_pct": 0.1
@@ -6837,6 +7407,8 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/f8f5c22bb3c54711bf698bf0a9b415b5_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 286,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6855,6 +7427,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 287,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6873,6 +7447,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 288,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6900,6 +7476,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 289,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6918,6 +7496,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 290,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6936,6 +7516,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/6911f6eeee2d84d6da501357046ca77a.png",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 291,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6954,6 +7536,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 292,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6972,6 +7556,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 293,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -6990,6 +7576,8 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d444ae23a57d43b694e0d804e25c5891_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 294,
       "share_pct": 0.0,
       "bar_pct": 0.0
@@ -7008,7 +7596,29 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 295,
+      "share_pct": 0.0,
+      "bar_pct": 0.0
+    },
+    {
+      "id": "nintendo:soccer-story",
+      "title": "Soccer Story",
+      "platform": "nintendo",
+      "device_type": "Switch",
+      "total_minutes": 3,
+      "hours": 0.1,
+      "duration_label": "3m",
+      "first_played_date": "2026-12-26",
+      "last_played_date": "2026-12-26",
+      "pillars": [],
+      "pillar_badges": [],
+      "verdict": null,
+      "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3849acc4e01e4352ac645f00dd376f5f_512",
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 296,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7035,7 +7645,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/0ef5d86e09a843aeb8ef19f1b3d11051_512",
-      "rank": 296,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 297,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7053,7 +7665,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/76f8d11282cc3eca9fa27f8f84a12d87.png",
-      "rank": 297,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 298,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7071,7 +7685,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 298,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 299,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7098,7 +7714,9 @@
       ],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/556eed543d574fb6b86b46029631dde1_512",
-      "rank": 299,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 300,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7116,7 +7734,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 300,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 301,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7134,7 +7754,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/35576d677df443c7ac9381a6f45f52b9_512",
-      "rank": 301,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 302,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7152,7 +7774,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/a62b2ca572b945a4b0043a0580ba4878_512",
-      "rank": 302,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 303,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7170,7 +7794,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/29675e5123c6494ab6ee2a2c25530626_512",
-      "rank": 303,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 304,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7188,7 +7814,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 304,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 305,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7206,7 +7834,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 305,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 306,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7224,7 +7854,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5383ce9e255444949b0652418afedeee_512",
-      "rank": 306,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 307,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7242,7 +7874,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 307,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 308,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7260,7 +7894,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 308,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 309,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7278,7 +7914,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/a4bcaa23ac54cf8bc3b0f0af2b7facdf.png",
-      "rank": 309,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 310,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7296,7 +7934,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 310,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 311,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7314,7 +7954,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 311,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 312,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7332,7 +7974,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/763a9df173e4295c9b12d7b2617f00fb.png",
-      "rank": 312,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 313,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7350,7 +7994,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/9d48c0f9b9af46dea325ca46490df62a_512",
-      "rank": 313,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 314,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7368,7 +8014,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/4ce79c9d4b7c44e4af08ff9600cf8ba6_512",
-      "rank": 314,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 315,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7386,7 +8034,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 315,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 316,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7413,7 +8063,9 @@
       ],
       "verdict": "loved",
       "image_url": "",
-      "rank": 316,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 317,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7431,7 +8083,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 317,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 318,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7449,7 +8103,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://images-eds-ssl.xboxlive.com/image?url=8Oaj9Ryq1G1_p3lLnXlsaZgGzAie6Mnu24_PawYuDYIoH77pJ.X5Z.MqQPibUVTcPnMMVV2S.gki47PXDl6PGP36s0kxqW_GC.cfG0VpkK4NrkhHeFppNcmN5f_yDVTJPlaS_S6omjRx.c2.tsSbPw--",
-      "rank": 318,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 319,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7467,7 +8123,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 319,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 320,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7485,7 +8143,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 320,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 321,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7503,7 +8163,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 321,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 322,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7521,7 +8183,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 322,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 323,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7539,7 +8203,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 323,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 324,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7557,7 +8223,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 324,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 325,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7575,7 +8243,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 325,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 326,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7593,7 +8263,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 326,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 327,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7611,7 +8283,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 327,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 328,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7629,7 +8303,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 328,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 329,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7647,7 +8323,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 329,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 330,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7665,7 +8343,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 330,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 331,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7683,7 +8363,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 331,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 332,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7701,7 +8383,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 332,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 333,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7719,7 +8403,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 333,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 334,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7737,7 +8423,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 334,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 335,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7755,7 +8443,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://images-eds-ssl.xboxlive.com/image?url=8Oaj9Ryq1G1_p3lLnXlsaZgGzAie6Mnu24_PawYuDYIoH77pJ.X5Z.MqQPibUVTcFdlD9TiZYUWH6CKToLQnDxP5zzNmijeZT2IkL.jIvxuQI9iFJilevdc9tmXW7zbNKc6cBp_cMGs7lXyz_EQ3.Qf05rpdwD79ZFeEMwv3xKGVAvgd2qCwnxHx8_f66DRq7JGQmtcJLuU2hA2ZxaTOzj5be1n7OwOXmyQGIeQA8yY-",
-      "rank": 335,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 336,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7773,7 +8463,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 336,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 337,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7791,7 +8483,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 337,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 338,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7818,7 +8512,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 338,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 339,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7836,7 +8532,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 339,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 340,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7854,7 +8552,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 340,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 341,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7872,7 +8572,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 341,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 342,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7899,7 +8601,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 342,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 343,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7917,7 +8621,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 343,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 344,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7935,7 +8641,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 344,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 345,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7953,7 +8661,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 345,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 346,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7971,7 +8681,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 346,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 347,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -7989,7 +8701,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 347,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 348,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8007,7 +8721,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 348,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 349,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8025,7 +8741,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 349,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 350,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8043,7 +8761,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 350,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 351,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8061,7 +8781,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 351,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 352,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8079,7 +8801,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 352,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 353,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8097,7 +8821,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 353,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 354,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8124,7 +8850,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 354,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 355,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8142,7 +8870,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 355,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 356,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8160,7 +8890,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 356,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 357,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8178,7 +8910,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 357,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 358,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8196,7 +8930,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 358,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 359,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8214,7 +8950,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 359,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 360,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8232,7 +8970,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 360,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 361,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8250,7 +8990,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 361,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 362,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8268,7 +9010,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 362,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 363,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8286,7 +9030,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 363,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 364,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8304,7 +9050,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 364,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 365,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8322,7 +9070,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 365,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 366,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8340,7 +9090,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 366,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 367,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8358,7 +9110,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 367,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 368,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8376,7 +9130,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 368,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 369,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8403,7 +9159,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 369,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 370,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8430,7 +9188,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 370,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 371,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8457,7 +9217,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 371,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 372,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8484,7 +9246,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 372,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 373,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8502,7 +9266,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 373,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 374,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8520,7 +9286,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 374,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 375,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8547,7 +9315,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 375,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 376,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8565,7 +9335,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 376,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 377,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8583,7 +9355,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 377,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 378,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8610,7 +9384,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 378,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 379,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8628,7 +9404,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 379,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 380,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8646,7 +9424,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 380,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 381,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8664,7 +9444,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 381,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 382,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8682,7 +9464,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 382,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 383,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8700,7 +9484,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 383,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 384,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8718,7 +9504,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 384,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 385,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8745,7 +9533,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 385,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 386,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8772,7 +9562,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 386,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 387,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8790,7 +9582,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 387,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 388,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8808,7 +9602,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 388,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 389,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8826,7 +9622,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 389,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 390,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8844,7 +9642,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 390,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 391,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8871,7 +9671,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 391,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 392,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8898,7 +9700,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 392,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 393,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8925,7 +9729,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 393,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 394,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8943,7 +9749,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 394,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 395,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8961,7 +9769,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 395,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 396,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -8988,7 +9798,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 396,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 397,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9015,7 +9827,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 397,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 398,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9042,7 +9856,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 398,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 399,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9069,7 +9885,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 399,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 400,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9096,7 +9914,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 400,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 401,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9123,7 +9943,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 401,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 402,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9150,7 +9972,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 402,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 403,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9177,7 +10001,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 403,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 404,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9204,7 +10030,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 404,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 405,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9231,7 +10059,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 405,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 406,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9258,7 +10088,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 406,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 407,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9285,7 +10117,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 407,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 408,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9303,7 +10137,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 408,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 409,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9321,7 +10157,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 409,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 410,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9339,7 +10177,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 410,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 411,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9357,7 +10197,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 411,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 412,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9375,7 +10217,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 412,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 413,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9393,7 +10237,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 413,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 414,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9411,7 +10257,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 414,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 415,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9429,7 +10277,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 415,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 416,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9447,7 +10297,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 416,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 417,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9465,7 +10317,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "https://images-eds-ssl.xboxlive.com/image?url=z951ykn43p4FqWbbFvR2Ec.8vbDhj8G2Xe7JngaTToBAInhxUS6pI0HjtmvshPyKz64YKUjhUG8sB5BXdq4ic5qq9rMmzcydoR5fhrCD9AIqJdfs8hQ9VYOwIG206kxWvv2bdpX_EGD36J9XznwIXQ--",
-      "rank": 417,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 418,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9492,7 +10346,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 418,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 419,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9519,7 +10375,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 419,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 420,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9537,7 +10395,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 420,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 421,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9555,7 +10415,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 421,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 422,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9573,7 +10435,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 422,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 423,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9600,7 +10464,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 423,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 424,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9627,7 +10493,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 424,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 425,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9654,7 +10522,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 425,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 426,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9672,7 +10542,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 426,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 427,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9690,7 +10562,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 427,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 428,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9708,7 +10582,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 428,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 429,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9726,7 +10602,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 429,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 430,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9744,7 +10622,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 430,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 431,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9762,7 +10642,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 431,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 432,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9780,7 +10662,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 432,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 433,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9798,7 +10682,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 433,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 434,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9816,7 +10702,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 434,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 435,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9834,7 +10722,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 435,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 436,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9852,7 +10742,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 436,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 437,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9870,7 +10762,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 437,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 438,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9888,7 +10782,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 438,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 439,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9906,7 +10802,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 439,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 440,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9924,7 +10822,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 440,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 441,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9942,7 +10842,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 441,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 442,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9960,7 +10862,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 442,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 443,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9978,7 +10882,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 443,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 444,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -9996,7 +10902,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 444,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 445,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10014,7 +10922,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 445,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 446,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10041,7 +10951,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 446,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 447,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10068,7 +10980,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 447,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 448,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10095,7 +11009,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 448,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 449,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10122,7 +11038,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 449,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 450,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10140,7 +11058,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 450,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 451,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10158,7 +11078,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 451,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 452,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10176,7 +11098,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 452,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 453,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10194,7 +11118,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 453,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 454,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10212,7 +11138,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 454,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 455,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10230,7 +11158,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 455,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 456,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10248,7 +11178,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 456,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 457,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10266,7 +11198,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 457,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 458,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10284,7 +11218,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 458,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 459,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10302,7 +11238,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 459,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 460,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10320,7 +11258,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 460,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 461,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10338,7 +11278,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 461,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 462,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10356,7 +11298,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 462,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 463,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10383,7 +11327,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 463,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 464,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10410,7 +11356,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 464,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 465,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10437,7 +11385,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 465,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 466,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10464,7 +11414,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 466,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 467,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10482,7 +11434,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 467,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 468,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10500,7 +11454,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 468,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 469,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10518,7 +11474,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 469,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 470,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10536,7 +11494,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 470,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 471,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10554,7 +11514,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 471,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 472,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10572,7 +11534,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 472,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 473,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10590,7 +11554,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 473,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 474,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10608,7 +11574,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 474,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 475,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10635,7 +11603,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 475,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 476,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10653,7 +11623,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 476,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 477,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10671,7 +11643,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 477,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 478,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10689,7 +11663,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 478,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 479,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10716,7 +11692,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 479,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 480,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10734,7 +11712,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 480,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 481,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10752,7 +11732,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 481,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 482,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10770,7 +11752,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 482,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 483,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10788,7 +11772,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 483,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 484,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10815,7 +11801,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 484,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 485,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10833,7 +11821,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 485,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 486,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10851,7 +11841,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 486,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 487,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10869,7 +11861,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 487,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 488,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10887,7 +11881,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 488,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 489,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10905,7 +11901,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 489,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 490,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10923,7 +11921,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 490,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 491,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10941,7 +11941,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 491,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 492,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10959,7 +11961,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 492,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 493,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10977,7 +11981,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 493,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 494,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -10995,7 +12001,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 494,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 495,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11022,7 +12030,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 495,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 496,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11049,7 +12059,9 @@
       ],
       "verdict": null,
       "image_url": "",
-      "rank": 496,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 497,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11067,7 +12079,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 497,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 498,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11085,7 +12099,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 498,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 499,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11103,7 +12119,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 499,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 500,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11121,7 +12139,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 500,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 501,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11139,7 +12159,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 501,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 502,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11157,7 +12179,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 502,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 503,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11175,7 +12199,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 503,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 504,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11193,7 +12219,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 504,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 505,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11211,7 +12239,9 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 505,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 506,
       "share_pct": 0.0,
       "bar_pct": 0.0
     },
@@ -11229,13 +12259,15 @@
       "pillar_badges": [],
       "verdict": null,
       "image_url": "",
-      "rank": 506,
+      "metacritic_score": null,
+      "metacritic_url": "",
+      "rank": 507,
       "share_pct": 0.0,
       "bar_pct": 0.0
     }
   ],
   "insights": {
-    "top5_share_pct": 19.6,
+    "top5_share_pct": 19.5,
     "top_game": {
       "id": "xbox:halo-5-guardians",
       "title": "Halo 5: Guardians",
@@ -11259,6 +12291,8 @@
       ],
       "verdict": null,
       "image_url": "",
+      "metacritic_score": null,
+      "metacritic_url": "",
       "rank": 1,
       "share_pct": 4.4,
       "bar_pct": 100.0
@@ -11278,6 +12312,8 @@
         "pillar_badges": [],
         "verdict": null,
         "image_url": "https://idbe-img-lp1.cdn.nintendo.net/wiiu/1fad943ec47d84c96b9a2aa6935d2696.png",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 156,
         "share_pct": 0.1,
         "bar_pct": 1.2
@@ -11305,6 +12341,8 @@
         ],
         "verdict": "dropped",
         "image_url": "",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 157,
         "share_pct": 0.1,
         "bar_pct": 1.2
@@ -11323,6 +12361,8 @@
         "pillar_badges": [],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/fb00151611064610a92005cb1d4de83d_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 158,
         "share_pct": 0.1,
         "bar_pct": 1.2
@@ -11341,6 +12381,8 @@
         "pillar_badges": [],
         "verdict": null,
         "image_url": "",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 159,
         "share_pct": 0.1,
         "bar_pct": 1.2
@@ -11359,6 +12401,8 @@
         "pillar_badges": [],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/5b81dfd56198458ba8aa5e9195265e3a_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 160,
         "share_pct": 0.0,
         "bar_pct": 1.1
@@ -11386,6 +12430,8 @@
         ],
         "verdict": null,
         "image_url": "",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 161,
         "share_pct": 0.0,
         "bar_pct": 1.1
@@ -11404,6 +12450,8 @@
         "pillar_badges": [],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/1c78026466904a5f87b96724979b7d85_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 162,
         "share_pct": 0.0,
         "bar_pct": 1.1
@@ -11422,6 +12470,8 @@
         "pillar_badges": [],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/49dda3df81ee4d1289cdecc7f8f70174_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
         "rank": 163,
         "share_pct": 0.0,
         "bar_pct": 1.1
@@ -11433,11 +12483,11 @@
         "title": "Tape to Tape",
         "platform": "nintendo",
         "device_type": "Switch",
-        "total_minutes": 1467,
-        "hours": 24.4,
-        "duration_label": "24h 27m",
+        "total_minutes": 1719,
+        "hours": 28.6,
+        "duration_label": "28h 39m",
         "first_played_date": "2026-11-07",
-        "last_played_date": "2026-12-20",
+        "last_played_date": "2026-12-27",
         "pillars": [
           "arcade_sports"
         ],
@@ -11451,74 +12501,42 @@
         ],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3b6f440e66b041ed90da5561463b65f7_512",
-        "rank": 46,
-        "share_pct": 0.7,
-        "bar_pct": 15.4
-      },
-      {
-        "id": "nintendo:robodunk",
-        "title": "RoboDunk",
-        "platform": "nintendo",
-        "device_type": "Switch",
-        "total_minutes": 18,
-        "hours": 0.3,
-        "duration_label": "18m",
-        "first_played_date": "2026-12-12",
-        "last_played_date": "2026-12-15",
-        "pillars": [],
-        "pillar_badges": [],
-        "verdict": null,
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e85082767e3141f1b22fcb9a263380b6_512",
-        "rank": 232,
-        "share_pct": 0.0,
-        "bar_pct": 0.2
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 36,
+        "share_pct": 0.8,
+        "bar_pct": 18.0
       },
       {
         "id": "nintendo:assassin-s-creed-shadows",
         "title": "Assassin's Creed® Shadows",
         "platform": "nintendo",
         "device_type": "Switch 2",
-        "total_minutes": 1590,
-        "hours": 26.5,
-        "duration_label": "26h 30m",
+        "total_minutes": 1602,
+        "hours": 26.7,
+        "duration_label": "26h 42m",
         "first_played_date": "2026-08-23",
-        "last_played_date": "2026-12-12",
+        "last_played_date": "2026-12-27",
         "pillars": [],
         "pillar_badges": [],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/e30f1cf788464ef78232837cb4e9b1f2_512",
-        "rank": 37,
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 38,
         "share_pct": 0.7,
-        "bar_pct": 16.7
+        "bar_pct": 16.8
       },
       {
-        "id": "nintendo:castle-crashers-remastered",
-        "title": "Castle Crashers Remastered",
+        "id": "nintendo:super-smash-bros-ultimate",
+        "title": "Super Smash Bros. Ultimate",
         "platform": "nintendo",
         "device_type": "Switch",
-        "total_minutes": 72,
-        "hours": 1.2,
-        "duration_label": "1h 12m",
-        "first_played_date": "2020-06-14",
-        "last_played_date": "2026-12-12",
-        "pillars": [],
-        "pillar_badges": [],
-        "verdict": null,
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/677e90800ae14653a7d3c17879984223_512",
-        "rank": 176,
-        "share_pct": 0.0,
-        "bar_pct": 0.8
-      },
-      {
-        "id": "nintendo:yoshi-s-crafted-world",
-        "title": "Yoshi's Crafted World",
-        "platform": "nintendo",
-        "device_type": "Switch",
-        "total_minutes": 2734,
-        "hours": 45.6,
-        "duration_label": "45h 34m",
-        "first_played_date": "2022-03-13",
-        "last_played_date": "2026-12-08",
+        "total_minutes": 9038,
+        "hours": 150.6,
+        "duration_label": "150h 38m",
+        "first_played_date": "2019-05-05",
+        "last_played_date": "2026-12-27",
         "pillars": [
           "nintendo_charm"
         ],
@@ -11531,21 +12549,92 @@
           }
         ],
         "verdict": null,
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/ed75cddd677b4c438160575c259ead09_512",
-        "rank": 17,
-        "share_pct": 1.3,
-        "bar_pct": 28.7
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/67e9794abb1d43eda8f96f07c4612ece_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 3,
+        "share_pct": 4.2,
+        "bar_pct": 94.8
+      },
+      {
+        "id": "nintendo:diablo-ii-resurrected",
+        "title": "Diablo® II: Resurrected™",
+        "platform": "nintendo",
+        "device_type": "Switch",
+        "total_minutes": 305,
+        "hours": 5.1,
+        "duration_label": "5h 5m",
+        "first_played_date": "2024-08-02",
+        "last_played_date": "2026-12-26",
+        "pillars": [
+          "synergy_roguelite"
+        ],
+        "pillar_badges": [
+          {
+            "id": "synergy_roguelite",
+            "short": "Roguelite Synergy",
+            "icon": "🎲",
+            "color": "#c58af9"
+          }
+        ],
+        "verdict": null,
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/62b747e57342451e8f57791a44f3c3df_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 121,
+        "share_pct": 0.1,
+        "bar_pct": 3.2
+      },
+      {
+        "id": "nintendo:thronefall",
+        "title": "Thronefall",
+        "platform": "nintendo",
+        "device_type": "Switch",
+        "total_minutes": 92,
+        "hours": 1.5,
+        "duration_label": "1h 32m",
+        "first_played_date": "2026-11-07",
+        "last_played_date": "2026-12-26",
+        "pillars": [],
+        "pillar_badges": [],
+        "verdict": null,
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d1f3de848460441fa78e59372fdae0e2_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 164,
+        "share_pct": 0.0,
+        "bar_pct": 1.0
+      },
+      {
+        "id": "nintendo:soccer-story",
+        "title": "Soccer Story",
+        "platform": "nintendo",
+        "device_type": "Switch",
+        "total_minutes": 3,
+        "hours": 0.1,
+        "duration_label": "3m",
+        "first_played_date": "2026-12-26",
+        "last_played_date": "2026-12-26",
+        "pillars": [],
+        "pillar_badges": [],
+        "verdict": null,
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3849acc4e01e4352ac645f00dd376f5f_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 296,
+        "share_pct": 0.0,
+        "bar_pct": 0.0
       },
       {
         "id": "nintendo:mario-kart-world",
         "title": "Mario Kart World",
         "platform": "nintendo",
         "device_type": "Switch 2",
-        "total_minutes": 953,
-        "hours": 15.9,
-        "duration_label": "15h 53m",
+        "total_minutes": 968,
+        "hours": 16.1,
+        "duration_label": "16h 8m",
         "first_played_date": "2025-07-26",
-        "last_played_date": "2026-12-05",
+        "last_played_date": "2026-12-24",
         "pillars": [
           "nintendo_charm",
           "arcade_sports"
@@ -11566,74 +12655,81 @@
         ],
         "verdict": null,
         "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/973f4f7dcce244589e21d8ec7980ed2e_512",
-        "rank": 66,
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 65,
         "share_pct": 0.4,
-        "bar_pct": 10.0
+        "bar_pct": 10.1
       },
       {
-        "id": "nintendo:balatro",
-        "title": "Balatro",
+        "id": "nintendo:retro-bowl",
+        "title": "Retro Bowl",
         "platform": "nintendo",
-        "device_type": "Switch 2",
-        "total_minutes": 73,
-        "hours": 1.2,
-        "duration_label": "1h 13m",
-        "first_played_date": "2026-03-01",
-        "last_played_date": "2026-11-28",
+        "device_type": "Switch",
+        "total_minutes": 1487,
+        "hours": 24.8,
+        "duration_label": "24h 47m",
+        "first_played_date": "2023-11-18",
+        "last_played_date": "2026-12-21",
         "pillars": [
-          "synergy_roguelite"
+          "arcade_sports"
         ],
         "pillar_badges": [
           {
-            "id": "synergy_roguelite",
-            "short": "Roguelite Synergy",
-            "icon": "🎲",
-            "color": "#c58af9"
+            "id": "arcade_sports",
+            "short": "Arcade Sports",
+            "icon": "🏈",
+            "color": "#34a853"
           }
         ],
-        "verdict": "liked",
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/3cc530d7752f483ba7a1e771518c95c1_512",
-        "rank": 174,
-        "share_pct": 0.0,
-        "bar_pct": 0.8
-      },
-      {
-        "id": "nintendo:thronefall",
-        "title": "Thronefall",
-        "platform": "nintendo",
-        "device_type": "Switch",
-        "total_minutes": 78,
-        "hours": 1.3,
-        "duration_label": "1h 18m",
-        "first_played_date": "2026-11-07",
-        "last_played_date": "2026-11-28",
-        "pillars": [],
-        "pillar_badges": [],
-        "verdict": null,
-        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/d1f3de848460441fa78e59372fdae0e2_512",
-        "rank": 170,
-        "share_pct": 0.0,
-        "bar_pct": 0.8
+        "verdict": "loved",
+        "image_url": "https://atum-img-lp1.cdn.nintendo.net/i/c/342ddeb68c3b42839555f8f50bf951b0_512",
+        "metacritic_score": null,
+        "metacritic_url": "",
+        "rank": 45,
+        "share_pct": 0.7,
+        "bar_pct": 15.6
       }
     ],
     "weekly_delta": {
       "has_delta": true,
-      "hours_gained_7d": 5.3,
-      "duration_gained_7d": "5h 21m",
+      "hours_gained_7d": 7.0,
+      "duration_gained_7d": "6h 58m",
       "top_movers": [
         {
           "id": "nintendo:tape-to-tape",
           "title": "Tape to Tape",
           "platform": "nintendo",
-          "minutes_gained": 312,
-          "duration_gained": "5h 12m"
+          "minutes_gained": 252,
+          "duration_gained": "4h 12m"
         },
         {
-          "id": "nintendo:robodunk",
-          "title": "RoboDunk",
+          "id": "nintendo:diablo-ii-resurrected",
+          "title": "Diablo® II: Resurrected™",
           "platform": "nintendo",
-          "minutes_gained": 9,
-          "duration_gained": "9m"
+          "minutes_gained": 88,
+          "duration_gained": "1h 28m"
+        },
+        {
+          "id": "nintendo:super-smash-bros-ultimate",
+          "title": "Super Smash Bros. Ultimate",
+          "platform": "nintendo",
+          "minutes_gained": 27,
+          "duration_gained": "27m"
+        },
+        {
+          "id": "nintendo:mario-kart-world",
+          "title": "Mario Kart World",
+          "platform": "nintendo",
+          "minutes_gained": 15,
+          "duration_gained": "15m"
+        },
+        {
+          "id": "nintendo:thronefall",
+          "title": "Thronefall",
+          "platform": "nintendo",
+          "minutes_gained": 14,
+          "duration_gained": "14m"
         }
       ]
     }
