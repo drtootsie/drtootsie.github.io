@@ -192,12 +192,7 @@ const GitHubProjects = () => {
         selectedLanguage === 'All' || (repo.language || 'Other') === selectedLanguage;
       if (!matchesLang) return false;
       if (!q) return true;
-      const haystack = [
-        repo.name,
-        repo.description,
-        repo.language,
-        ...(repo.topics || []),
-      ]
+      const haystack = [repo.name, repo.description, repo.language, ...(repo.topics || [])]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
@@ -355,7 +350,11 @@ const GitHubProjects = () => {
 
           {!loading && !error && repos.length > 0 && (
             <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-              <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter repositories by language">
+              <div
+                className="d-flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter repositories by language"
+              >
                 {availableLanguages.map((lang) => {
                   const isActive = selectedLanguage === lang;
                   return (
@@ -385,13 +384,21 @@ const GitHubProjects = () => {
           )}
 
           {loading && (
-            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+            <div
+              className="alert alert-light border text-dark mb-0"
+              role="status"
+              data-snapshot-mask="true"
+            >
               Loading public repositories from GitHub…
             </div>
           )}
 
           {!loading && error && (
-            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+            <div
+              className="alert alert-light border text-dark mb-0"
+              role="status"
+              data-snapshot-mask="true"
+            >
               <p className="mb-2 fw-semibold">
                 Live GitHub repository feed is temporarily unavailable ({error})
               </p>
@@ -407,7 +414,11 @@ const GitHubProjects = () => {
           )}
 
           {!loading && !error && filteredRepos.length === 0 && (
-            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+            <div
+              className="alert alert-light border text-dark mb-0"
+              role="status"
+              data-snapshot-mask="true"
+            >
               No public repositories match the current filter.
             </div>
           )}
