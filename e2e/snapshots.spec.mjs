@@ -33,16 +33,27 @@ const ARIA_DIR = path.join(SNAPSHOT_DIR, 'aria');
 const VISUAL_DIR = path.join(SNAPSHOT_DIR, 'visual');
 
 function normalizeAriaSnapshot(rawYaml, { scrubDynamicNumbers = false } = {}) {
-  let text = String(rawYaml ?? '').replace(/\r\n/g, '\n').trim();
+  let text = String(rawYaml ?? '')
+    .replace(/\r\n/g, '\n')
+    .trim();
   // Always normalize copyright year & ISO timestamps for year-rollover stability
   text = text.replace(/©\s*20\d{2}\b/g, '© <YEAR>');
-  text = text.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\b/g, '<TIMESTAMP>');
+  text = text.replace(
+    /\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\b/g,
+    '<TIMESTAMP>'
+  );
 
   if (scrubDynamicNumbers) {
     text = text
       .replace(/\b\d{4}-\d{2}-\d{2}\b/g, '<DATE>')
-      .replace(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?\b/g, '<DATE>')
-      .replace(/\b\d+(?:\.\d+)?\s*(?:%|mi|km|min|hr|hrs|d|days|bpm|ml\/kg\/min|ratio)\b/gi, '<METRIC>')
+      .replace(
+        /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?\b/g,
+        '<DATE>'
+      )
+      .replace(
+        /\b\d+(?:\.\d+)?\s*(?:%|mi|km|min|hr|hrs|d|days|bpm|ml\/kg\/min|ratio)\b/gi,
+        '<METRIC>'
+      )
       .replace(/\b\d+:\d{2}(?::\d{2})?(?:\/mi)?\b/g, '<TIME>')
       .replace(/\b\d+(?:\.\d+)?\b/g, '<NUM>');
   }

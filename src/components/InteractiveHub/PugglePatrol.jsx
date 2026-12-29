@@ -38,7 +38,9 @@ const PugglePatrol = () => {
         <Row className="align-items-center mb-4">
           <Col xs={4} className="text-center">
             <div className="display-1">🐶</div>
-            <Badge bg="info" text="dark" className="mt-2">{status}</Badge>
+            <Badge bg="info" text="dark" className="mt-2">
+              {status}
+            </Badge>
           </Col>
           <Col xs={8}>
             <div className="mb-3">
@@ -63,19 +65,49 @@ const PugglePatrol = () => {
             </div>
           </Col>
         </Row>
-        
+
         <div className="d-grid gap-2 mb-4">
           <Row className="g-2">
-            <Col><Button variant="outline-success" className="w-100" onClick={() => handleAction('feed')}>Give Treat 🦴</Button></Col>
-            <Col><Button variant="outline-primary" className="w-100" onClick={() => handleAction('play')}>Throw Ball 🎾</Button></Col>
-            <Col><Button variant="outline-secondary" className="w-100" onClick={() => handleAction('nap')}>Go to Bed 💤</Button></Col>
+            <Col>
+              <Button
+                variant="outline-success"
+                className="w-100"
+                onClick={() => handleAction('feed')}
+              >
+                Give Treat 🦴
+              </Button>
+            </Col>
+            <Col>
+              <Button
+                variant="outline-primary"
+                className="w-100"
+                onClick={() => handleAction('play')}
+              >
+                Throw Ball 🎾
+              </Button>
+            </Col>
+            <Col>
+              <Button
+                variant="outline-secondary"
+                className="w-100"
+                onClick={() => handleAction('nap')}
+              >
+                Go to Bed 💤
+              </Button>
+            </Col>
           </Row>
         </div>
 
         <div className="text-center p-3 bg-light rounded-3">
           <h5>Bark-o-meter</h5>
           <div className="display-4 fw-bold mb-2">{barks}</div>
-          <Button variant="danger" size="lg" className="rounded-circle shadow" style={{ width: '80px', height: '80px' }} onClick={bark}>
+          <Button
+            variant="danger"
+            size="lg"
+            className="rounded-circle shadow"
+            style={{ width: '80px', height: '80px' }}
+            onClick={bark}
+          >
             BARK!
           </Button>
           <p className="mt-2 text-muted small">Tap to sound the alarm!</p>

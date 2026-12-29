@@ -96,7 +96,9 @@ describe('githubRepos service', () => {
     expect(second.fromCache).toBe(true);
     expect(second.repos).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(window.sessionStorage.getItem(`${GITHUB_REPOS_CACHE_KEY}:${GITHUB_USERNAME}`)).toBeTruthy();
+    expect(
+      window.sessionStorage.getItem(`${GITHUB_REPOS_CACHE_KEY}:${GITHUB_USERNAME}`)
+    ).toBeTruthy();
   });
 
   it('throws a descriptive error on GitHub API rate limit', async () => {
@@ -145,16 +147,22 @@ describe('GitHubProjects page', () => {
 
     // Reset to All and filter by search
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
-    fireEvent.change(screen.getByRole('searchbox', { name: /Filter public GitHub repositories/i }), {
-      target: { value: 'telemetry' },
-    });
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: /Filter public GitHub repositories/i }),
+      {
+        target: { value: 'telemetry' },
+      }
+    );
     expect(screen.getByText('drtootsie.github.io')).toBeTruthy();
     expect(screen.queryByText('lane-nexus')).toBeNull();
 
     // Clear search and verify axe-core WCAG 2.1 AA compliance
-    fireEvent.change(screen.getByRole('searchbox', { name: /Filter public GitHub repositories/i }), {
-      target: { value: '' },
-    });
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: /Filter public GitHub repositories/i }),
+      {
+        target: { value: '' },
+      }
+    );
     const results = await axe(container, {
       runOnly: {
         type: 'tag',
@@ -174,8 +182,12 @@ describe('GitHubProjects page', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Live GitHub repository feed is temporarily unavailable/i)).toBeTruthy();
+      expect(
+        screen.getByText(/Live GitHub repository feed is temporarily unavailable/i)
+      ).toBeTruthy();
     });
-    expect(screen.getByRole('link', { name: /Browse @drtootsie repositories on GitHub/i })).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: /Browse @drtootsie repositories on GitHub/i })
+    ).toBeTruthy();
   });
 });

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Card, Nav, Tab, Button, Form, Badge } from 'react-bootstrap';
+import { Container, Row, Col, Card, Nav, Tab, Button, Badge } from 'react-bootstrap';
 import GameSetup from '../../components/ClueTracker/GameSetup';
 import TurnLogger from '../../components/ClueTracker/TurnLogger';
 import TrackingGrid from '../../components/ClueTracker/TrackingGrid';
@@ -22,8 +22,8 @@ const ClueTracker = () => {
   };
 
   const toggleMyCard = (card) => {
-    setSelectedMyCards(prev => 
-      prev.includes(card) ? prev.filter(c => c !== card) : [...prev, card]
+    setSelectedMyCards((prev) =>
+      prev.includes(card) ? prev.filter((c) => c !== card) : [...prev, card]
     );
   };
 
@@ -32,17 +32,25 @@ const ClueTracker = () => {
       <Row className="mb-4 align-items-center">
         <Col>
           <h1 className="display-5 fw-bold text-primary">Clue Investigator</h1>
-          <p className="lead text-muted mb-0">Track suggestions, deduce ownership, and solve the mystery.</p>
+          <p className="lead text-muted mb-0">
+            Track suggestions, deduce ownership, and solve the mystery.
+          </p>
         </Col>
         {engine.config && (
           <Col xs="auto">
-            <Button variant="outline-danger" size="sm" onClick={() => {
-              if(window.confirm('Reset current game?')) {
-                engine.resetGame(null);
-                setSelectedMyCards([]);
-                setActiveTab('setup');
-              }
-            }}>Reset Game</Button>
+            <Button
+              variant="outline-danger"
+              size="sm"
+              onClick={() => {
+                if (window.confirm('Reset current game?')) {
+                  engine.resetGame(null);
+                  setSelectedMyCards([]);
+                  setActiveTab('setup');
+                }
+              }}
+            >
+              Reset Game
+            </Button>
           </Col>
         )}
       </Row>
@@ -54,31 +62,41 @@ const ClueTracker = () => {
               <Card.Body className="p-0">
                 <Nav variant="pills" className="flex-column p-3">
                   <Nav.Item>
-                    <Nav.Link eventKey="setup" disabled={engine.config !== null} className="mb-1">1. Game Setup</Nav.Link>
+                    <Nav.Link eventKey="setup" disabled={engine.config !== null} className="mb-1">
+                      1. Game Setup
+                    </Nav.Link>
                   </Nav.Item>
                   <Nav.Item>
-                    <Nav.Link eventKey="my-cards" disabled={!engine.config} className="mb-1">2. My Cards</Nav.Link>
+                    <Nav.Link eventKey="my-cards" disabled={!engine.config} className="mb-1">
+                      2. My Cards
+                    </Nav.Link>
                   </Nav.Item>
                   <Nav.Item>
-                    <Nav.Link eventKey="log" disabled={!engine.config} className="mb-1">3. Turn Logger</Nav.Link>
+                    <Nav.Link eventKey="log" disabled={!engine.config} className="mb-1">
+                      3. Turn Logger
+                    </Nav.Link>
                   </Nav.Item>
                   <Nav.Item>
-                    <Nav.Link eventKey="grid" disabled={!engine.config} className="mb-1">4. Logic Grid</Nav.Link>
+                    <Nav.Link eventKey="grid" disabled={!engine.config} className="mb-1">
+                      4. Logic Grid
+                    </Nav.Link>
                   </Nav.Item>
                   <Nav.Item>
-                    <Nav.Link eventKey="advice" disabled={!engine.config} className="mb-1">5. Investigator Advice</Nav.Link>
+                    <Nav.Link eventKey="advice" disabled={!engine.config} className="mb-1">
+                      5. Investigator Advice
+                    </Nav.Link>
                   </Nav.Item>
                 </Nav>
               </Card.Body>
             </Card>
 
             {engine.config && (
-               <Card className="mt-3 shadow-sm border-0 bg-primary text-white">
-                 <Card.Body className="py-2 px-3">
-                   <small className="d-block text-white">Active Game</small>
-                   <strong>{engine.config.players.length} Players</strong>
-                 </Card.Body>
-               </Card>
+              <Card className="mt-3 shadow-sm border-0 bg-primary text-white">
+                <Card.Body className="py-2 px-3">
+                  <small className="d-block text-white">Active Game</small>
+                  <strong>{engine.config.players.length} Players</strong>
+                </Card.Body>
+              </Card>
             )}
           </Col>
 
@@ -94,14 +112,18 @@ const ClueTracker = () => {
 
                   <Tab.Pane eventKey="my-cards">
                     <h3>Select Your Cards</h3>
-                    <p className="text-muted">Which cards were you dealt? (These are "NO" for everyone else).</p>
+                    <p className="text-muted">
+                      Which cards were you dealt? (These are "NO" for everyone else).
+                    </p>
                     {engine.config && (
                       <div className="mb-4">
                         <div className="row g-3">
                           {engine.allCards.map((card, i) => (
                             <div key={i} className="col-sm-4 col-md-3">
-                              <Button 
-                                variant={selectedMyCards.includes(card) ? "primary" : "outline-secondary"}
+                              <Button
+                                variant={
+                                  selectedMyCards.includes(card) ? 'primary' : 'outline-secondary'
+                                }
                                 className="w-100 text-truncate"
                                 onClick={() => toggleMyCard(card)}
                               >
@@ -112,7 +134,9 @@ const ClueTracker = () => {
                         </div>
                         <hr className="my-4" />
                         <div className="d-flex justify-content-between align-items-center">
-                          <span>Selected: <strong>{selectedMyCards.length} cards</strong></span>
+                          <span>
+                            Selected: <strong>{selectedMyCards.length} cards</strong>
+                          </span>
                           <Button variant="success" size="lg" onClick={handleMyCardsSubmit}>
                             Confirm My Hand
                           </Button>
@@ -124,29 +148,40 @@ const ClueTracker = () => {
                   <Tab.Pane eventKey="log">
                     <div className="d-flex justify-content-between align-items-center mb-3">
                       <h3>Turn Logger</h3>
-                      <Badge bg="info" text="dark">{engine.turns.length} turns logged</Badge>
+                      <Badge bg="info" text="dark">
+                        {engine.turns.length} turns logged
+                      </Badge>
                     </div>
                     {engine.config ? (
                       <TurnLogger config={engine.config} onAddTurn={engine.addTurn} />
                     ) : (
-                      <div className="alert alert-warning">Please complete the Game Setup first.</div>
+                      <div className="alert alert-warning">
+                        Please complete the Game Setup first.
+                      </div>
                     )}
-                    
+
                     {engine.config && engine.turns.length > 0 && (
                       <div className="mt-4">
                         <h6>Recent History</h6>
                         <div className="list-group list-group-flush border rounded">
-                          {engine.turns.slice().reverse().map((turn, i) => (
-                            <div key={i} className="list-group-item small">
-                              <strong>{engine.config.players[turn.suggesterIndex]}</strong> suggested 
-                              {` ${turn.cards.suspect}, ${turn.cards.weapon}, ${turn.cards.room}. `}
-                              {turn.disproverIndex === -1 ? (
-                                <span className="text-success fw-bold">No one disproved it!</span>
-                              ) : (
-                                <span>Disproved by <strong>{engine.config.players[turn.disproverIndex]}</strong></span>
-                              )}
-                            </div>
-                          ))}
+                          {engine.turns
+                            .slice()
+                            .reverse()
+                            .map((turn, i) => (
+                              <div key={i} className="list-group-item small">
+                                <strong>{engine.config.players[turn.suggesterIndex]}</strong>{' '}
+                                suggested
+                                {` ${turn.cards.suspect}, ${turn.cards.weapon}, ${turn.cards.room}. `}
+                                {turn.disproverIndex === -1 ? (
+                                  <span className="text-success fw-bold">No one disproved it!</span>
+                                ) : (
+                                  <span>
+                                    Disproved by{' '}
+                                    <strong>{engine.config.players[turn.disproverIndex]}</strong>
+                                  </span>
+                                )}
+                              </div>
+                            ))}
                         </div>
                       </div>
                     )}
@@ -156,10 +191,10 @@ const ClueTracker = () => {
                     <h3>Logic Grid</h3>
                     <p className="text-muted">Visual matrix of deduced ownership.</p>
                     {engine.config && engine.knowledge ? (
-                      <TrackingGrid 
-                        config={engine.config} 
-                        knowledge={engine.knowledge} 
-                        allCards={engine.allCards} 
+                      <TrackingGrid
+                        config={engine.config}
+                        knowledge={engine.knowledge}
+                        allCards={engine.allCards}
                       />
                     ) : (
                       <div className="alert alert-info">Logic grid will appear after setup.</div>
@@ -169,10 +204,7 @@ const ClueTracker = () => {
                   <Tab.Pane eventKey="advice">
                     <h3>Investigator Advice</h3>
                     {engine.config && engine.knowledge ? (
-                      <StrategicAdvice 
-                        config={engine.config} 
-                        knowledge={engine.knowledge} 
-                      />
+                      <StrategicAdvice config={engine.config} knowledge={engine.knowledge} />
                     ) : (
                       <div className="alert alert-info">Advice will appear after setup.</div>
                     )}

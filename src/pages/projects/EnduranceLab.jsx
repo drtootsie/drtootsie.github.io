@@ -169,10 +169,11 @@ const EnduranceLab = () => {
 
   // Persisted Metro Canvas & Pause preferences (localStorage across the whole site)
   const { lightCanvas, isPaused, toggleLightCanvas, togglePaused } = useMetroPreferences();
-  const { flippedTiles, anyTileFlipped, toggleAllTiles: handleFlipAllTiles } = useLiveTileCycle(
-    TILE_CYCLE_CONFIG,
-    activeView === 'start'
-  );
+  const {
+    flippedTiles,
+    anyTileFlipped,
+    toggleAllTiles: handleFlipAllTiles,
+  } = useLiveTileCycle(TILE_CYCLE_CONFIG, activeView === 'start');
 
   // Swipe & keyboard navigation between detail views
   const touchStartRef = useRef(null);
@@ -254,10 +255,12 @@ const EnduranceLab = () => {
   const ytdTotals = modality_tracking?.totals_ytd || {};
   const hybridGuardrail = modality_tracking?.hybrid_guardrail || {};
   const speedSummary = speed_trends?.summary || {};
-  const selectedMonthData = monthlyList.find((m) => m.month === selectedMonth) || monthlyList[monthlyList.length - 1];
+  const selectedMonthData =
+    monthlyList.find((m) => m.month === selectedMonth) || monthlyList[monthlyList.length - 1];
 
   const primaryShoeObj =
-    (shoe_rotation || []).find((s) => s.name === scorecard.primary_shoe) || (shoe_rotation || [])[0];
+    (shoe_rotation || []).find((s) => s.name === scorecard.primary_shoe) ||
+    (shoe_rotation || [])[0];
 
   const selectedPillar = pillars.find((p) => p.id === selectedPillarId) || null;
   const visibleRisks = showAllRisks ? risks : risks.slice(0, 2);
@@ -324,9 +327,7 @@ const EnduranceLab = () => {
               <h1 className="metro-title">
                 Endurance <strong>Lab</strong>
               </h1>
-              <p className="metro-subtitle">
-                {scorecard.current_status}
-              </p>
+              <p className="metro-subtitle">{scorecard.current_status}</p>
             </div>
 
             <div className="metro-toolbar" role="group" aria-label="Start screen controls">
@@ -381,7 +382,8 @@ const EnduranceLab = () => {
               <div>
                 <div className="metro-tldr-label">Load &amp; Durability</div>
                 <div className="metro-tldr-value" data-snapshot-mask>
-                  ACWR {acwrItem ? Number(acwrItem.current_value).toFixed(2) : scorecard.acwr_weighted} •{' '}
+                  ACWR{' '}
+                  {acwrItem ? Number(acwrItem.current_value).toFixed(2) : scorecard.acwr_weighted} •{' '}
                   {at_risk_focus?.active_at_risk_count || 0} At-Risk
                 </div>
                 <div className="metro-tldr-meta" data-snapshot-mask>
@@ -391,7 +393,8 @@ const EnduranceLab = () => {
               <div>
                 <div className="metro-tldr-label">Sub-2:00 HM Goal</div>
                 <div className="metro-tldr-value" data-snapshot-mask>
-                  {today_mission?.days_to_race ?? 140} days • Shape {race_projection?.hm_shape_pct ?? 86}%
+                  {today_mission?.days_to_race ?? 140} days • Shape{' '}
+                  {race_projection?.hm_shape_pct ?? 86}%
                 </div>
                 <div className="metro-tldr-meta" data-snapshot-mask>
                   Projected {race_projection?.projected_time_str || '2:19:43'}
@@ -412,12 +415,17 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">
-                      <span data-snapshot-mask>{today_mission?.today?.day || 'Today'}</span> • Dual-Option
+                      <span data-snapshot-mask>{today_mission?.today?.day || 'Today'}</span> •
+                      Dual-Option
                     </span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{today_mission?.primary_shoe || scorecard.primary_shoe}</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {today_mission?.primary_shoe || scorecard.primary_shoe}
+                    </span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm" data-snapshot-mask>{shortOutdoorHeadline(today_mission?.today?.outdoor)}</div>
+                    <div className="tile-kpi-sm" data-snapshot-mask>
+                      {shortOutdoorHeadline(today_mission?.today?.outdoor)}
+                    </div>
                     <div className="tile-detail" data-snapshot-mask>
                       {today_mission?.today?.focus} • {today_mission?.readiness_guidance}
                     </div>
@@ -435,14 +443,18 @@ const EnduranceLab = () => {
                     <span className="tile-badge-pill">1.0–1.5% Incline</span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm" data-snapshot-mask>{shortTreadmillHeadline(today_mission?.today?.treadmill)}</div>
+                    <div className="tile-kpi-sm" data-snapshot-mask>
+                      {shortTreadmillHeadline(today_mission?.today?.treadmill)}
+                    </div>
                     <div className="tile-detail" data-snapshot-mask>
                       {today_mission?.today?.treadmill} • Stealth Mode (time-tracked)
                     </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Today&rsquo;s Mission</span>
-                    <span className="tile-tap-hint">Tomorrow: <span data-snapshot-mask>{today_mission?.tomorrow?.day}</span> →</span>
+                    <span className="tile-tap-hint">
+                      Tomorrow: <span data-snapshot-mask>{today_mission?.tomorrow?.day}</span> →
+                    </span>
                   </div>
                 </>
               ),
@@ -466,11 +478,18 @@ const EnduranceLab = () => {
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi" data-snapshot-mask>
-                      <strong>{acwrItem ? Number(acwrItem.current_value).toFixed(2) : scorecard.acwr_weighted}</strong>{' '}
+                      <strong>
+                        {acwrItem
+                          ? Number(acwrItem.current_value).toFixed(2)
+                          : scorecard.acwr_weighted}
+                      </strong>{' '}
                       <span style={{ fontSize: '1rem', fontWeight: 600 }}>ACWR</span>
                     </div>
                     <div className="tile-detail">
-                      Target 0.80–1.30 green corridor • <span data-snapshot-mask>{acwrItem?.delta_label || 'Zero-drop Achilles protection'}</span>
+                      Target 0.80–1.30 green corridor •{' '}
+                      <span data-snapshot-mask>
+                        {acwrItem?.delta_label || 'Zero-drop Achilles protection'}
+                      </span>
                     </div>
                     <MiniAcwrSparkline points={acwrItem?.trend || []} />
                   </div>
@@ -494,8 +513,17 @@ const EnduranceLab = () => {
                     <div className="tile-detail" data-snapshot-mask>
                       {decItem?.delta_label || 'Improving aerobic coupling across base builds'}
                     </div>
-                    <div className="tile-detail mt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.28)', paddingTop: '0.45rem' }}>
-                      <strong>Path to Green:</strong> <span data-snapshot-mask>{decItem?.recovery_plan || 'Keep long runs easy Z2 (<145 bpm)'}</span>
+                    <div
+                      className="tile-detail mt-2"
+                      style={{
+                        borderTop: '1px solid rgba(255,255,255,0.28)',
+                        paddingTop: '0.45rem',
+                      }}
+                    >
+                      <strong>Path to Green:</strong>{' '}
+                      <span data-snapshot-mask>
+                        {decItem?.recovery_plan || 'Keep long runs easy Z2 (<145 bpm)'}
+                      </span>
                     </div>
                   </div>
                   <div className="tile-footer">
@@ -522,7 +550,9 @@ const EnduranceLab = () => {
                     <div className="tile-kpi" data-snapshot-mask>
                       <strong>{today_mission?.days_to_race ?? 140}</strong>
                     </div>
-                    <div className="tile-detail" data-snapshot-mask>DAYS • Shape {race_projection?.hm_shape_pct ?? 86}%</div>
+                    <div className="tile-detail" data-snapshot-mask>
+                      DAYS • Shape {race_projection?.hm_shape_pct ?? 86}%
+                    </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Race Countdown</span>
@@ -538,9 +568,12 @@ const EnduranceLab = () => {
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi-sm" data-snapshot-mask>
-                      {today_mission?.weekly_progress?.completed_miles ?? 24.7} / {today_mission?.weekly_progress?.target_miles ?? 13.5} mi
+                      {today_mission?.weekly_progress?.completed_miles ?? 24.7} /{' '}
+                      {today_mission?.weekly_progress?.target_miles ?? 13.5} mi
                     </div>
-                    <div className="tile-detail" data-snapshot-mask>Projected: {race_projection?.projected_time_str || '2:19:43'}</div>
+                    <div className="tile-detail" data-snapshot-mask>
+                      Projected: {race_projection?.projected_time_str || '2:19:43'}
+                    </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Split Planner →</span>
@@ -559,7 +592,9 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Achilles</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{scorecard.tendon_armor_reps_per_leg || 15}/leg</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {scorecard.tendon_armor_reps_per_leg || 15}/leg
+                    </span>
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi" data-snapshot-mask>
@@ -589,7 +624,9 @@ const EnduranceLab = () => {
                         </span>
                       ))}
                     </div>
-                    <div className="tile-detail" data-snapshot-mask>72h Descent: {training_balance?.downhill_72h_m ?? 0} m</div>
+                    <div className="tile-detail" data-snapshot-mask>
+                      72h Descent: {training_balance?.downhill_72h_m ?? 0} m
+                    </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Tendon Armor</span>
@@ -608,7 +645,9 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">2026 4-Modality Volume</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{ytdTotals.sessions || 96} Sessions</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {ytdTotals.sessions || 96} Sessions
+                    </span>
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi" data-snapshot-mask>
@@ -620,7 +659,10 @@ const EnduranceLab = () => {
                         m.share_pct > 0 ? (
                           <div
                             key={m.id}
-                            style={{ width: `${Math.max(4, m.share_pct)}%`, backgroundColor: m.color }}
+                            style={{
+                              width: `${Math.max(4, m.share_pct)}%`,
+                              backgroundColor: m.color,
+                            }}
                           />
                         ) : null
                       )}
@@ -646,7 +688,8 @@ const EnduranceLab = () => {
                       {ytdTotals.run_miles} Run / {ytdTotals.cycle_miles} Bike mi
                     </div>
                     <div className="tile-detail">
-                      48h Hard-Leg Separation: <span data-snapshot-mask>{hybridGuardrail.label || 'Clear'}</span>
+                      48h Hard-Leg Separation:{' '}
+                      <span data-snapshot-mask>{hybridGuardrail.label || 'Clear'}</span>
                     </div>
                   </div>
                   <div className="tile-footer">
@@ -667,13 +710,17 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">VO2 Max</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{scorecard.ef_trend_4wk}</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {scorecard.ef_trend_4wk}
+                    </span>
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi" data-snapshot-mask>
                       <strong>{scorecard.vo2_max}</strong>
                     </div>
-                    <div className="tile-detail" data-snapshot-mask>EF {scorecard.aerobic_efficiency_factor} • 80/20</div>
+                    <div className="tile-detail" data-snapshot-mask>
+                      EF {scorecard.aerobic_efficiency_factor} • 80/20
+                    </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Aerobic Engine</span>
@@ -684,7 +731,9 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">30d Speed</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>RHR {scorecard.resting_heart_rate_bpm}</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      RHR {scorecard.resting_heart_rate_bpm}
+                    </span>
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi-sm" data-snapshot-mask>
@@ -711,19 +760,25 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Zero-Drop</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{primaryShoeObj?.wear_pct ?? 0}%</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {primaryShoeObj?.wear_pct ?? 0}%
+                    </span>
                   </div>
                   <div className="tile-body">
                     <div className="shoe-gauge-layout">
                       <div className="shoe-liquid-tube" aria-hidden="true">
                         <div
                           className="shoe-liquid-fill"
-                          style={{ height: `${Math.min(100, Math.max(8, primaryShoeObj?.wear_pct || 8))}%` }}
+                          style={{
+                            height: `${Math.min(100, Math.max(8, primaryShoeObj?.wear_pct || 8))}%`,
+                          }}
                         />
                       </div>
                       <div>
                         <div className="tile-kpi-sm">WHITIN</div>
-                        <div className="tile-detail" data-snapshot-mask>{primaryShoeObj?.miles ?? 0} / {primaryShoeObj?.max_miles ?? 500} mi</div>
+                        <div className="tile-detail" data-snapshot-mask>
+                          {primaryShoeObj?.miles ?? 0} / {primaryShoeObj?.max_miles ?? 500} mi
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -736,11 +791,17 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">Tendon Mult</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{primaryShoeObj?.tendon_multiplier ?? 1.0}x</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {primaryShoeObj?.tendon_multiplier ?? 1.0}x
+                    </span>
                   </div>
                   <div className="tile-body">
-                    <div className="tile-kpi-sm" data-snapshot-mask>{primaryShoeObj?.remaining_miles ?? 486} mi left</div>
-                    <div className="tile-detail" data-snapshot-mask>{(shoe_rotation || []).length} minimalist pairs tracked</div>
+                    <div className="tile-kpi-sm" data-snapshot-mask>
+                      {primaryShoeObj?.remaining_miles ?? 486} mi left
+                    </div>
+                    <div className="tile-detail" data-snapshot-mask>
+                      {(shoe_rotation || []).length} minimalist pairs tracked
+                    </div>
                   </div>
                   <div className="tile-footer">
                     <span className="tile-label">Shoe Rotation →</span>
@@ -754,7 +815,8 @@ const EnduranceLab = () => {
               id: 'log',
               sizeClass: 'tile-wide',
               colorClass: 'tile-slate',
-              ariaLabel: 'Open No Zero Days Consistency Heatmap, PR Trophy Shelf, and Filterable Activity Log',
+              ariaLabel:
+                'Open No Zero Days Consistency Heatmap, PR Trophy Shelf, and Filterable Activity Log',
               front: (
                 <>
                   <div className="tile-top-row">
@@ -766,7 +828,9 @@ const EnduranceLab = () => {
                   <div className="tile-body">
                     <CompactTileHeatmap days={consistency_heatmap?.days || []} />
                     <div className="tile-detail" data-snapshot-mask>
-                      {consistency_heatmap?.active_days ?? 0}/{consistency_heatmap?.window_days ?? 84} active days ({consistency_heatmap?.active_pct ?? 0}%)
+                      {consistency_heatmap?.active_days ?? 0}/
+                      {consistency_heatmap?.window_days ?? 84} active days (
+                      {consistency_heatmap?.active_pct ?? 0}%)
                     </div>
                   </div>
                   <div className="tile-footer">
@@ -779,7 +843,9 @@ const EnduranceLab = () => {
                 <>
                   <div className="tile-top-row">
                     <span className="tile-kicker">2026 Milestones</span>
-                    <span className="tile-badge-pill" data-snapshot-mask>{(pr_shelf || []).length} Trophies</span>
+                    <span className="tile-badge-pill" data-snapshot-mask>
+                      {(pr_shelf || []).length} Trophies
+                    </span>
                   </div>
                   <div className="tile-body">
                     <div className="tile-kpi-sm" data-snapshot-mask>
@@ -788,7 +854,8 @@ const EnduranceLab = () => {
                         : 'Peak Run Month'}
                     </div>
                     <div className="tile-detail" data-snapshot-mask>
-                      Fastest 5K+: {speedSummary?.outdoor_run?.fastest_recent_pace || '9:13 /mi'} • Best Drift: 1.98%
+                      Fastest 5K+: {speedSummary?.outdoor_run?.fastest_recent_pace || '9:13 /mi'} •
+                      Best Drift: 1.98%
                     </div>
                   </div>
                   <div className="tile-footer">
@@ -807,7 +874,10 @@ const EnduranceLab = () => {
               color: 'var(--metro-canvas-subtext)',
             }}
           >
-            <span>🔒 Sanitized public telemetry — zero GPS routes, city names, or raw medical biometrics.</span>
+            <span>
+              🔒 Sanitized public telemetry — zero GPS routes, city names, or raw medical
+              biometrics.
+            </span>
             <span>{athlete.philosophy}</span>
           </div>
         </section>
@@ -840,7 +910,11 @@ const EnduranceLab = () => {
               <span className="small text-white" data-snapshot-mask>
                 🕒 {syncFreshnessLabel}
               </span>
-              <div className="metro-swipe-controls" role="group" aria-label="Previous or next detail view">
+              <div
+                className="metro-swipe-controls"
+                role="group"
+                aria-label="Previous or next detail view"
+              >
                 <button
                   type="button"
                   className="metro-arrow-btn"
@@ -885,14 +959,22 @@ const EnduranceLab = () => {
             <>
               <Card className="shadow-sm border-0 mb-3">
                 <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                  <span className="fw-bold small">🎯 {today_mission?.week_label || 'Active Training Week'}</span>
+                  <span className="fw-bold small">
+                    🎯 {today_mission?.week_label || 'Active Training Week'}
+                  </span>
                   <span className={`metro-readiness-pill tier-${readinessTier}`}>
                     ● {today_mission?.readiness_label}
                   </span>
                 </Card.Header>
                 <Card.Body className="p-3">
                   <Alert
-                    variant={readinessTier === 'red' ? 'danger' : readinessTier === 'amber' ? 'warning' : 'success'}
+                    variant={
+                      readinessTier === 'red'
+                        ? 'danger'
+                        : readinessTier === 'amber'
+                          ? 'warning'
+                          : 'success'
+                    }
                     className="py-2 px-3 small mb-3"
                   >
                     <strong>Daily Readiness Cue:</strong> {today_mission?.readiness_guidance}
@@ -911,7 +993,8 @@ const EnduranceLab = () => {
                           <strong>Outdoor (GPS Distance):</strong> {today_mission?.today?.outdoor}
                         </div>
                         <div className="small mb-2">
-                          <strong>Treadmill (Time + 1.0–1.5%):</strong> {today_mission?.today?.treadmill}
+                          <strong>Treadmill (Time + 1.0–1.5%):</strong>{' '}
+                          {today_mission?.today?.treadmill}
                         </div>
                         <div className="small text-muted">
                           <strong>Protocol:</strong> {today_mission?.today?.protocol}
@@ -923,7 +1006,8 @@ const EnduranceLab = () => {
                       <div className="p-3 rounded-3 border bg-light h-100">
                         <div className="d-flex justify-content-between align-items-center mb-2">
                           <span className="fw-bold text-dark">
-                            Tomorrow ({today_mission?.tomorrow?.day}) — {today_mission?.tomorrow?.focus}
+                            Tomorrow ({today_mission?.tomorrow?.day}) —{' '}
+                            {today_mission?.tomorrow?.focus}
                           </span>
                           <Badge bg="secondary">Up Next</Badge>
                         </div>
@@ -931,7 +1015,8 @@ const EnduranceLab = () => {
                           <strong>Outdoor Option:</strong> {today_mission?.tomorrow?.outdoor}
                         </div>
                         <div className="small mb-2">
-                          <strong>Indoor / Cross-Train:</strong> {today_mission?.tomorrow?.treadmill}
+                          <strong>Indoor / Cross-Train:</strong>{' '}
+                          {today_mission?.tomorrow?.treadmill}
                         </div>
                         <div className="small text-muted">
                           <strong>Protocol:</strong> {today_mission?.tomorrow?.protocol}
@@ -979,9 +1064,14 @@ const EnduranceLab = () => {
                 <Card className="shadow-sm border-0 mb-3">
                   <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
                     <span className="fw-bold small">
-                      Readiness Pillars ({goal_tracking.pillar_counts?.on_track}/{pillars.length} On Track)
+                      Readiness Pillars ({goal_tracking.pillar_counts?.on_track}/{pillars.length} On
+                      Track)
                     </span>
-                    <div className="view-mode-toggle" role="group" aria-label="Readiness pillar detail mode">
+                    <div
+                      className="view-mode-toggle"
+                      role="group"
+                      aria-label="Readiness pillar detail mode"
+                    >
                       <button
                         type="button"
                         className={pillarViewMode === 'summary' ? 'active' : ''}
@@ -1016,10 +1106,14 @@ const EnduranceLab = () => {
                               >
                                 <span
                                   className="status-dot"
-                                  style={{ backgroundColor: STATUS_DOT_COLOR[pillar.status] || '#6c757d' }}
+                                  style={{
+                                    backgroundColor: STATUS_DOT_COLOR[pillar.status] || '#6c757d',
+                                  }}
                                 />
                                 <span>{PILLAR_SHORT_LABELS[pillar.id] || pillar.label}</span>
-                                <span className="text-muted fw-normal">{shortPillarValue(pillar)}</span>
+                                <span className="text-muted fw-normal">
+                                  {shortPillarValue(pillar)}
+                                </span>
                               </button>
                             );
                           })}
@@ -1044,10 +1138,15 @@ const EnduranceLab = () => {
                                 className={`progress-bar bg-${STATUS_VARIANT[selectedPillar.status] || 'primary'}`}
                                 role="progressbar"
                                 aria-label={`${selectedPillar.label} progress`}
-                                aria-valuenow={Math.min(100, Math.max(0, selectedPillar.progress_pct || 0))}
+                                aria-valuenow={Math.min(
+                                  100,
+                                  Math.max(0, selectedPillar.progress_pct || 0)
+                                )}
                                 aria-valuemin={0}
                                 aria-valuemax={100}
-                                style={{ width: `${Math.min(100, Math.max(0, selectedPillar.progress_pct || 0))}%` }}
+                                style={{
+                                  width: `${Math.min(100, Math.max(0, selectedPillar.progress_pct || 0))}%`,
+                                }}
                               />
                             </div>
                             <p className="small text-muted mb-0">{selectedPillar.detail}</p>
@@ -1063,7 +1162,10 @@ const EnduranceLab = () => {
                               <div className="p-3 bg-light rounded-3 h-100 border">
                                 <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
                                   <span className="fw-bold small">{pillar.label}</span>
-                                  <Badge bg={variant} text={variant === 'warning' ? 'dark' : 'white'}>
+                                  <Badge
+                                    bg={variant}
+                                    text={variant === 'warning' ? 'dark' : 'white'}
+                                  >
                                     {pillar.status_label}
                                   </Badge>
                                 </div>
@@ -1074,10 +1176,15 @@ const EnduranceLab = () => {
                                     className={`progress-bar bg-${variant}`}
                                     role="progressbar"
                                     aria-label={`${pillar.label} progress`}
-                                    aria-valuenow={Math.min(100, Math.max(0, pillar.progress_pct || 0))}
+                                    aria-valuenow={Math.min(
+                                      100,
+                                      Math.max(0, pillar.progress_pct || 0)
+                                    )}
                                     aria-valuemin={0}
                                     aria-valuemax={100}
-                                    style={{ width: `${Math.min(100, Math.max(0, pillar.progress_pct || 0))}%` }}
+                                    style={{
+                                      width: `${Math.min(100, Math.max(0, pillar.progress_pct || 0))}%`,
+                                    }}
                                   />
                                 </div>
                                 <p className="small text-muted mb-0">{pillar.detail}</p>
@@ -1122,16 +1229,21 @@ const EnduranceLab = () => {
                           >
                             <div className="d-flex justify-content-between align-items-center gap-2">
                               <div className="d-flex align-items-center gap-2 flex-wrap">
-                                <Badge bg={meta.bg} text={meta.text}>{meta.label}</Badge>
+                                <Badge bg={meta.bg} text={meta.text}>
+                                  {meta.label}
+                                </Badge>
                                 <span className="fw-semibold small text-dark">{risk.title}</span>
                               </div>
-                              <span className="small text-muted text-nowrap">{isOpen ? '▲' : '▼'}</span>
+                              <span className="small text-muted text-nowrap">
+                                {isOpen ? '▲' : '▼'}
+                              </span>
                             </div>
                             {isOpen && (
                               <div className="mt-2 pt-2 border-top small">
                                 <div className="text-muted mb-1">{risk.trigger}</div>
                                 <div>
-                                  <strong className="text-success">Mitigation:</strong> {risk.mitigation}
+                                  <strong className="text-success">Mitigation:</strong>{' '}
+                                  {risk.mitigation}
                                 </div>
                               </div>
                             )}
@@ -1192,10 +1304,14 @@ const EnduranceLab = () => {
                                 >
                                   {item.current_display}
                                 </span>
-                                <span className="small text-muted">Target: {item.target_display}</span>
+                                <span className="small text-muted">
+                                  Target: {item.target_display}
+                                </span>
                               </div>
                               {item.delta_label && (
-                                <div className="small fw-semibold text-primary mb-1">{item.delta_label}</div>
+                                <div className="small fw-semibold text-primary mb-1">
+                                  {item.delta_label}
+                                </div>
                               )}
 
                               <AtRiskTrendChart item={item} />
@@ -1203,20 +1319,25 @@ const EnduranceLab = () => {
                               <div className="small mt-2">
                                 {item.recovery_plan && (
                                   <div className="mb-2">
-                                    <div className="fw-bold text-dark mb-1">Recovery Plan (Path to Green):</div>
+                                    <div className="fw-bold text-dark mb-1">
+                                      Recovery Plan (Path to Green):
+                                    </div>
                                     <p className="text-muted mb-0">{item.recovery_plan}</p>
                                   </div>
                                 )}
-                                {Array.isArray(item.progress_wins) && item.progress_wins.length > 0 && (
-                                  <div className="p-2 bg-white rounded-2 border">
-                                    <div className="fw-bold text-success mb-1">Early Progress Signals:</div>
-                                    <ul className="ps-3 mb-0 text-dark">
-                                      {item.progress_wins.map((sig, i) => (
-                                        <li key={i}>{sig}</li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                )}
+                                {Array.isArray(item.progress_wins) &&
+                                  item.progress_wins.length > 0 && (
+                                    <div className="p-2 bg-white rounded-2 border">
+                                      <div className="fw-bold text-success mb-1">
+                                        Early Progress Signals:
+                                      </div>
+                                      <ul className="ps-3 mb-0 text-dark">
+                                        {item.progress_wins.map((sig, i) => (
+                                          <li key={i}>{sig}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  )}
                               </div>
                             </div>
                           </Col>
@@ -1240,7 +1361,9 @@ const EnduranceLab = () => {
               {fitness_form_curve && (
                 <Card className="shadow-sm border-0 mb-3 metro-flat-card">
                   <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                    <span className="fw-bold small">📊 Fitness / Fatigue / Form Curve (CTL 42d • ATL 7d • TSB)</span>
+                    <span className="fw-bold small">
+                      📊 Fitness / Fatigue / Form Curve (CTL 42d • ATL 7d • TSB)
+                    </span>
                     <Badge
                       bg={STATUS_VARIANT[fitness_form_curve.form_status] || 'primary'}
                       text={fitness_form_curve.form_status === 'watch' ? 'dark' : 'white'}
@@ -1266,7 +1389,8 @@ const EnduranceLab = () => {
                 <Card className="shadow-sm border-0 mb-3">
                   <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
                     <span className="fw-bold small">
-                      🔀 {modality_tracking?.year || 2026} Multi-Sport Tracking (Runs, Treadmill, Peloton &amp; Allez)
+                      🔀 {modality_tracking?.year || 2026} Multi-Sport Tracking (Runs, Treadmill,
+                      Peloton &amp; Allez)
                     </span>
                     <div className="d-flex flex-wrap gap-2">
                       <Badge bg="light" text="dark">
@@ -1283,15 +1407,25 @@ const EnduranceLab = () => {
                   <Card.Body className="p-3">
                     <div className="mb-3">
                       <div className="d-flex justify-content-between small text-muted mb-1">
-                        <span>YTD Distance Share ({ytdTotals.run_miles} mi Run / {ytdTotals.cycle_miles} mi Cycle)</span>
+                        <span>
+                          YTD Distance Share ({ytdTotals.run_miles} mi Run / {ytdTotals.cycle_miles}{' '}
+                          mi Cycle)
+                        </span>
                         <span>{ytdTotals.hours} total hrs</span>
                       </div>
-                      <div className="modality-mix-bar" role="img" aria-label="2026 distance distribution across all four modalities">
+                      <div
+                        className="modality-mix-bar"
+                        role="img"
+                        aria-label="2026 distance distribution across all four modalities"
+                      >
                         {modalityList.map((m) =>
                           m.share_pct > 0 ? (
                             <div
                               key={m.id}
-                              style={{ width: `${Math.max(2, m.share_pct)}%`, backgroundColor: m.color }}
+                              style={{
+                                width: `${Math.max(2, m.share_pct)}%`,
+                                backgroundColor: m.color,
+                              }}
                               title={`${m.label}: ${m.ytd_miles} mi (${m.share_pct}%)`}
                             />
                           ) : null
@@ -1321,10 +1455,13 @@ const EnduranceLab = () => {
                                 <strong>Avg:</strong>{' '}
                                 {m.is_running
                                   ? `${m.avg_pace} (${m.avg_speed_mph || '—'} mph)`
-                                  : (m.avg_speed_mph ? `${m.avg_speed_mph} mph` : '—')}
+                                  : m.avg_speed_mph
+                                    ? `${m.avg_speed_mph} mph`
+                                    : '—'}
                               </div>
                               <div className="text-muted">
-                                Last 30d: <strong>{m.recent_30d_miles} mi</strong> ({m.recent_30d_sessions}x)
+                                Last 30d: <strong>{m.recent_30d_miles} mi</strong> (
+                                {m.recent_30d_sessions}x)
                               </div>
                               <div className="text-muted">
                                 Last: {m.last_session_date || 'No 2026 log'}
@@ -1342,8 +1479,14 @@ const EnduranceLab = () => {
               {speed_trends && (
                 <Card className="shadow-sm border-0 mb-3">
                   <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                    <span className="fw-bold small">⚡ Speed &amp; Pace Trends (Tap Points to Inspect)</span>
-                    <div className="view-mode-toggle" role="group" aria-label="Speed trend chart mode">
+                    <span className="fw-bold small">
+                      ⚡ Speed &amp; Pace Trends (Tap Points to Inspect)
+                    </span>
+                    <div
+                      className="view-mode-toggle"
+                      role="group"
+                      aria-label="Speed trend chart mode"
+                    >
                       <button
                         type="button"
                         className={speedMode === 'monthly_runs' ? 'active' : ''}
@@ -1376,9 +1519,13 @@ const EnduranceLab = () => {
                         <div className="p-2 bg-light rounded-2 border h-100">
                           <div className="small text-muted">Outdoor Run (30d)</div>
                           <div className="fw-bold text-primary">
-                            {speedSummary.outdoor_run?.recent_30d_mph ? `${speedSummary.outdoor_run.recent_30d_mph} mph` : '—'}
+                            {speedSummary.outdoor_run?.recent_30d_mph
+                              ? `${speedSummary.outdoor_run.recent_30d_mph} mph`
+                              : '—'}
                           </div>
-                          <div className="small text-muted">{speedSummary.outdoor_run?.recent_30d_pace || '—'}</div>
+                          <div className="small text-muted">
+                            {speedSummary.outdoor_run?.recent_30d_pace || '—'}
+                          </div>
                         </div>
                       </Col>
                       <Col xs={6} md={3}>
@@ -1388,15 +1535,19 @@ const EnduranceLab = () => {
                             className="fw-bold"
                             style={{
                               color:
-                                (speedSummary.outdoor_run?.delta_mph ?? 0) >= 0 ? '#146c43' : '#bb2d3b',
+                                (speedSummary.outdoor_run?.delta_mph ?? 0) >= 0
+                                  ? '#146c43'
+                                  : '#bb2d3b',
                             }}
                           >
-                            {speedSummary.outdoor_run?.delta_pct !== null && speedSummary.outdoor_run?.delta_pct !== undefined
+                            {speedSummary.outdoor_run?.delta_pct !== null &&
+                            speedSummary.outdoor_run?.delta_pct !== undefined
                               ? `${speedSummary.outdoor_run.delta_pct >= 0 ? '+' : ''}${speedSummary.outdoor_run.delta_pct}%`
                               : 'Steady'}
                           </div>
                           <div className="small text-muted">
-                            {speedSummary.outdoor_run?.delta_mph !== null && speedSummary.outdoor_run?.delta_mph !== undefined
+                            {speedSummary.outdoor_run?.delta_mph !== null &&
+                            speedSummary.outdoor_run?.delta_mph !== undefined
                               ? `${speedSummary.outdoor_run.delta_mph >= 0 ? '+' : ''}${speedSummary.outdoor_run.delta_mph} mph`
                               : 'Baseline'}
                           </div>
@@ -1406,19 +1557,28 @@ const EnduranceLab = () => {
                         <div className="p-2 bg-light rounded-2 border h-100">
                           <div className="small text-muted">Treadmill Base (30d)</div>
                           <div className="fw-bold" style={{ color: MODALITY_COLORS.treadmill_run }}>
-                            {speedSummary.treadmill_run?.recent_30d_mph ? `${speedSummary.treadmill_run.recent_30d_mph} mph` : '—'}
+                            {speedSummary.treadmill_run?.recent_30d_mph
+                              ? `${speedSummary.treadmill_run.recent_30d_mph} mph`
+                              : '—'}
                           </div>
-                          <div className="small text-muted">{speedSummary.treadmill_run?.recent_30d_pace || '—'}</div>
+                          <div className="small text-muted">
+                            {speedSummary.treadmill_run?.recent_30d_pace || '—'}
+                          </div>
                         </div>
                       </Col>
                       <Col xs={6} md={3}>
                         <div className="p-2 bg-light rounded-2 border h-100">
                           <div className="small text-muted">Cycling Speed (YTD)</div>
                           <div className="fw-bold" style={{ color: MODALITY_COLORS.peloton }}>
-                            {speedSummary.peloton?.ytd_avg_mph ? `${speedSummary.peloton.ytd_avg_mph} mph` : '—'}
+                            {speedSummary.peloton?.ytd_avg_mph
+                              ? `${speedSummary.peloton.ytd_avg_mph} mph`
+                              : '—'}
                           </div>
                           <div className="small text-muted">
-                            Peloton • Allez {speedSummary.outdoor_cycle?.ytd_avg_mph ? `${speedSummary.outdoor_cycle.ytd_avg_mph} mph` : '—'}
+                            Peloton • Allez{' '}
+                            {speedSummary.outdoor_cycle?.ytd_avg_mph
+                              ? `${speedSummary.outdoor_cycle.ytd_avg_mph} mph`
+                              : '—'}
                           </div>
                         </div>
                       </Col>
@@ -1433,10 +1593,13 @@ const EnduranceLab = () => {
               {monthlyList.length > 0 && (
                 <Card className="shadow-sm border-0 mb-3">
                   <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                    <span className="fw-bold small">📅 {monthly_tracker?.year || 2026} Monthly Endurance Tracker</span>
+                    <span className="fw-bold small">
+                      📅 {monthly_tracker?.year || 2026} Monthly Endurance Tracker
+                    </span>
                     {monthly_tracker?.best_run_month && (
                       <Badge bg="success">
-                        Top Run Mo: {monthly_tracker.best_run_month.label.split(' ')[0]} ({monthly_tracker.best_run_month.miles} mi)
+                        Top Run Mo: {monthly_tracker.best_run_month.label.split(' ')[0]} (
+                        {monthly_tracker.best_run_month.miles} mi)
                       </Badge>
                     )}
                   </Card.Header>
@@ -1456,7 +1619,11 @@ const EnduranceLab = () => {
                       ))}
                     </div>
 
-                    <div className="d-flex flex-wrap gap-2 justify-content-center my-2" role="group" aria-label="Select month to inspect">
+                    <div
+                      className="d-flex flex-wrap gap-2 justify-content-center my-2"
+                      role="group"
+                      aria-label="Select month to inspect"
+                    >
                       {monthlyList.map((m) => (
                         <button
                           key={m.month}
@@ -1473,9 +1640,13 @@ const EnduranceLab = () => {
                     {selectedMonthData && (
                       <div className="p-3 bg-light rounded-3 border my-3">
                         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                          <strong className="text-primary">{selectedMonthData.full_label} Breakdown</strong>
+                          <strong className="text-primary">
+                            {selectedMonthData.full_label} Breakdown
+                          </strong>
                           <span className="small text-muted">
-                            <strong>{selectedMonthData.total_miles} mi</strong> total • {selectedMonthData.total_sessions} sessions • {selectedMonthData.total_hours} hrs
+                            <strong>{selectedMonthData.total_miles} mi</strong> total •{' '}
+                            {selectedMonthData.total_sessions} sessions •{' '}
+                            {selectedMonthData.total_hours} hrs
                           </span>
                         </div>
                         <Row className="g-2 small">
@@ -1484,12 +1655,20 @@ const EnduranceLab = () => {
                             return (
                               <Col xs={6} md={3} key={mod.id}>
                                 <div className="bg-white p-2 rounded-2 border">
-                                  <div className="fw-semibold" style={{ color: mod.color }}>{mod.label}</div>
-                                  <div className="fw-bold">{mData.miles || 0} mi ({mData.sessions || 0}x)</div>
+                                  <div className="fw-semibold" style={{ color: mod.color }}>
+                                    {mod.label}
+                                  </div>
+                                  <div className="fw-bold">
+                                    {mData.miles || 0} mi ({mData.sessions || 0}x)
+                                  </div>
                                   <div className="text-muted">
                                     {mod.id.includes('run')
-                                      ? (mData.avg_pace && mData.avg_pace !== '—' ? mData.avg_pace : '—')
-                                      : (mData.avg_speed_mph ? `${mData.avg_speed_mph} mph` : '—')}
+                                      ? mData.avg_pace && mData.avg_pace !== '—'
+                                        ? mData.avg_pace
+                                        : '—'
+                                      : mData.avg_speed_mph
+                                        ? `${mData.avg_speed_mph} mph`
+                                        : '—'}
                                   </div>
                                 </div>
                               </Col>
@@ -1522,11 +1701,23 @@ const EnduranceLab = () => {
                             >
                               <td className="fw-semibold">{m.full_label}</td>
                               <td className="fw-bold">{m.total_miles} mi</td>
-                              <td>{m.outdoor_run.miles} mi ({m.outdoor_run.sessions}x)</td>
-                              <td>{m.treadmill_run.miles} mi ({m.treadmill_run.sessions}x)</td>
-                              <td>{m.peloton.miles} mi ({m.peloton.sessions}x)</td>
-                              <td>{m.outdoor_cycle.miles} mi ({m.outdoor_cycle.sessions}x)</td>
-                              <td>{m.avg_run_speed_mph ? `${m.avg_run_speed_mph} mph (${m.avg_run_pace})` : '—'}</td>
+                              <td>
+                                {m.outdoor_run.miles} mi ({m.outdoor_run.sessions}x)
+                              </td>
+                              <td>
+                                {m.treadmill_run.miles} mi ({m.treadmill_run.sessions}x)
+                              </td>
+                              <td>
+                                {m.peloton.miles} mi ({m.peloton.sessions}x)
+                              </td>
+                              <td>
+                                {m.outdoor_cycle.miles} mi ({m.outdoor_cycle.sessions}x)
+                              </td>
+                              <td>
+                                {m.avg_run_speed_mph
+                                  ? `${m.avg_run_speed_mph} mph (${m.avg_run_pace})`
+                                  : '—'}
+                              </td>
                             </tr>
                           ))}
                         </tbody>
@@ -1560,15 +1751,25 @@ const EnduranceLab = () => {
                         <Card className="h-100 border">
                           <Card.Body className="d-flex flex-column p-3">
                             <div className="d-flex justify-content-between align-items-center mb-2">
-                              <Badge bg={idx === 0 ? 'primary' : 'secondary'}>{milestone.target_date}</Badge>
-                              <span className="fw-bold text-success small">{milestone.goal_pace}</span>
+                              <Badge bg={idx === 0 ? 'primary' : 'secondary'}>
+                                {milestone.target_date}
+                              </Badge>
+                              <span className="fw-bold text-success small">
+                                {milestone.goal_pace}
+                              </span>
                             </div>
                             <h2 className="h6 fw-bold mb-1">{milestone.milestone}</h2>
-                            <div className="h5 text-primary fw-bold mb-2">{milestone.goal_time}</div>
-                            <div className="small mb-2">
-                              <Badge bg="light" text="dark" className="border">{milestone.status}</Badge>
+                            <div className="h5 text-primary fw-bold mb-2">
+                              {milestone.goal_time}
                             </div>
-                            <p className="text-muted small flex-grow-1 mb-0">{milestone.strategy}</p>
+                            <div className="small mb-2">
+                              <Badge bg="light" text="dark" className="border">
+                                {milestone.status}
+                              </Badge>
+                            </div>
+                            <p className="text-muted small flex-grow-1 mb-0">
+                              {milestone.strategy}
+                            </p>
                           </Card.Body>
                         </Card>
                       </Col>
@@ -1588,7 +1789,9 @@ const EnduranceLab = () => {
 
               <Card className="shadow-sm border-0 mb-3">
                 <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
-                  <span className="fw-bold small">📈 Aerobic Decoupling Benchmarks (&lt; 5% Coupled Standard)</span>
+                  <span className="fw-bold small">
+                    📈 Aerobic Decoupling Benchmarks (&lt; 5% Coupled Standard)
+                  </span>
                   <Badge bg="success">Best: 1.98% Drift</Badge>
                 </Card.Header>
                 <Card.Body className="p-3">
@@ -1599,7 +1802,9 @@ const EnduranceLab = () => {
                           <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
                             <div>
                               <h2 className="h6 fw-bold mb-0">{b.title}</h2>
-                              <small className="text-muted">{b.date} • {b.footwear}</small>
+                              <small className="text-muted">
+                                {b.date} • {b.footwear}
+                              </small>
                             </div>
                             <Badge bg={b.decoupling_pct <= 5.0 ? 'success' : 'secondary'}>
                               {b.grade}
@@ -1615,18 +1820,23 @@ const EnduranceLab = () => {
                             <Col xs={4}>
                               <div className="bg-light rounded p-2">
                                 <div className="small text-muted">EF Score</div>
-                                <div className="fw-bold small text-primary">{b.efficiency_factor}</div>
+                                <div className="fw-bold small text-primary">
+                                  {b.efficiency_factor}
+                                </div>
                               </div>
                             </Col>
                             <Col xs={4}>
                               <div className="bg-light rounded p-2">
                                 <div className="small text-muted">Drift</div>
-                                <div className="fw-bold small text-success">{b.decoupling_pct}%</div>
+                                <div className="fw-bold small text-success">
+                                  {b.decoupling_pct}%
+                                </div>
                               </div>
                             </Col>
                           </Row>
                           <div className="small text-muted mb-1">
-                            <strong>Duration:</strong> {b.duration} • <strong>Pace:</strong> {b.pace} • <strong>Avg HR:</strong> {b.avg_hr} bpm
+                            <strong>Duration:</strong> {b.duration} • <strong>Pace:</strong>{' '}
+                            {b.pace} • <strong>Avg HR:</strong> {b.avg_hr} bpm
                           </div>
                           <p className="small mb-0">{b.notes}</p>
                         </div>
@@ -1640,8 +1850,12 @@ const EnduranceLab = () => {
                 <Card.Body className="p-3">
                   <div className="d-flex justify-content-between align-items-center">
                     <div>
-                      <h2 className="h6 fw-bold mb-0">📚 Protocol Standards &amp; Metric Definitions</h2>
-                      <small className="text-muted">Efficiency Factor, Pa:HR Decoupling, ACWR &amp; 48-Hour Rule</small>
+                      <h2 className="h6 fw-bold mb-0">
+                        📚 Protocol Standards &amp; Metric Definitions
+                      </h2>
+                      <small className="text-muted">
+                        Efficiency Factor, Pa:HR Decoupling, ACWR &amp; 48-Hour Rule
+                      </small>
                     </div>
                     <Button
                       variant="outline-primary"
@@ -1656,14 +1870,26 @@ const EnduranceLab = () => {
                     <Row className="g-3 mt-2 pt-2 border-top small text-muted">
                       <Col md={6}>
                         <ul className="mb-0">
-                          <li className="mb-1"><strong>Efficiency Factor (EF):</strong> Speed (m/min) ÷ Avg HR. Rising EF at identical HR proves aerobic adaptation.</li>
-                          <li><strong>Aerobic Decoupling (Pa:HR):</strong> Drift between 1st-half and 2nd-half EF on 45+ minute sessions. &lt; 5% confirms aerobic durability.</li>
+                          <li className="mb-1">
+                            <strong>Efficiency Factor (EF):</strong> Speed (m/min) ÷ Avg HR. Rising
+                            EF at identical HR proves aerobic adaptation.
+                          </li>
+                          <li>
+                            <strong>Aerobic Decoupling (Pa:HR):</strong> Drift between 1st-half and
+                            2nd-half EF on 45+ minute sessions. &lt; 5% confirms aerobic durability.
+                          </li>
                         </ul>
                       </Col>
                       <Col md={6}>
                         <ul className="mb-0">
-                          <li className="mb-1"><strong>Tendon ACWR:</strong> Acute 7d ÷ Chronic 28d weighted minimalist running load. Safe remodeling band: 0.80–1.30.</li>
-                          <li><strong>48-Hour Hard-Leg Separation:</strong> Zero high-intensity Peloton/Allez sessions within 48h of key Tempo or Long Runs.</li>
+                          <li className="mb-1">
+                            <strong>Tendon ACWR:</strong> Acute 7d ÷ Chronic 28d weighted minimalist
+                            running load. Safe remodeling band: 0.80–1.30.
+                          </li>
+                          <li>
+                            <strong>48-Hour Hard-Leg Separation:</strong> Zero high-intensity
+                            Peloton/Allez sessions within 48h of key Tempo or Long Runs.
+                          </li>
                         </ul>
                       </Col>
                     </Row>
@@ -1686,17 +1912,25 @@ const EnduranceLab = () => {
                 <Card.Body className="p-3">
                   <Row className="g-3 mb-3">
                     <Col md={4}>
-                      <div className="p-3 rounded-3 text-white h-100" style={{ backgroundColor: '#b03200' }}>
+                      <div
+                        className="p-3 rounded-3 text-white h-100"
+                        style={{ backgroundColor: '#b03200' }}
+                      >
                         <div className="tile-kicker">Daily Eccentrics</div>
-                        <div className="display-5 fw-bold my-1">{scorecard.tendon_armor_streak_days}d</div>
+                        <div className="display-5 fw-bold my-1">
+                          {scorecard.tendon_armor_streak_days}d
+                        </div>
                         <div className="small">
-                          {scorecard.tendon_armor_reps_per_leg || 15} slow eccentric heel drops/leg every day
+                          {scorecard.tendon_armor_reps_per_leg || 15} slow eccentric heel drops/leg
+                          every day
                         </div>
                       </div>
                     </Col>
                     <Col md={4}>
                       <div className="p-3 bg-light rounded-3 border h-100">
-                        <div className="small fw-bold text-uppercase text-muted mb-2">Last 7 Days Completion</div>
+                        <div className="small fw-bold text-uppercase text-muted mb-2">
+                          Last 7 Days Completion
+                        </div>
                         <div className="d-flex gap-1 mb-2">
                           {armor7d.map((d) => (
                             <div
@@ -1714,16 +1948,22 @@ const EnduranceLab = () => {
                           ))}
                         </div>
                         <div className="small text-muted">
-                          Zero-drop Achilles collagen remodeling stays strongest with daily mechanical loading.
+                          Zero-drop Achilles collagen remodeling stays strongest with daily
+                          mechanical loading.
                         </div>
                       </div>
                     </Col>
                     <Col md={4}>
                       <div className="p-3 bg-light rounded-3 border h-100">
-                        <div className="small fw-bold text-uppercase text-muted mb-1">Downhill Eccentric Stress</div>
-                        <div className="h4 fw-bold text-primary mb-1">{training_balance?.downhill_72h_m ?? 0} m (72h)</div>
+                        <div className="small fw-bold text-uppercase text-muted mb-1">
+                          Downhill Eccentric Stress
+                        </div>
+                        <div className="h4 fw-bold text-primary mb-1">
+                          {training_balance?.downhill_72h_m ?? 0} m (72h)
+                        </div>
                         <div className="small text-muted mb-2">
-                          7-Day Descent: <strong>{training_balance?.downhill_7d_m ?? 0} m</strong> • {training_balance?.downhill_label}
+                          7-Day Descent: <strong>{training_balance?.downhill_7d_m ?? 0} m</strong> •{' '}
+                          {training_balance?.downhill_label}
                         </div>
                         <Button
                           variant="outline-primary"
@@ -1749,7 +1989,9 @@ const EnduranceLab = () => {
             <Card className="shadow-sm border-0 mb-3">
               <Card.Header className="bg-dark text-white d-flex justify-content-between align-items-center py-2 px-3">
                 <span className="fw-bold small">👟 Minimalist Zero-Drop Footwear Rotation</span>
-                <Badge bg="light" text="dark">Primary: {scorecard.primary_shoe}</Badge>
+                <Badge bg="light" text="dark">
+                  Primary: {scorecard.primary_shoe}
+                </Badge>
               </Card.Header>
               <Card.Body className="p-3">
                 <Row className="g-3 mb-3">
@@ -1760,14 +2002,19 @@ const EnduranceLab = () => {
                           <Badge bg={shoe.role.includes('Primary') ? 'primary' : 'secondary'}>
                             {shoe.role}
                           </Badge>
-                          <Badge bg={shoe.status === 'Healthy' ? 'success' : 'warning'} text={shoe.status === 'Healthy' ? 'white' : 'dark'}>
+                          <Badge
+                            bg={shoe.status === 'Healthy' ? 'success' : 'warning'}
+                            text={shoe.status === 'Healthy' ? 'white' : 'dark'}
+                          >
                             {shoe.status}
                           </Badge>
                         </div>
                         <h2 className="h6 fw-bold mb-0">{shoe.name}</h2>
                         <div className="small text-muted mb-3">{shoe.model}</div>
                         <div className="d-flex justify-content-between small fw-semibold mb-1">
-                          <span>{shoe.miles} / {shoe.max_miles} mi</span>
+                          <span>
+                            {shoe.miles} / {shoe.max_miles} mi
+                          </span>
                           <span>{shoe.wear_pct}%</span>
                         </div>
                         <div className="progress mb-3" style={{ height: '9px' }}>
@@ -1782,8 +2029,12 @@ const EnduranceLab = () => {
                           />
                         </div>
                         <div className="small text-muted">
-                          <div><strong>Remaining:</strong> {shoe.remaining_miles} mi</div>
-                          <div><strong>Tendon Multiplier:</strong> {shoe.tendon_multiplier}x</div>
+                          <div>
+                            <strong>Remaining:</strong> {shoe.remaining_miles} mi
+                          </div>
+                          <div>
+                            <strong>Tendon Multiplier:</strong> {shoe.tendon_multiplier}x
+                          </div>
                           {shoe.notes && <div className="mt-1">{shoe.notes}</div>}
                         </div>
                       </div>
@@ -1808,8 +2059,14 @@ const EnduranceLab = () => {
 
               <Card className="shadow-sm border-0 mb-3">
                 <Card.Header className="bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-                  <span className="fw-bold small">📝 Sanitized Activity Log ({filteredActivities.length} sessions)</span>
-                  <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter activity log date range">
+                  <span className="fw-bold small">
+                    📝 Sanitized Activity Log ({filteredActivities.length} sessions)
+                  </span>
+                  <div
+                    className="d-flex flex-wrap gap-2"
+                    role="group"
+                    aria-label="Filter activity log date range"
+                  >
                     {['30d', '90d', 'ytd'].map((rng) => (
                       <button
                         key={rng}
@@ -1825,7 +2082,11 @@ const EnduranceLab = () => {
                 </Card.Header>
                 <Card.Body className="p-3">
                   {/* 1-Tap Modality Filter Chips */}
-                  <div className="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter activities by modality">
+                  <div
+                    className="d-flex flex-wrap gap-2 mb-3"
+                    role="group"
+                    aria-label="Filter activities by modality"
+                  >
                     {[
                       { id: 'all', label: 'All' },
                       { id: 'outdoor_run', label: 'Outdoor Run' },
@@ -1871,14 +2132,16 @@ const EnduranceLab = () => {
                             <td>
                               <span
                                 className="badge text-white"
-                                style={{ backgroundColor: MODALITY_COLORS[act.modality] || '#565e64' }}
+                                style={{
+                                  backgroundColor: MODALITY_COLORS[act.modality] || '#565e64',
+                                }}
                               >
                                 {act.sport}
                               </span>
                             </td>
                             <td>{act.distance_miles ? `${act.distance_miles} mi` : '—'}</td>
                             <td className="text-nowrap">
-                              {act.pace ? act.pace : (act.speed_mph ? `${act.speed_mph} mph` : '—')}
+                              {act.pace ? act.pace : act.speed_mph ? `${act.speed_mph} mph` : '—'}
                             </td>
                             <td>{act.duration}</td>
                             <td>{act.avg_hr ? `${act.avg_hr} bpm` : '—'}</td>

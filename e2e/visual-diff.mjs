@@ -2,11 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  comparePngBuffers,
-  renderVisualDiffReportHtml,
-  ensureDir,
-} from './lib/pixelDiff.mjs';
+import { comparePngBuffers, renderVisualDiffReportHtml, ensureDir } from './lib/pixelDiff.mjs';
 
 const BASE_URL = process.env.SMOKE_URL || 'http://127.0.0.1:4173';
 const BASELINE_DIR = path.resolve(
@@ -31,11 +27,23 @@ const SNAPSHOTS = [
   { name: 'about-desktop', route: '/#/about', viewport: { width: 1280, height: 720 } },
   { name: 'blog-desktop', route: '/#/blog', viewport: { width: 1280, height: 720 } },
   { name: 'hub-desktop', route: '/#/hub', viewport: { width: 1280, height: 720 } },
-  { name: 'endurance-lab-desktop', route: '/#/projects/endurance-lab', viewport: { width: 1280, height: 720 } },
-  { name: 'quakers-track-desktop', route: '/#/projects/quakers-track', viewport: { width: 1280, height: 720 } },
+  {
+    name: 'endurance-lab-desktop',
+    route: '/#/projects/endurance-lab',
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: 'quakers-track-desktop',
+    route: '/#/projects/quakers-track',
+    viewport: { width: 1280, height: 720 },
+  },
   { name: 'clue-desktop', route: '/#/projects/clue', viewport: { width: 1280, height: 720 } },
   { name: 'home-mobile', route: '/', viewport: { width: 375, height: 812 } },
-  { name: 'endurance-lab-mobile', route: '/#/projects/endurance-lab', viewport: { width: 375, height: 812 } },
+  {
+    name: 'endurance-lab-mobile',
+    route: '/#/projects/endurance-lab',
+    viewport: { width: 375, height: 812 },
+  },
   { name: 'blog-mobile', route: '/#/blog', viewport: { width: 375, height: 812 } },
 ];
 
@@ -239,14 +247,8 @@ async function run() {
       results,
     };
 
-    fs.writeFileSync(
-      path.join(REPORT_DIR, 'report.json'),
-      JSON.stringify(summary, null, 2)
-    );
-    fs.writeFileSync(
-      path.join(REPORT_DIR, 'index.html'),
-      renderVisualDiffReportHtml(summary)
-    );
+    fs.writeFileSync(path.join(REPORT_DIR, 'report.json'), JSON.stringify(summary, null, 2));
+    fs.writeFileSync(path.join(REPORT_DIR, 'index.html'), renderVisualDiffReportHtml(summary));
 
     if (diffFailures.length > 0 && STRICT_MODE) {
       const list = diffFailures

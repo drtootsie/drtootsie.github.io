@@ -1,6 +1,7 @@
 # Technical Specification — `drtootsie.github.io` (`pepperpancoast.com`)
 
 ## 1. System Architecture
+
 - **Frontend Stack:** React `18.3.1`, Vite `7.3.0` (`base: './'` in `vite.config.js`), Bootstrap `5.3.9` / `react-bootstrap` `2.10.10`, `react-router-dom` `7.18.7` (`HashRouter`), and `mermaid` `12.4.1`.
 - **Shell & Routing (`src/App.jsx`, `src/components/Layout.jsx`):**
   - `MetroThemeProvider` wraps sticky `exec-navbar` and `<Outlet />` (`FULL_BLEED_ROUTES` + `/projects/fhir-radar*`, `/projects/gaming-dna*`, `/projects/games*`).
@@ -13,6 +14,7 @@
   - Non-PR runs deploy `./dist` to `gh-pages` via `peaceiris/actions-gh-pages@v4`.
 
 ## 2. Key Data Models & Contracts
+
 - **`src/data/resume.json` & `src/data/posts.json`:**
   - `resume`: `{ basics, impactMetrics, work, education, skills, projects }`.
   - `posts`: Array of `{ id, title, date (YYYY-MM-DD), aiAuthored, aiNote, summary, tags, content }`.
@@ -30,12 +32,14 @@
   - `solveClueKnowledge(config, myCards, turns)` computes the player/envelope knowledge matrix (`1` owned, `-1` eliminated, `0` unknown).
 
 ## 3. Privacy, WCAG & Deployment Invariants
+
 - **PII & Telemetry Sanitization:** Public feeds (`fitness_stats.json`, `gaming_stats.json`, `fhir_radar.json`) exclude account handles (`gamertag`, `nickname`), platform IDs (`xuid`, `nsuid`, `title_id`), private identifiers, and granular activity time-of-day timestamps (`gaming_stats.json` exposes date-only `first_played_date`/`last_played_date` and `last_sync_date`).
 - **Snapshot Masking (`src/testing/snapshotNormalizer.js`):** Dynamic synced elements carry `data-snapshot-mask` so `maskTaggedSubtrees`, `maskDynamicValues`, and `extractStructuralSkeleton` mask volatile values (`[MASKED]`, `<NUM>`, `<METRIC>`, `<DATE>`) without breaking DOM balance.
 - **WCAG 2.1 AA Contrast (`>= 4.5:1`):** Enforced across all routes and interactive states by `src/__tests__/a11y.test.jsx` (jsdom `axe-core`) and `e2e/smoke.spec.mjs` + `e2e/workflows.spec.mjs` (Playwright `@axe-core/playwright` with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`; critical/serious violations fail CI).
 - **Branch & Artifact Discipline:** All development and automated metric syncs target `develop`; `gh-pages` is CI-only (`deploy.yml`). `.visual-baselines/`, `test-results/`, and `*.png` diff artifacts must never be committed.
 
 ## 4. Verification Commands
+
 ```bash
 npm test                                           # Vitest unit, a11y, snapshot & pixelDiff tests
 python3 -m unittest discover -s tests -v           # Python MileSplit sync tests

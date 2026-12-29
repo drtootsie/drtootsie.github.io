@@ -103,7 +103,9 @@ const CodeBlock = ({ language, code }) => {
 };
 
 export const parseArticleContent = (content) => {
-  const lines = String(content || '').replace(/\r\n/g, '\n').split('\n');
+  const lines = String(content || '')
+    .replace(/\r\n/g, '\n')
+    .split('\n');
   const blocks = [];
   const headings = [];
   const slugCounts = new Map();
@@ -259,10 +261,7 @@ const BlogArticleRenderer = ({ post }) => {
     return [];
   }, [post?.tldr]);
 
-  const tocHeadings = useMemo(
-    () => headings.filter((h) => h.level === 2),
-    [headings]
-  );
+  const tocHeadings = useMemo(() => headings.filter((h) => h.level === 2), [headings]);
 
   const scrollToSection = (id) => {
     if (typeof document === 'undefined') return;
@@ -348,16 +347,10 @@ const BlogArticleRenderer = ({ post }) => {
                 </blockquote>
               );
             case 'code':
-              return (
-                <CodeBlock key={idx} language={block.language} code={block.code} />
-              );
+              return <CodeBlock key={idx} language={block.language} code={block.code} />;
             case 'mermaid':
               return (
-                <BlogMermaidDiagram
-                  key={idx}
-                  definition={block.code}
-                  caption={block.caption}
-                />
+                <BlogMermaidDiagram key={idx} definition={block.code} caption={block.caption} />
               );
             case 'hr':
               return <hr key={idx} className="blog-hr" />;

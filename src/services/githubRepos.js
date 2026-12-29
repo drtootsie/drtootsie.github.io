@@ -29,10 +29,7 @@ export function normalizeGitHubRepo(repo) {
  * Filters out forks/archived repositories by default and sorts by most
  * recently pushed/updated descending.
  */
-export function filterAndSortRepos(
-  repos,
-  { includeForks = false, includeArchived = false } = {}
-) {
+export function filterAndSortRepos(repos, { includeForks = false, includeArchived = false } = {}) {
   if (!Array.isArray(repos)) return [];
   return repos
     .filter((repo) => (includeForks || !repo.fork) && (includeArchived || !repo.archived))

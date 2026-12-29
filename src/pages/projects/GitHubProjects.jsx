@@ -8,8 +8,7 @@ const PLATFORM_PROJECTS = [
     name: 'Healthcare Interop Tracker',
     category: 'Healthcare Interoperability',
     status: 'Live App',
-    description:
-      'Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.',
+    description: 'Live cockpit tracking ONC HTI, CMS-0057-F, Part 2, and TEFCA with Jira export.',
     internalTo: '/projects/fhir-radar',
     ctaLabel: 'Open Live Radar',
     tech: ['FHIR R4', 'TEFCA / QHIN', 'CMS-0057-F', '42 CFR Part 2', 'React', 'Python'],
@@ -18,8 +17,7 @@ const PLATFORM_PROJECTS = [
     name: 'Personal Portfolio Site',
     category: 'Site & Telemetry',
     status: 'Public Repo',
-    description:
-      'React site hosting FHIR Radar, Endurance Lab, Gaming DNA, and WCAG gates.',
+    description: 'React site hosting FHIR Radar, Endurance Lab, Gaming DNA, and WCAG gates.',
     url: 'https://github.com/drtootsie/drtootsie.github.io',
     tech: ['React', 'Vite', 'Bootstrap', 'Vitest', 'Playwright', 'axe-core'],
   },
@@ -27,8 +25,7 @@ const PLATFORM_PROJECTS = [
     name: 'Turn-Based Besties Hub',
     category: 'Automated Media Pipeline',
     status: 'Public Repo',
-    description:
-      'Podcast companion with daily GitHub Actions RSS sync and Playwright checks.',
+    description: 'Podcast companion with daily GitHub Actions RSS sync and Playwright checks.',
     url: 'https://github.com/turnbasedbesties/turn-based-besties',
     liveUrl: 'https://turnbasedbesties.github.io/turn-based-besties/',
     tech: ['React', 'Vite', 'GitHub Actions', 'RSS Automation', 'Playwright'],
@@ -81,16 +78,14 @@ const INTERACTIVE_LABS = [
   {
     name: 'Gaming DNA Lab',
     category: 'Cross-Platform Telemetry & Recs',
-    description:
-      '505+ synced Nintendo and Xbox titles paired with an anti-bloat discovery engine.',
+    description: '505+ synced Nintendo and Xbox titles paired with an anti-bloat discovery engine.',
     to: '/projects/gaming-dna',
     tech: ['Nintendo & Xbox Sync', 'Recommendation Engine', 'React'],
   },
   {
     name: 'Quakers Track Analytics',
     category: 'Sports Analytics',
-    description:
-      'Automated high school track and XC dashboard powered by Python and React.',
+    description: 'Automated high school track and XC dashboard powered by Python and React.',
     to: '/projects/quakers-track',
     tech: ['Python', 'Playwright', 'React', 'Analytics'],
   },
@@ -197,12 +192,7 @@ const GitHubProjects = () => {
         selectedLanguage === 'All' || (repo.language || 'Other') === selectedLanguage;
       if (!matchesLang) return false;
       if (!q) return true;
-      const haystack = [
-        repo.name,
-        repo.description,
-        repo.language,
-        ...(repo.topics || []),
-      ]
+      const haystack = [repo.name, repo.description, repo.language, ...(repo.topics || [])]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
@@ -216,7 +206,8 @@ const GitHubProjects = () => {
           <span className="exec-eyebrow">Code &amp; Side Projects</span>
           <h1 className="exec-page-title">Projects &amp; Technical Labs</h1>
           <p className="exec-page-subtitle">
-            Healthcare interoperability tools, automated web pipelines, Android utilities, and React experiments.
+            Healthcare interoperability tools, automated web pipelines, Android utilities, and React
+            experiments.
           </p>
         </div>
       </section>
@@ -279,7 +270,9 @@ const GitHubProjects = () => {
                         </a>
                       )}
                       {!project.internalTo && !project.url && !project.liveUrl && (
-                        <span className="text-muted small fw-semibold">Private / Local Repository</span>
+                        <span className="text-muted small fw-semibold">
+                          Private / Local Repository
+                        </span>
                       )}
                     </div>
                   </div>
@@ -357,7 +350,11 @@ const GitHubProjects = () => {
 
           {!loading && !error && repos.length > 0 && (
             <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-              <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter repositories by language">
+              <div
+                className="d-flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter repositories by language"
+              >
                 {availableLanguages.map((lang) => {
                   const isActive = selectedLanguage === lang;
                   return (
@@ -387,13 +384,21 @@ const GitHubProjects = () => {
           )}
 
           {loading && (
-            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+            <div
+              className="alert alert-light border text-dark mb-0"
+              role="status"
+              data-snapshot-mask="true"
+            >
               Loading public repositories from GitHub…
             </div>
           )}
 
           {!loading && error && (
-            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+            <div
+              className="alert alert-light border text-dark mb-0"
+              role="status"
+              data-snapshot-mask="true"
+            >
               <p className="mb-2 fw-semibold">
                 Live GitHub repository feed is temporarily unavailable ({error})
               </p>
@@ -409,7 +414,11 @@ const GitHubProjects = () => {
           )}
 
           {!loading && !error && filteredRepos.length === 0 && (
-            <div className="alert alert-light border text-dark mb-0" role="status" data-snapshot-mask="true">
+            <div
+              className="alert alert-light border text-dark mb-0"
+              role="status"
+              data-snapshot-mask="true"
+            >
               No public repositories match the current filter.
             </div>
           )}

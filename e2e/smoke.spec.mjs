@@ -145,7 +145,12 @@ async function run() {
                 (v) =>
                   `[${v.impact}] ${v.id} (${v.nodes.length}: ${v.nodes
                     .slice(0, 3)
-                    .map((n) => `${n.target.join(' ')} => ${String(n.summary || '').replace(/\s+/g, ' ').slice(0, 120)}`)
+                    .map(
+                      (n) =>
+                        `${n.target.join(' ')} => ${String(n.summary || '')
+                          .replace(/\s+/g, ' ')
+                          .slice(0, 120)}`
+                    )
                     .join('; ')})`
               )
               .join(', ')}`

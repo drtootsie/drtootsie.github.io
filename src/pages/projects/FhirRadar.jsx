@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Badge, Button, Col, Form, Row } from 'react-bootstrap';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import radarData from '../../data/fhir_radar.json';
 import {
   buildGapReportMarkdown,
@@ -72,19 +72,53 @@ const PM_PLAYBOOKS = [
 ];
 
 const ACRONYM_DECODER = [
-  { term: 'FHIR R4', meaning: 'Universal JSON format so EHRs and insurance plans swap data without faxes.' },
-  { term: 'PAS / CRD / DTR', meaning: '3-step Electronic Prior Auth: pop-up check (CRD) -> auto-filled form (DTR) -> instant submit (PAS).' },
-  { term: '$member-match', meaning: 'API call that asks another insurance plan: "Do you have records for this exact patient?"' },
-  { term: 'US Core / USCDI', meaning: 'The minimum required patient data fields (allergies, meds, SDOH, notes) every US API must support.' },
-  { term: 'DS4P / Part 2', meaning: 'Privacy "security stickers" on addiction (SUD) records so they only share when consent is on file.' },
-  { term: 'ASCMI', meaning: 'California’s standardized consent form for sharing sensitive behavioral health & Medi-Cal data.' },
-  { term: 'QHIN / TEFCA', meaning: 'Trusted national health data highways (Netsmart is an official QHIN) connecting hospitals & clinics.' },
-  { term: 'UDAP', meaning: 'Automated security handshake so trusted FHIR apps can connect across TEFCA without manual setup.' },
-  { term: 'Inferno', meaning: 'The government’s free robot tester that grades your FHIR API before you can certify or go live.' },
+  {
+    term: 'FHIR R4',
+    meaning: 'Universal JSON format so EHRs and insurance plans swap data without faxes.',
+  },
+  {
+    term: 'PAS / CRD / DTR',
+    meaning:
+      '3-step Electronic Prior Auth: pop-up check (CRD) -> auto-filled form (DTR) -> instant submit (PAS).',
+  },
+  {
+    term: '$member-match',
+    meaning:
+      'API call that asks another insurance plan: "Do you have records for this exact patient?"',
+  },
+  {
+    term: 'US Core / USCDI',
+    meaning:
+      'The minimum required patient data fields (allergies, meds, SDOH, notes) every US API must support.',
+  },
+  {
+    term: 'DS4P / Part 2',
+    meaning:
+      'Privacy "security stickers" on addiction (SUD) records so they only share when consent is on file.',
+  },
+  {
+    term: 'ASCMI',
+    meaning:
+      'California’s standardized consent form for sharing sensitive behavioral health & Medi-Cal data.',
+  },
+  {
+    term: 'QHIN / TEFCA',
+    meaning:
+      'Trusted national health data highways (Netsmart is an official QHIN) connecting hospitals & clinics.',
+  },
+  {
+    term: 'UDAP',
+    meaning:
+      'Automated security handshake so trusted FHIR apps can connect across TEFCA without manual setup.',
+  },
+  {
+    term: 'Inferno',
+    meaning:
+      'The government’s free robot tester that grades your FHIR API before you can certify or go live.',
+  },
 ];
 
 const FhirRadar = () => {
-  const navigate = useNavigate();
   const [selectedPersona, setSelectedPersona] = useState('All');
   const [selectedProduct, setSelectedProduct] = useState('All Products');
   const [selectedUrgency, setSelectedUrgency] = useState('all');
@@ -109,8 +143,7 @@ const FhirRadar = () => {
   const trackedReleases = radarData?.tracked_releases || [];
   const frFeed = radarData?.federal_register_feed || [];
 
-  const activePlaybook =
-    PM_PLAYBOOKS.find((p) => p.id === selectedPlaybook) || PM_PLAYBOOKS[0];
+  const activePlaybook = PM_PLAYBOOKS.find((p) => p.id === selectedPlaybook) || PM_PLAYBOOKS[0];
 
   const imminentRules = useMemo(
     () => requirements.filter((req) => req.urgency === 'critical').slice(0, 4),
@@ -118,11 +151,7 @@ const FhirRadar = () => {
   );
 
   const filteredRequirements = useMemo(() => {
-    const tokens = searchQuery
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(Boolean);
+    const tokens = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return requirements.filter((req) => {
       const personaMatch =
         selectedPersona === 'All' || (req.personas || []).includes(selectedPersona);
@@ -138,7 +167,16 @@ const FhirRadar = () => {
       const haystack = JSON.stringify(req).toLowerCase();
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [requirements, selectedPersona, selectedProduct, selectedUrgency, onlyOpenGaps, searchQuery, checkedTests, customGaps]);
+  }, [
+    requirements,
+    selectedPersona,
+    selectedProduct,
+    selectedUrgency,
+    onlyOpenGaps,
+    searchQuery,
+    checkedTests,
+    customGaps,
+  ]);
 
   const hasActiveFilters =
     selectedPersona !== 'All' ||
@@ -200,12 +238,17 @@ const FhirRadar = () => {
       {/* ================================================================= */}
       {/* 1. HORIZON ROADMAP (NOW / NEXT / LATER)                           */}
       {/* ================================================================= */}
-      <section className="exec-section" aria-label="Regulatory Horizon Roadmap and Netsmart Readiness">
+      <section
+        className="exec-section"
+        aria-label="Regulatory Horizon Roadmap and Netsmart Readiness"
+      >
         <div className="exec-container">
           <div className="fhir-tldr-card mb-4">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
-                <span className="fhir-kicker-label">1. What&apos;s Coming &bull; Horizon Roadmap</span>
+                <span className="fhir-kicker-label">
+                  1. What&apos;s Coming &bull; Horizon Roadmap
+                </span>
                 <h2 className="h5 fw-bold fhir-navy-heading mb-0">
                   Deadlines at a Glance (Now &rarr; Jan 2027 &rarr; 2027+)
                 </h2>
@@ -257,8 +300,8 @@ const FhirRadar = () => {
                 <div className="fhir-tldr-col-title">Later (2027+ Evolution)</div>
                 <ul className="fhir-tldr-list mb-0">
                   <li>
-                    <strong>TEFCA Facilitated FHIR:</strong> Shifts from C-CDA dumps to direct
-                    UDAP FHIR queries.
+                    <strong>TEFCA Facilitated FHIR:</strong> Shifts from C-CDA dumps to direct UDAP
+                    FHIR queries.
                   </li>
                   <li>
                     <strong>PACIO &amp; USCDI v4–v5:</strong> Post-acute SNF handoffs, SDOH &amp;
@@ -272,7 +315,11 @@ const FhirRadar = () => {
           {/* ================================================================= */}
           {/* 2. NETSMART READINESS: AVAILABLE TODAY VS. COMPLIANCE GAPS        */}
           {/* ================================================================= */}
-          <div className="fhir-exec-panel mb-4" role="region" aria-label="Netsmart Compliance Readiness">
+          <div
+            className="fhir-exec-panel mb-4"
+            role="region"
+            aria-label="Netsmart Compliance Readiness"
+          >
             <div className="fhir-exec-panel-header">
               2. Netsmart Readiness: What&apos;s Available Today vs. What Compliance Needs
             </div>
@@ -332,7 +379,8 @@ const FhirRadar = () => {
                       <td className="fhir-comparison-highlight">
                         In-EHR <strong>CDS Hooks (CRD)</strong>, adaptive <strong>DTR</strong>{' '}
                         questionnaires, <strong>Da Vinci PAS</strong> <code>$submit</code> (72h/7d
-                        SLAs), RTPB + SCRIPT v2023011, and pass <strong>Inferno PAS Test Kit</strong>.
+                        SLAs), RTPB + SCRIPT v2023011, and pass{' '}
+                        <strong>Inferno PAS Test Kit</strong>.
                       </td>
                     </tr>
                     <tr>
@@ -376,8 +424,8 @@ const FhirRadar = () => {
                       </th>
                       <td>
                         Official <strong>TEFCA QHIN</strong> designation, founding{' '}
-                        <strong>Carequality</strong> member, and <strong>myUnity</strong>{' '}
-                        post-acute footprint.
+                        <strong>Carequality</strong> member, and <strong>myUnity</strong> post-acute
+                        footprint.
                       </td>
                       <td className="fhir-comparison-highlight">
                         Shift from C-CDA dumps to <strong>TEFCA Facilitated FHIR</strong> (UDAP
@@ -422,16 +470,16 @@ const FhirRadar = () => {
             <Row className="g-2">
               <Col xs={12} sm={6} lg={4}>
                 <div className="p-3 bg-light border rounded-3 h-100 small">
-                  <div className="fw-bold fhir-navy-heading mb-1">
-                    1. ONC (g)(10) API Test Kit
-                  </div>
+                  <div className="fw-bold fhir-navy-heading mb-1">1. ONC (g)(10) API Test Kit</div>
                   <div className="fhir-subtle-text mb-1">
                     <code>onc-certification-g10-test-kit</code>
                   </div>
                   <ul className="fhir-tldr-list mb-0">
                     <li>Standalone &amp; EHR SMART App Launch (OAuth 2.0)</li>
                     <li>Single Patient API (US Core profiles &amp; search)</li>
-                    <li>Multi-Patient Bulk Data (<code>$export</code> NDJSON)</li>
+                    <li>
+                      Multi-Patient Bulk Data (<code>$export</code> NDJSON)
+                    </li>
                   </ul>
                 </div>
               </Col>
@@ -459,7 +507,9 @@ const FhirRadar = () => {
                     <code>inferno-framework/davinci-pas-test-kit</code>
                   </div>
                   <ul className="fhir-tldr-list mb-0">
-                    <li>Approval &amp; Inquiry Workflows (<code>$submit</code>)</li>
+                    <li>
+                      Approval &amp; Inquiry Workflows (<code>$submit</code>)
+                    </li>
                     <li>Denial, Claim Update &amp; Cancellation Groups</li>
                     <li>Must Support &amp; X12 / Bundle Constraints</li>
                   </ul>
@@ -479,7 +529,11 @@ const FhirRadar = () => {
                   Day-in-the-Life Playbook: Pick Your Product Area
                 </h2>
               </div>
-              <div className="d-flex flex-wrap gap-1" role="group" aria-label="Select PM role playbook">
+              <div
+                className="d-flex flex-wrap gap-1"
+                role="group"
+                aria-label="Select PM role playbook"
+              >
                 {PM_PLAYBOOKS.map((pb) => (
                   <Button
                     key={pb.id}
@@ -532,10 +586,17 @@ const FhirRadar = () => {
           {/* ================================================================= */}
           {/* INTERACTIVE FILTER BAR & CLICKABLE REGULATION MATRIX              */}
           {/* ================================================================= */}
-          <div className="fhir-filter-panel mb-4" role="region" aria-label="Filter Regulatory Requirements">
+          <div
+            className="fhir-filter-panel mb-4"
+            role="region"
+            aria-label="Filter Regulatory Requirements"
+          >
             <Row className="g-3 align-items-end">
               <Col xs={12} md={7}>
-                <Form.Label htmlFor="fhir-radar-search" className="fw-semibold small mb-1 text-dark">
+                <Form.Label
+                  htmlFor="fhir-radar-search"
+                  className="fw-semibold small mb-1 text-dark"
+                >
                   Search Across All Rules, Testing, Netsmart Readiness &amp; FHIR Operations
                 </Form.Label>
                 <Form.Control
@@ -548,7 +609,10 @@ const FhirRadar = () => {
                 />
               </Col>
               <Col xs={12} md={3}>
-                <Form.Label htmlFor="fhir-urgency-select" className="fw-semibold small mb-1 text-dark">
+                <Form.Label
+                  htmlFor="fhir-urgency-select"
+                  className="fw-semibold small mb-1 text-dark"
+                >
                   Urgency Filter
                 </Form.Label>
                 <Form.Select
@@ -603,7 +667,9 @@ const FhirRadar = () => {
             </div>
 
             <div className="mt-3" role="group" aria-label="Filter by market vertical">
-              <div className="small fw-semibold fhir-subtle-text mb-2">Market Vertical / Persona:</div>
+              <div className="small fw-semibold fhir-subtle-text mb-2">
+                Market Vertical / Persona:
+              </div>
               <div className="d-flex flex-wrap gap-2">
                 {personas.map((persona) => {
                   const active = selectedPersona === persona;
@@ -651,7 +717,8 @@ const FhirRadar = () => {
                 text={totalGapStats.gaps === 0 ? undefined : 'dark'}
                 data-snapshot-mask
               >
-                {totalGapStats.gaps} Open Test Gaps ({totalGapStats.done}/{totalGapStats.total} verified)
+                {totalGapStats.gaps} Open Test Gaps ({totalGapStats.done}/{totalGapStats.total}{' '}
+                verified)
               </Badge>
             </div>
           </div>
@@ -659,13 +726,17 @@ const FhirRadar = () => {
           {rulesWithOpenGaps.length > 0 && (
             <details className="mb-3 p-3 bg-light border rounded-3">
               <summary className="fw-bold small fhir-navy-heading" style={{ cursor: 'pointer' }}>
-                What Gaps Do We Have Left? ({rulesWithOpenGaps.length} rules with open checks — expand summary)
+                What Gaps Do We Have Left? ({rulesWithOpenGaps.length} rules with open checks —
+                expand summary)
               </summary>
               <div className="mt-2 d-flex flex-column gap-2" data-snapshot-mask>
                 {rulesWithOpenGaps.map(({ req, stats }) => (
                   <div key={req.id} className="small border-top pt-2">
                     <div className="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
-                      <Link to={`/projects/fhir-radar/${req.id}`} className="fw-bold text-decoration-none">
+                      <Link
+                        to={`/projects/fhir-radar/${req.id}`}
+                        className="fw-bold text-decoration-none"
+                      >
                         {req.short_name} ({req.deadline_label})
                       </Link>
                       <Badge bg="warning" text="dark">
@@ -685,7 +756,9 @@ const FhirRadar = () => {
 
           {filteredRequirements.length === 0 ? (
             <div className="fhir-filter-panel text-center py-4">
-              <p className="mb-2 fw-semibold text-dark">No regulations match your active filters.</p>
+              <p className="mb-2 fw-semibold text-dark">
+                No regulations match your active filters.
+              </p>
               <Button
                 size="sm"
                 variant="primary"
@@ -854,7 +927,9 @@ const FhirRadar = () => {
                                 {rel.tag} &#8599;
                               </a>
                               {rel.published_at && (
-                                <div className="small fhir-subtle-text mt-1">{rel.published_at}</div>
+                                <div className="small fhir-subtle-text mt-1">
+                                  {rel.published_at}
+                                </div>
                               )}
                             </div>
                           </div>

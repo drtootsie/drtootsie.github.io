@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Row, Col, Button, Card } from 'react-bootstrap';
+import { Button } from 'react-bootstrap';
 
 const GRID_SIZE = 5;
 
@@ -36,7 +36,7 @@ const TreasureMap = () => {
   const initializeGame = () => {
     setPlayerPos({ x: 0, y: 0 });
     setGameState('playing');
-    
+
     // Randomize treasure and obstacles
     let tx = Math.floor(Math.random() * (GRID_SIZE - 2)) + 2;
     let ty = Math.floor(Math.random() * (GRID_SIZE - 2)) + 2;
@@ -60,7 +60,7 @@ const TreasureMap = () => {
     const newY = Math.max(0, Math.min(GRID_SIZE - 1, playerPos.y + dy));
 
     // Check obstacle
-    if (obstacles.some(obs => obs.x === newX && obs.y === newY)) {
+    if (obstacles.some((obs) => obs.x === newX && obs.y === newY)) {
       return; // Can't move there
     }
 
@@ -74,29 +74,32 @@ const TreasureMap = () => {
   const renderCell = (x, y) => {
     if (playerPos.x === x && playerPos.y === y) return '👦';
     if (treasurePos.x === x && treasurePos.y === y) return '🎁';
-    if (obstacles.some(obs => obs.x === x && obs.y === y)) return '🧱';
+    if (obstacles.some((obs) => obs.x === x && obs.y === y)) return '🧱';
     return '';
   };
 
   return (
     <div className="text-center treasure-hunt-container">
       <h4 className="mb-3">Treasure Hunt 🎁</h4>
-      <div className="mx-auto border bg-light shadow-sm mb-4 treasure-grid" style={{ 
-        display: 'grid', 
-        gridTemplateColumns: `repeat(${GRID_SIZE}, 1fr)`, 
-        width: '100%',
-        maxWidth: '350px',
-        aspectRatio: '1 / 1',
-        gap: '4px',
-        padding: '4px',
-        borderRadius: '8px'
-      }}>
+      <div
+        className="mx-auto border bg-light shadow-sm mb-4 treasure-grid"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(${GRID_SIZE}, 1fr)`,
+          width: '100%',
+          maxWidth: '350px',
+          aspectRatio: '1 / 1',
+          gap: '4px',
+          padding: '4px',
+          borderRadius: '8px',
+        }}
+      >
         {Array.from({ length: GRID_SIZE * GRID_SIZE }).map((_, i) => {
           const x = i % GRID_SIZE;
           const y = Math.floor(i / GRID_SIZE);
           return (
-            <div 
-              key={i} 
+            <div
+              key={i}
               className="bg-white d-flex align-items-center justify-content-center rounded"
               style={{ fontSize: 'clamp(1.5rem, 8vw, 2.5rem)' }}
             >
@@ -109,15 +112,30 @@ const TreasureMap = () => {
       {gameState === 'won' ? (
         <div className="mb-4">
           <div className="h4 text-success fw-bold mb-3">You found the treasure! 🎉</div>
-          <Button variant="primary" size="lg" className="rounded-pill px-5 shadow" onClick={initializeGame}>Play Again</Button>
+          <Button
+            variant="primary"
+            size="lg"
+            className="rounded-pill px-5 shadow"
+            onClick={initializeGame}
+          >
+            Play Again
+          </Button>
         </div>
       ) : (
         <div className="d-flex flex-column align-items-center mobile-dpad">
-          <Button variant="dark" className="mb-2 dpad-btn" onClick={() => move(0, -1)}>↑</Button>
+          <Button variant="dark" className="mb-2 dpad-btn" onClick={() => move(0, -1)}>
+            ↑
+          </Button>
           <div className="d-flex gap-2">
-            <Button variant="dark" className="dpad-btn" onClick={() => move(-1, 0)}>←</Button>
-            <Button variant="dark" className="dpad-btn" onClick={() => move(0, 1)}>↓</Button>
-            <Button variant="dark" className="dpad-btn" onClick={() => move(1, 0)}>→</Button>
+            <Button variant="dark" className="dpad-btn" onClick={() => move(-1, 0)}>
+              ←
+            </Button>
+            <Button variant="dark" className="dpad-btn" onClick={() => move(0, 1)}>
+              ↓
+            </Button>
+            <Button variant="dark" className="dpad-btn" onClick={() => move(1, 0)}>
+              →
+            </Button>
           </div>
         </div>
       )}

@@ -44,8 +44,12 @@ const Murdoku = () => {
 
   const validateBoard = () => {
     const newConflicts = [];
-    const rows = Array(9).fill(0).map(() => []);
-    const cols = Array(9).fill(0).map(() => []);
+    const rows = Array(9)
+      .fill(0)
+      .map(() => []);
+    const cols = Array(9)
+      .fill(0)
+      .map(() => []);
 
     board.forEach((charId, index) => {
       if (!charId) return;
@@ -55,18 +59,18 @@ const Murdoku = () => {
       cols[c].push({ charId, index });
     });
 
-    rows.forEach(row => {
-      if (row.length > 1) row.forEach(item => newConflicts.push(item.index));
+    rows.forEach((row) => {
+      if (row.length > 1) row.forEach((item) => newConflicts.push(item.index));
     });
-    cols.forEach(col => {
-      if (col.length > 1) col.forEach(item => newConflicts.push(item.index));
+    cols.forEach((col) => {
+      if (col.length > 1) col.forEach((item) => newConflicts.push(item.index));
     });
 
     setConflicts([...new Set(newConflicts)]);
   };
 
   const validateClues = () => {
-    const statuses = template.clues.map(clue => {
+    const statuses = template.clues.map((clue) => {
       const charIdx = board.indexOf(clue.char);
       if (charIdx === -1) return 'pending';
 
@@ -82,16 +86,20 @@ const Murdoku = () => {
         case 'ROOM':
           return charRoom === clue.value ? 'valid' : 'invalid';
         case 'SAME_ROOM': {
-          const targetIdx = Object.keys(template.furniture).find(key => template.furniture[key] === clue.target);
+          const targetIdx = Object.keys(template.furniture).find(
+            (key) => template.furniture[key] === clue.target
+          );
           return template.rooms[targetIdx] === charRoom ? 'valid' : 'invalid';
         }
         case 'BESIDE': {
-          const targetIdx = parseInt(Object.keys(template.furniture).find(key => template.furniture[key] === clue.target));
+          const targetIdx = parseInt(
+            Object.keys(template.furniture).find((key) => template.furniture[key] === clue.target)
+          );
           const targetRow = Math.floor(targetIdx / 9);
           const targetCol = targetIdx % 9;
           const isAdjacent = Math.abs(charRow - targetRow) + Math.abs(charCol - targetCol) === 1;
           const isSameRoom = template.rooms[targetIdx] === charRoom;
-          return (isAdjacent && isSameRoom) ? 'valid' : 'invalid';
+          return isAdjacent && isSameRoom ? 'valid' : 'invalid';
         }
         case 'ROW_RELATIVE': {
           const targetCharIdx = board.indexOf(clue.target);
@@ -107,33 +115,37 @@ const Murdoku = () => {
   };
 
   const checkSolution = () => {
-    const placedCount = board.filter(cell => cell !== null).length;
+    const placedCount = board.filter((cell) => cell !== null).length;
     if (placedCount < CHARACTERS.length) {
-      alert("Not everyone has been placed yet!");
+      alert('Not everyone has been placed yet!');
       return;
     }
 
     if (conflicts.length > 0) {
-      alert("There are still conflicts (overlapping rows/columns) in the grid!");
+      alert('There are still conflicts (overlapping rows/columns) in the grid!');
       return;
     }
 
-    if (clueStatus.some(s => s !== 'valid')) {
-      alert("Some clues are not yet satisfied. Check your placements!");
+    if (clueStatus.some((s) => s !== 'valid')) {
+      alert('Some clues are not yet satisfied. Check your placements!');
       return;
     }
 
     const victimIndex = board.indexOf('v');
     const victimRoom = template.rooms[victimIndex];
-    const peopleInVictimRoom = board.filter((id, idx) => id && id !== 'v' && template.rooms[idx] === victimRoom);
+    const peopleInVictimRoom = board.filter(
+      (id, idx) => id && id !== 'v' && template.rooms[idx] === victimRoom
+    );
 
     if (peopleInVictimRoom.length === 1) {
       const killerId = peopleInVictimRoom[0];
-      const killer = CHARACTERS.find(c => c.id === killerId);
+      const killer = CHARACTERS.find((c) => c.id === killerId);
       setMurderer(killer);
       setShowWinModal(true);
     } else {
-      alert("The logic is correct, but the Murderer must be the ONLY person in the room with the Victim. Check the room boundaries!");
+      alert(
+        'The logic is correct, but the Murderer must be the ONLY person in the room with the Victim. Check the room boundaries!'
+      );
     }
   };
 
@@ -155,19 +167,23 @@ const Murdoku = () => {
 
   const renderCell = (index) => {
     const charId = board[index];
-    const char = CHARACTERS.find(c => c.id === charId);
+    const char = CHARACTERS.find((c) => c.id === charId);
     const furnitureKey = template.furniture[index];
     const isConflict = conflicts.includes(index);
     const roomID = template.rooms[index];
 
     const r = Math.floor(index / 9);
     const c = index % 9;
-    
+
     const borderStyle = {
-      borderTop: r > 0 && template.rooms[index - 9] !== roomID ? '3px solid black' : '1px solid #ddd',
-      borderLeft: c > 0 && template.rooms[index - 1] !== roomID ? '3px solid black' : '1px solid #ddd',
-      borderRight: c === 8 || template.rooms[index + 1] !== roomID ? '3px solid black' : '1px solid #ddd',
-      borderBottom: r === 8 || template.rooms[index + 9] !== roomID ? '3px solid black' : '1px solid #ddd',
+      borderTop:
+        r > 0 && template.rooms[index - 9] !== roomID ? '3px solid black' : '1px solid #ddd',
+      borderLeft:
+        c > 0 && template.rooms[index - 1] !== roomID ? '3px solid black' : '1px solid #ddd',
+      borderRight:
+        c === 8 || template.rooms[index + 1] !== roomID ? '3px solid black' : '1px solid #ddd',
+      borderBottom:
+        r === 8 || template.rooms[index + 9] !== roomID ? '3px solid black' : '1px solid #ddd',
     };
 
     return (
@@ -197,7 +213,9 @@ const Murdoku = () => {
         <Row className="g-4">
           <Col lg={7} className="d-flex justify-content-center align-items-center">
             <div className="murdoku-grid shadow">
-              {Array(81).fill(0).map((_, i) => renderCell(i))}
+              {Array(81)
+                .fill(0)
+                .map((_, i) => renderCell(i))}
             </div>
           </Col>
 
@@ -212,9 +230,19 @@ const Murdoku = () => {
                   {template.clues.map((clue, idx) => (
                     <ListGroup.Item key={idx} className="border-0 d-flex align-items-center py-2">
                       <span className={`me-3 clue-bullet ${clueStatus[idx]}`}>
-                        {clueStatus[idx] === 'valid' ? '✅' : clueStatus[idx] === 'invalid' ? '❌' : '📌'}
+                        {clueStatus[idx] === 'valid'
+                          ? '✅'
+                          : clueStatus[idx] === 'invalid'
+                            ? '❌'
+                            : '📌'}
                       </span>
-                      <span className={clueStatus[idx] === 'valid' ? 'text-muted text-decoration-line-through' : ''}>
+                      <span
+                        className={
+                          clueStatus[idx] === 'valid'
+                            ? 'text-muted text-decoration-line-through'
+                            : ''
+                        }
+                      >
                         {clue.text}
                       </span>
                     </ListGroup.Item>
@@ -228,8 +256,20 @@ const Murdoku = () => {
                 Accuse Murderer! 👨‍⚖️
               </Button>
               <Row className="g-2">
-                <Col><Button variant="outline-secondary" className="w-100" onClick={() => setBoard(Array(81).fill(null))}>Reset Scene</Button></Col>
-                <Col><Button variant="outline-primary" className="w-100" onClick={nextPuzzle}>Next Mystery</Button></Col>
+                <Col>
+                  <Button
+                    variant="outline-secondary"
+                    className="w-100"
+                    onClick={() => setBoard(Array(81).fill(null))}
+                  >
+                    Reset Scene
+                  </Button>
+                </Col>
+                <Col>
+                  <Button variant="outline-primary" className="w-100" onClick={nextPuzzle}>
+                    Next Mystery
+                  </Button>
+                </Col>
               </Row>
             </div>
           </Col>
@@ -240,18 +280,18 @@ const Murdoku = () => {
       <button
         type="button"
         className="mobile-clue-trigger d-lg-none border-0 bg-transparent p-0"
-        aria-label={`View clues (${clueStatus.filter(s => s === 'valid').length} of ${template.clues.length} solved)`}
+        aria-label={`View clues (${clueStatus.filter((s) => s === 'valid').length} of ${template.clues.length} solved)`}
         onClick={() => setShowClueOverlay(true)}
       >
         <Badge bg="primary" className="p-3 rounded-circle shadow-lg">
           <div className="fs-3">📋</div>
-          {clueStatus.filter(s => s === 'valid').length}/{template.clues.length}
+          {clueStatus.filter((s) => s === 'valid').length}/{template.clues.length}
         </Badge>
       </button>
 
       <div className="mobile-bottom-controls d-lg-none">
         <div className="suspect-scroller">
-          {CHARACTERS.map(char => (
+          {CHARACTERS.map((char) => (
             <button
               type="button"
               key={char.id}
@@ -266,50 +306,69 @@ const Murdoku = () => {
           ))}
         </div>
         <div className="action-row px-2 pb-2 d-flex gap-2">
-        <Button variant="danger" className="flex-grow-1 fw-bold" onClick={checkSolution}>Accuse</Button>
-        <Button variant="outline-secondary" aria-label="Reset scene" onClick={resetBoard}>🔄</Button>
+          <Button variant="danger" className="flex-grow-1 fw-bold" onClick={checkSolution}>
+            Accuse
+          </Button>
+          <Button variant="outline-secondary" aria-label="Reset scene" onClick={resetBoard}>
+            🔄
+          </Button>
         </div>
-        </div>
+      </div>
 
-        {/* Mobile Clue Overlay */}
-        <Modal show={showClueOverlay} onHide={() => setShowClueOverlay(false)} centered fullscreen="md-down">
+      {/* Mobile Clue Overlay */}
+      <Modal
+        show={showClueOverlay}
+        onHide={() => setShowClueOverlay(false)}
+        centered
+        fullscreen="md-down"
+      >
         <Modal.Header closeButton>
-        <Modal.Title>Case Clues</Modal.Title>
+          <Modal.Title>Case Clues</Modal.Title>
         </Modal.Header>
         <Modal.Body className="p-0">
-        <ListGroup variant="flush">
-          {template.clues.map((clue, idx) => (
-            <ListGroup.Item key={idx} className="border-0 d-flex align-items-start py-3">
-              <span className={`me-3 clue-bullet ${clueStatus[idx]}`}>
-                {clueStatus[idx] === 'valid' ? '✅' : clueStatus[idx] === 'invalid' ? '❌' : '📌'}
-              </span>
-              <span className={clueStatus[idx] === 'valid' ? 'text-muted text-decoration-line-through' : ''}>
-                {clue.text}
-              </span>
-            </ListGroup.Item>
-          ))}
-        </ListGroup>
+          <ListGroup variant="flush">
+            {template.clues.map((clue, idx) => (
+              <ListGroup.Item key={idx} className="border-0 d-flex align-items-start py-3">
+                <span className={`me-3 clue-bullet ${clueStatus[idx]}`}>
+                  {clueStatus[idx] === 'valid' ? '✅' : clueStatus[idx] === 'invalid' ? '❌' : '📌'}
+                </span>
+                <span
+                  className={
+                    clueStatus[idx] === 'valid' ? 'text-muted text-decoration-line-through' : ''
+                  }
+                >
+                  {clue.text}
+                </span>
+              </ListGroup.Item>
+            ))}
+          </ListGroup>
         </Modal.Body>
         <Modal.Footer>
-        <Button variant="secondary" onClick={() => setShowClueOverlay(false)}>Close Case File</Button>
+          <Button variant="secondary" onClick={() => setShowClueOverlay(false)}>
+            Close Case File
+          </Button>
         </Modal.Footer>
-        </Modal>
+      </Modal>
 
-        {/* Win Modal */}
-        <Modal show={showWinModal} onHide={() => setShowWinModal(false)} centered>
+      {/* Win Modal */}
+      <Modal show={showWinModal} onHide={() => setShowWinModal(false)} centered>
         <Modal.Body className="text-center p-5">
-        <div className="display-1 mb-4">🎉</div>
-        <h2 className="fw-bold mb-3">Case Closed!</h2>
-        <p className="fs-5 mb-4">
-          Excellent work, detective! You correctly identified <strong>{murderer?.name} {murderer?.icon}</strong> as the killer.
-        </p>
-        <Button variant="success" size="lg" className="w-100" onClick={nextPuzzle}>
-          Next Puzzle
-        </Button>
+          <div className="display-1 mb-4">🎉</div>
+          <h2 className="fw-bold mb-3">Case Closed!</h2>
+          <p className="fs-5 mb-4">
+            Excellent work, detective! You correctly identified{' '}
+            <strong>
+              {murderer?.name} {murderer?.icon}
+            </strong>{' '}
+            as the killer.
+          </p>
+          <Button variant="success" size="lg" className="w-100" onClick={nextPuzzle}>
+            Next Puzzle
+          </Button>
         </Modal.Body>
-        </Modal>
-        </Container>
-        );
-        };
+      </Modal>
+    </Container>
+  );
+};
 
-        export default Murdoku;
+export default Murdoku;

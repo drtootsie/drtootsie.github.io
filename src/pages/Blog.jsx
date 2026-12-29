@@ -6,13 +6,28 @@ import BlogArticleRenderer from '../components/Blog/BlogArticleRenderer';
 
 const CATEGORY_GROUPS = [
   { id: 'all', label: 'All Articles' },
-  { id: 'ai', label: 'AI & Agentic Systems', match: ['ai', 'agents', 'mcp', 'context', 'llm', 'automation'] },
-  { id: 'health', label: 'Healthcare & FHIR', match: ['fhir', 'healthcare', 'interop', 'tefca', 'netsmart', 'regulatory', 'onc', 'cms'] },
-  { id: 'engineering', label: 'Architecture & Quality', match: ['architecture', 'testing', 'cloud', 'devops', 'design', 'ui', 'leadership'] },
+  {
+    id: 'ai',
+    label: 'AI & Agentic Systems',
+    match: ['ai', 'agents', 'mcp', 'context', 'llm', 'automation'],
+  },
+  {
+    id: 'health',
+    label: 'Healthcare & FHIR',
+    match: ['fhir', 'healthcare', 'interop', 'tefca', 'netsmart', 'regulatory', 'onc', 'cms'],
+  },
+  {
+    id: 'engineering',
+    label: 'Architecture & Quality',
+    match: ['architecture', 'testing', 'cloud', 'devops', 'design', 'ui', 'leadership'],
+  },
 ];
 
 const estimateReadMinutes = (content) => {
-  const words = String(content || '').trim().split(/\s+/).filter(Boolean).length;
+  const words = String(content || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
 };
 
@@ -21,7 +36,8 @@ const Blog = () => {
   const [searchParams] = useSearchParams();
   const activePostId = postId || searchParams.get('post');
   const selectedPost = useMemo(
-    () => (activePostId ? blogPosts.find((p) => String(p.id) === String(activePostId)) || null : null),
+    () =>
+      activePostId ? blogPosts.find((p) => String(p.id) === String(activePostId)) || null : null,
     [activePostId]
   );
   const [searchQuery, setSearchQuery] = useState('');
@@ -70,7 +86,8 @@ const Blog = () => {
 
     const postIndex = blogPosts.findIndex((p) => String(p.id) === String(selectedPost.id));
     const newerPost = postIndex > 0 ? blogPosts[postIndex - 1] : null;
-    const olderPost = postIndex >= 0 && postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null;
+    const olderPost =
+      postIndex >= 0 && postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null;
     const dateLabel = new Date(selectedPost.date).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -92,7 +109,11 @@ const Blog = () => {
                 {dateLabel} · {estimateReadMinutes(selectedPost.content)} min read
               </span>
               {selectedPost.aiAuthored && (
-                <Badge bg="primary-subtle" text="primary-emphasis" className="border border-primary-subtle fw-semibold">
+                <Badge
+                  bg="primary-subtle"
+                  text="primary-emphasis"
+                  className="border border-primary-subtle fw-semibold"
+                >
                   AI-Assisted Note
                 </Badge>
               )}
@@ -128,11 +149,19 @@ const Blog = () => {
 
             <hr className="my-5" />
 
-            <nav aria-label="Article navigation" className="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <nav
+              aria-label="Article navigation"
+              className="d-flex justify-content-between align-items-center flex-wrap gap-3"
+            >
               <div>
                 {newerPost ? (
-                  <Link to={`/blog/${newerPost.id}`} className="exec-card-link" style={{ textDecoration: 'none' }}>
-                    ← Newer: {newerPost.title.slice(0, 44)}{newerPost.title.length > 44 ? '…' : ''}
+                  <Link
+                    to={`/blog/${newerPost.id}`}
+                    className="exec-card-link"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    ← Newer: {newerPost.title.slice(0, 44)}
+                    {newerPost.title.length > 44 ? '…' : ''}
                   </Link>
                 ) : (
                   <Link to="/blog" className="exec-card-link" style={{ textDecoration: 'none' }}>
@@ -142,8 +171,13 @@ const Blog = () => {
               </div>
               <div>
                 {olderPost && (
-                  <Link to={`/blog/${olderPost.id}`} className="exec-card-link" style={{ textDecoration: 'none' }}>
-                    Older: {olderPost.title.slice(0, 44)}{olderPost.title.length > 44 ? '…' : ''} →
+                  <Link
+                    to={`/blog/${olderPost.id}`}
+                    className="exec-card-link"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    Older: {olderPost.title.slice(0, 44)}
+                    {olderPost.title.length > 44 ? '…' : ''} →
                   </Link>
                 )}
               </div>
@@ -161,7 +195,8 @@ const Blog = () => {
           <span className="exec-eyebrow">Notes · {blogPosts.length} Articles</span>
           <h1 className="exec-page-title">Latest Thoughts</h1>
           <p className="exec-page-subtitle">
-            Notes on healthcare interoperability, cloud architecture, engineering leadership, and practical AI tooling.
+            Notes on healthcare interoperability, cloud architecture, engineering leadership, and
+            practical AI tooling.
           </p>
         </div>
       </section>
@@ -177,7 +212,11 @@ const Blog = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <div className="exec-filter-pills" role="group" aria-label="Filter articles by category">
+            <div
+              className="exec-filter-pills"
+              role="group"
+              aria-label="Filter articles by category"
+            >
               {CATEGORY_GROUPS.map((cat) => (
                 <button
                   key={cat.id}
@@ -230,9 +269,7 @@ const Blog = () => {
                           <span className="exec-card-kicker">{dateLabel}</span>
                           <div className="d-flex align-items-center gap-2">
                             <span className="text-muted small">{readMins} min read</span>
-                            {post.aiAuthored && (
-                              <span className="exec-pill">AI-Assisted</span>
-                            )}
+                            {post.aiAuthored && <span className="exec-pill">AI-Assisted</span>}
                           </div>
                         </div>
 

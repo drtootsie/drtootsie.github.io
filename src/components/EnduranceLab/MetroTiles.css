@@ -93,7 +93,9 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
 }
 
 .metro-ctrl-btn:hover {
@@ -246,7 +248,10 @@
   overflow: hidden;
   cursor: pointer;
   background-color: var(--tile-cobalt);
-  transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease,
+    border-color 0.14s ease;
 }
 
 .metro-tile:hover {
@@ -291,13 +296,27 @@
 }
 
 /* Metro Tile Colors */
-.metro-tile.tile-cobalt { background-color: var(--tile-cobalt); }
-.metro-tile.tile-teal { background-color: var(--tile-teal); }
-.metro-tile.tile-crimson { background-color: var(--tile-crimson); }
-.metro-tile.tile-emerald { background-color: var(--tile-emerald); }
-.metro-tile.tile-purple { background-color: var(--tile-purple); }
-.metro-tile.tile-orange { background-color: var(--tile-orange); }
-.metro-tile.tile-slate { background-color: var(--tile-slate); }
+.metro-tile.tile-cobalt {
+  background-color: var(--tile-cobalt);
+}
+.metro-tile.tile-teal {
+  background-color: var(--tile-teal);
+}
+.metro-tile.tile-crimson {
+  background-color: var(--tile-crimson);
+}
+.metro-tile.tile-emerald {
+  background-color: var(--tile-emerald);
+}
+.metro-tile.tile-purple {
+  background-color: var(--tile-purple);
+}
+.metro-tile.tile-orange {
+  background-color: var(--tile-orange);
+}
+.metro-tile.tile-slate {
+  background-color: var(--tile-slate);
+}
 
 /* Slide-Peek Live Faces */
 .metro-tile-stage {
@@ -315,7 +334,9 @@
   justify-content: space-between;
   padding: 0.85rem 0.95rem 0.7rem;
   color: #ffffff;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s ease;
 }
 
 .metro-tile-face.face-front {
@@ -520,10 +541,19 @@
   background: rgba(255, 255, 255, 0.16);
 }
 
-.tile-mini-heatmap-cell.lvl-1 { background: #38bdf8; opacity: 0.65; }
-.tile-mini-heatmap-cell.lvl-2 { background: #38bdf8; }
-.tile-mini-heatmap-cell.lvl-3 { background: #4ade80; }
-.tile-mini-heatmap-cell.lvl-4 { background: #facc15; }
+.tile-mini-heatmap-cell.lvl-1 {
+  background: #38bdf8;
+  opacity: 0.65;
+}
+.tile-mini-heatmap-cell.lvl-2 {
+  background: #38bdf8;
+}
+.tile-mini-heatmap-cell.lvl-3 {
+  background: #4ade80;
+}
+.tile-mini-heatmap-cell.lvl-4 {
+  background: #facc15;
+}
 
 /* Full Interactive 12-Week Consistency Heatmap */
 .full-heatmap-grid {
@@ -544,7 +574,9 @@
   border-radius: 2px;
   cursor: pointer;
   background: #e2e8f0;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
 }
 
 .full-heatmap-btn:hover,
@@ -554,10 +586,18 @@
   z-index: 1;
 }
 
-.full-heatmap-btn.lvl-1 { background: #93c5fd; }
-.full-heatmap-btn.lvl-2 { background: #3b82f6; }
-.full-heatmap-btn.lvl-3 { background: #16a34a; }
-.full-heatmap-btn.lvl-4 { background: #14532d; }
+.full-heatmap-btn.lvl-1 {
+  background: #93c5fd;
+}
+.full-heatmap-btn.lvl-2 {
+  background: #3b82f6;
+}
+.full-heatmap-btn.lvl-3 {
+  background: #16a34a;
+}
+.full-heatmap-btn.lvl-4 {
+  background: #14532d;
+}
 
 /* ==========================================================================
    Hub-and-Spoke Detail App Bar (Windows 8 App Header)
@@ -642,12 +682,24 @@
   height: 100%;
 }
 
-.trophy-tile.accent-cobalt { background-color: #005a9e; }
-.trophy-tile.accent-teal { background-color: #006b5e; }
-.trophy-tile.accent-emerald { background-color: #0b6a0b; }
-.trophy-tile.accent-purple { background-color: #4b2078; }
-.trophy-tile.accent-orange { background-color: #b03200; }
-.trophy-tile.accent-slate { background-color: #252f3f; }
+.trophy-tile.accent-cobalt {
+  background-color: #005a9e;
+}
+.trophy-tile.accent-teal {
+  background-color: #006b5e;
+}
+.trophy-tile.accent-emerald {
+  background-color: #0b6a0b;
+}
+.trophy-tile.accent-purple {
+  background-color: #4b2078;
+}
+.trophy-tile.accent-orange {
+  background-color: #b03200;
+}
+.trophy-tile.accent-slate {
+  background-color: #252f3f;
+}
 
 /* Interactive Chart Inspector Banner */
 .chart-inspector-bar {

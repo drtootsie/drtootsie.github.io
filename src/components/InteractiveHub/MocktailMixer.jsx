@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, Button, Row, Col, Badge } from 'react-bootstrap';
+import { Card, Button, Row, Col } from 'react-bootstrap';
 
 const INGREDIENTS = [
   { id: 'lemon', name: 'Lemon', icon: '🍋', color: '#fff3cd' },
@@ -7,7 +7,7 @@ const INGREDIENTS = [
   { id: 'berry', name: 'Berries', icon: '🍓', color: '#f8d7da' },
   { id: 'soda', name: 'Club Soda', icon: '🫧', color: '#e2e3e5' },
   { id: 'syrup', name: 'Sweet Syrup', icon: '🍯', color: '#fff3cd' },
-  { id: 'ice', name: 'Ice', icon: '🧊', color: '#cfe2ff' }
+  { id: 'ice', name: 'Ice', icon: '🧊', color: '#cfe2ff' },
 ];
 
 const MocktailMixer = () => {
@@ -32,7 +32,7 @@ const MocktailMixer = () => {
   };
 
   const determineResult = () => {
-    const ids = glass.map(i => i.id);
+    const ids = glass.map((i) => i.id);
     if (ids.includes('lemon') && ids.includes('mint') && ids.includes('soda')) {
       setResult("The 'Lee's Summit No-Jito' 🍃");
     } else if (ids.includes('berry') && ids.includes('syrup') && ids.includes('soda')) {
@@ -59,10 +59,10 @@ const MocktailMixer = () => {
           <Col md={6}>
             <h6>Add Ingredients:</h6>
             <div className="d-flex flex-wrap gap-2 mt-2">
-              {INGREDIENTS.map(ing => (
-                <Button 
-                  key={ing.id} 
-                  variant="light" 
+              {INGREDIENTS.map((ing) => (
+                <Button
+                  key={ing.id}
+                  variant="light"
                   className="border shadow-sm p-3"
                   onClick={() => addIngredient(ing)}
                 >
@@ -73,42 +73,48 @@ const MocktailMixer = () => {
             </div>
           </Col>
           <Col md={6} className="text-center mt-4 mt-md-0">
-            <div 
-              className={`mx-auto mb-3 ${isShaking ? 'animate-shake' : ''}`} 
-              style={{ 
-                width: '100px', 
-                height: '150px', 
-                border: '4px solid #dee2e6', 
-                borderBottomLeftRadius: '20px', 
+            <div
+              className={`mx-auto mb-3 ${isShaking ? 'animate-shake' : ''}`}
+              style={{
+                width: '100px',
+                height: '150px',
+                border: '4px solid #dee2e6',
+                borderBottomLeftRadius: '20px',
                 borderBottomRightRadius: '20px',
                 position: 'relative',
                 overflow: 'hidden',
-                backgroundColor: '#fff'
+                backgroundColor: '#fff',
               }}
             >
               {glass.map((ing, i) => (
-                <div 
-                  key={i} 
-                  style={{ 
-                    height: '20%', 
-                    width: '100%', 
+                <div
+                  key={i}
+                  style={{
+                    height: '20%',
+                    width: '100%',
                     backgroundColor: ing.color,
                     position: 'absolute',
                     bottom: `${i * 20}%`,
-                    borderTop: '1px solid rgba(0,0,0,0.05)'
+                    borderTop: '1px solid rgba(0,0,0,0.05)',
                   }}
                 />
               ))}
             </div>
-            
+
             {result ? (
               <div className="h5 fw-bold text-primary animate-fade-in">{result}</div>
             ) : (
               <div className="d-flex gap-2 justify-content-center">
-                <Button variant="warning" onClick={shake} disabled={glass.length === 0 || isShaking}>
+                <Button
+                  variant="warning"
+                  onClick={shake}
+                  disabled={glass.length === 0 || isShaking}
+                >
                   SHAKE! 🌪️
                 </Button>
-                <Button variant="outline-secondary" onClick={clear}>Clear</Button>
+                <Button variant="outline-secondary" onClick={clear}>
+                  Clear
+                </Button>
               </div>
             )}
           </Col>
