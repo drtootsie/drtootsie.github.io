@@ -126,7 +126,8 @@ async function run() {
       await firstChip.click();
       await page.locator('.status-chip-btn.is-selected').waitFor({ state: 'visible' });
       await page.getByRole('button', { name: /Full Telemetry/i }).click();
-      await page.getByRole('progressbar').first().waitFor({ state: 'visible' });
+      await page.getByRole('progressbar').first().waitFor({ state: 'attached' });
+      await page.locator('.progress').first().waitFor({ state: 'visible' });
       await assertCleanA11y(page, 'Endurance Lab Today Mission & Full Telemetry');
 
       // 3. Jump to Trends & Tracker -> CTL/ATL/TSB + 48h Cycling Guardrail + Speed Trends + Monthly Tracker
