@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-27",
+  "generated_date": "2026-12-28",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 14,
@@ -59,6 +59,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial lane-nexus-godot Godot 4.8 scaffold"
         }
@@ -71,9 +81,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -111,9 +128,16 @@
       ],
       "ai_dlc_units": [],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "failure",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        ]
       }
     },
     {
@@ -167,6 +191,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial jam-godot Godot 4.8 scaffold"
         }
@@ -179,9 +213,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -235,6 +276,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial strikers-godot Godot 4.8 scaffold"
         }
@@ -247,9 +298,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -303,6 +361,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial mall-outbreak-godot Godot 4.8 scaffold"
         }
@@ -315,9 +383,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -371,6 +446,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial populous-godot Godot 4.8 scaffold"
         }
@@ -383,9 +468,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -439,6 +531,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial black-and-white-godot Godot 4.8 scaffold"
         }
@@ -451,9 +553,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     },
     {
@@ -507,6 +616,16 @@
       "changelog": [
         {
           "date": "2026-12-28",
+          "change_type": "Platform & CI",
+          "summary": "Add Godot 4.8 headless test workflow"
+        },
+        {
+          "date": "2026-12-28",
+          "change_type": "Fixed",
+          "summary": "Enable etc2/astc vram compression for android export"
+        },
+        {
+          "date": "2026-12-28",
           "change_type": "Added",
           "summary": "Initial chamberborn-godot Godot 4.8 scaffold"
         }
@@ -519,9 +638,16 @@
         }
       ],
       "builds": {
-        "status": "unknown",
-        "date": null,
-        "targets": []
+        "status": "success",
+        "date": "2026-12-28",
+        "targets": [
+          {
+            "id": "headless-tests",
+            "label": "headless-tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
     }
   ]
