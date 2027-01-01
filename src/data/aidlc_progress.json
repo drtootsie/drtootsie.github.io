@@ -1,11 +1,11 @@
 {
-  "generated_date": "2026-12-31",
+  "generated_date": "2027-01-01",
   "summary": {
     "total_games": 8,
-    "total_features_shipped": 14,
-    "total_features_queued": 21,
-    "total_open_issues": 0,
-    "total_closed_issues": 0
+    "total_features_shipped": 32,
+    "total_features_queued": 3,
+    "total_open_issues": 27,
+    "total_closed_issues": 12
   },
   "apps": [
     {
@@ -29,9 +29,7 @@
             "title": "Gamepad-First InputMap & Autoloads",
             "detail": "Controller + keyboard actions (move_, action_, pause), GameState, AudioManager, and headless test_runner.gd.",
             "category": "Godot 4 Foundation (GL Compatibility & Gamepad-First)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "3-Lane Map & Towers",
             "detail": "Top/Mid/Bot lanes, river, stealth brushes, outer/inner towers, inhibitors, and Nexus.",
@@ -48,15 +46,66 @@
             "category": "Core Gameplay & Polish Bolts"
           }
         ],
+        "queued": [],
         "total": 5,
-        "shipped_count": 2,
-        "queued_count": 3,
-        "completion_pct": 40
+        "shipped_count": 5,
+        "queued_count": 0,
+        "completion_pct": 71,
+        "roadmap_only_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 71,
+      "issues": [
+        {
+          "number": 5,
+          "title": "Add MOBA HUD: Q/W/E/R ability bar, HP/mana bars, minimap, and gold/CS counter",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Implement clashing minion waves, turret aggro, auto-attacks, and ability projectile VFX",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Add MOBA HUD, fog-of-war lighting, edge-pan camera, and minion/ability combat loop",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        },
+        {
+          "number": 6,
+          "title": "Add textured lane/river terrain, fog-of-war lighting, and smooth camera pan + minimap jump",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 2,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement jungle buff camps, river runes, gold economy, and controller shop (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement 6 champions with 4 gamepad-mapped abilities each (#2)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement 3-lane map, river, stealth brushes, towers, inhibitors, and nexus (#1)"
+        },
         {
           "date": "2026-12-28",
           "change_type": "Platform & CI",
@@ -82,7 +131,7 @@
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "targets": [
           {
             "id": "headless-tests",
@@ -109,12 +158,213 @@
         "total": 0,
         "shipped_count": 0,
         "queued_count": 0,
-        "completion_pct": 0
+        "completion_pct": 0,
+        "roadmap_only_pct": 0
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 0,
+      "issues": [
+        {
+          "number": 24,
+          "title": "Visuals: Dark Kelly-Green Turf, Crisp Field Markings & Lighting Balance",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 26,
+          "title": "HUD: Remove Duplicate Center Jumbotron Overlap & Add Broadcast Scorebug",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 27,
+          "title": "Players & Juice: High-Contrast Uniforms, Crouched Stances & Pass Fire Trail",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 28,
+          "title": "Gameplay Speed & Arcade Pacing: Snappier Tempo, Turbo Burst & Pass Velocity",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 29,
+          "title": "Visual parity check: compare NFL Blitz 2000 reference vs 20s blitz-godot capture",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 30,
+          "title": "Decompose match_scene.gd and test_runner.gd into per-system modules",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 31,
+          "title": "Fix instant QB sack pacing, add field markings/floodlights, and gamepad receiver icons",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 32,
+          "title": "Add yard numbers, hash marks, goalposts, sidelines, and stadium floodlight shadows",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 33,
+          "title": "Add subtle camera follow, big-tackle screen shake, and arcade turbo/passing arc VFX",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 25,
+          "title": "Camera: Tighter Blitz Chase Framing, Endzone Clamp & Tackle Zoom",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        },
+        {
+          "number": 34,
+          "title": "Display A/B/X/Y gamepad receiver icons on routes and improve first-down line contrast",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 9,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Controller/keyboard rebinding and accessibility presets (#19)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add playable Practice / Tutorial Sandbox Mode (#11)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Upgrade pause overlay to full gamepad-navigable menu (#4)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add gamepad-navigable Title Options, Controls & Difficulty modal (#17)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add Unlockable Secret Teams & Jersey Colors (#16)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add Post-Match Box Score & MVP Summary overlay (#15)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add Career Records & Trophy Room screen (#14)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Dynamic crowd jump intensity, rotating jumbotron stat ticker, and endzone banners (#22)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add Clear/Night/Rain/Snow weather presets, wind drift, and WorldEnvironment tuning (#18)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Smart defensive tendency adaptation and pre-snap user audibles (#9)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add 6 trick/quick offense plays and 4 exotic defense plays (#6)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add 2-minute drill urgency banner, clock stoppages, and sudden-death OT (#20)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add Blitz meter HUD bar with SUPER BLITZ! and MEGA DIVE! (#12)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add kickoff & punt return system with wedge AI and touchbacks (#8)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Color-coded callouts, 1st-down/jumbotron pulse, and TD fireworks (#5)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add procedural jersey numbers, flame aura tongues, and winded bob (#13)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add Master/SFX/Ambience dB mixer with JSON persistence (#10)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add adaptive crowd ambience bed in AudioManager (#7)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add arcade announcer callout queue and pitch-varied stingers (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Updated",
+          "summary": "Add release verification script, ship checklist, and smoke CI (#21)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Overhaul NFL Blitz 2000 player rigs, shadows, and turf/camera (#23)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Upgrade user defense feel, TFL/sack feedback, and arcade audio punch (#2)"
+        },
         {
           "date": "2026-12-29",
           "change_type": "Added",
@@ -129,26 +379,16 @@
           "date": "2026-12-29",
           "change_type": "Added",
           "summary": "3D cross-ribbon pass arc and vertical drop-beacon (#1)"
-        },
-        {
-          "date": "2026-12-27",
-          "change_type": "Added",
-          "summary": "Add hurdle, stiff-arm, power shove, rumble, FG meter, PAT/2pt, and play flip"
-        },
-        {
-          "date": "2026-12-27",
-          "change_type": "Added",
-          "summary": "Initial blitz-godot 3D arcade football roguelite"
         }
       ],
       "ai_dlc_units": [],
       "builds": {
         "status": "success",
-        "date": "2026-12-29",
+        "date": "2027-01-01",
         "targets": [
           {
-            "id": "headless-tests",
-            "label": "headless-tests",
+            "id": "headless-tests-and-release-check",
+            "label": "headless-tests-and-release-check",
             "status": "completed",
             "conclusion": "success"
           }
@@ -198,10 +438,45 @@
         "total": 5,
         "shipped_count": 2,
         "queued_count": 3,
-        "completion_pct": 40
+        "completion_pct": 22,
+        "roadmap_only_pct": 40
       },
-      "issues": [],
-      "open_issues_count": 0,
+      "ship_readiness_pct": 22,
+      "issues": [
+        {
+          "number": 2,
+          "title": "Upgrade NBA Jam visuals, arena lighting, dynamic dunk camera, and turbo/on-fire feel",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 3,
+          "title": "Replace capsule players and flat court with textured hardwood, arena crowd, and rim lighting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Add NBA Jam arcade HUD: shot clock, per-player turbo bars, and ON FIRE! banners",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Fix corner-clumping AI and add turbo sprint, shoves, alley-oops, and dunk camera zoom",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        }
+      ],
+      "open_issues_count": 4,
       "closed_issues_count": 0,
       "changelog": [
         {
@@ -261,9 +536,7 @@
             "title": "Gamepad-First InputMap & Autoloads",
             "detail": "Controller + keyboard actions (move_, action_, pause), GameState, AudioManager, and headless test_runner.gd.",
             "category": "Godot 4 Foundation (GL Compatibility & Gamepad-First)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "3D Electrified Cage Pitch",
             "detail": "Ricochet walls with electric shock stun, goals, and AI goalie dive/clear.",
@@ -280,15 +553,66 @@
             "category": "Core Gameplay & Polish Bolts"
           }
         ],
+        "queued": [],
         "total": 5,
-        "shipped_count": 2,
-        "queued_count": 3,
-        "completion_pct": 40
+        "shipped_count": 5,
+        "queued_count": 0,
+        "completion_pct": 71,
+        "roadmap_only_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 71,
+      "issues": [
+        {
+          "number": 6,
+          "title": "Build Mario Strikers HUD: match timer, scoreboard, turbo bar, and Hyper Strike meter",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Tune arcade soccer feel: fast dribbling, body checks, Hyper Strike shots, and hit-stop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Implement playable 3D pitch, cel-shaded stadium lighting, and arcade match loop",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        },
+        {
+          "number": 5,
+          "title": "Add dynamic broadcast pitch camera with goal/hit zoom and screen shake",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 2,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add roguelite cup, team captains, relic upgrades, and power-up crates (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add gamepad pass, lob, slide tackle, and multi-ball Mega-Strike (#2)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Add 3D electrified cage pitch, goals, and AI goalie dives (#1)"
+        },
         {
           "date": "2026-12-28",
           "change_type": "Platform & CI",
@@ -314,7 +638,7 @@
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "targets": [
           {
             "id": "headless-tests",
@@ -346,9 +670,7 @@
             "title": "Gamepad-First InputMap & Autoloads",
             "detail": "Controller + keyboard actions (move_, action_, pause), GameState, AudioManager, and headless test_runner.gd.",
             "category": "Godot 4 Foundation (GL Compatibility & Gamepad-First)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "Multi-Wing 3D Mall & Horde",
             "detail": "Entrance Plaza, Food Court, Hardware Store, and dense zombie crowd simulation.",
@@ -365,15 +687,66 @@
             "category": "Core Gameplay & Polish Bolts"
           }
         ],
+        "queued": [],
         "total": 5,
-        "shipped_count": 2,
-        "queued_count": 3,
-        "completion_pct": 40
+        "shipped_count": 5,
+        "queued_count": 0,
+        "completion_pct": 62,
+        "roadmap_only_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 62,
+      "issues": [
+        {
+          "number": 4,
+          "title": "Replace void slabs with enclosed mall environment, closer action camera, and combat juice",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Switch to tighter third-person action camera and add Dead Rising HP/PP/weapon/combo HUD",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Implement melee/improvised weapon swings, horde knockback, and hit-stop feedback",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Build enclosed mall wing with storefronts, escalators, props, and fluorescent lighting",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 3,
+      "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement Survivor Escorts, PP Stickers & Psychopath Bosses (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement 72-Hour Clock & Combo Weapons workbench (#2)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement Multi-Wing 3D Mall & dense zombie horde AI (#1)"
+        },
         {
           "date": "2026-12-28",
           "change_type": "Platform & CI",
@@ -399,7 +772,7 @@
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "targets": [
           {
             "id": "headless-tests",
@@ -431,9 +804,7 @@
             "title": "Gamepad-First InputMap & Autoloads",
             "detail": "Controller + keyboard actions (move_, action_, pause), GameState, AudioManager, and headless test_runner.gd.",
             "category": "Godot 4 Foundation (GL Compatibility & Gamepad-First)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "3D Heightmap & Sculpting",
             "detail": "Real-time raise/lower terrain sculpting, waterline, and plateau detection.",
@@ -450,15 +821,66 @@
             "category": "Core Gameplay & Polish Bolts"
           }
         ],
+        "queued": [],
         "total": 5,
-        "shipped_count": 2,
-        "queued_count": 3,
-        "completion_pct": 40
+        "shipped_count": 5,
+        "queued_count": 0,
+        "completion_pct": 62,
+        "roadmap_only_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 62,
+      "issues": [
+        {
+          "number": 5,
+          "title": "Add isometric/tilted god-game camera with smooth pan, zoom, and orbit",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Build Populous HUD: mana/belief bar, raise/lower terrain tool, and disaster spell palette",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Implement real-time follower settlements, terrain sculpting cursor, and earthquake/flood VFX",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Transition Start Run into deformable 3D terrain, god-game camera, and spell HUD",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 3,
+      "closed_issues_count": 1,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement papal magnet, earthquake/volcano/flood, and Armageddon (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement auto-building tents, huts, farms, and stone castles (#2)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Implement 3D heightmap sculpting, waterline, and plateau detection (#1)"
+        },
         {
           "date": "2026-12-28",
           "change_type": "Platform & CI",
@@ -484,7 +906,7 @@
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "targets": [
           {
             "id": "headless-tests",
@@ -516,9 +938,7 @@
             "title": "Gamepad-First InputMap & Autoloads",
             "detail": "Controller + keyboard actions (move_, action_, pause), GameState, AudioManager, and headless test_runner.gd.",
             "category": "Godot 4 Foundation (GL Compatibility & Gamepad-First)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "Controller-First God Hand",
             "detail": "3D cursor grab/throw for villagers, trees, rocks, fish, and grain.",
@@ -535,15 +955,66 @@
             "category": "Core Gameplay & Polish Bolts"
           }
         ],
+        "queued": [],
         "total": 5,
-        "shipped_count": 2,
-        "queued_count": 3,
-        "completion_pct": 40
+        "shipped_count": 5,
+        "queued_count": 0,
+        "completion_pct": 71,
+        "roadmap_only_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 71,
+      "issues": [
+        {
+          "number": 4,
+          "title": "Transition Start Run into 3D island, god-hand camera, creature, and alignment lighting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Add miracle gesture casting, prayer/belief meter, and creature leash status HUD",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 5,
+          "title": "Add free-roam Hand of God camera (swoop/tilt/zoom) and tactile grab/throw/pet physics",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        },
+        {
+          "number": 6,
+          "title": "Implement good-vs-evil alignment lighting shift, temple/village, and Creature AI",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 2,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Miracles radial wheel, stick gestures, and totem worship (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Trainable creature companion with pet/slap RL and alignment (#2)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Controller-first 3D God Hand grab and throw (#1)"
+        },
         {
           "date": "2026-12-28",
           "change_type": "Platform & CI",
@@ -569,7 +1040,7 @@
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "targets": [
           {
             "id": "headless-tests",
@@ -601,9 +1072,7 @@
             "title": "Gamepad-First InputMap & Autoloads",
             "detail": "Controller + keyboard actions (move_, action_, pause), GameState, AudioManager, and headless test_runner.gd.",
             "category": "Godot 4 Foundation (GL Compatibility & Gamepad-First)"
-          }
-        ],
-        "queued": [
+          },
           {
             "title": "Twin-Stick Combat & Dodge Roll",
             "detail": "360-degree aiming, active reload, i-frame dodge roll, and blank clears.",
@@ -620,15 +1089,66 @@
             "category": "Core Gameplay & Polish Bolts"
           }
         ],
+        "queued": [],
         "total": 5,
-        "shipped_count": 2,
-        "queued_count": 3,
-        "completion_pct": 40
+        "shipped_count": 5,
+        "queued_count": 0,
+        "completion_pct": 71,
+        "roadmap_only_pct": 100
       },
-      "issues": [],
-      "open_issues_count": 0,
-      "closed_issues_count": 0,
+      "ship_readiness_pct": 71,
+      "issues": [
+        {
+          "number": 5,
+          "title": "Add Gungeon-style room tilemap, destructible cover/tables, and 2D point lighting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Add cursor-lead camera, screen shake, dodge-roll i-frame visuals, and active-reload sweet spot",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 4,
+          "title": "Add Gungeon-style tiled rooms, 2D lighting, tactile HUD icons, and dodge/reload juice",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        },
+        {
+          "number": 6,
+          "title": "Replace text HUD with heart containers, bullet magazine icons, blank icons, and minimap",
+          "state": "CLOSED",
+          "stage": "shipped",
+          "created_date": "2027-01-01",
+          "closed_date": "2027-01-01"
+        }
+      ],
+      "open_issues_count": 2,
+      "closed_issues_count": 2,
       "changelog": [
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Weapon aspects, equippable keepsakes, and multi-phase biome bosses (#3)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Procedural chamber generation, patron boons, and duo synergies (#2)"
+        },
+        {
+          "date": "2027-01-01",
+          "change_type": "Added",
+          "summary": "Twin-stick aiming, active reload, dodge i-frames, blanks, and blood/brass VFX (#1)"
+        },
         {
           "date": "2026-12-28",
           "change_type": "Platform & CI",
@@ -654,7 +1174,7 @@
       ],
       "builds": {
         "status": "success",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "targets": [
           {
             "id": "headless-tests",
