@@ -1,10 +1,10 @@
 {
-  "generated_date": "2027-01-01",
+  "generated_date": "2027-01-02",
   "summary": {
     "total_games": 8,
     "total_features_shipped": 32,
     "total_features_queued": 3,
-    "total_open_issues": 27,
+    "total_open_issues": 43,
     "total_closed_issues": 12
   },
   "apps": [
@@ -236,6 +236,30 @@
           "closed_date": null
         },
         {
+          "number": 35,
+          "title": "Trench Clash at Snap and Post-Catch WR Blocking",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 36,
+          "title": "Post-Whistle Late Hits Window (1.5s Live Defense)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 37,
+          "title": "Off-Screen Receiver Edge Indicators in HUD",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
           "number": 25,
           "title": "Camera: Tighter Blitz Chase Framing, Endzone Clamp & Tackle Zoom",
           "state": "CLOSED",
@@ -252,7 +276,7 @@
           "closed_date": "2027-01-01"
         }
       ],
-      "open_issues_count": 9,
+      "open_issues_count": 12,
       "closed_issues_count": 2,
       "changelog": [
         {
@@ -438,10 +462,10 @@
         "total": 5,
         "shipped_count": 2,
         "queued_count": 3,
-        "completion_pct": 22,
+        "completion_pct": 14,
         "roadmap_only_pct": 40
       },
-      "ship_readiness_pct": 22,
+      "ship_readiness_pct": 14,
       "issues": [
         {
           "number": 2,
@@ -474,9 +498,49 @@
           "stage": "idea",
           "created_date": "2027-01-01",
           "closed_date": null
+        },
+        {
+          "number": 6,
+          "title": "Peak-of-Jump Shot Timing and Mid-Air Pass-Out",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 7,
+          "title": "Turbo Meter and Turbo Chords (Super Dunk, Turbo Pass, Clear-Out)",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "4-Bucket On-Fire Cap, Drone Commands, and Off-Ball Rim Cuts",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "8-Stat Player Archetypes and Clutch Factor",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 10,
+          "title": "Signature Move Callouts and Halftime FG% Box-Score Ticker",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
         }
       ],
-      "open_issues_count": 4,
+      "open_issues_count": 9,
       "closed_issues_count": 0,
       "changelog": [
         {
@@ -557,10 +621,10 @@
         "total": 5,
         "shipped_count": 5,
         "queued_count": 0,
-        "completion_pct": 71,
+        "completion_pct": 56,
         "roadmap_only_pct": 100
       },
-      "ship_readiness_pct": 71,
+      "ship_readiness_pct": 56,
       "issues": [
         {
           "number": 6,
@@ -573,6 +637,22 @@
         {
           "number": 7,
           "title": "Tune arcade soccer feel: fast dribbling, body checks, Hyper Strike shots, and hit-stop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "Charged Super-Shot Weapon Effects and Keeper Stun Windows",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Aggressive One-Touch Passing and Slide-Tackle Recovery Timing",
           "state": "OPEN",
           "stage": "idea",
           "created_date": "2027-01-01",
@@ -595,7 +675,7 @@
           "closed_date": "2027-01-01"
         }
       ],
-      "open_issues_count": 2,
+      "open_issues_count": 4,
       "closed_issues_count": 2,
       "changelog": [
         {
@@ -691,10 +771,10 @@
         "total": 5,
         "shipped_count": 5,
         "queued_count": 0,
-        "completion_pct": 62,
+        "completion_pct": 50,
         "roadmap_only_pct": 100
       },
-      "ship_readiness_pct": 62,
+      "ship_readiness_pct": 50,
       "issues": [
         {
           "number": 4,
@@ -721,6 +801,22 @@
           "closed_date": null
         },
         {
+          "number": 8,
+          "title": "Corner Survivor Radar and Panic-Proximity Signposting",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Quick-Cycle Dual Weapon and Utility-Item HUD Slots",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
           "number": 5,
           "title": "Build enclosed mall wing with storefronts, escalators, props, and fluorescent lighting",
           "state": "CLOSED",
@@ -729,7 +825,7 @@
           "closed_date": "2027-01-01"
         }
       ],
-      "open_issues_count": 3,
+      "open_issues_count": 5,
       "closed_issues_count": 1,
       "changelog": [
         {
@@ -825,10 +921,10 @@
         "total": 5,
         "shipped_count": 5,
         "queued_count": 0,
-        "completion_pct": 62,
+        "completion_pct": 50,
         "roadmap_only_pct": 100
       },
-      "ship_readiness_pct": 62,
+      "ship_readiness_pct": 50,
       "issues": [
         {
           "number": 5,
@@ -855,6 +951,22 @@
           "closed_date": null
         },
         {
+          "number": 8,
+          "title": "Directional Miracles and Monster Lair Sealing Loop",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Settlement Population Milestones and Crisis Compass Alerts",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
           "number": 4,
           "title": "Transition Start Run into deformable 3D terrain, god-game camera, and spell HUD",
           "state": "CLOSED",
@@ -863,7 +975,7 @@
           "closed_date": "2027-01-01"
         }
       ],
-      "open_issues_count": 3,
+      "open_issues_count": 5,
       "closed_issues_count": 1,
       "changelog": [
         {
@@ -1093,10 +1205,10 @@
         "total": 5,
         "shipped_count": 5,
         "queued_count": 0,
-        "completion_pct": 71,
+        "completion_pct": 56,
         "roadmap_only_pct": 100
       },
-      "ship_readiness_pct": 71,
+      "ship_readiness_pct": 56,
       "issues": [
         {
           "number": 5,
@@ -1109,6 +1221,22 @@
         {
           "number": 7,
           "title": "Add cursor-lead camera, screen shake, dodge-roll i-frame visuals, and active-reload sweet spot",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 8,
+          "title": "Closed-Arena Exit Gates and Timed Prize Pickup Pacing",
+          "state": "OPEN",
+          "stage": "idea",
+          "created_date": "2027-01-01",
+          "closed_date": null
+        },
+        {
+          "number": 9,
+          "title": "Timed Power-Weapon Overrides and High-Contrast Bullet Silhouettes",
           "state": "OPEN",
           "stage": "idea",
           "created_date": "2027-01-01",
@@ -1131,7 +1259,7 @@
           "closed_date": "2027-01-01"
         }
       ],
-      "open_issues_count": 2,
+      "open_issues_count": 4,
       "closed_issues_count": 2,
       "changelog": [
         {
